@@ -12,7 +12,6 @@ import {
   Scale,
   Plus,
   Search,
-  ExternalLink,
   ChevronDown,
   ChevronRight,
   ChevronUp,
@@ -21,10 +20,8 @@ import {
   ThumbsDown,
   Settings,
   HelpCircle,
-  FileCode,
   AlertCircle,
   X,
-  FileCheck2,
 } from "lucide-react";
 import { cn } from "@/utils/cn";
 
@@ -80,10 +77,9 @@ const TABS: PracticeTab[] = [
 
 /* ─────────────────────────────────────────────────────────────
    Mockup 1: M&A (Parallel Review & Due Diligence Clause Matrix)
-   Exact match to Image 4 (uploaded_media_3_1795765984234.jpg)
    ───────────────────────────────────────────────────────────── */
 function MnAPreview() {
-  const [selectedRow, setSelectedRow] = useState(2); // 3rd row selected like image
+  const [selectedRow, setSelectedRow] = useState(2);
 
   const rows = [
     {
@@ -114,13 +110,13 @@ function MnAPreview() {
   ];
 
   return (
-    <div className="relative w-full rounded-2xl bg-[#B8D3E5] p-3 sm:p-5 lg:p-6 select-none shadow-sm">
+    <div className="relative w-full min-h-[490px] rounded-2xl bg-[#B8D3E5] p-3 sm:p-5 lg:p-6 flex flex-col justify-between select-none shadow-sm overflow-hidden">
       {/* Main Table Window */}
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: framerEase }}
-        className="rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left"
+        className="rounded-xl bg-white border border-slate-200/90 shadow-md overflow-hidden text-left"
       >
         {/* Top Header Bar */}
         <div className="flex items-center justify-between border-b border-slate-100 px-3.5 py-2.5 bg-white text-xs">
@@ -182,17 +178,17 @@ function MnAPreview() {
                     selectedRow === i ? "bg-blue-50/60" : "hover:bg-slate-50/80"
                   )}
                 >
-                  <td className="py-2.5 px-3 font-medium text-slate-700 whitespace-nowrap">
+                  <td className="py-2 px-3 font-medium text-slate-700 whitespace-nowrap">
                     <div className="flex items-center gap-1.5">
                       <span className="text-[9px] font-bold text-red-600 bg-red-50 border border-red-200 px-1 py-0.2 rounded">
                         PDF
                       </span>
-                      <span className="truncate max-w-[110px] sm:max-w-none">{r.file}</span>
+                      <span className="truncate max-w-[100px] sm:max-w-none">{r.file}</span>
                     </div>
                   </td>
-                  <td className="py-2.5 px-3 text-slate-600 leading-snug">
+                  <td className="py-2 px-3 text-slate-600 leading-snug">
                     <div className="flex items-start justify-between gap-1">
-                      <span>{r.termination}</span>
+                      <span className="line-clamp-2">{r.termination}</span>
                       {selectedRow === i && (
                         <span className="text-blue-600 font-bold text-[10px] shrink-0 mt-0.5">
                           🔍
@@ -200,8 +196,8 @@ function MnAPreview() {
                       )}
                     </div>
                   </td>
-                  <td className="py-2.5 px-3 text-slate-600 leading-snug">
-                    {r.term}
+                  <td className="py-2 px-3 text-slate-600 leading-snug">
+                    <span className="line-clamp-2">{r.term}</span>
                   </td>
                 </tr>
               ))}
@@ -210,13 +206,13 @@ function MnAPreview() {
         </div>
       </motion.div>
 
-      {/* Floating File Details Card (Exact match to Image 4) */}
+      {/* Floating File Details Card */}
       <motion.div
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         whileHover={{ y: -2, transition: { duration: 0.2 } }}
         transition={{ delay: 0.15, duration: 0.45, ease: framerEase }}
-        className="mt-3 sm:mt-0 sm:absolute sm:bottom-4 sm:right-4 sm:max-w-md w-full bg-white rounded-xl border border-slate-200 shadow-xl p-3.5 text-left text-xs"
+        className="mt-3 sm:mt-0 sm:absolute sm:bottom-4 sm:right-4 sm:max-w-md w-full bg-white rounded-xl border border-slate-200 shadow-xl p-3.5 text-left text-xs z-10"
       >
         <div className="flex items-center justify-between pb-1.5 border-b border-slate-100">
           <span className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">
@@ -251,15 +247,15 @@ function MnAPreview() {
 
 /* ─────────────────────────────────────────────────────────────
    Mockup 2: IN-HOUSE (Word Add-In Contract Redlining & Playbook)
-   Exact match to Image 3 (uploaded_media_2_1795765984234.jpg)
+   Fixed: Clean stacking without upward overflow
    ───────────────────────────────────────────────────────────── */
 function InHousePreview() {
   const [applied, setApplied] = useState(true);
 
   return (
-    <div className="relative w-full rounded-2xl bg-[#B8D3E5] p-3 sm:p-5 lg:p-6 select-none shadow-sm">
-      {/* Background Document Sheet with Track Changes */}
-      <div className="rounded-xl bg-white border border-slate-200/90 p-4 sm:p-5 shadow-sm text-left text-slate-700 space-y-2 opacity-50">
+    <div className="relative w-full rounded-2xl bg-[#B8D3E5] p-3 sm:p-5 lg:p-6 select-none shadow-sm flex flex-col justify-start">
+      {/* Background Document Sheet with Track Changes (Peeking from behind) */}
+      <div className="w-full rounded-t-xl bg-white border border-slate-200/90 px-4 pt-3.5 pb-6 text-left text-slate-700 space-y-1.5 opacity-60 shadow-xs -mb-3 sm:-mb-4">
         <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed font-serif">
           4.2 The Service Provider shall bill the Customer through an invoice, in which case, full payment for the invoices issued must be received by Service Provider within{" "}
           <span className="text-red-600 line-through decoration-red-500 font-mono">three (3)</span>{" "}
@@ -267,18 +263,18 @@ function InHousePreview() {
           <span className="text-blue-700 underline font-mono font-semibold">seven (7)</span>{" "}
           days from the date of the invoice, provided that such invoice is accompanied by adequate supporting information to allow Customer to verify the charges.
         </p>
-        <div className="text-xs font-bold text-slate-900 pt-1 font-serif">
+        <div className="text-[11px] font-bold text-slate-900 pt-0.5 font-serif">
           5. TERM AND TERMINATION
         </div>
       </div>
 
       {/* Floating Foreground: Zobay Legal Add-In for Word */}
       <motion.div
-        initial={{ opacity: 0, y: 14 }}
+        initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         whileHover={{ y: -2, transition: { duration: 0.2 } }}
-        transition={{ delay: 0.15, duration: 0.45, ease: framerEase }}
-        className="mt-3 sm:mt-0 sm:absolute sm:inset-x-5 sm:bottom-4 bg-white rounded-xl border border-slate-300 shadow-xl p-3.5 sm:p-4 text-left z-10"
+        transition={{ delay: 0.1, duration: 0.4, ease: framerEase }}
+        className="relative z-10 w-full bg-white rounded-xl border border-slate-200/90 shadow-xl p-3.5 sm:p-4 text-left"
       >
         {/* Modal Top Header */}
         <div className="flex items-center justify-between pb-2.5 border-b border-slate-100">
@@ -380,11 +376,10 @@ function InHousePreview() {
 
 /* ─────────────────────────────────────────────────────────────
    Mockup 3: LITIGATION (AI Statutory Synthesis & Court Record)
-   Exact match to Image 2 (uploaded_media_1_1795765984234.jpg)
    ───────────────────────────────────────────────────────────── */
 function LitigationPreview() {
   return (
-    <div className="relative w-full rounded-2xl bg-[#B8D3E5] p-3 sm:p-5 lg:p-6 select-none shadow-sm">
+    <div className="relative w-full min-h-[490px] rounded-2xl bg-[#B8D3E5] p-3 sm:p-5 lg:p-6 select-none shadow-sm flex flex-col justify-center">
       <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
         {/* Left: Court Judgment Document Viewer */}
         <motion.div
@@ -497,18 +492,17 @@ function LitigationPreview() {
 
 /* ─────────────────────────────────────────────────────────────
    Mockup 4: REAL ESTATE (Vernacular Deed OCR & Dual Translation)
-   Exact match to Image 1 (uploaded_media_0_1795765984234.jpg)
    ───────────────────────────────────────────────────────────── */
 function RealEstatePreview() {
   return (
-    <div className="relative w-full rounded-2xl bg-[#B8D3E5] p-3 sm:p-5 lg:p-6 select-none shadow-sm">
+    <div className="relative w-full min-h-[490px] rounded-2xl bg-[#B8D3E5] p-3 sm:p-5 lg:p-6 select-none shadow-sm flex flex-col justify-center">
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: framerEase }}
         className="rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left"
       >
-        {/* Window Top Bar: Zobay Legal Translate (matching image 1) */}
+        {/* Window Top Bar */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-4 py-2.5 bg-white">
           <div className="flex items-center gap-2">
             <span className="font-bold text-xs sm:text-sm text-slate-900">
@@ -545,7 +539,7 @@ function RealEstatePreview() {
           </div>
         </div>
 
-        {/* Side-by-Side Dual View: Original & Translation */}
+        {/* Side-by-Side Dual View */}
         <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-100 p-3 sm:p-4 gap-3">
           {/* Left: Original Hindi Stamp Paper Deed */}
           <div className="space-y-1.5">
@@ -570,7 +564,7 @@ function RealEstatePreview() {
             </div>
           </div>
 
-          {/* Right: Certified English Translation (Exact copy from image 1) */}
+          {/* Right: Certified English Translation */}
           <div className="space-y-1.5">
             <div className="flex items-center justify-between text-[10px] font-semibold text-slate-500">
               <span>Translation</span>
@@ -622,7 +616,7 @@ function RealEstatePreview() {
 }
 
 /* ─────────────────────────────────────────────────────────────
-   Main FeaturesTabs Component (with Micro-Animations)
+   Main FeaturesTabs Component
    ───────────────────────────────────────────────────────────── */
 export function FeaturesTabs({
   tabs = TABS,
@@ -634,7 +628,6 @@ export function FeaturesTabs({
   const [activeTabId, setActiveTabId] = useState<string>(tabs[0]?.id || "mna");
   const activeTab = tabs.find((t) => t.id === activeTabId) || tabs[0];
 
-  // Auto-slide like the video if not interacting (pauses on hover)
   const [isHovered, setIsHovered] = useState(false);
 
   useEffect(() => {
@@ -660,11 +653,9 @@ export function FeaturesTabs({
       )}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* ── Top Tabs Bar (Interactive line track with centered sliding dot) ── */}
+        {/* ── Top Tabs Bar ── */}
         <div className="relative mb-12 sm:mb-16">
-          {/* Base Horizontal Track Line */}
           <div className="relative w-full border-t border-slate-200">
-            {/* The 4 Tab Buttons with Active Indicator */}
             <div className="grid grid-cols-4">
               {tabs.map((tab) => {
                 const isActive = tab.id === activeTabId;
@@ -675,14 +666,12 @@ export function FeaturesTabs({
                     onClick={() => setActiveTabId(tab.id)}
                     className="group relative pt-4 pb-2 text-center focus:outline-none cursor-pointer"
                   >
-                    {/* Active Line & Center Dot with Micro-Animation on the track line */}
                     {isActive && (
                       <motion.div
                         layoutId="zobay-tab-tracker"
                         className="absolute -top-[1.5px] inset-x-0 h-[2px] bg-slate-900 z-10 flex items-center justify-center"
                         transition={{ type: "spring", stiffness: 380, damping: 30 }}
                       >
-                        {/* Micro-animated pulsing ring and solid core dot */}
                         <span className="relative flex size-3 items-center justify-center">
                           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-slate-400 opacity-40" />
                           <span className="relative inline-flex size-2 sm:size-2.5 rounded-full bg-slate-900 border-2 border-white shadow-xs" />
@@ -690,7 +679,6 @@ export function FeaturesTabs({
                       </motion.div>
                     )}
 
-                    {/* Tab Label */}
                     <motion.span
                       whileHover={{ scale: 1.02 }}
                       className={cn(
@@ -709,7 +697,7 @@ export function FeaturesTabs({
           </div>
         </div>
 
-        {/* ── 2-Column Content Display (Exact Jurisphere Layout) ── */}
+        {/* ── 2-Column Content Display ── */}
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab.id}
@@ -740,7 +728,7 @@ export function FeaturesTabs({
               </div>
             </div>
 
-            {/* Right Column: High-Fidelity Practice Area Mockup with Micro-Animations */}
+            {/* Right Column: High-Fidelity Practice Area Mockup */}
             <div className="lg:col-span-7">
               {activeTab.id === "mna" && <MnAPreview />}
               {activeTab.id === "inhouse" && <InHousePreview />}
