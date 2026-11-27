@@ -58,7 +58,7 @@ export default function PricingPage() {
 
       <main className="flex-1">
         {/* 1. Pricing Hero */}
-        <section className="py-20 lg:py-24 border-b border-[#D8DDD9] bg-[#F6F5F0]">
+        <section className="pt-20 lg:pt-24 pb-6 bg-[#F6F5F0]">
           <Container>
             <motion.div
               initial={{ opacity: 0, y: 24 }}

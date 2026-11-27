@@ -374,7 +374,7 @@ export function PricingCompare({
   const selectedMobilePlan = activePlans.find((p) => p.id === activeMobilePlan) || activePlans[1];
 
   return (
-    <section className={cn("border-b border-[#D8DDD9] bg-[#F6F5F0] py-20 lg:py-24 font-sans relative overflow-hidden", className)}>
+    <section className={cn("border-b border-[#D8DDD9] bg-[#F6F5F0] pt-6 pb-20 lg:pb-24 font-sans relative overflow-hidden", className)}>
       {/* Prestige UI dune horizon subtle radial atmospheric background */}
       <div
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(180,134,82,0.08),transparent)]"
