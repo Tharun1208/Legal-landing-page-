@@ -4,7 +4,7 @@ import React from "react";
 import { ScrollFill } from "@/components/prestigeui/scroll-fill";
 
 const MANIFESTO_TEXT =
-  "Jurisphere is AI designed for modern legal intelligence, helping teams research, analyze, and act on complex legal data with speed, accuracy, and confidence.";
+  "Zobay Legal is AI designed for modern legal intelligence, helping teams research, analyze, and act on complex legal data with speed, accuracy, and confidence.";
 
 export function ContentRevealSection() {
   return (
