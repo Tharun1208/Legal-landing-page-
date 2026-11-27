@@ -84,7 +84,7 @@ const TABS: PracticeTab[] = [
    Pop-up card is 100% completely visible inside the window without clipping.
    No search icon. Table evenly fills the entire card with zero bottom gap.
    ───────────────────────────────────────────────────────────── */
-function MnAPreview() {
+export function MnAPreview() {
   const [selectedRow, setSelectedRow] = useState(2); // Row 3 (index 2): Lease Deed - F...
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
   const [isClicking, setIsClicking] = useState(false);
@@ -351,7 +351,7 @@ function MnAPreview() {
 /* ─────────────────────────────────────────────────────────────
    Mockup 2: IN-HOUSE (Word Add-In Contract Redlining & Playbook)
    ───────────────────────────────────────────────────────────── */
-function InHousePreview() {
+export function InHousePreview() {
   const [applied, setApplied] = useState(true);
 
   return (
@@ -486,7 +486,7 @@ function InHousePreview() {
 /* ─────────────────────────────────────────────────────────────
    Mockup 3: LITIGATION (AI Statutory Synthesis & Court Record)
    ───────────────────────────────────────────────────────────── */
-function LitigationPreview() {
+export function LitigationPreview() {
   return (
     <div className={SHARED_CARD_CONTAINER}>
       <div className="w-full h-full grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch">
@@ -607,7 +607,7 @@ function LitigationPreview() {
 /* ─────────────────────────────────────────────────────────────
    Mockup 4: REAL ESTATE (Vernacular Deed OCR & Dual Translation)
    ───────────────────────────────────────────────────────────── */
-function RealEstatePreview() {
+export function RealEstatePreview() {
   return (
     <div className={SHARED_CARD_CONTAINER}>
       <motion.div

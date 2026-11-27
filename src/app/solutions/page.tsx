@@ -8,7 +8,12 @@ import { MarketingHeader } from "@/components/marketing/layout/MarketingHeader";
 import { MarketingFooter } from "@/components/marketing/layout/MarketingFooter";
 import { PreFooterCTA } from "@/components/marketing/layout/PreFooterCTA";
 import { Container } from "@/components/marketing/common/Container";
-import { FeaturesTabs } from "@/components/prestigeui/features-tabs";
+import {
+  MnAPreview,
+  InHousePreview,
+  LitigationPreview,
+  RealEstatePreview,
+} from "@/components/prestigeui/features-tabs";
 import { cn } from "@/utils/cn";
 
 const framerEase = [0.22, 1, 0.36, 1] as const;
@@ -20,11 +25,6 @@ interface RoleTab {
   title: string;
   description: string;
   points: string[];
-  windowTitle: string;
-  windowTag: string;
-  tagDotColor: string;
-  imageSrc: string;
-  imageAlt: string;
 }
 
 const ROLES: RoleTab[] = [
@@ -42,11 +42,6 @@ const ROLES: RoleTab[] = [
       "Matter risk alerts and high-stakes case monitoring",
       "Multi-role user and security permission administration",
     ],
-    windowTitle: "Zobay Legal · Managing Partner Dashboard",
-    windowTag: "Executive View",
-    tagDotColor: "bg-emerald-500",
-    imageSrc: "/images/landing/for-law-firms-dashboard.jpg",
-    imageAlt: "Managing Partner Executive Dashboard - Practice Oversight & Firm Metrics",
   },
   {
     id: "advocate",
@@ -61,11 +56,6 @@ const ROLES: RoleTab[] = [
       "Integrated legal research notes and indexed case law",
       "Direct team chat and verified client communication updates",
     ],
-    windowTitle: "Zobay Legal · High Court Hearing Docket",
-    windowTag: "Live Cause List",
-    tagDotColor: "bg-emerald-500",
-    imageSrc: "/images/platform/hearings-preview.jpg",
-    imageAlt: "Advocate & Counsel Hearing Docket - High Court Cause List & Milestone Preparation",
   },
   {
     id: "associate",
@@ -80,11 +70,6 @@ const ROLES: RoleTab[] = [
       "Precedent indexing and supervisor review workflows",
       "Clear procedural deadlines preventing registry rejections",
     ],
-    windowTitle: "Zobay Legal · Case Law Research & OCR",
-    windowTag: "High Court Synthesis",
-    tagDotColor: "bg-blue-500",
-    imageSrc: "/images/platform/documents-preview.jpg",
-    imageAlt: "Associate Legal Research & Document Management - OCR Extraction & Filing Workspace",
   },
   {
     id: "client",
@@ -99,11 +84,6 @@ const ROLES: RoleTab[] = [
       "Secure download of approved pleadings and interim court orders",
       "Direct privileged communication without WhatsApp leakage",
     ],
-    windowTitle: "Zobay Legal · Client Portal Workspace",
-    windowTag: "Privileged Counsel View",
-    tagDotColor: "bg-emerald-500",
-    imageSrc: "/images/landing/for-in-house-portal.jpg",
-    imageAlt: "Client Portal & Litigant Workspace - Case Milestones, Hearing Dates & Secure Orders",
   },
 ];
 
@@ -147,7 +127,7 @@ export default function SolutionsPage() {
               </p>
             </motion.div>
 
-            {/* ── Top Line Switching Tabs Bar (Exact match to FeaturesTabs) ── */}
+            {/* ── Top Line Switching Tabs Bar ── */}
             <div className="relative mb-10 sm:mb-14">
               <div className="relative w-full border-t border-slate-200">
                 <div className="grid grid-cols-2 sm:grid-cols-4">
@@ -237,40 +217,17 @@ export default function SolutionsPage() {
                   </div>
                 </div>
 
-                {/* Right Column: Exact #B8D3E5 Canvas and Window Chrome */}
+                {/* Right Column: Exact Interactive Mockup Card without static images */}
                 <div className="lg:col-span-7">
-                  <div className="relative w-full rounded-2xl bg-[#B8D3E5] p-3.5 sm:p-5 select-none shadow-sm overflow-hidden flex items-center justify-center">
-                    <div className="relative w-full rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left flex flex-col group">
-                      {/* Window Top Bar Chrome */}
-                      <div className="flex items-center justify-between border-b border-slate-100 px-3.5 py-2 sm:py-2.5 bg-white text-xs shrink-0">
-                        <div className="flex items-center gap-2">
-                          <span className={cn("size-2 rounded-full animate-pulse", activeRole.tagDotColor)} />
-                          <span className="font-semibold text-slate-900 text-[11px] sm:text-xs">
-                            {activeRole.windowTitle}
-                          </span>
-                        </div>
-                        <span className="text-[10px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded">
-                          {activeRole.windowTag}
-                        </span>
-                      </div>
-
-                      <div className="relative aspect-[16/10] w-full overflow-hidden bg-stone-100">
-                        <img
-                          src={activeRole.imageSrc}
-                          alt={activeRole.imageAlt}
-                          className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-                        />
-                      </div>
-                    </div>
-                  </div>
+                  {activeRole.id === "partner" && <MnAPreview />}
+                  {activeRole.id === "advocate" && <LitigationPreview />}
+                  {activeRole.id === "associate" && <RealEstatePreview />}
+                  {activeRole.id === "client" && <InHousePreview />}
                 </div>
               </motion.div>
             </AnimatePresence>
           </Container>
         </section>
-
-        {/* 2. Indian Law Firm Workflows with Prestige FeaturesTabs ("Local court context. Clear product experience.") */}
-        <FeaturesTabs />
 
         {/* Pre-footer CTA */}
         <PreFooterCTA />
