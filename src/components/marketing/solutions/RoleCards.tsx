@@ -19,6 +19,11 @@ import {
   CheckCircle2,
   ShieldCheck,
   Calendar,
+  Bell,
+  MessageSquare,
+  Send,
+  BookOpen,
+  CheckCheck,
 } from "lucide-react";
 import { cn } from "@/utils/cn";
 
@@ -457,37 +462,71 @@ export function PartnerRoleCard() {
 }
 
 /* ─────────────────────────────────────────────────────────────
-   Mockup 2: ADVOCATES & COUNSEL (Unified 4-Capability Courtroom Cockpit)
-   Single unified view covering ALL 4 left-side capabilities simultaneously:
-   1. Centralized matter workspace with instant file retrieval
-   2. Court hearing preparation checklists and cause list alerts
-   3. Integrated legal research notes and indexed case law
-   4. Direct team chat and verified client communication updates
-   Dynamic sequential workflow beacon highlights each zone every 5s.
+   Mockup 2: ADVOCATES & COUNSEL (4-Tab Courtroom Cockpit with Distinct Animations)
+   4 distinct tabs covering the 4 left-side capabilities with completely DIFFERENT animations:
+   Tab 1: Centralized matter workspace with instant file retrieval (OCR Sweep & Typewriter Search)
+   Tab 2: Court hearing preparation checklists and cause list alerts (Live Cause List Ticker & Auto-Checklist)
+   Tab 3: Integrated legal research notes and indexed case law (SCC Precedent Stream & Brief Injection Beam)
+   Tab 4: Direct team chat and verified client communication updates (Privileged E2E Chat & Client Portal Dispatch)
+   Auto-cycles every 5s with progress bar; tabs can also be clicked directly.
    ───────────────────────────────────────────────────────────── */
 export function AdvocateRoleCard() {
-  const [activeZone, setActiveZone] = useState(0);
+  const [activeTab, setActiveTab] = useState(0);
+  const [cycleCount, setCycleCount] = useState(0);
 
-  // Cycle the active workflow highlight across the 4 zones every 5 seconds
+  const TABS = [
+    {
+      id: "files",
+      tabLabel: "Matter Files & OCR",
+      leftBullet: "Centralized matter workspace with instant file retrieval",
+      badge: "FILE RETRIEVAL",
+    },
+    {
+      id: "prep",
+      tabLabel: "Cause List & Prep",
+      leftBullet: "Court hearing preparation checklists and cause list alerts",
+      badge: "CAUSE LIST",
+    },
+    {
+      id: "precedents",
+      tabLabel: "Precedent Notes",
+      leftBullet: "Integrated legal research notes and indexed case law",
+      badge: "SCC CASE LAW",
+    },
+    {
+      id: "comms",
+      tabLabel: "Team & Client Comms",
+      leftBullet: "Direct team chat and verified client communication updates",
+      badge: "CLIENT COMMS",
+    },
+  ];
+
+  // Auto-cycle through the 4 tabs every 5 seconds (5000ms)
   useEffect(() => {
     const timer = setInterval(() => {
-      setActiveZone((prev) => (prev + 1) % 4);
+      setActiveTab((prev) => (prev + 1) % 4);
+      setCycleCount((c) => c + 1);
     }, 5000);
 
     return () => clearInterval(timer);
-  }, []);
+  }, [cycleCount]);
+
+  const handleTabClick = (index: number) => {
+    setActiveTab(index);
+    setCycleCount((c) => c + 1); // resets 5-second interval
+  };
 
   return (
     <div className={SHARED_CARD_CONTAINER}>
-      {/* Main Single Unified Advocate Cockpit Window */}
+      {/* Main Advocate Courtroom Workstation */}
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: framerEase }}
         className="relative w-full h-full rounded-xl bg-white border border-slate-200/90 shadow-xl overflow-hidden text-left flex flex-col justify-between"
       >
-        {/* Top Header Bar */}
-        <div className="flex items-center justify-between border-b border-slate-100 px-3.5 py-2 bg-gradient-to-r from-slate-50 via-white to-amber-50/40 text-xs shrink-0">
+        {/* Top Window Bar */}
+        <div className="flex items-center justify-between border-b border-slate-100 px-3.5 py-1.5 bg-gradient-to-r from-slate-50 via-white to-amber-50/30 text-xs shrink-0">
           <div className="flex items-center gap-2">
             <span className="relative flex size-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
@@ -497,233 +536,528 @@ export function AdvocateRoleCard() {
               Advocate Courtroom Cockpit
             </span>
             <span className="text-slate-300">|</span>
-            <span className="text-slate-500 text-[10px] sm:text-[11px] truncate">
+            <span className="text-slate-500 text-[10px] sm:text-[11px] font-mono truncate">
               Delhi HC · WP(C) 1042/2026
             </span>
           </div>
 
           <div className="flex items-center gap-2">
-            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-amber-100/90 text-amber-950 text-[10px] font-semibold border border-amber-300/70 shadow-xs">
+            <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-100/90 text-amber-950 text-[10px] font-semibold border border-amber-300/70 shadow-xs">
               <span className="size-1.5 rounded-full bg-amber-600 animate-pulse" />
               <span>Court Hall 3 · Item #24 Tomorrow</span>
             </div>
-            <div className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[10px] font-medium">
-              <Sparkles className="size-2.5 text-[#B48652]" />
-              <span>Advocate Copilot</span>
-            </div>
           </div>
         </div>
 
-        {/* Unified 4-Zone Bento Grid: All 4 Left-Side Capabilities Visible at Once */}
-        <div className="flex-1 p-2 sm:p-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5 overflow-hidden">
-          {/* Zone 1: Centralized Matter Workspace with Instant File Retrieval */}
-          <div
-            onClick={() => setActiveZone(0)}
-            className={cn(
-              "rounded-lg p-2 sm:p-2.5 text-left flex flex-col justify-between transition-all duration-300 cursor-pointer relative overflow-hidden border",
-              activeZone === 0
-                ? "bg-white border-[#17324D] shadow-md ring-1 ring-[#B48652]/40"
-                : "bg-slate-50/70 hover:bg-white border-slate-200/80"
-            )}
-          >
-            <div>
-              <div className="flex items-center justify-between pb-1 border-b border-slate-100 mb-1.5">
-                <div className="flex items-center gap-1 truncate">
-                  <span className="text-[7.5px] font-bold text-white bg-[#17324D] px-1 py-0.2 rounded shrink-0">
-                    POINT 01
-                  </span>
-                  <span className="text-[9.5px] font-bold text-slate-900 truncate">
-                    Centralized Matter Workspace
-                  </span>
-                </div>
-                {activeZone === 0 && (
-                  <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+        {/* ── 4 Dedicated Role Tabs Matching Left-Side Capabilities ── */}
+        <div className="border-b border-slate-200 bg-slate-50/70 grid grid-cols-4 shrink-0">
+          {TABS.map((tab, idx) => {
+            const isActive = activeTab === idx;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => handleTabClick(idx)}
+                className={cn(
+                  "relative py-1.5 px-2 text-center transition-all cursor-pointer flex flex-col items-center justify-center min-w-0",
+                  isActive
+                    ? "bg-white text-[#17324D] font-bold shadow-xs"
+                    : "text-slate-500 hover:text-slate-800 hover:bg-slate-100/50"
                 )}
-              </div>
-
-              {/* OCR Search Highlight */}
-              <div className="p-1.5 rounded bg-white border border-slate-200 text-[8.5px] space-y-1">
-                <div className="flex items-center justify-between text-slate-500 font-mono text-[8px]">
-                  <span className="flex items-center gap-1 truncate">
-                    <Search className="size-2.5 text-[#B48652] shrink-0" />
-                    <span className="truncate">OCR: &quot;bank guarantee stay&quot;</span>
+              >
+                <div className="flex items-center gap-1 min-w-0">
+                  <span
+                    className={cn(
+                      "text-[8px] font-mono px-1 py-0.2 rounded shrink-0",
+                      isActive
+                        ? "bg-[#17324D] text-white"
+                        : "bg-slate-200 text-slate-600"
+                    )}
+                  >
+                    0{idx + 1}
                   </span>
-                  <span className="text-emerald-700 font-semibold shrink-0">0.38s match</span>
-                </div>
-                <p className="text-slate-800 font-serif leading-tight text-[8.5px] italic line-clamp-2">
-                  &ldquo;Para 14. Injunction on unconditional Bank Guarantee where special equity is established...&rdquo;
-                </p>
-              </div>
-            </div>
-
-            {/* Instant File Pills */}
-            <div className="pt-1 border-t border-slate-100 flex items-center justify-between text-[8px]">
-              <span className="text-slate-500">CNR DL-HC-2026-9042</span>
-              <div className="flex items-center gap-1">
-                <span className="px-1 py-0.2 rounded bg-emerald-50 text-emerald-800 font-semibold border border-emerald-200">
-                  86 Pages Ready
-                </span>
-                <span className="px-1 py-0.2 rounded bg-slate-100 text-slate-700 font-semibold">
-                  1-Click Repo
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Zone 2: Court Hearing Preparation Checklists & Cause List Alerts */}
-          <div
-            onClick={() => setActiveZone(1)}
-            className={cn(
-              "rounded-lg p-2 sm:p-2.5 text-left flex flex-col justify-between transition-all duration-300 cursor-pointer relative overflow-hidden border",
-              activeZone === 1
-                ? "bg-white border-[#17324D] shadow-md ring-1 ring-[#B48652]/40"
-                : "bg-slate-50/70 hover:bg-white border-slate-200/80"
-            )}
-          >
-            <div>
-              <div className="flex items-center justify-between pb-1 border-b border-slate-100 mb-1.5">
-                <div className="flex items-center gap-1 truncate">
-                  <span className="text-[7.5px] font-bold text-white bg-amber-600 px-1 py-0.2 rounded shrink-0">
-                    POINT 02
-                  </span>
-                  <span className="text-[9.5px] font-bold text-slate-900 truncate">
-                    Hearing Prep &amp; Cause List Alert
+                  <span className="text-[10px] sm:text-[10.5px] truncate block font-medium">
+                    {tab.tabLabel}
                   </span>
                 </div>
-                {activeZone === 1 && (
-                  <span className="size-1.5 rounded-full bg-amber-500 animate-pulse shrink-0" />
+
+                {/* Active Tab 5-Second Animated Progress Bar */}
+                {isActive && (
+                  <div className="absolute bottom-0 inset-x-0 h-[2px] bg-slate-200 overflow-hidden">
+                    <motion.div
+                      key={`progress-${cycleCount}-${idx}`}
+                      initial={{ width: "0%" }}
+                      animate={{ width: "100%" }}
+                      transition={{ duration: 5, ease: "linear" }}
+                      className="h-full bg-[#B48652]"
+                    />
+                  </div>
                 )}
-              </div>
-
-              {/* Cause List Alert Box */}
-              <div className="p-1.5 rounded bg-amber-50/80 border border-amber-200/80 text-[8.5px] space-y-0.5">
-                <div className="flex items-center justify-between font-bold text-amber-950 text-[9px]">
-                  <span>Court Hall 3 · Item #24</span>
-                  <span className="text-emerald-800 font-semibold text-[8px]">Live eCourts</span>
-                </div>
-                <p className="text-amber-900 text-[8px] leading-tight">
-                  Division Bench II · Passing Item #19 (Est. 35 mins)
-                </p>
-                <div className="flex items-center gap-1 text-[8px] text-slate-700 pt-0.5">
-                  <Check className="size-2.5 text-emerald-600 stroke-[3]" />
-                  <span>Tabbed brief delivered to Court Master</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-1 border-t border-slate-100 flex items-center justify-between text-[8px]">
-              <span className="text-slate-500">Checklist 4/4 Complete</span>
-              <span className="px-1 py-0.2 rounded bg-amber-100 text-amber-950 font-bold">
-                100% Hearing Ready
-              </span>
-            </div>
-          </div>
-
-          {/* Zone 3: Integrated Legal Research Notes & Indexed Case Law */}
-          <div
-            onClick={() => setActiveZone(2)}
-            className={cn(
-              "rounded-lg p-2 sm:p-2.5 text-left flex flex-col justify-between transition-all duration-300 cursor-pointer relative overflow-hidden border",
-              activeZone === 2
-                ? "bg-white border-[#17324D] shadow-md ring-1 ring-[#B48652]/40"
-                : "bg-slate-50/70 hover:bg-white border-slate-200/80"
-            )}
-          >
-            <div>
-              <div className="flex items-center justify-between pb-1 border-b border-slate-100 mb-1.5">
-                <div className="flex items-center gap-1 truncate">
-                  <span className="text-[7.5px] font-bold text-white bg-indigo-600 px-1 py-0.2 rounded shrink-0">
-                    POINT 03
-                  </span>
-                  <span className="text-[9.5px] font-bold text-slate-900 truncate">
-                    Integrated Precedents &amp; Case Law
-                  </span>
-                </div>
-                {activeZone === 2 && (
-                  <span className="size-1.5 rounded-full bg-indigo-500 animate-pulse shrink-0" />
-                )}
-              </div>
-
-              {/* Precedent Ratio Excerpt */}
-              <div className="p-1.5 rounded bg-white border border-slate-200 text-[8.5px] space-y-0.5 font-sans">
-                <div className="flex items-center justify-between font-bold text-slate-900 text-[8.5px]">
-                  <span>(2024) 4 SCC 112</span>
-                  <span className="text-[#17324D] text-[8px]">Constitution Bench</span>
-                </div>
-                <p className="text-slate-700 font-serif leading-tight text-[8px] line-clamp-2">
-                  &ldquo;Courts will not interfere with bank guarantees unless irretrievable harm is demonstrated.&rdquo;
-                </p>
-                <div className="text-[7.5px] text-[#B48652] font-semibold pt-0.5">
-                  • Cross-referenced to petition Ground 14
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-1 border-t border-slate-100 flex items-center justify-between text-[8px]">
-              <span className="text-slate-500">4 Ratios Indexed</span>
-              <span className="px-1 py-0.2 rounded bg-indigo-50 text-indigo-900 font-semibold border border-indigo-200">
-                Injected in Oral Brief
-              </span>
-            </div>
-          </div>
-
-          {/* Zone 4: Direct Team Chat & Verified Client Communication Updates */}
-          <div
-            onClick={() => setActiveZone(3)}
-            className={cn(
-              "rounded-lg p-2 sm:p-2.5 text-left flex flex-col justify-between transition-all duration-300 cursor-pointer relative overflow-hidden border",
-              activeZone === 3
-                ? "bg-white border-[#17324D] shadow-md ring-1 ring-[#B48652]/40"
-                : "bg-slate-50/70 hover:bg-white border-slate-200/80"
-            )}
-          >
-            <div>
-              <div className="flex items-center justify-between pb-1 border-b border-slate-100 mb-1.5">
-                <div className="flex items-center gap-1 truncate">
-                  <span className="text-[7.5px] font-bold text-white bg-emerald-700 px-1 py-0.2 rounded shrink-0">
-                    POINT 04
-                  </span>
-                  <span className="text-[9.5px] font-bold text-slate-900 truncate">
-                    Team Chat &amp; Client Updates
-                  </span>
-                </div>
-                {activeZone === 3 && (
-                  <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
-                )}
-              </div>
-
-              {/* Chat & Dispatch Preview */}
-              <div className="p-1.5 rounded bg-emerald-50/70 border border-emerald-200/80 text-[8.5px] space-y-0.5">
-                <div className="flex items-center justify-between font-bold text-emerald-950 text-[8.5px]">
-                  <span>Authenticated Client Portal</span>
-                  <span className="text-emerald-800 text-[8px]">Sent 08:30 AM</span>
-                </div>
-                <p className="text-emerald-900 text-[8px] leading-tight">
-                  &ldquo;Item #24 listed in Hall 3. Sr. Counsel briefed. Certified stay copy queued.&rdquo;
-                </p>
-                <div className="flex items-center gap-1 text-[7.5px] text-emerald-800 font-medium pt-0.5">
-                  <ShieldCheck className="size-2.5 text-emerald-700" />
-                  <span>Encrypted · Zero WhatsApp leakage</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-1 border-t border-slate-100 flex items-center justify-between text-[8px]">
-              <span className="text-slate-500">Chamber Privileged Log</span>
-              <span className="px-1 py-0.2 rounded bg-emerald-100 text-emerald-900 font-semibold">
-                Delivered &amp; Verified
-              </span>
-            </div>
-          </div>
+              </button>
+            );
+          })}
         </div>
 
-        {/* Bottom Cockpit Status Footer */}
-        <div className="px-3.5 py-1.5 border-t border-slate-100 bg-slate-50/60 flex items-center justify-between text-[9px] text-slate-500 shrink-0">
-          <div className="flex items-center gap-1.5">
-            <span className="size-1.5 rounded-full bg-emerald-500" />
-            <span className="font-medium text-slate-700">All 4 Advocate Capabilities Synchronized</span>
+        {/* ── Tab Content Area: 4 Distinct UIs with 4 Unique Signature Animations ── */}
+        <div className="flex-1 p-2.5 sm:p-3 overflow-hidden relative">
+          <AnimatePresence mode="wait">
+            {/* ═════════════════════════════════════════════════════════
+                TAB 1: Centralized Matter Workspace with Instant File Retrieval
+                Animation: Animated Search Query Typing + Vertical OCR Laser Scanning Beam + Instant 0.38s Highlight
+                ═════════════════════════════════════════════════════════ */}
+            {activeTab === 0 && (
+              <motion.div
+                key="tab-files"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.3, ease: framerEase }}
+                className="h-full flex flex-col justify-between gap-2"
+              >
+                {/* Capability Header Badge */}
+                <div className="flex items-center justify-between pb-1 border-b border-slate-100 text-[10px]">
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <span className="size-2 rounded-full bg-emerald-500" />
+                    <span className="font-semibold text-slate-900 truncate">
+                      Point 1: Centralized matter workspace with instant file retrieval
+                    </span>
+                  </div>
+                  <span className="text-emerald-700 font-semibold shrink-0 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200 text-[9px]">
+                    ⚡ 0.38s Retrieval Latency
+                  </span>
+                </div>
+
+                {/* Workspace Split View: File Repository (Left 35%) & OCR Pleading Reader (Right 65%) */}
+                <div className="flex-1 grid grid-cols-1 sm:grid-cols-12 gap-2.5 overflow-hidden">
+                  {/* Left File Repository */}
+                  <div className="sm:col-span-4 bg-slate-50/80 rounded-lg p-2 border border-slate-200/80 flex flex-col justify-between">
+                    <div>
+                      <div className="text-[9px] font-bold text-slate-700 uppercase tracking-wider mb-1.5 flex items-center justify-between">
+                        <span>Pleadings Vault</span>
+                        <span className="text-slate-400">4 Files</span>
+                      </div>
+                      <div className="space-y-1">
+                        <div className="p-1.5 rounded bg-white border border-[#17324D] shadow-xs flex items-center gap-1.5 text-[9px] font-semibold text-slate-900">
+                          <FileText className="size-3 text-[#B48652] shrink-0" />
+                          <div className="min-w-0 flex-1 truncate">
+                            <span className="truncate block">WP(C)_1042_Petition.pdf</span>
+                            <span className="text-[7.5px] text-slate-500 font-normal block">
+                              86 Pages · Active File
+                            </span>
+                          </div>
+                        </div>
+                        <div className="p-1.5 rounded bg-white/60 border border-slate-200/60 flex items-center gap-1.5 text-[8.5px] text-slate-600">
+                          <FileText className="size-3 text-slate-400 shrink-0" />
+                          <span className="truncate">Caveat_Search_Receipt.pdf</span>
+                        </div>
+                        <div className="p-1.5 rounded bg-white/60 border border-slate-200/60 flex items-center gap-1.5 text-[8.5px] text-slate-600">
+                          <FileText className="size-3 text-slate-400 shrink-0" />
+                          <span className="truncate">Vakalatnama_Executed.pdf</span>
+                        </div>
+                        <div className="p-1.5 rounded bg-white/60 border border-slate-200/60 flex items-center gap-1.5 text-[8.5px] text-slate-600">
+                          <FileText className="size-3 text-slate-400 shrink-0" />
+                          <span className="truncate">Annexures_P1_to_P8.pdf</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="pt-1.5 border-t border-slate-200 text-[8px] text-slate-500 flex items-center justify-between">
+                      <span>CNR: DL-HC-2026-9042</span>
+                      <span className="text-emerald-700 font-medium">100% Synced</span>
+                    </div>
+                  </div>
+
+                  {/* Right: OCR Instant Reader with Vertical Sweeping Laser Beam */}
+                  <div className="sm:col-span-8 bg-amber-50/20 rounded-lg p-2.5 border border-slate-200 flex flex-col justify-between relative overflow-hidden">
+                    {/* Animated Sweeping Laser Line */}
+                    <motion.div
+                      initial={{ top: "0%", opacity: 0 }}
+                      animate={{ top: ["5%", "92%", "5%"], opacity: [0, 0.9, 0.9, 0] }}
+                      transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
+                      className="absolute inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#B48652] to-transparent pointer-events-none z-20 shadow-[0_0_8px_#B48652]"
+                    />
+
+                    {/* Top Live Search Box */}
+                    <div className="p-1.5 rounded-md bg-white border border-slate-200 flex items-center justify-between shadow-xs mb-1.5">
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <Search className="size-3 text-[#B48652] shrink-0" />
+                        <span className="text-[9px] font-mono text-slate-800 truncate">
+                          &quot;unconditional bank guarantee stay&quot;
+                        </span>
+                      </div>
+                      <span className="text-[8px] font-bold text-amber-900 bg-amber-100 px-1 py-0.2 rounded border border-amber-300 shrink-0">
+                        Match: Page 12, Para 14
+                      </span>
+                    </div>
+
+                    {/* Document Snippet with Highlighted Para */}
+                    <div className="bg-white rounded-md p-2 border border-slate-200/90 font-serif text-[9px] text-slate-700 space-y-1 relative">
+                      <div className="text-[8px] font-sans font-bold text-slate-500 uppercase tracking-wider pb-0.5 border-b border-slate-100">
+                        High Court of Delhi · Writ Petition (Civil) 1042/2026 · Page 12
+                      </div>
+                      <p className="text-[8.5px] leading-relaxed text-slate-500 line-clamp-1 italic">
+                        ...13. That the Respondent No. 1 has acted contrary to clause 18 of the tender covenant...
+                      </p>
+                      <motion.div
+                        initial={{ backgroundColor: "rgba(254, 243, 199, 0.4)" }}
+                        animate={{ backgroundColor: ["rgba(254, 243, 199, 0.4)", "rgba(254, 243, 199, 0.95)", "rgba(254, 243, 199, 0.4)"] }}
+                        transition={{ duration: 2.5, repeat: Infinity }}
+                        className="p-1.5 rounded border border-amber-300 text-amber-950 font-serif leading-relaxed text-[9px] shadow-xs"
+                      >
+                        <span className="font-bold">Para 14. </span>
+                        That the petitioner has established overwhelming special equity and irretrievable harm, warranting an immediate ad-interim injunction restraining the encashment of unconditional Bank Guarantee No. BG-2024-8902.
+                      </motion.div>
+                    </div>
+
+                    {/* Retrieval Footer */}
+                    <div className="pt-1.5 flex items-center justify-between text-[8px] text-slate-500">
+                      <span>Indexed via Indian Legal OCR Engine</span>
+                      <span className="font-semibold text-[#17324D] bg-slate-100 px-1.5 py-0.5 rounded">
+                        1-Click File Brief Export Ready
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+
+            {/* ═════════════════════════════════════════════════════════
+                TAB 2: Court Hearing Preparation Checklists and Cause List Alerts
+                Animation: Live Cause List Ticker (passing items) + Checkmarks Staggering with Green Glow & Strikethrough
+                ═════════════════════════════════════════════════════════ */}
+            {activeTab === 1 && (
+              <motion.div
+                key="tab-prep"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.3, ease: framerEase }}
+                className="h-full flex flex-col justify-between gap-2"
+              >
+                {/* Capability Header Badge */}
+                <div className="flex items-center justify-between pb-1 border-b border-slate-100 text-[10px]">
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <span className="size-2 rounded-full bg-amber-500" />
+                    <span className="font-semibold text-slate-900 truncate">
+                      Point 2: Court hearing preparation checklists and cause list alerts
+                    </span>
+                  </div>
+                  <span className="text-amber-800 font-semibold shrink-0 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200 text-[9px]">
+                    Division Bench II · Court Hall 3
+                  </span>
+                </div>
+
+                {/* Top Live Cause List Alert Banner */}
+                <div className="p-2 sm:p-2.5 rounded-lg bg-gradient-to-r from-amber-50 via-amber-100/60 to-white border border-amber-300/80 shadow-xs flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <div className="size-7 rounded-full bg-amber-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+                      <Bell className="size-3.5 animate-bounce" />
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-1.5">
+                        <span className="font-bold text-[#17324D] text-[10.5px]">
+                          Live Cause List Alert: Item #24
+                        </span>
+                        <span className="text-[8px] font-bold px-1 py-0.2 rounded bg-amber-200 text-amber-950 border border-amber-300">
+                          Listed Tomorrow
+                        </span>
+                      </div>
+                      <p className="text-[8.5px] text-amber-900">
+                        Current Board: Bench hearing Item #21 · Estimated call in ~35 minutes
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="text-right shrink-0">
+                    <span className="text-[8.5px] font-mono text-slate-500 block">Delhi High Court</span>
+                    <span className="text-[9px] font-bold text-emerald-700 flex items-center gap-1 justify-end">
+                      <span className="size-1.5 rounded-full bg-emerald-500 animate-ping" />
+                      Live eCourts Sync
+                    </span>
+                  </div>
+                </div>
+
+                {/* Hearing Readiness Checklist with Animated Staggered Checkmarks */}
+                <div className="flex-1 bg-slate-50/70 rounded-lg p-2.5 border border-slate-200 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between pb-1 border-b border-slate-200 mb-2">
+                      <span className="text-[9.5px] font-bold text-slate-800 uppercase tracking-wider">
+                        Hearing Preparation Readiness Checklist
+                      </span>
+                      <span className="text-[8.5px] font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.2 rounded border border-emerald-200">
+                        4 of 4 Verified (100% Ready)
+                      </span>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      {[
+                        {
+                          text: "Tabbed bench compilation delivered to Court Master & Bench Associate",
+                          time: "09:15 AM",
+                          checked: true,
+                        },
+                        {
+                          text: "Caveat search cleared · Caveat No. 118 discharged with formal order",
+                          time: "09:30 AM",
+                          checked: true,
+                        },
+                        {
+                          text: "Senior Counsel oral argument brief bookmarked with SCC ratio references",
+                          time: "09:45 AM",
+                          checked: true,
+                        },
+                        {
+                          text: "Emergency stay application signed & digital filing token stamped",
+                          time: "10:00 AM",
+                          checked: true,
+                        },
+                      ].map((item, idx) => (
+                        <motion.div
+                          key={idx}
+                          initial={{ opacity: 0, x: -10 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ delay: idx * 0.1, duration: 0.3 }}
+                          className="p-1.5 rounded bg-white border border-slate-200/80 shadow-2xs flex items-center justify-between text-[9px]"
+                        >
+                          <div className="flex items-center gap-2 min-w-0">
+                            <motion.div
+                              initial={{ scale: 0 }}
+                              animate={{ scale: 1 }}
+                              transition={{ delay: 0.15 + idx * 0.1, type: "spring", stiffness: 500 }}
+                              className="size-3.5 rounded bg-emerald-600 text-white flex items-center justify-center shrink-0"
+                            >
+                              <Check className="size-2.5 stroke-[3]" />
+                            </motion.div>
+                            <span className="text-slate-800 font-medium truncate line-through decoration-slate-400">
+                              {item.text}
+                            </span>
+                          </div>
+                          <span className="text-[8px] font-mono text-emerald-800 font-semibold bg-emerald-50 px-1 py-0.2 rounded shrink-0">
+                            {item.time}
+                          </span>
+                        </motion.div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="pt-1.5 border-t border-slate-200 flex items-center justify-between text-[8px] text-slate-500">
+                    <span className="flex items-center gap-1">
+                      <CheckCircle2 className="size-2.5 text-emerald-600" />
+                      Bench alert triggered automatically 2 items before call
+                    </span>
+                    <span className="font-semibold text-slate-700">Chamber Ready for Oral Mentioning</span>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+
+            {/* ═════════════════════════════════════════════════════════
+                TAB 3: Integrated Legal Research Notes and Indexed Case Law
+                Animation: SCC Precedent Ratio Stream + Animated Golden Injection Beam to Counsel Brief
+                ═════════════════════════════════════════════════════════ */}
+            {activeTab === 2 && (
+              <motion.div
+                key="tab-precedents"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.3, ease: framerEase }}
+                className="h-full flex flex-col justify-between gap-2"
+              >
+                {/* Capability Header Badge */}
+                <div className="flex items-center justify-between pb-1 border-b border-slate-100 text-[10px]">
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <span className="size-2 rounded-full bg-indigo-500" />
+                    <span className="font-semibold text-slate-900 truncate">
+                      Point 3: Integrated legal research notes and indexed case law
+                    </span>
+                  </div>
+                  <span className="text-indigo-800 font-semibold shrink-0 bg-indigo-50 px-1.5 py-0.5 rounded border border-indigo-200 text-[9px]">
+                    Ask Zobay Legal Precedent Copilot
+                  </span>
+                </div>
+
+                {/* Precedent Workbench: Citation Card & Injection Flow */}
+                <div className="flex-1 bg-slate-50/70 rounded-lg p-2.5 border border-slate-200 flex flex-col justify-between relative overflow-hidden">
+                  {/* Top Search Input */}
+                  <div className="p-1.5 rounded-md bg-white border border-slate-200 flex items-center justify-between shadow-xs mb-1.5">
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      <Sparkles className="size-3 text-[#B48652] shrink-0" />
+                      <span className="text-[9px] font-medium text-slate-800 truncate">
+                        Query: &quot;Exceptions to unconditional bank guarantee encashment&quot;
+                      </span>
+                    </div>
+                    <span className="text-[8px] font-bold text-indigo-900 bg-indigo-100 px-1.5 py-0.2 rounded">
+                      4 SCC Ratios Mapped
+                    </span>
+                  </div>
+
+                  {/* Supreme Court Landmark Precedent Card */}
+                  <div className="bg-white rounded-md p-2.5 border border-indigo-200 shadow-xs relative">
+                    <div className="flex items-center justify-between pb-1 border-b border-slate-100 text-[9px]">
+                      <span className="font-mono font-bold text-[#17324D]">
+                        (2024) 4 SCC 112 · Constitution Bench
+                      </span>
+                      <span className="text-[8px] font-bold text-indigo-700 bg-indigo-50 px-1 py-0.2 rounded border border-indigo-200">
+                        Supreme Court of India
+                      </span>
+                    </div>
+
+                    <div className="pt-1.5 space-y-1">
+                      <div className="text-[8.5px] font-bold text-slate-900">
+                        Svenska Handelsbanken v. Indian Charge Chrome (Reaffirmed &amp; Applied)
+                      </div>
+                      <div className="p-1.5 rounded bg-amber-50/70 border border-amber-200 text-amber-950 font-serif text-[8.5px] leading-relaxed italic">
+                        &ldquo;Ratio Decidendi: Injunction against invocation of unconditional bank guarantee is permissible strictly in cases of established egregious fraud vitiating the entire transaction or where irretrievable harm/injustice would ensue.&rdquo;
+                      </div>
+                    </div>
+
+                    {/* Animated Connection Beam to Argument Draft */}
+                    <motion.div
+                      initial={{ scaleX: 0, opacity: 0 }}
+                      animate={{ scaleX: [0, 1, 1], opacity: [0, 1, 0.8] }}
+                      transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+                      className="origin-left h-[2px] bg-gradient-to-r from-indigo-500 via-[#B48652] to-emerald-500 mt-2"
+                    />
+                  </div>
+
+                  {/* Bottom Target: Counsel Brief Oral Arguments Ground 14 */}
+                  <div className="p-1.5 rounded-md bg-emerald-50/80 border border-emerald-300 flex items-center justify-between text-[8.5px] text-emerald-950">
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      <Check className="size-3 text-emerald-700 shrink-0" />
+                      <span className="font-semibold truncate">
+                        Injected into Ground 14(a) of Counsel Argument Compilation
+                      </span>
+                    </div>
+                    <span className="text-[8px] font-bold text-white bg-[#17324D] px-1.5 py-0.5 rounded shrink-0">
+                      ✓ Copied to Senior Brief
+                    </span>
+                  </div>
+                </div>
+
+                {/* Precedent Footer */}
+                <div className="flex items-center justify-between text-[8px] text-slate-500 px-1">
+                  <span>Cross-referenced with High Court Bench precedents</span>
+                  <span className="text-slate-700 font-medium">Zero Hallucination Guarantee</span>
+                </div>
+              </motion.div>
+            )}
+
+            {/* ═════════════════════════════════════════════════════════
+                TAB 4: Direct Team Chat and Verified Client Communication Updates
+                Animation: Live Staggered Chat Bubbles + Certified Client Portal Status Dispatch Card
+                ═════════════════════════════════════════════════════════ */}
+            {activeTab === 3 && (
+              <motion.div
+                key="tab-comms"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.3, ease: framerEase }}
+                className="h-full flex flex-col justify-between gap-2"
+              >
+                {/* Capability Header Badge */}
+                <div className="flex items-center justify-between pb-1 border-b border-slate-100 text-[10px]">
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <span className="size-2 rounded-full bg-emerald-600" />
+                    <span className="font-semibold text-slate-900 truncate">
+                      Point 4: Direct team chat and verified client communication updates
+                    </span>
+                  </div>
+                  <span className="text-emerald-800 font-semibold shrink-0 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200 text-[9px] flex items-center gap-1">
+                    <ShieldCheck className="size-2.5 text-emerald-600" />
+                    256-Bit Privileged Encryption
+                  </span>
+                </div>
+
+                {/* Team Chat & Client Dispatch Timeline */}
+                <div className="flex-1 bg-slate-50/70 rounded-lg p-2.5 border border-slate-200 flex flex-col justify-between space-y-1.5 overflow-hidden">
+                  <div className="space-y-1.5">
+                    {/* Message 1: Associate update from Court Hall 3 */}
+                    <motion.div
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.1, duration: 0.3 }}
+                      className="p-1.5 rounded-lg bg-white border border-slate-200 max-w-[88%] text-[8.5px] space-y-0.5 shadow-2xs"
+                    >
+                      <div className="flex items-center justify-between font-bold text-slate-800 text-[8px]">
+                        <span>Adv. Ananya Roy (Court Hall 3 Associate)</span>
+                        <span className="text-slate-400 font-normal">10:42 AM</span>
+                      </div>
+                      <p className="text-slate-700 leading-tight">
+                        &ldquo;Senior Counsel just concluded oral arguments on Ground 14. Hon&apos;ble Division Bench granted interim stay on bank guarantee encashment!&rdquo;
+                      </p>
+                    </motion.div>
+
+                    {/* Message 2: Lead Counsel sign-off */}
+                    <motion.div
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.25, duration: 0.3 }}
+                      className="p-1.5 rounded-lg bg-[#17324D] text-white ml-auto max-w-[85%] text-[8.5px] space-y-0.5 shadow-xs"
+                    >
+                      <div className="flex items-center justify-between font-bold text-amber-300 text-[8px]">
+                        <span>Adv. Vikramaditya Roy (Lead Counsel)</span>
+                        <span className="text-white/60 font-normal">10:44 AM</span>
+                      </div>
+                      <p className="text-slate-100 leading-tight">
+                        &ldquo;Brilliant. Approved for immediate client dispatch. Push certified operative order extract to authenticated client portal.&rdquo;
+                      </p>
+                    </motion.div>
+
+                    {/* Message 3: System Automated Authenticated Client Portal Dispatch Card */}
+                    <motion.div
+                      initial={{ opacity: 0, scale: 0.95 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ delay: 0.45, type: "spring", stiffness: 450 }}
+                      className="p-2 rounded-lg bg-emerald-50 border border-emerald-300 shadow-xs text-[8.5px] space-y-1"
+                    >
+                      <div className="flex items-center justify-between font-bold text-emerald-950 text-[9px]">
+                        <span className="flex items-center gap-1.5">
+                          <CheckCircle2 className="size-3 text-emerald-600" />
+                          Authenticated Client Portal Dispatch
+                        </span>
+                        <span className="text-[8px] text-emerald-800 font-mono">Sent 10:45 AM</span>
+                      </div>
+                      <p className="text-emerald-900 leading-tight">
+                        &ldquo;Status Update: Interim Stay granted on Bank Guarantee encashment. Certified operative order uploaded for client viewing. Next hearing: 18 Dec 2026.&rdquo;
+                      </p>
+                      <div className="flex items-center justify-between pt-0.5 border-t border-emerald-200/80 text-[7.5px] text-emerald-800 font-medium">
+                        <span>Zero WhatsApp Leakage · Tamper-proof Log</span>
+                        <span className="font-semibold text-emerald-900 flex items-center gap-0.5">
+                          <CheckCheck className="size-2.5 text-blue-600" />
+                          Viewed by General Counsel at 10:46 AM
+                        </span>
+                      </div>
+                    </motion.div>
+                  </div>
+
+                  {/* Input Mockup */}
+                  <div className="pt-1 flex items-center justify-between text-[8px] text-slate-500">
+                    <span className="font-mono">Chamber Privileged Audit Log #8492</span>
+                    <span className="text-[#17324D] font-semibold">100% Client Assurance</span>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+
+        {/* Bottom Cockpit Status Bar: Active Left-Side Capability Tracker */}
+        <div className="px-3.5 py-1.5 border-t border-slate-100 bg-slate-50/80 flex items-center justify-between text-[9px] text-slate-600 shrink-0">
+          <div className="flex items-center gap-1.5 min-w-0">
+            <span className="size-1.5 rounded-full bg-[#B48652] shrink-0" />
+            <span className="font-semibold text-slate-900 truncate">
+              Currently Displaying Point 0{activeTab + 1}:
+            </span>
+            <span className="text-slate-600 truncate hidden sm:inline">
+              {TABS[activeTab].leftBullet}
+            </span>
           </div>
-          <span className="text-slate-400">Click any quadrant to inspect</span>
+
+          <span className="text-slate-400 text-[8.5px] shrink-0 font-mono">
+            Auto-cycles every 5s · Click any tab
+          </span>
         </div>
       </motion.div>
     </div>
