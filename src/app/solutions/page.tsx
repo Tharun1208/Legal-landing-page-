@@ -9,11 +9,11 @@ import { MarketingFooter } from "@/components/marketing/layout/MarketingFooter";
 import { PreFooterCTA } from "@/components/marketing/layout/PreFooterCTA";
 import { Container } from "@/components/marketing/common/Container";
 import {
-  MnAPreview,
-  InHousePreview,
-  LitigationPreview,
-  RealEstatePreview,
-} from "@/components/prestigeui/features-tabs";
+  PartnerRoleCard,
+  AdvocateRoleCard,
+  AssociateRoleCard,
+  ClientRoleCard,
+} from "@/components/marketing/solutions/RoleCards";
 import { cn } from "@/utils/cn";
 
 const framerEase = [0.22, 1, 0.36, 1] as const;
@@ -217,12 +217,12 @@ export default function SolutionsPage() {
                   </div>
                 </div>
 
-                {/* Right Column: Exact Interactive Mockup Card without static images */}
+                {/* Right Column: Real Content Role Mockup Card */}
                 <div className="lg:col-span-7">
-                  {activeRole.id === "partner" && <MnAPreview />}
-                  {activeRole.id === "advocate" && <LitigationPreview />}
-                  {activeRole.id === "associate" && <RealEstatePreview />}
-                  {activeRole.id === "client" && <InHousePreview />}
+                  {activeRole.id === "partner" && <PartnerRoleCard />}
+                  {activeRole.id === "advocate" && <AdvocateRoleCard />}
+                  {activeRole.id === "associate" && <AssociateRoleCard />}
+                  {activeRole.id === "client" && <ClientRoleCard />}
                 </div>
               </motion.div>
             </AnimatePresence>
