@@ -1,35 +1,27 @@
-# Script to push all latest changes to GitHub
+# PowerShell script to push project to GitHub
 Write-Host "======================================================================" -ForegroundColor Cyan
-Write-Host "  STRATO TECHCORP - PUSH TO GITHUB REPOSITORY" -ForegroundColor Cyan
-Write-Host "  Target: https://github.com/Strato-Techcorp/legal-website.git" -ForegroundColor Cyan
+Write-Host "  LEGAL LANDING PAGE - PUSH TO GITHUB REPOSITORY" -ForegroundColor Cyan
+Write-Host "  Target: https://github.com/Tharun1208/Legal-landing-page-.git" -ForegroundColor Cyan
 Write-Host "======================================================================" -ForegroundColor Cyan
-Write-Host ""
 
 Set-Location -Path $PSScriptRoot
 
 if (-not (Test-Path ".git")) {
-    Write-Host "[1/4] Initializing local repository..." -ForegroundColor Yellow
     git init
     git branch -M main
-    git remote add origin https://github.com/Strato-Techcorp/legal-website.git
+    git remote add origin https://github.com/Tharun1208/Legal-landing-page-.git
+} else {
+    git remote set-url origin https://github.com/Tharun1208/Legal-landing-page-.git
 }
 
-git remote set-url origin https://github.com/Strato-Techcorp/legal-website.git 2>$null
-
-Write-Host "[2/4] Staging all modified and new files..." -ForegroundColor Yellow
+Write-Host "`nStaging files..." -ForegroundColor Yellow
 git add -A
 git status -s
 
-Write-Host ""
-Write-Host "[3/4] Committing updates..." -ForegroundColor Yellow
-git commit -m "feat: update legal landing page with Wensity CTA, ScrollFill manifesto, and FeaturesTabs"
+Write-Host "`nCommitting changes..." -ForegroundColor Yellow
+git commit -m "feat: complete legal platform landing page"
 
-Write-Host ""
-Write-Host "[4/4] Pushing to main branch..." -ForegroundColor Cyan
+Write-Host "`nPushing to GitHub..." -ForegroundColor Green
 git push -u origin main
 
-Write-Host ""
-Write-Host "======================================================================" -ForegroundColor Green
-Write-Host "  Done! Check your repository at:" -ForegroundColor Green
-Write-Host "  https://github.com/Strato-Techcorp/legal-website" -ForegroundColor Green
-Write-Host "======================================================================" -ForegroundColor Green
+Write-Host "`nDone! Repository is up to date." -ForegroundColor Cyan
