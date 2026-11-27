@@ -49,20 +49,20 @@ export default function CompanyPage() {
 
       <main className="flex-1">
         {/* 1. Company Hero */}
-        <section className="relative overflow-hidden py-24 sm:py-28 lg:py-36 border-b border-[#D8DDD9] bg-[#111820]">
+        <section className="relative overflow-hidden min-h-[580px] sm:min-h-[640px] lg:min-h-[720px] flex items-center border-b border-[#D8DDD9] bg-[#111820] py-20 lg:py-24">
           {/* Background Image & Atmospheric Legal Lighting */}
           <div className="absolute inset-0 z-0">
             <img
               src="/images/company/hero_bg.jpg"
               alt="Statue of Justice, Indian Courtroom and Constitution of India"
-              className="w-full h-full object-cover object-center lg:object-right select-none"
+              className="w-full h-full object-cover object-[82%_top] sm:object-[86%_top] lg:object-[88%_15%] select-none"
             />
-            {/* Ambient vignette & directional gradient ensuring crystal clear left-aligned typography */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#111820]/95 via-[#111820]/75 sm:via-[#111820]/60 to-transparent" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#111820]/70 via-transparent to-[#111820]/40" />
+            {/* Directional gradient protecting copy legibility on the left while revealing the courtroom on the right */}
+            <div className="absolute inset-0 bg-gradient-to-r from-[#111820]/95 via-[#111820]/70 sm:via-[#111820]/45 to-transparent w-full lg:w-[70%]" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#111820]/60 via-transparent to-[#111820]/30" />
           </div>
 
-          <Container className="relative z-10">
+          <Container className="relative z-10 w-full">
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
