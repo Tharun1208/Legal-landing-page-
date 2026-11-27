@@ -115,7 +115,7 @@ const FAQS = [
   },
   {
     q: "Can I talk to someone before starting?",
-    a: "Of course. Contact our practice advisors at hello@zobay.com or book a demo to review your firm's specific docket requirements.",
+    a: "Of course. Contact our practice advisors at support.legal@zobay.in or call +91 98450 66216 to review your firm's specific docket requirements.",
   },
 ];
 

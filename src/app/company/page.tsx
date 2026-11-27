@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Mail } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import { MarketingHeader } from "@/components/marketing/layout/MarketingHeader";
 import { MarketingFooter } from "@/components/marketing/layout/MarketingFooter";
 import { PreFooterCTA } from "@/components/marketing/layout/PreFooterCTA";
@@ -276,13 +276,20 @@ export default function CompanyPage() {
                 </p>
               </div>
 
-              <div className="pt-2">
+              <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-6">
                 <a
-                  href="mailto:hello@zobay.com"
-                  className="inline-flex items-center gap-2 text-lg sm:text-xl font-serif font-semibold text-[#1C130C] hover:text-[#9A6A35] transition-colors"
+                  href="mailto:support.legal@zobay.in"
+                  className="inline-flex items-center gap-2 text-base sm:text-lg font-serif font-semibold text-[#1C130C] hover:text-[#9A6A35] transition-colors"
                 >
                   <Mail className="w-5 h-5 text-[#9A6A35]" />
-                  <span>hello@zobay.com</span>
+                  <span>support.legal@zobay.in</span>
+                </a>
+                <a
+                  href="tel:+919845066216"
+                  className="inline-flex items-center gap-2 text-base sm:text-lg font-serif font-semibold text-[#1C130C] hover:text-[#9A6A35] transition-colors"
+                >
+                  <Phone className="w-5 h-5 text-[#9A6A35]" />
+                  <span>+91 98450 66216</span>
                 </a>
               </div>
 
@@ -294,7 +301,7 @@ export default function CompanyPage() {
                   Start free workspace
                 </Link>
                 <a
-                  href="mailto:hello@zobay.com"
+                  href="mailto:support.legal@zobay.in"
                   className="inline-flex items-center gap-2 border border-[#1C130C]/20 text-[#1C130C] px-6 py-3 rounded-[3px] text-xs font-medium hover:border-[#1C130C]/40 transition-colors"
                 >
                   Request a demo

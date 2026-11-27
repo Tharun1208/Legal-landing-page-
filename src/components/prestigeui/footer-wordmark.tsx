@@ -65,8 +65,8 @@ const DEFAULT_COLUMNS: FooterColumn[] = [
       { label: "About Zobay", href: "/company" },
       { label: "Leadership & Counsel", href: "/company" },
       { label: "Practice Areas", href: "/practices" },
-      { label: "Careers", href: "/company" },
-      { label: "Contact Chambers", href: "mailto:hello@zobay.com" },
+      { label: "support.legal@zobay.in", href: "mailto:support.legal@zobay.in" },
+      { label: "+91 98450 66216", href: "tel:+919845066216" },
     ],
   },
 ];

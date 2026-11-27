@@ -99,7 +99,7 @@ const PRACTICES: PracticeData[] = [
         name: "Case Operations Team",
         role: "Workspace Architecture",
         years: "Built for Indian practice",
-        phone: "+91 98200 12345",
+        phone: "+91 98450 66216",
       },
     ],
     results: [
@@ -169,7 +169,7 @@ const PRACTICES: PracticeData[] = [
         name: "Client Experience Desk",
         role: "Portal & Relations",
         years: "Enterprise onboarding",
-        phone: "+91 98200 12346",
+        phone: "+91 98450 66216",
       },
     ],
     results: [
@@ -232,7 +232,7 @@ const PRACTICES: PracticeData[] = [
         name: "Court Operations Wing",
         role: "Listing & Cause Lists",
         years: "eCourts integrated",
-        phone: "+91 98200 12347",
+        phone: "+91 98450 66216",
       },
     ],
     results: [
@@ -295,7 +295,7 @@ const PRACTICES: PracticeData[] = [
         name: "Intelligence & Diligence Team",
         role: "Document AI Systems",
         years: "Advanced Legal NLP",
-        phone: "+91 98200 12348",
+        phone: "+91 98450 66216",
       },
     ],
     results: [
@@ -365,7 +365,7 @@ const PRACTICES: PracticeData[] = [
         name: "eCourts Integration Desk",
         role: "National Registry Network",
         years: "PAN-India court coverage",
-        phone: "+91 98200 12349",
+        phone: "+91 98450 66216",
       },
     ],
     results: [
@@ -435,7 +435,7 @@ const PRACTICES: PracticeData[] = [
         name: "Firm Administration Operations",
         role: "Governance & Security",
         years: "Enterprise compliance",
-        phone: "+91 98200 12350",
+        phone: "+91 98450 66216",
       },
     ],
     results: [
