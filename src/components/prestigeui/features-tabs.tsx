@@ -80,27 +80,49 @@ const TABS: PracticeTab[] = [
 ];
 
 /* ─────────────────────────────────────────────────────────────
-   Mockup 1: M&A (Parallel Review Matrix with Animated Cursor Click)
-   Pop-up card appears directly below the clicked row (Row 3)
+   Mockup 1: M&A (Parallel Review Matrix with Dynamic Row Pop-up)
+   Pop-up card appears directly below whichever row is selected.
+   No search icon. Table evenly fills the entire card with zero bottom gap.
    ───────────────────────────────────────────────────────────── */
 function MnAPreview() {
-  const [selectedRow, setSelectedRow] = useState(2); // Row 3: Lease Deed - F...
+  const [selectedRow, setSelectedRow] = useState(2); // Row 3 (index 2): Lease Deed - F...
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
   const [isClicking, setIsClicking] = useState(false);
   const [cursorPhase, setCursorPhase] = useState<"moving" | "clicking" | "done">("moving");
+  const [popupTop, setPopupTop] = useState<number>(185);
+  const rowRefs = React.useRef<(HTMLTableRowElement | null)[]>([]);
 
-  // Automatic mouse glide and click animation
+  // Calculate dynamic top position directly below whichever row is selected
+  const updatePopupPosition = (rowIndex: number) => {
+    const el = rowRefs.current[rowIndex];
+    if (el) {
+      const top = el.offsetTop + el.offsetHeight + 4;
+      // If popup height (~195px) would overflow the bottom of the card (~390px),
+      // anchor it to stay comfortably contained inside the window
+      if (top + 195 > 385) {
+        setPopupTop(Math.max(105, 385 - 195));
+      } else {
+        setPopupTop(top);
+      }
+    }
+  };
+
   useEffect(() => {
-    // 1. Mouse glides towards Row 3 inspect icon
+    updatePopupPosition(selectedRow);
+  }, [selectedRow]);
+
+  // Automatic mouse glide and click animation to Row 3 (index 2)
+  useEffect(() => {
     const glideTimer = setTimeout(() => {
       setCursorPhase("clicking");
       setIsClicking(true);
 
-      // 2. Click happens -> opens details card directly below Row 3
+      // Click happens -> opens details card directly below Row 3
       setTimeout(() => {
         setIsDetailsOpen(true);
         setIsClicking(false);
         setCursorPhase("done");
+        updatePopupPosition(2);
       }, 350);
     }, 850);
 
@@ -110,10 +132,11 @@ function MnAPreview() {
   const handleRowClick = (index: number) => {
     setSelectedRow(index);
     setIsClicking(true);
+    updatePopupPosition(index);
     setTimeout(() => {
       setIsClicking(false);
       setIsDetailsOpen(true);
-    }, 220);
+    }, 200);
   };
 
   const rows = [
@@ -163,46 +186,46 @@ function MnAPreview() {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: framerEase }}
-        className="relative w-full h-full rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left flex flex-col justify-between"
+        className="relative w-full h-full rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left flex flex-col"
       >
-        <div>
-          {/* Top Header Bar */}
-          <div className="flex items-center justify-between border-b border-slate-100 px-3.5 py-2 bg-white text-xs">
-            <div className="flex items-center gap-1.5 text-slate-500 font-medium">
-              <span className="text-slate-800 font-semibold text-[11px] sm:text-xs">Parallel Review</span>
-              <ChevronRight className="size-3 text-slate-400" />
-              <span className="text-slate-400">...</span>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-slate-50 text-slate-700 text-[10px] sm:text-[11px] font-medium border border-slate-200/80">
-                <Sparkles className="size-2.5 text-amber-500" />
-                <span>Ask Zobay Legal</span>
-              </div>
-              <div className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-slate-50 border border-slate-200/80 text-[10px] text-slate-600">
-                <span>+ Add</span>
-                <ChevronDown className="size-2.5 text-slate-400" />
-              </div>
-              <div className="flex items-center gap-1 pl-1 border-l border-slate-200 text-slate-400">
-                <ThumbsUp className="size-2.5" />
-                <ThumbsDown className="size-2.5" />
-                <Download className="size-2.5" />
-              </div>
-            </div>
+        {/* Top Header Bar */}
+        <div className="flex items-center justify-between border-b border-slate-100 px-3.5 py-2.5 bg-white text-xs shrink-0">
+          <div className="flex items-center gap-1.5 text-slate-500 font-medium">
+            <span className="text-slate-800 font-semibold text-[11px] sm:text-xs">Parallel Review</span>
+            <ChevronRight className="size-3 text-slate-400" />
+            <span className="text-slate-400">...</span>
           </div>
 
-          {/* Table Rows */}
-          <table className="w-full table-fixed text-left text-[10px] sm:text-[10.5px]">
-            <thead>
+          <div className="flex items-center gap-2">
+            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-slate-50 text-slate-700 text-[10px] sm:text-[11px] font-medium border border-slate-200/80">
+              <Sparkles className="size-2.5 text-amber-500" />
+              <span>Ask Zobay Legal</span>
+            </div>
+            <div className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-slate-50 border border-slate-200/80 text-[10px] text-slate-600">
+              <span>+ Add</span>
+              <ChevronDown className="size-2.5 text-slate-400" />
+            </div>
+            <div className="flex items-center gap-1 pl-1 border-l border-slate-200 text-slate-400">
+              <ThumbsUp className="size-2.5" />
+              <ThumbsDown className="size-2.5" />
+              <Download className="size-2.5" />
+            </div>
+          </div>
+        </div>
+
+        {/* Table Rows: Spanned cleanly to fill the entire card with zero empty space */}
+        <div className="flex-1 flex flex-col justify-between overflow-hidden">
+          <table className="w-full h-full table-fixed text-left text-[10px] sm:text-[10.5px]">
+            <thead className="shrink-0">
               <tr className="border-b border-slate-100 bg-slate-50/70 text-[9px] sm:text-[9.5px] font-semibold text-slate-500 uppercase tracking-wider">
-                <th className="py-1.5 px-3 w-[24%]">FILE NAME</th>
-                <th className="py-1.5 px-3 w-[46%]">
+                <th className="py-2 px-3.5 w-[24%]">FILE NAME</th>
+                <th className="py-2 px-3.5 w-[46%]">
                   <div className="flex items-center gap-1">
                     <span className="size-1.5 rounded-full bg-slate-400" />
                     <span>TERMINATION RIGHTS</span>
                   </div>
                 </th>
-                <th className="py-1.5 px-3 w-[30%]">
+                <th className="py-2 px-3.5 w-[30%]">
                   <div className="flex items-center gap-1">
                     <span className="size-1.5 rounded-full bg-slate-400" />
                     <span>LEASE TERM</span>
@@ -218,14 +241,17 @@ function MnAPreview() {
                 return (
                   <tr
                     key={i}
+                    ref={(el) => {
+                      rowRefs.current[i] = el;
+                    }}
                     onClick={() => handleRowClick(i)}
                     className={cn(
-                      "transition-colors cursor-pointer",
-                      isSelected ? "bg-blue-50/70" : "hover:bg-slate-50/70"
+                      "transition-colors cursor-pointer select-none",
+                      isSelected ? "bg-blue-50/80" : "hover:bg-slate-50/70"
                     )}
                   >
                     {/* File Name */}
-                    <td className="py-2 px-3 font-medium text-slate-700 align-top">
+                    <td className="py-3 px-3.5 font-medium text-slate-700 align-middle">
                       <div className="flex items-center gap-1.5">
                         <span className="text-[8px] font-bold text-red-600 bg-red-50 border border-red-200 px-1 py-0.2 rounded shrink-0">
                           PDF
@@ -235,32 +261,20 @@ function MnAPreview() {
                     </td>
 
                     {/* Termination Rights */}
-                    <td className="py-2 px-3 text-slate-600 leading-snug align-top">
-                      <div className="flex items-start justify-between gap-1">
+                    <td className="py-3 px-3.5 text-slate-600 leading-snug align-middle">
+                      <div className="relative flex items-center justify-between gap-1">
                         <span className="line-clamp-2">{r.termination}</span>
 
+                        {/* Animated Mouse Cursor & Click Ripple on Row 3 (No Search Icon) */}
                         {isTargetRow && (
-                          <div className="relative inline-flex items-center justify-center shrink-0 ml-1 mt-0.5">
-                            <button
-                              type="button"
-                              className={cn(
-                                "size-4 rounded-full flex items-center justify-center shadow-xs transition-all",
-                                isSelected
-                                  ? "bg-blue-600 text-white"
-                                  : "bg-blue-100 text-blue-700 hover:bg-blue-200"
-                              )}
-                              title="Click to view full clause analysis"
-                            >
-                              <Search className="size-2.5 stroke-[2.5]" />
-                            </button>
-
+                          <div className="relative inline-flex items-center justify-center shrink-0">
                             {/* Expanding click ripple effect */}
                             {isClicking && (
                               <motion.span
-                                initial={{ scale: 0.6, opacity: 1 }}
-                                animate={{ scale: 2.8, opacity: 0 }}
+                                initial={{ scale: 0.4, opacity: 1 }}
+                                animate={{ scale: 2.6, opacity: 0 }}
                                 transition={{ duration: 0.35, ease: "easeOut" }}
-                                className="absolute size-4 rounded-full border-2 border-blue-500 pointer-events-none"
+                                className="absolute -top-1 -right-1 size-5 rounded-full border-2 border-blue-500 pointer-events-none"
                               />
                             )}
 
@@ -297,7 +311,7 @@ function MnAPreview() {
                     </td>
 
                     {/* Lease Term */}
-                    <td className="py-2 px-3 text-slate-600 leading-snug align-top">
+                    <td className="py-3 px-3.5 text-slate-600 leading-snug align-middle">
                       <span className="line-clamp-2">{r.term}</span>
                     </td>
                   </tr>
@@ -307,15 +321,16 @@ function MnAPreview() {
           </table>
         </div>
 
-        {/* Floating File Details Card: Anchored DIRECTLY BELOW the clicked row (Row 3) */}
+        {/* Floating File Details Card: Positioned DIRECTLY BELOW whichever row is selected */}
         <AnimatePresence>
           {isDetailsOpen && (
             <motion.div
-              initial={{ opacity: 0, y: 12, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 10, scale: 0.96 }}
-              transition={{ type: "spring", stiffness: 420, damping: 28 }}
-              className="absolute top-[110px] sm:top-[115px] right-2 sm:right-3 max-w-[340px] sm:max-w-[390px] w-[90%] bg-white rounded-xl border border-slate-200/95 shadow-2xl p-3 sm:p-3.5 text-left text-xs z-30"
+              initial={{ opacity: 0, y: 10, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1, top: popupTop }}
+              exit={{ opacity: 0, y: 8, scale: 0.96 }}
+              transition={{ type: "spring", stiffness: 380, damping: 28 }}
+              style={{ top: popupTop }}
+              className="absolute right-2 sm:right-3 max-w-[340px] sm:max-w-[390px] w-[90%] bg-white rounded-xl border border-slate-200/95 shadow-2xl p-3 sm:p-3.5 text-left text-xs z-30"
             >
               <div className="flex items-center justify-between pb-1.5 border-b border-slate-100">
                 <span className="text-[9.5px] font-bold text-slate-500 uppercase tracking-wider">
@@ -355,20 +370,6 @@ function MnAPreview() {
             </motion.div>
           )}
         </AnimatePresence>
-
-        {/* Small reopening toggle if user closed the details card */}
-        {!isDetailsOpen && (
-          <div className="p-2 flex justify-end">
-            <button
-              type="button"
-              onClick={() => handleRowClick(2)}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-white border border-slate-200 text-slate-700 text-[10.5px] font-medium shadow-xs hover:bg-slate-50 cursor-pointer"
-            >
-              <Search className="size-3 text-blue-600" />
-              <span>Inspect Row Details</span>
-            </button>
-          </div>
-        )}
       </motion.div>
     </div>
   );
