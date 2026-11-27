@@ -315,10 +315,10 @@ export const DEFAULT_COMPARE_GROUPS: CompareGroup[] = [
 
 export function PricingCompare({
   annual = true,
-  eyebrow = "Complete Feature Breakdown",
-  title = "Compare plans.",
-  titleMuted = "Everything side by side.",
-  description = "Detailed capability matrix across our Starter, Professional, and Enterprise editions.",
+  eyebrow,
+  title,
+  titleMuted,
+  description,
   plans = DEFAULT_COMPARE_PLANS,
   groups = DEFAULT_COMPARE_GROUPS,
   yearlyNote = "Save 20%",
@@ -382,30 +382,34 @@ export function PricingCompare({
       />
 
       <div className="mx-auto max-w-[1280px] px-6 sm:px-10">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.8, ease: framerEase }}
-          className="mx-auto mb-12 sm:mb-16 max-w-3xl space-y-3.5 text-center"
-        >
-          {eyebrow && (
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#D8DDD9] text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652] shadow-xs">
-              <Sparkles className="size-3 text-[#B48652]" />
-              <span>{eyebrow}</span>
-            </div>
-          )}
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-[48px] font-normal leading-[1.1] text-[#111820]">
-            {title}{" "}
-            {titleMuted && <span className="text-[#657078] font-serif font-normal">{titleMuted}</span>}
-          </h2>
-          {description && (
-            <p className="text-sm sm:text-base text-[#657078] max-w-2xl mx-auto leading-relaxed">
-              {description}
-            </p>
-          )}
-        </motion.div>
+        {/* Section Header (if provided) */}
+        {(title || eyebrow) && (
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.8, ease: framerEase }}
+            className="mx-auto mb-12 sm:mb-16 max-w-3xl space-y-3.5 text-center"
+          >
+            {eyebrow && (
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#D8DDD9] text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652] shadow-xs">
+                <Sparkles className="size-3 text-[#B48652]" />
+                <span>{eyebrow}</span>
+              </div>
+            )}
+            {title && (
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-[48px] font-normal leading-[1.1] text-[#111820]">
+                {title}{" "}
+                {titleMuted && <span className="text-[#657078] font-serif font-normal">{titleMuted}</span>}
+              </h2>
+            )}
+            {description && (
+              <p className="text-sm sm:text-base text-[#657078] max-w-2xl mx-auto leading-relaxed">
+                {description}
+              </p>
+            )}
+          </motion.div>
+        )}
 
         {/* ==================================================================== */}
         {/* MOBILE VIEW (< lg): Tabbed Plan Switcher with 2-Column Comparison   */}
