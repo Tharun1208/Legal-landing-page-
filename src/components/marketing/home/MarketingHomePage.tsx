@@ -3,56 +3,72 @@
 import React from "react";
 import { MarketingHeader } from "../layout/MarketingHeader";
 import { MarketingFooter } from "../layout/MarketingFooter";
-import { PreFooterCTA } from "../layout/PreFooterCTA";
 import { HeroSection } from "./HeroSection";
-import { ContentRevealSection } from "./ContentRevealSection";
-import { PracticesSection } from "./PracticesSection";
-import { PlatformShowcaseSection } from "./PlatformShowcaseSection";
-import { HomeSolutionsSection } from "./HomeSolutionsSection";
-import { HomeGetStartedSection } from "./HomeGetStartedSection";
-import { TestimonialsSection } from "./TestimonialsSection";
-import { InsightsSection } from "./InsightsSection";
-import { TrustSection } from "./TrustSection";
-import { FaqShown } from "@/components/prestigeui/faq-shown";
+import { HomeFeatureProofSection } from "./HomeFeatureProofSection";
+import { HomeMatterWorkspaceSection } from "./HomeMatterWorkspaceSection";
+import { HomeHearingsEcourtsSection } from "./HomeHearingsEcourtsSection";
+import { HomeDocumentsIntelligenceSection } from "./HomeDocumentsIntelligenceSection";
+import { HomePortalsSection } from "./HomePortalsSection";
+import { HomeWhySection } from "./HomeWhySection";
+import { HomeSecuritySection } from "./HomeSecuritySection";
+import { HomeResourcesSection } from "./HomeResourcesSection";
+import { HomeFinalCTASection } from "./HomeFinalCTASection";
 
+/**
+ * Zobay Legal Homepage
+ * Built strictly according to the designer's 12-section specification in Zobay Legal (1).md:
+ * 1. Header
+ * 2. Hero: what Zobay Legal does
+ * 3. Feature proof: the work inside the application
+ * 4. Matter workspace section
+ * 5. Hearings, deadlines, and eCourts section
+ * 6. Documents and legal intelligence section
+ * 7. Firm Portal and Client Portal cards
+ * 8. Why firms use Zobay Legal
+ * 9. Security and permissions
+ * 10. Blog/resource carousel
+ * 11. Final CTA banner
+ * 12. Footer
+ */
 export function MarketingHomePage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#ffffff] text-[#1c130c]">
+    <div className="min-h-screen flex flex-col bg-[#F6F5F0] text-[#111820] font-sans selection:bg-[#E8EFF3] selection:text-[#17324D]">
+      {/* 1. Header */}
       <MarketingHeader />
+
       <main className="flex-1">
-        {/* 1. Hero Stage */}
+        {/* 2. Hero: what Zobay Legal does */}
         <HeroSection />
 
-        {/* 1.5 Scroll Reveal Manifesto (LegalX Vision) */}
-        <ContentRevealSection />
+        {/* 3. Feature proof: the work inside the application */}
+        <HomeFeatureProofSection />
 
-        {/* 2. One Workspace Overview */}
-        <PracticesSection />
+        {/* 4. Matter workspace section (01 / Matter management) */}
+        <HomeMatterWorkspaceSection />
 
-        {/* 3. One Platform for Legal Work (Firm Portal & Client Portal) */}
-        <PlatformShowcaseSection />
+        {/* 5. Hearings, deadlines, and eCourts section (02 / Court and time) */}
+        <HomeHearingsEcourtsSection />
 
-        {/* 4. Solutions by Role (Managing Partners, Counsel, Associates, Clients) */}
-        <HomeSolutionsSection />
+        {/* 6. Documents and legal intelligence section (03 / Documents and intelligence) */}
+        <HomeDocumentsIntelligenceSection />
 
-        {/* 5. How to Get Started (Simple 4-Step Onboarding) */}
-        <HomeGetStartedSection />
+        {/* 7. Firm Portal and Client Portal cards (04 / Two portals) */}
+        <HomePortalsSection />
 
-        {/* 6. Client & Firm Feedback */}
-        <TestimonialsSection />
+        {/* 8. Why firms use Zobay Legal */}
+        <HomeWhySection />
 
-        {/* 7. Built for trust (Security & Access Control) - "Control is part of the product." */}
-        <TrustSection />
+        {/* 9. Security and permissions (Built for professional control) */}
+        <HomeSecuritySection />
 
-        {/* 8. From the desk (Resources / Blog) - "Practical ideas for running a better firm." */}
-        <InsightsSection />
+        {/* 10. Blog/resource carousel (From the desk) */}
+        <HomeResourcesSection />
 
-        {/* 9. Questions, Answered (FAQ) */}
-        <FaqShown />
-
-        {/* 10. Pre-footer CTA */}
-        <PreFooterCTA />
+        {/* 11. Final CTA banner (Get your firm into focus.) */}
+        <HomeFinalCTASection />
       </main>
+
+      {/* 12. Footer */}
       <MarketingFooter />
     </div>
   );
