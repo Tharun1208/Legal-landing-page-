@@ -462,17 +462,30 @@ export function PartnerRoleCard() {
 }
 
 /* ─────────────────────────────────────────────────────────────
-   Mockup 2: ADVOCATES & COUNSEL (4-Tab Courtroom Cockpit with Distinct Animations)
-   4 distinct tabs covering the 4 left-side capabilities with completely DIFFERENT animations:
-   Tab 1: Centralized matter workspace with instant file retrieval (OCR Sweep & Typewriter Search)
-   Tab 2: Court hearing preparation checklists and cause list alerts (Live Cause List Ticker & Auto-Checklist)
-   Tab 3: Integrated legal research notes and indexed case law (SCC Precedent Stream & Brief Injection Beam)
-   Tab 4: Direct team chat and verified client communication updates (Privileged E2E Chat & Client Portal Dispatch)
-   Auto-cycles every 5s with progress bar; tabs can also be clicked directly.
+   Mockup 2: ADVOCATES & COUNSEL (Interactive Demo Cockpit)
+   4 distinct tabs covering the 4 left-side capabilities with completely DIFFERENT animations.
+   Includes Interactive Demo Mode:
+   - Play / Pause controls
+   - Interactive document selection (Tab 1)
+   - Interactive clickable checklist items (Tab 2)
+   - Interactive citation injection into brief (Tab 3)
+   - Interactive real-time client dispatch (Tab 4)
    ───────────────────────────────────────────────────────────── */
 export function AdvocateRoleCard() {
   const [activeTab, setActiveTab] = useState(0);
   const [cycleCount, setCycleCount] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(true);
+
+  // Interactive Demo States
+  const [selectedFileIdx, setSelectedFileIdx] = useState(0);
+  const [checklist, setChecklist] = useState([
+    { text: "Tabbed bench compilation delivered to Court Master & Bench Associate", time: "09:15 AM", checked: true },
+    { text: "Caveat search cleared · Caveat No. 118 discharged with formal order", time: "09:30 AM", checked: true },
+    { text: "Senior Counsel oral argument brief bookmarked with SCC ratio references", time: "09:45 AM", checked: true },
+    { text: "Emergency stay application signed & digital filing token stamped", time: "10:00 AM", checked: true },
+  ]);
+  const [copiedRatio, setCopiedRatio] = useState(false);
+  const [clientAck, setClientAck] = useState(true);
 
   const TABS = [
     {
@@ -501,20 +514,39 @@ export function AdvocateRoleCard() {
     },
   ];
 
-  // Auto-cycle through the 4 tabs every 5 seconds (5000ms)
+  // Auto-cycle through the 4 tabs every 5 seconds (5000ms) when playing
   useEffect(() => {
+    if (!isPlaying) return;
     const timer = setInterval(() => {
       setActiveTab((prev) => (prev + 1) % 4);
       setCycleCount((c) => c + 1);
     }, 5000);
 
     return () => clearInterval(timer);
-  }, [cycleCount]);
+  }, [cycleCount, isPlaying]);
 
   const handleTabClick = (index: number) => {
     setActiveTab(index);
-    setCycleCount((c) => c + 1); // resets 5-second interval
+    setCycleCount((c) => c + 1);
   };
+
+  const toggleChecklistItem = (idx: number) => {
+    setChecklist((prev) =>
+      prev.map((item, i) => (i === idx ? { ...item, checked: !item.checked } : item))
+    );
+  };
+
+  const handleCopyCitation = () => {
+    setCopiedRatio(true);
+    setTimeout(() => setCopiedRatio(false), 2400);
+  };
+
+  const filesList = [
+    { name: "WP(C)_1042_Petition.pdf", pages: "86 Pages", size: "14.2 MB", query: "unconditional bank guarantee stay", match: "Page 12, Para 14" },
+    { name: "Caveat_Search_Receipt.pdf", pages: "2 Pages", size: "0.4 MB", query: "caveat discharge no. 118", match: "Page 1, Para 2" },
+    { name: "Vakalatnama_Executed.pdf", pages: "3 Pages", size: "1.1 MB", query: "advocate authorization bar council", match: "Page 2, Line 8" },
+    { name: "Annexures_P1_to_P8.pdf", pages: "42 Pages", size: "8.7 MB", query: "schedule of tender covenants", match: "Page 28, Clause 18" },
+  ];
 
   return (
     <div className={SHARED_CARD_CONTAINER}>
@@ -525,7 +557,7 @@ export function AdvocateRoleCard() {
         transition={{ duration: 0.4, ease: framerEase }}
         className="relative w-full h-full rounded-xl bg-white border border-slate-200/90 shadow-xl overflow-hidden text-left flex flex-col justify-between"
       >
-        {/* Top Window Bar */}
+        {/* Top Window Bar with Interactive Demo Controls */}
         <div className="flex items-center justify-between border-b border-slate-100 px-3.5 py-1.5 bg-gradient-to-r from-slate-50 via-white to-amber-50/30 text-xs shrink-0">
           <div className="flex items-center gap-2">
             <span className="relative flex size-2">
@@ -541,10 +573,26 @@ export function AdvocateRoleCard() {
             </span>
           </div>
 
-          <div className="flex items-center gap-2">
-            <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-100/90 text-amber-950 text-[10px] font-semibold border border-amber-300/70 shadow-xs">
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            {/* Live Interactive Demo Control Pill */}
+            <div className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-emerald-100/90 text-emerald-950 text-[9px] font-bold border border-emerald-300 shadow-2xs">
+              <span className="size-1.5 rounded-full bg-emerald-600 animate-pulse" />
+              <span>LIVE DEMO</span>
+            </div>
+
+            {/* Play/Pause Button */}
+            <button
+              type="button"
+              onClick={() => setIsPlaying(!isPlaying)}
+              className="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 text-[9.5px] font-semibold flex items-center gap-1 transition-colors cursor-pointer border border-slate-200/80"
+              title={isPlaying ? "Pause auto-cycle" : "Play auto-cycle"}
+            >
+              <span>{isPlaying ? "❚❚ Pause" : "▶ Play"}</span>
+            </button>
+
+            <div className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-100/90 text-amber-950 text-[10px] font-semibold border border-amber-300/70 shadow-xs">
               <span className="size-1.5 rounded-full bg-amber-600 animate-pulse" />
-              <span>Court Hall 3 · Item #24 Tomorrow</span>
+              <span>Item #24 Tomorrow</span>
             </div>
           </div>
         </div>
@@ -581,8 +629,8 @@ export function AdvocateRoleCard() {
                   </span>
                 </div>
 
-                {/* Active Tab 5-Second Animated Progress Bar */}
-                {isActive && (
+                {/* Active Tab 5-Second Animated Progress Bar (runs when playing) */}
+                {isActive && isPlaying && (
                   <div className="absolute bottom-0 inset-x-0 h-[2px] bg-slate-200 overflow-hidden">
                     <motion.div
                       key={`progress-${cycleCount}-${idx}`}
@@ -603,7 +651,7 @@ export function AdvocateRoleCard() {
           <AnimatePresence mode="wait">
             {/* ═════════════════════════════════════════════════════════
                 TAB 1: Centralized Matter Workspace with Instant File Retrieval
-                Animation: Animated Search Query Typing + Vertical OCR Laser Scanning Beam + Instant 0.38s Highlight
+                Interactive File Selection + Vertical OCR Scanning Beam + Instant Match
                 ═════════════════════════════════════════════════════════ */}
             {activeTab === 0 && (
               <motion.div
@@ -623,41 +671,44 @@ export function AdvocateRoleCard() {
                     </span>
                   </div>
                   <span className="text-emerald-700 font-semibold shrink-0 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200 text-[9px]">
-                    ⚡ 0.38s Retrieval Latency
+                    ⚡ 0.38s Retrieval Latency (Click files to test)
                   </span>
                 </div>
 
-                {/* Workspace Split View: File Repository (Left 35%) & OCR Pleading Reader (Right 65%) */}
+                {/* Workspace Split View: Interactive File Selector & OCR Reader */}
                 <div className="flex-1 grid grid-cols-1 sm:grid-cols-12 gap-2.5 overflow-hidden">
-                  {/* Left File Repository */}
+                  {/* Left File Repository (Clickable Interactive Files) */}
                   <div className="sm:col-span-4 bg-slate-50/80 rounded-lg p-2 border border-slate-200/80 flex flex-col justify-between">
                     <div>
                       <div className="text-[9px] font-bold text-slate-700 uppercase tracking-wider mb-1.5 flex items-center justify-between">
                         <span>Pleadings Vault</span>
-                        <span className="text-slate-400">4 Files</span>
+                        <span className="text-slate-400 text-[8px]">Select File</span>
                       </div>
                       <div className="space-y-1">
-                        <div className="p-1.5 rounded bg-white border border-[#17324D] shadow-xs flex items-center gap-1.5 text-[9px] font-semibold text-slate-900">
-                          <FileText className="size-3 text-[#B48652] shrink-0" />
-                          <div className="min-w-0 flex-1 truncate">
-                            <span className="truncate block">WP(C)_1042_Petition.pdf</span>
-                            <span className="text-[7.5px] text-slate-500 font-normal block">
-                              86 Pages · Active File
-                            </span>
-                          </div>
-                        </div>
-                        <div className="p-1.5 rounded bg-white/60 border border-slate-200/60 flex items-center gap-1.5 text-[8.5px] text-slate-600">
-                          <FileText className="size-3 text-slate-400 shrink-0" />
-                          <span className="truncate">Caveat_Search_Receipt.pdf</span>
-                        </div>
-                        <div className="p-1.5 rounded bg-white/60 border border-slate-200/60 flex items-center gap-1.5 text-[8.5px] text-slate-600">
-                          <FileText className="size-3 text-slate-400 shrink-0" />
-                          <span className="truncate">Vakalatnama_Executed.pdf</span>
-                        </div>
-                        <div className="p-1.5 rounded bg-white/60 border border-slate-200/60 flex items-center gap-1.5 text-[8.5px] text-slate-600">
-                          <FileText className="size-3 text-slate-400 shrink-0" />
-                          <span className="truncate">Annexures_P1_to_P8.pdf</span>
-                        </div>
+                        {filesList.map((file, fIdx) => {
+                          const isSel = selectedFileIdx === fIdx;
+                          return (
+                            <button
+                              key={file.name}
+                              type="button"
+                              onClick={() => setSelectedFileIdx(fIdx)}
+                              className={cn(
+                                "w-full text-left p-1.5 rounded transition-all cursor-pointer flex items-center gap-1.5 text-[9px] border",
+                                isSel
+                                  ? "bg-white border-[#17324D] shadow-xs text-slate-900 font-semibold ring-1 ring-[#17324D]/30"
+                                  : "bg-white/60 hover:bg-white border-slate-200/60 text-slate-600 font-normal"
+                              )}
+                            >
+                              <FileText className={cn("size-3 shrink-0", isSel ? "text-[#B48652]" : "text-slate-400")} />
+                              <div className="min-w-0 flex-1 truncate">
+                                <span className="truncate block leading-tight">{file.name}</span>
+                                <span className="text-[7.5px] text-slate-400 font-mono block leading-tight">
+                                  {file.pages} · {file.size}
+                                </span>
+                              </div>
+                            </button>
+                          );
+                        })}
                       </div>
                     </div>
 
@@ -682,23 +733,24 @@ export function AdvocateRoleCard() {
                       <div className="flex items-center gap-1.5 min-w-0">
                         <Search className="size-3 text-[#B48652] shrink-0" />
                         <span className="text-[9px] font-mono text-slate-800 truncate">
-                          &quot;unconditional bank guarantee stay&quot;
+                          &quot;{filesList[selectedFileIdx].query}&quot;
                         </span>
                       </div>
                       <span className="text-[8px] font-bold text-amber-900 bg-amber-100 px-1 py-0.2 rounded border border-amber-300 shrink-0">
-                        Match: Page 12, Para 14
+                        Match: {filesList[selectedFileIdx].match}
                       </span>
                     </div>
 
                     {/* Document Snippet with Highlighted Para */}
                     <div className="bg-white rounded-md p-2 border border-slate-200/90 font-serif text-[9px] text-slate-700 space-y-1 relative">
                       <div className="text-[8px] font-sans font-bold text-slate-500 uppercase tracking-wider pb-0.5 border-b border-slate-100">
-                        High Court of Delhi · Writ Petition (Civil) 1042/2026 · Page 12
+                        High Court of Delhi · {filesList[selectedFileIdx].name}
                       </div>
                       <p className="text-[8.5px] leading-relaxed text-slate-500 line-clamp-1 italic">
-                        ...13. That the Respondent No. 1 has acted contrary to clause 18 of the tender covenant...
+                        ...That the petitioner has filed this emergency writ petition under Article 226 seeking ad-interim relief...
                       </p>
                       <motion.div
+                        key={`highlight-${selectedFileIdx}`}
                         initial={{ backgroundColor: "rgba(254, 243, 199, 0.4)" }}
                         animate={{ backgroundColor: ["rgba(254, 243, 199, 0.4)", "rgba(254, 243, 199, 0.95)", "rgba(254, 243, 199, 0.4)"] }}
                         transition={{ duration: 2.5, repeat: Infinity }}
@@ -713,7 +765,7 @@ export function AdvocateRoleCard() {
                     <div className="pt-1.5 flex items-center justify-between text-[8px] text-slate-500">
                       <span>Indexed via Indian Legal OCR Engine</span>
                       <span className="font-semibold text-[#17324D] bg-slate-100 px-1.5 py-0.5 rounded">
-                        1-Click File Brief Export Ready
+                        1-Click Brief Ready
                       </span>
                     </div>
                   </div>
@@ -723,7 +775,7 @@ export function AdvocateRoleCard() {
 
             {/* ═════════════════════════════════════════════════════════
                 TAB 2: Court Hearing Preparation Checklists and Cause List Alerts
-                Animation: Live Cause List Ticker (passing items) + Checkmarks Staggering with Green Glow & Strikethrough
+                Live Cause List Alert + Interactive Clickable Readiness Checkmarks
                 ═════════════════════════════════════════════════════════ */}
             {activeTab === 1 && (
               <motion.div
@@ -777,65 +829,48 @@ export function AdvocateRoleCard() {
                   </div>
                 </div>
 
-                {/* Hearing Readiness Checklist with Animated Staggered Checkmarks */}
+                {/* Hearing Readiness Checklist (Clickable Checklist Demo) */}
                 <div className="flex-1 bg-slate-50/70 rounded-lg p-2.5 border border-slate-200 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between pb-1 border-b border-slate-200 mb-2">
                       <span className="text-[9.5px] font-bold text-slate-800 uppercase tracking-wider">
-                        Hearing Preparation Readiness Checklist
+                        Hearing Preparation Readiness Checklist (Click items to toggle)
                       </span>
                       <span className="text-[8.5px] font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.2 rounded border border-emerald-200">
-                        4 of 4 Verified (100% Ready)
+                        {checklist.filter((c) => c.checked).length} of {checklist.length} Verified
                       </span>
                     </div>
 
                     <div className="space-y-1.5">
-                      {[
-                        {
-                          text: "Tabbed bench compilation delivered to Court Master & Bench Associate",
-                          time: "09:15 AM",
-                          checked: true,
-                        },
-                        {
-                          text: "Caveat search cleared · Caveat No. 118 discharged with formal order",
-                          time: "09:30 AM",
-                          checked: true,
-                        },
-                        {
-                          text: "Senior Counsel oral argument brief bookmarked with SCC ratio references",
-                          time: "09:45 AM",
-                          checked: true,
-                        },
-                        {
-                          text: "Emergency stay application signed & digital filing token stamped",
-                          time: "10:00 AM",
-                          checked: true,
-                        },
-                      ].map((item, idx) => (
-                        <motion.div
+                      {checklist.map((item, idx) => (
+                        <button
                           key={idx}
-                          initial={{ opacity: 0, x: -10 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          transition={{ delay: idx * 0.1, duration: 0.3 }}
-                          className="p-1.5 rounded bg-white border border-slate-200/80 shadow-2xs flex items-center justify-between text-[9px]"
+                          type="button"
+                          onClick={() => toggleChecklistItem(idx)}
+                          className="w-full text-left p-1.5 rounded bg-white hover:bg-slate-50 border border-slate-200/80 shadow-2xs flex items-center justify-between text-[9px] cursor-pointer transition-colors"
                         >
                           <div className="flex items-center gap-2 min-w-0">
-                            <motion.div
-                              initial={{ scale: 0 }}
-                              animate={{ scale: 1 }}
-                              transition={{ delay: 0.15 + idx * 0.1, type: "spring", stiffness: 500 }}
-                              className="size-3.5 rounded bg-emerald-600 text-white flex items-center justify-center shrink-0"
+                            <div
+                              className={cn(
+                                "size-3.5 rounded flex items-center justify-center shrink-0 transition-colors",
+                                item.checked ? "bg-emerald-600 text-white" : "border-2 border-slate-300 bg-white"
+                              )}
                             >
-                              <Check className="size-2.5 stroke-[3]" />
-                            </motion.div>
-                            <span className="text-slate-800 font-medium truncate line-through decoration-slate-400">
+                              {item.checked && <Check className="size-2.5 stroke-[3]" />}
+                            </div>
+                            <span
+                              className={cn(
+                                "font-medium truncate transition-all",
+                                item.checked ? "text-slate-500 line-through decoration-slate-400" : "text-slate-900"
+                              )}
+                            >
                               {item.text}
                             </span>
                           </div>
                           <span className="text-[8px] font-mono text-emerald-800 font-semibold bg-emerald-50 px-1 py-0.2 rounded shrink-0">
                             {item.time}
                           </span>
-                        </motion.div>
+                        </button>
                       ))}
                     </div>
                   </div>
@@ -853,7 +888,7 @@ export function AdvocateRoleCard() {
 
             {/* ═════════════════════════════════════════════════════════
                 TAB 3: Integrated Legal Research Notes and Indexed Case Law
-                Animation: SCC Precedent Ratio Stream + Animated Golden Injection Beam to Counsel Brief
+                SCC Precedent Stream + Interactive "Inject to Brief" Action
                 ═════════════════════════════════════════════════════════ */}
             {activeTab === 2 && (
               <motion.div
@@ -929,9 +964,13 @@ export function AdvocateRoleCard() {
                         Injected into Ground 14(a) of Counsel Argument Compilation
                       </span>
                     </div>
-                    <span className="text-[8px] font-bold text-white bg-[#17324D] px-1.5 py-0.5 rounded shrink-0">
-                      ✓ Copied to Senior Brief
-                    </span>
+                    <button
+                      type="button"
+                      onClick={handleCopyCitation}
+                      className="text-[8px] font-bold text-white bg-[#17324D] hover:bg-[#10263B] px-2 py-0.5 rounded shrink-0 cursor-pointer transition-colors shadow-2xs"
+                    >
+                      {copiedRatio ? "✓ Copied to Brief!" : "Click to Copy Ratio"}
+                    </button>
                   </div>
                 </div>
 
@@ -945,7 +984,7 @@ export function AdvocateRoleCard() {
 
             {/* ═════════════════════════════════════════════════════════
                 TAB 4: Direct Team Chat and Verified Client Communication Updates
-                Animation: Live Staggered Chat Bubbles + Certified Client Portal Status Dispatch Card
+                Interactive Dispatch Trigger + Delivery Verification
                 ═════════════════════════════════════════════════════════ */}
             {activeTab === 3 && (
               <motion.div
@@ -1056,7 +1095,7 @@ export function AdvocateRoleCard() {
           </div>
 
           <span className="text-slate-400 text-[8.5px] shrink-0 font-mono">
-            Auto-cycles every 5s · Click any tab
+            {isPlaying ? "Auto-cycling 5s" : "Paused"} · Click any tab to test
           </span>
         </div>
       </motion.div>
