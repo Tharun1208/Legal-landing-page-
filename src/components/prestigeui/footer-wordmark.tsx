@@ -97,7 +97,7 @@ export function FooterWordmark({
   return (
     <footer
       className={cn(
-        "relative overflow-hidden bg-[#FAF9F7] text-[#1C130C] border-t border-[#1C130C]/10 font-general selection:bg-[#9a6a35]/20 selection:text-[#1C130C]",
+        "relative overflow-hidden bg-[#F6F5F0] text-[#111820] border-t border-[#D8DDD9] font-sans selection:bg-[#E8EFF3] selection:text-[#17324D]",
         className
       )}
     >
@@ -120,13 +120,13 @@ export function FooterWordmark({
             </div>
 
             {/* Newsletter Subscription Card */}
-            <div className="p-5 rounded-xl bg-white border border-stone-200 shadow-xs space-y-3 max-w-md">
+            <div className="p-5 rounded-lg bg-white border border-[#D8DDD9] shadow-xs space-y-3 max-w-md">
               <div className="space-y-1">
-                <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#9a6a35]">
-                  <Sparkles className="size-3 text-[#9a6a35]" />
+                <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#B48652]">
+                  <Sparkles className="size-3 text-[#B48652]" />
                   <span>{newsletterTitle}</span>
                 </div>
-                <p className="text-xs text-[#1C130C]/65 leading-relaxed">
+                <p className="text-xs text-[#657078] leading-relaxed">
                   {newsletterDescription}
                 </p>
               </div>
@@ -140,12 +140,12 @@ export function FooterWordmark({
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter advocate or chamber email..."
                     required
-                    className="w-full pl-9 pr-3 py-2 bg-stone-50 border border-stone-200 rounded-md text-xs text-[#1C130C] placeholder:text-stone-400 focus:outline-none focus:border-[#9a6a35] focus:bg-white transition-colors"
+                    className="w-full pl-9 pr-3 py-2 bg-stone-50 border border-[#D8DDD9] rounded-md text-xs text-[#111820] placeholder:text-stone-400 focus:outline-none focus:border-[#17324D] focus:bg-white transition-colors"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="shrink-0 px-4 py-2 bg-[#1C130C] hover:bg-black text-white text-xs font-medium rounded-md transition-colors flex items-center gap-1.5 shadow-sm active:scale-95"
+                  className="shrink-0 px-4 py-2 bg-[#17324D] hover:bg-[#10263B] text-white text-xs font-medium rounded-md transition-colors flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer"
                 >
                   {subscribed ? (
                     <>

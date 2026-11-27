@@ -155,7 +155,7 @@ export function HeroSection() {
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="/auth/signup"
-                className="inline-flex h-11 items-center gap-2 bg-[#17324D] text-white px-6 rounded-[3px] text-sm font-medium hover:bg-[#10263B] transition-all shadow-sm group cursor-pointer"
+                className="inline-flex h-11 items-center gap-2 bg-[#17324D] text-white px-6 rounded-md text-sm font-medium hover:bg-[#10263B] transition-all shadow-sm group cursor-pointer"
               >
                 <span>Start free</span>
                 <ArrowRight className="size-4 text-[#B48652] transition-transform group-hover:translate-x-0.5" />
@@ -163,7 +163,7 @@ export function HeroSection() {
 
               <Link
                 href="/contact"
-                className="inline-flex h-11 items-center px-5 rounded-[3px] text-sm font-medium text-[#111820] bg-white border border-[#D8DDD9] hover:bg-[#E8EFF3] hover:border-[#111820] transition-all cursor-pointer"
+                className="inline-flex h-11 items-center px-5 rounded-md text-sm font-medium text-[#111820] bg-white border border-[#D8DDD9] hover:bg-[#E8EFF3] hover:border-[#111820] transition-all cursor-pointer"
               >
                 Book a demo
               </Link>
@@ -181,7 +181,7 @@ export function HeroSection() {
             transition={{ delay: 0.85, duration: 1, ease: framerEase }}
             className="w-full max-w-[320px] self-start lg:self-end text-left"
           >
-            <div className="p-4 bg-white/95 backdrop-blur-md border border-[#D8DDD9] rounded-[4px] shadow-[0_4px_20px_rgba(0,0,0,0.08)] space-y-2.5 text-xs select-none">
+            <div className="p-4 bg-white/95 backdrop-blur-md border border-[#D8DDD9] rounded-lg shadow-[0_4px_20px_rgba(0,0,0,0.08)] space-y-2.5 text-xs select-none">
               <div className="flex items-center justify-between text-[#111820] font-semibold border-b border-[#D8DDD9] pb-2">
                 <div className="flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-[#2F7D59] animate-pulse" />
@@ -200,7 +200,7 @@ export function HeroSection() {
                 </div>
                 <div className="flex justify-between items-center">
                   <span>Critical deadlines</span>
-                  <span className="font-bold text-[#A34343] bg-red-50 px-1 rounded">03</span>
+                  <span className="font-bold text-[#A34343] bg-red-50 px-1.5 py-0.2 rounded-xs">03</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span>eCourts sync</span>

@@ -32,14 +32,14 @@ export function HomeFinalCTASection() {
           <div className="pt-3 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/auth/signup"
-              className="inline-flex h-11 items-center justify-center gap-2 px-6 rounded-[3px] bg-white text-[#17324D] text-sm font-semibold hover:bg-[#E8EFF3] transition-all shadow-sm cursor-pointer group"
+              className="inline-flex h-11 items-center justify-center gap-2 px-6 rounded-md bg-white text-[#17324D] text-sm font-semibold hover:bg-[#E8EFF3] transition-all shadow-sm cursor-pointer group"
             >
               <span>Start free</span>
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
             </Link>
             <Link
               href="/contact"
-              className="inline-flex h-11 items-center justify-center px-5 rounded-[3px] border border-white/40 bg-transparent text-white text-sm font-medium hover:bg-white/10 transition-colors cursor-pointer"
+              className="inline-flex h-11 items-center justify-center px-5 rounded-md border border-white/40 bg-transparent text-white text-sm font-medium hover:bg-white/10 transition-colors cursor-pointer"
             >
               Book a demo
             </Link>

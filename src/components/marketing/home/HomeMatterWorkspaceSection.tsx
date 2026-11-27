@@ -40,7 +40,7 @@ export function HomeMatterWorkspaceSection() {
             <div className="pt-2">
               <Link
                 href="/platform#matters"
-                className="inline-flex h-11 items-center justify-center gap-2 px-6 rounded-[3px] bg-[#17324D] text-white text-sm font-medium hover:bg-[#10263B] transition-all shadow-sm cursor-pointer group"
+                className="inline-flex h-11 items-center justify-center gap-2 px-6 rounded-md bg-[#17324D] text-white text-sm font-medium hover:bg-[#10263B] transition-all shadow-sm cursor-pointer group"
               >
                 <span>Explore matter management</span>
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
@@ -58,7 +58,7 @@ export function HomeMatterWorkspaceSection() {
           >
             <div className="rounded-lg border border-[#D8DDD9] bg-[#F6F5F0] p-3 sm:p-5 shadow-sm text-left select-none">
               {/* Main Matter Window Container */}
-              <div className="rounded-md border border-[#D8DDD9] bg-white shadow-sm overflow-hidden flex flex-col">
+              <div className="rounded-lg border border-[#D8DDD9] bg-white shadow-sm overflow-hidden flex flex-col">
                 {/* Matter Header Bar */}
                 <div className="p-4 sm:p-5 border-b border-[#D8DDD9] bg-white flex flex-wrap items-center justify-between gap-3">
                   <div>
@@ -66,10 +66,10 @@ export function HomeMatterWorkspaceSection() {
                       <span className="font-serif text-lg sm:text-xl font-bold text-[#111820]">
                         Aarav v. State
                       </span>
-                      <span className="text-[10px] font-semibold text-[#2F7D59] bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                      <span className="text-[10px] font-semibold text-[#2F7D59] bg-emerald-50 px-2 py-0.5 rounded-[3px] border border-emerald-200">
                         Status: Active
                       </span>
-                      <span className="text-[10px] font-semibold text-[#A34343] bg-red-50 px-2 py-0.5 rounded border border-red-200">
+                      <span className="text-[10px] font-semibold text-[#A34343] bg-red-50 px-2 py-0.5 rounded-[3px] border border-red-200">
                         Priority: Critical
                       </span>
                     </div>
@@ -106,7 +106,7 @@ export function HomeMatterWorkspaceSection() {
                 <div className="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-5 bg-white">
                   {/* Left: Matter Overview Information */}
                   <div className="md:col-span-7 space-y-4">
-                    <div className="p-3 rounded border border-[#D8DDD9] bg-[#F6F5F0]/60 space-y-2 text-xs">
+                    <div className="p-3.5 rounded-md border border-[#D8DDD9] bg-[#F6F5F0]/60 space-y-2 text-xs">
                       <div className="font-semibold text-[#111820] flex items-center justify-between">
                         <span>High Court of Karnataka · Court Hall 4</span>
                         <span className="text-[10px] text-[#2F7D59]">Item 14 / Cause List</span>
@@ -117,11 +117,11 @@ export function HomeMatterWorkspaceSection() {
                     </div>
 
                     <div className="grid grid-cols-2 gap-2 text-xs">
-                      <div className="p-2.5 rounded border border-[#D8DDD9] bg-white">
+                      <div className="p-3 rounded-md border border-[#D8DDD9] bg-white">
                         <span className="text-[#657078] text-[10px] block">Client Relationship</span>
                         <span className="font-semibold text-[#111820]">Aarav Logistics Pvt Ltd</span>
                       </div>
-                      <div className="p-2.5 rounded border border-[#D8DDD9] bg-white">
+                      <div className="p-3 rounded-md border border-[#D8DDD9] bg-white">
                         <span className="text-[#657078] text-[10px] block">Assigned Team</span>
                         <span className="font-semibold text-[#111820]">P. Sharma, A. Mehta (3 total)</span>
                       </div>
@@ -134,15 +134,15 @@ export function HomeMatterWorkspaceSection() {
                       Next actions
                     </div>
                     <div className="space-y-2 text-xs">
-                      <div className="flex items-center gap-2 p-2 rounded border border-[#D8DDD9] bg-white hover:bg-stone-50 transition-colors">
+                      <div className="flex items-center gap-2 p-2.5 rounded-md border border-[#D8DDD9] bg-white hover:bg-stone-50 transition-colors">
                         <CheckCircle2 className="size-4 text-[#2F7D59] shrink-0" />
                         <span className="font-medium text-[#111820]">Review affidavit</span>
                       </div>
-                      <div className="flex items-center gap-2 p-2 rounded border border-[#D8DDD9] bg-white hover:bg-stone-50 transition-colors">
+                      <div className="flex items-center gap-2 p-2.5 rounded-md border border-[#D8DDD9] bg-white hover:bg-stone-50 transition-colors">
                         <CheckCircle2 className="size-4 text-[#2F7D59] shrink-0" />
                         <span className="font-medium text-[#111820]">Prepare hearing notes</span>
                       </div>
-                      <div className="flex items-center gap-2 p-2 rounded border border-[#D8DDD9] bg-white hover:bg-stone-50 transition-colors">
+                      <div className="flex items-center gap-2 p-2.5 rounded-md border border-[#D8DDD9] bg-white hover:bg-stone-50 transition-colors">
                         <CheckCircle2 className="size-4 text-[#2F7D59] shrink-0" />
                         <span className="font-medium text-[#111820]">Send client update</span>
                       </div>

@@ -23,8 +23,8 @@ export function HomeWhySection() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center max-w-5xl mx-auto">
           {/* Left Column: 3 Direct Points Specified by Designer */}
-          <div className="lg:col-span-6 space-y-6 text-left">
-            <div className="p-4 sm:p-5 rounded-md border border-[#D8DDD9] bg-[#F6F5F0]/50 space-y-2">
+          <div className="lg:col-span-6 space-y-5 text-left">
+            <div className="p-5 sm:p-6 rounded-lg border border-[#D8DDD9] bg-[#F6F5F0]/50 space-y-2">
               <div className="flex items-center gap-2 font-serif text-lg font-bold text-[#111820]">
                 <Eye className="size-4 text-[#17324D]" />
                 <h3>See the whole matter</h3>
@@ -34,7 +34,7 @@ export function HomeWhySection() {
               </p>
             </div>
 
-            <div className="p-4 sm:p-5 rounded-md border border-[#D8DDD9] bg-[#F6F5F0]/50 space-y-2">
+            <div className="p-5 sm:p-6 rounded-lg border border-[#D8DDD9] bg-[#F6F5F0]/50 space-y-2">
               <div className="flex items-center gap-2 font-serif text-lg font-bold text-[#111820]">
                 <CheckCircle2 className="size-4 text-[#2F7D59]" />
                 <h3>Reduce follow-up</h3>
@@ -44,7 +44,7 @@ export function HomeWhySection() {
               </p>
             </div>
 
-            <div className="p-4 sm:p-5 rounded-md border border-[#D8DDD9] bg-[#F6F5F0]/50 space-y-2">
+            <div className="p-5 sm:p-6 rounded-lg border border-[#D8DDD9] bg-[#F6F5F0]/50 space-y-2">
               <div className="flex items-center gap-2 font-serif text-lg font-bold text-[#111820]">
                 <Clock className="size-4 text-[#A66A24]" />
                 <h3>Act before the deadline</h3>
@@ -57,7 +57,7 @@ export function HomeWhySection() {
 
           {/* Right Column: Bold Editorial Before-and-After Comparison Card */}
           <div className="lg:col-span-6">
-            <div className="rounded-lg border border-[#D8DDD9] bg-[#F6F5F0] p-5 sm:p-6 space-y-4 text-left shadow-sm">
+            <div className="rounded-lg border border-[#D8DDD9] bg-[#F6F5F0] p-6 sm:p-7 space-y-4 text-left shadow-sm">
               <div className="text-[11px] font-bold uppercase tracking-wider text-[#B48652] pb-2 border-b border-[#D8DDD9]">
                 Operational Comparison
               </div>

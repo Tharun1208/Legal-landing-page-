@@ -60,21 +60,21 @@ export function HomePortalsSection() {
               </div>
 
               {/* Small Interface Snippet (Specified by Designer) */}
-              <div className="p-3.5 rounded bg-[#F6F5F0] border border-[#D8DDD9] space-y-2 text-xs">
+              <div className="p-4 rounded-md bg-[#F6F5F0] border border-[#D8DDD9] space-y-2 text-xs">
                 <div className="grid grid-cols-2 gap-2 text-[#111820]">
-                  <div className="flex items-center justify-between p-2 rounded bg-white border border-[#D8DDD9]/80">
+                  <div className="flex items-center justify-between p-2.5 rounded-md bg-white border border-[#D8DDD9]/80">
                     <span className="text-[#657078] text-[11px]">Active matters:</span>
                     <strong className="text-[#17324D]">24</strong>
                   </div>
-                  <div className="flex items-center justify-between p-2 rounded bg-white border border-[#D8DDD9]/80">
+                  <div className="flex items-center justify-between p-2.5 rounded-md bg-white border border-[#D8DDD9]/80">
                     <span className="text-[#657078] text-[11px]">Critical deadlines:</span>
                     <strong className="text-[#A34343]">03</strong>
                   </div>
-                  <div className="flex items-center justify-between p-2 rounded bg-white border border-[#D8DDD9]/80">
+                  <div className="flex items-center justify-between p-2.5 rounded-md bg-white border border-[#D8DDD9]/80">
                     <span className="text-[#657078] text-[11px]">Team activity:</span>
                     <span className="text-[#2F7D59] font-bold">Live</span>
                   </div>
-                  <div className="flex items-center justify-between p-2 rounded bg-white border border-[#D8DDD9]/80">
+                  <div className="flex items-center justify-between p-2.5 rounded-md bg-white border border-[#D8DDD9]/80">
                     <span className="text-[#657078] text-[11px]">eCourts sync:</span>
                     <span className="text-[#2B648A] font-bold">Updated</span>
                   </div>
@@ -124,21 +124,21 @@ export function HomePortalsSection() {
               </div>
 
               {/* Small Interface Snippet (Specified by Designer) */}
-              <div className="p-3.5 rounded bg-[#E8EFF3]/60 border border-[#D8DDD9] space-y-2 text-xs">
+              <div className="p-4 rounded-md bg-[#E8EFF3]/60 border border-[#D8DDD9] space-y-2 text-xs">
                 <div className="grid grid-cols-2 gap-2 text-[#111820]">
-                  <div className="flex items-center justify-between p-2 rounded bg-white border border-[#D8DDD9]/80">
+                  <div className="flex items-center justify-between p-2.5 rounded-md bg-white border border-[#D8DDD9]/80">
                     <span className="text-[#657078] text-[11px]">My matters:</span>
                     <strong className="text-[#49657B]">03</strong>
                   </div>
-                  <div className="flex items-center justify-between p-2 rounded bg-white border border-[#D8DDD9]/80">
+                  <div className="flex items-center justify-between p-2.5 rounded-md bg-white border border-[#D8DDD9]/80">
                     <span className="text-[#657078] text-[11px]">Next hearing:</span>
                     <strong className="text-[#111820]">01</strong>
                   </div>
-                  <div className="flex items-center justify-between p-2 rounded bg-white border border-[#D8DDD9]/80">
+                  <div className="flex items-center justify-between p-2.5 rounded-md bg-white border border-[#D8DDD9]/80">
                     <span className="text-[#657078] text-[11px]">Shared files:</span>
                     <strong className="text-[#111820]">12</strong>
                   </div>
-                  <div className="flex items-center justify-between p-2 rounded bg-white border border-[#D8DDD9]/80">
+                  <div className="flex items-center justify-between p-2.5 rounded-md bg-white border border-[#D8DDD9]/80">
                     <span className="text-[#657078] text-[11px]">Latest update:</span>
                     <span className="text-[#2F7D59] font-bold">Today</span>
                   </div>

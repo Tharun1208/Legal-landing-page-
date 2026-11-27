@@ -28,12 +28,12 @@ export function HomeSecuritySection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 max-w-5xl mx-auto items-stretch">
           {/* Left Column: 3 Trust Cards Specified by Designer */}
           <div className="lg:col-span-6 space-y-4 text-left">
-            <div className="p-5 rounded-md border border-[#D8DDD9] bg-white shadow-xs space-y-2">
+            <div className="p-6 rounded-lg border border-[#D8DDD9] bg-white shadow-xs space-y-2">
               <div className="flex items-center justify-between">
                 <span className="font-serif text-lg font-bold text-[#17324D]">
                   ISO 27001
                 </span>
-                <span className="text-[10px] font-semibold text-[#2F7D59] bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                <span className="text-[10px] font-semibold text-[#2F7D59] bg-emerald-50 px-2 py-0.5 rounded-[3px] border border-emerald-200">
                   Certified Architecture
                 </span>
               </div>
@@ -42,12 +42,12 @@ export function HomeSecuritySection() {
               </p>
             </div>
 
-            <div className="p-5 rounded-md border border-[#D8DDD9] bg-white shadow-xs space-y-2">
+            <div className="p-6 rounded-lg border border-[#D8DDD9] bg-white shadow-xs space-y-2">
               <div className="flex items-center justify-between">
                 <span className="font-serif text-lg font-bold text-[#17324D]">
                   SOC 2
                 </span>
-                <span className="text-[10px] font-semibold text-[#2F7D59] bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                <span className="text-[10px] font-semibold text-[#2F7D59] bg-emerald-50 px-2 py-0.5 rounded-[3px] border border-emerald-200">
                   Type II Criteria
                 </span>
               </div>
@@ -56,12 +56,12 @@ export function HomeSecuritySection() {
               </p>
             </div>
 
-            <div className="p-5 rounded-md border border-[#D8DDD9] bg-white shadow-xs space-y-2">
+            <div className="p-6 rounded-lg border border-[#D8DDD9] bg-white shadow-xs space-y-2">
               <div className="flex items-center justify-between">
                 <span className="font-serif text-lg font-bold text-[#17324D]">
                   Role-based permissions
                 </span>
-                <span className="text-[10px] font-semibold text-[#B48652] bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
+                <span className="text-[10px] font-semibold text-[#B48652] bg-amber-50 px-2 py-0.5 rounded-[3px] border border-amber-200">
                   Granular RBAC
                 </span>
               </div>
@@ -73,7 +73,7 @@ export function HomeSecuritySection() {
 
           {/* Right Column: Product Proof Permission Table Specified by Designer */}
           <div className="lg:col-span-6">
-            <div className="rounded-md border border-[#D8DDD9] bg-white p-5 sm:p-6 text-left shadow-sm h-full flex flex-col justify-between">
+            <div className="rounded-lg border border-[#D8DDD9] bg-white p-6 sm:p-7 text-left shadow-sm h-full flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between pb-3 border-b border-[#D8DDD9] text-xs font-semibold text-[#111820]">
                   <span>Role Access Matrix</span>

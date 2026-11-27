@@ -49,26 +49,26 @@ export function HomeHearingsEcourtsSection() {
                 </div>
 
                 <div className="mt-4 space-y-2.5">
-                  <div className="p-3 rounded bg-white border border-[#D8DDD9] space-y-1">
+                  <div className="p-3.5 rounded-md bg-white border border-[#D8DDD9] space-y-1">
                     <div className="flex items-center justify-between text-xs font-bold text-[#111820]">
                       <span>09:30 — Aarav v. State</span>
-                      <span className="text-[10px] text-[#A66A24] bg-amber-50 px-1.5 py-0.2 rounded border border-amber-200">Court Hall 4</span>
+                      <span className="text-[10px] text-[#A66A24] bg-amber-50 px-1.5 py-0.2 rounded-[3px] border border-amber-200">Court Hall 4</span>
                     </div>
                     <p className="text-[11px] text-[#657078]">Hearing on Interim Relief · High Court</p>
                   </div>
 
-                  <div className="p-3 rounded bg-white border border-[#D8DDD9] space-y-1">
+                  <div className="p-3.5 rounded-md bg-white border border-[#D8DDD9] space-y-1">
                     <div className="flex items-center justify-between text-xs font-bold text-[#111820]">
                       <span>12:00 — Corporate Compliance</span>
-                      <span className="text-[10px] text-[#2B648A] bg-blue-50 px-1.5 py-0.2 rounded border border-blue-200">Board Room</span>
+                      <span className="text-[10px] text-[#2B648A] bg-blue-50 px-1.5 py-0.2 rounded-[3px] border border-blue-200">Board Room</span>
                     </div>
                     <p className="text-[11px] text-[#657078]">Annual Statutory Filing Conference</p>
                   </div>
 
-                  <div className="p-3 rounded bg-white border border-[#D8DDD9] space-y-1">
+                  <div className="p-3.5 rounded-md bg-white border border-[#D8DDD9] space-y-1">
                     <div className="flex items-center justify-between text-xs font-bold text-[#111820]">
                       <span>15:30 — Mehta v. Union</span>
-                      <span className="text-[10px] text-[#49657B] bg-slate-100 px-1.5 py-0.2 rounded border border-slate-200">NCLT Bench II</span>
+                      <span className="text-[10px] text-[#49657B] bg-slate-100 px-1.5 py-0.2 rounded-[3px] border border-slate-200">NCLT Bench II</span>
                     </div>
                     <p className="text-[11px] text-[#657078]">Arguments on Section 7 Application</p>
                   </div>
@@ -95,7 +95,7 @@ export function HomeHearingsEcourtsSection() {
                 </div>
 
                 <div className="mt-4 space-y-3">
-                  <div className="p-3 rounded bg-white border border-emerald-200 space-y-1.5 shadow-xs">
+                  <div className="p-3.5 rounded-md bg-white border border-emerald-200 space-y-1.5 shadow-xs">
                     <div className="flex items-center justify-between text-xs font-bold text-[#111820]">
                       <span className="flex items-center gap-1">
                         <span className="size-2 rounded-full bg-[#2F7D59]" />
@@ -111,7 +111,7 @@ export function HomeHearingsEcourtsSection() {
                     </p>
                   </div>
 
-                  <div className="p-2.5 rounded bg-white/80 border border-emerald-200/70 text-[10.5px] text-[#111820] space-y-1">
+                  <div className="p-3 rounded-md bg-white/80 border border-emerald-200/70 text-[10.5px] text-[#111820] space-y-1">
                     <div className="flex items-center justify-between font-semibold">
                       <span>Order Copy Upload</span>
                       <span className="text-[#2F7D59]">PDF Ready</span>
@@ -141,11 +141,11 @@ export function HomeHearingsEcourtsSection() {
                   </span>
                 </div>
 
-                <div className="mt-4 p-3 rounded bg-white border border-red-200 shadow-xs space-y-2">
+                <div className="mt-4 p-3.5 rounded-md bg-white border border-red-200 shadow-xs space-y-2">
                   <div className="font-bold text-xs text-[#111820]">
                     Objection filing
                   </div>
-                  <div className="inline-flex items-center gap-1 text-[11px] font-bold text-[#A34343] bg-red-50 px-2 py-0.5 rounded">
+                  <div className="inline-flex items-center gap-1 text-[11px] font-bold text-[#A34343] bg-red-50 px-2 py-0.5 rounded-[3px]">
                     <Clock className="size-3" />
                     <span>Due in 6 days</span>
                   </div>

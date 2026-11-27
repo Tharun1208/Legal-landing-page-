@@ -367,7 +367,7 @@ function NavbarMega({
                 type="button"
                 onClick={() => setPortalChoiceOpen(!portalChoiceOpen)}
                 className={cn(
-                  "hidden h-9 items-center px-3.5 text-[13px] font-medium text-[#111820] border border-[#D8DDD9] rounded-[3px] hover:bg-[#E8EFF3] sm:inline-flex cursor-pointer transition-colors",
+                  "hidden h-9 items-center px-3.5 text-[13px] font-medium text-[#111820] border border-[#D8DDD9] rounded-md hover:bg-[#E8EFF3] sm:inline-flex cursor-pointer transition-colors",
                   press,
                 )}
               >
@@ -381,7 +381,7 @@ function NavbarMega({
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 6, scale: 0.98 }}
                     transition={{ duration: 0.2 }}
-                    className="absolute right-0 top-11 w-72 rounded-md border border-[#D8DDD9] bg-white p-3 shadow-xl z-50 text-left select-none"
+                    className="absolute right-0 top-11 w-72 rounded-lg border border-[#D8DDD9] bg-white p-3 shadow-xl z-50 text-left select-none"
                   >
                     <div className="pb-2 border-b border-[#D8DDD9] text-[10.5px] font-bold uppercase tracking-wider text-[#B48652]">
                       Choose Portal
@@ -390,7 +390,7 @@ function NavbarMega({
                       <Link
                         href="/auth/signin?portal=firm"
                         onClick={() => setPortalChoiceOpen(false)}
-                        className="block p-2 rounded hover:bg-[#F6F5F0] border border-transparent hover:border-[#D8DDD9] transition-all"
+                        className="block p-2.5 rounded-md hover:bg-[#F6F5F0] border border-transparent hover:border-[#D8DDD9] transition-all"
                       >
                         <div className="font-bold text-xs text-[#111820]">Firm Portal</div>
                         <div className="text-[10px] text-[#657078] leading-tight mt-0.5">
@@ -400,7 +400,7 @@ function NavbarMega({
                       <Link
                         href="/auth/signin?portal=client"
                         onClick={() => setPortalChoiceOpen(false)}
-                        className="block p-2 rounded hover:bg-[#E8EFF3] border border-transparent hover:border-[#D8DDD9] transition-all"
+                        className="block p-2.5 rounded-md hover:bg-[#E8EFF3] border border-transparent hover:border-[#D8DDD9] transition-all"
                       >
                         <div className="font-bold text-xs text-[#111820]">Client Portal</div>
                         <div className="text-[10px] text-[#657078] leading-tight mt-0.5">
@@ -416,7 +416,7 @@ function NavbarMega({
             <Link
               href={ctaHref}
               className={cn(
-                "hidden h-9 items-center gap-2 rounded-[3px] bg-[#17324D] px-4 text-[13px] font-medium text-white shadow-sm hover:bg-[#10263B] sm:inline-flex cursor-pointer transition-colors",
+                "hidden h-9 items-center gap-2 rounded-md bg-[#17324D] px-4 text-[13px] font-medium text-white shadow-sm hover:bg-[#10263B] sm:inline-flex cursor-pointer transition-colors",
                 press,
               )}
             >
@@ -429,7 +429,7 @@ function NavbarMega({
               aria-expanded={mobileOpen}
               onClick={() => setMobileOpen((value) => !value)}
               className={cn(
-                "inline-flex size-9 items-center justify-center rounded-[3px] border border-[#1c130c]/15 text-[#1c130c] lg:hidden",
+                "inline-flex size-9 items-center justify-center rounded-md border border-[#D8DDD9] text-[#111820] lg:hidden",
                 press,
               )}
             >

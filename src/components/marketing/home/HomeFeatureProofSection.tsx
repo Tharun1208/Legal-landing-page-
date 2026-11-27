@@ -17,7 +17,7 @@ export function HomeFeatureProofSection() {
       icon: Briefcase,
       link: "/platform#matters",
       proof: (
-        <div className="p-3 rounded bg-[#F6F5F0] border border-[#D8DDD9] space-y-1.5 text-[11px]">
+        <div className="p-3 rounded-md bg-[#F6F5F0] border border-[#D8DDD9] space-y-1.5 text-[11px]">
           <div className="flex items-center justify-between font-semibold text-[#111820]">
             <span>Aarav v. State of Karnataka</span>
             <span className="text-[10px] text-[#2F7D59] bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">Active</span>
@@ -40,7 +40,7 @@ export function HomeFeatureProofSection() {
       icon: Users,
       link: "/platform#clients",
       proof: (
-        <div className="p-3 rounded bg-[#F6F5F0] border border-[#D8DDD9] space-y-1.5 text-[11px]">
+        <div className="p-3 rounded-md bg-[#F6F5F0] border border-[#D8DDD9] space-y-1.5 text-[11px]">
           <div className="flex items-center justify-between font-semibold text-[#111820]">
             <span>Tata Consultancy Services Ltd</span>
             <span className="text-[10px] text-[#2F7D59] bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">Portal Enabled</span>
@@ -62,7 +62,7 @@ export function HomeFeatureProofSection() {
       icon: Calendar,
       link: "/platform#hearings",
       proof: (
-        <div className="p-3 rounded bg-[#F6F5F0] border border-[#D8DDD9] space-y-1.5 text-[11px]">
+        <div className="p-3 rounded-md bg-[#F6F5F0] border border-[#D8DDD9] space-y-1.5 text-[11px]">
           <div className="flex items-center justify-between font-semibold text-[#111820]">
             <span>Court Hall 4 · High Court</span>
             <span className="text-[10px] text-[#A66A24] bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">Item 14</span>
@@ -85,7 +85,7 @@ export function HomeFeatureProofSection() {
       icon: FileText,
       link: "/platform#documents",
       proof: (
-        <div className="p-3 rounded bg-[#F6F5F0] border border-[#D8DDD9] space-y-1.5 text-[11px]">
+        <div className="p-3 rounded-md bg-[#F6F5F0] border border-[#D8DDD9] space-y-1.5 text-[11px]">
           <div className="flex items-center justify-between font-semibold text-[#111820]">
             <span>Writ_Petition_Annexure_B.pdf</span>
             <span className="text-[10px] text-[#2F7D59] bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">OCR 98%</span>
@@ -107,7 +107,7 @@ export function HomeFeatureProofSection() {
       icon: RefreshCw,
       link: "/platform#ecourts",
       proof: (
-        <div className="p-3 rounded bg-[#F6F5F0] border border-[#D8DDD9] space-y-1.5 text-[11px]">
+        <div className="p-3 rounded-md bg-[#F6F5F0] border border-[#D8DDD9] space-y-1.5 text-[11px]">
           <div className="flex items-center justify-between font-semibold text-[#111820]">
             <span>Karnataka High Court · Live Sync</span>
             <span className="text-[10px] text-[#2B648A] bg-blue-50 px-1.5 py-0.5 rounded border border-blue-200">Synced 4m ago</span>
@@ -129,7 +129,7 @@ export function HomeFeatureProofSection() {
       icon: Shield,
       link: "/platform#permissions",
       proof: (
-        <div className="p-3 rounded bg-[#F6F5F0] border border-[#D8DDD9] space-y-1.5 text-[11px]">
+        <div className="p-3 rounded-md bg-[#F6F5F0] border border-[#D8DDD9] space-y-1.5 text-[11px]">
           <div className="flex items-center justify-between font-semibold text-[#111820]">
             <span>Role-Based Access Control</span>
             <span className="text-[10px] text-[#17324D] bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">Audit Trail Live</span>
