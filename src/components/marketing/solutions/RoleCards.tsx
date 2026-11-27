@@ -457,110 +457,36 @@ export function PartnerRoleCard() {
 }
 
 /* ─────────────────────────────────────────────────────────────
-   Mockup 2: ADVOCATES & COUNSEL (Live Courtroom Radar & Intelligence Deck)
-   Fresh, brand-new animation: Live Courtroom Status Stream, Interactive
-   Laser Scanning HUD, Dynamic Precedent Connector & Instant Client Beacon.
-   Directly mapped to the 4 capabilities on the left:
+   Mockup 2: ADVOCATES & COUNSEL (Unified 4-Capability Courtroom Cockpit)
+   Single unified view covering ALL 4 left-side capabilities simultaneously:
    1. Centralized matter workspace with instant file retrieval
    2. Court hearing preparation checklists and cause list alerts
    3. Integrated legal research notes and indexed case law
    4. Direct team chat and verified client communication updates
+   Dynamic sequential workflow beacon highlights each zone every 5s.
    ───────────────────────────────────────────────────────────── */
 export function AdvocateRoleCard() {
-  const [activeStage, setActiveStage] = useState(0);
+  const [activeZone, setActiveZone] = useState(0);
 
-  const stages = [
-    {
-      id: "workspace",
-      tag: "CAPABILITY 01",
-      badge: "FILE RETRIEVAL",
-      title: "Centralized Workspace & Instant File Retrieval",
-      description: "Instant OCR search across 86-page petition compilation, certified orders & vakalatnama under CNR DL-HC-2026.",
-      metric: "0.38s Search",
-      metricLabel: "OCR Latency",
-      accent: "emerald",
-      leftBullet: "Centralized matter workspace with instant file retrieval",
-      docketDetail: {
-        heading: "Pleadings Vault & OCR Extraction",
-        subtext: "86-Page Delhi High Court Compilation",
-        highlight: "Query: \"unconditional bank guarantee stay\" → Surfaced Page 12, Para 14",
-        status: "All 4 Court Bundles Verified & Ready for Bench",
-      },
-    },
-    {
-      id: "hearing",
-      tag: "CAPABILITY 02",
-      badge: "CAUSE LIST & PREP",
-      title: "Hearing Checklists & Live Cause List Alerts",
-      description: "Live eCourts sync tracking Court Hall 3, Item #24 tomorrow with automated hearing readiness checklist.",
-      metric: "Item #24",
-      metricLabel: "Listed Tomorrow",
-      accent: "amber",
-      leftBullet: "Court hearing preparation checklists and cause list alerts",
-      docketDetail: {
-        heading: "Next-Day Cause List & Readiness",
-        subtext: "Division Bench II · Court Hall 3 (10:30 AM)",
-        highlight: "Live Board: Passing Item #19 · Estimated call in 35 minutes",
-        status: "Senior Advocate Tabbed Brief Delivered to Court Master",
-      },
-    },
-    {
-      id: "precedents",
-      tag: "CAPABILITY 03",
-      badge: "SCC CASE LAW",
-      title: "Integrated Precedent Notes & Indexed Case Law",
-      description: "Supreme Court landmark ratios on Section 9 bank guarantee injunctions mapped directly into counsel arguments.",
-      metric: "4 Citations",
-      metricLabel: "SCC Ratios Linked",
-      accent: "indigo",
-      leftBullet: "Integrated legal research notes and indexed case law",
-      docketDetail: {
-        heading: "Supreme Court Ratio Decidendi",
-        subtext: "(2024) 4 SCC 112 · Constitution Bench",
-        highlight: "Ratio: Injunction granted upon established fraud & irretrievable harm",
-        status: "Cross-referenced to petition Ground 14 for oral arguments",
-      },
-    },
-    {
-      id: "comms",
-      tag: "CAPABILITY 04",
-      badge: "CLIENT COMMS",
-      title: "Direct Team Chat & Verified Client Updates",
-      description: "Privileged chamber messaging with automated status dispatch to authenticated client portal at 08:30 AM.",
-      metric: "100% Secure",
-      metricLabel: "Zero WhatsApp Leak",
-      accent: "emerald",
-      leftBullet: "Direct team chat and verified client communication updates",
-      docketDetail: {
-        heading: "Authenticated Portal Dispatch",
-        subtext: "Sterling Global Logistics · Pushed 08:30 AM",
-        highlight: "\"Matter listed Item #24 today. Senior Counsel briefed. Certified stay copy queued.\"",
-        status: "Opposite counsel service verified; audit logged",
-      },
-    },
-  ];
-
-  // Rotate through the 4 advocate capabilities every 5 seconds
+  // Cycle the active workflow highlight across the 4 zones every 5 seconds
   useEffect(() => {
-    const interval = setInterval(() => {
-      setActiveStage((prev) => (prev + 1) % stages.length);
+    const timer = setInterval(() => {
+      setActiveZone((prev) => (prev + 1) % 4);
     }, 5000);
 
-    return () => clearInterval(interval);
-  }, [stages.length]);
-
-  const current = stages[activeStage];
+    return () => clearInterval(timer);
+  }, []);
 
   return (
     <div className={SHARED_CARD_CONTAINER}>
-      {/* Main Glassmorphic Cockpit Window */}
+      {/* Main Single Unified Advocate Cockpit Window */}
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: framerEase }}
         className="relative w-full h-full rounded-xl bg-white border border-slate-200/90 shadow-xl overflow-hidden text-left flex flex-col justify-between"
       >
-        {/* Top Courtroom Live Status Bar */}
+        {/* Top Header Bar */}
         <div className="flex items-center justify-between border-b border-slate-100 px-3.5 py-2 bg-gradient-to-r from-slate-50 via-white to-amber-50/40 text-xs shrink-0">
           <div className="flex items-center gap-2">
             <span className="relative flex size-2">
@@ -568,7 +494,7 @@ export function AdvocateRoleCard() {
               <span className="relative inline-flex size-2 rounded-full bg-emerald-600" />
             </span>
             <span className="text-[#17324D] font-bold text-[11px] sm:text-xs">
-              Courtroom Advocate Cockpit
+              Advocate Courtroom Cockpit
             </span>
             <span className="text-slate-300">|</span>
             <span className="text-slate-500 text-[10px] sm:text-[11px] truncate">
@@ -577,9 +503,9 @@ export function AdvocateRoleCard() {
           </div>
 
           <div className="flex items-center gap-2">
-            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-amber-100/80 text-amber-950 text-[10px] font-semibold border border-amber-300/60 shadow-xs">
+            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-amber-100/90 text-amber-950 text-[10px] font-semibold border border-amber-300/70 shadow-xs">
               <span className="size-1.5 rounded-full bg-amber-600 animate-pulse" />
-              <span>Court Hall 3 · Item #24</span>
+              <span>Court Hall 3 · Item #24 Tomorrow</span>
             </div>
             <div className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[10px] font-medium">
               <Sparkles className="size-2.5 text-[#B48652]" />
@@ -588,159 +514,216 @@ export function AdvocateRoleCard() {
           </div>
         </div>
 
-        {/* 4 Capability Stepper Tracker with Smooth Animated Progress */}
-        <div className="px-3 pt-2 pb-1 border-b border-slate-100 bg-white shrink-0">
-          <div className="grid grid-cols-4 gap-1.5">
-            {stages.map((stg, i) => {
-              const isActive = activeStage === i;
-              return (
-                <button
-                  key={stg.id}
-                  type="button"
-                  onClick={() => setActiveStage(i)}
-                  className={cn(
-                    "relative py-1 px-1.5 sm:px-2 rounded-md text-left transition-all cursor-pointer flex flex-col justify-between overflow-hidden",
-                    isActive
-                      ? "bg-[#17324D] text-white shadow-xs"
-                      : "bg-slate-50 hover:bg-slate-100 text-slate-600 border border-slate-200/60"
-                  )}
-                >
-                  <div className="flex items-center justify-between w-full">
-                    <span
-                      className={cn(
-                        "text-[7px] sm:text-[7.5px] font-bold uppercase tracking-wider block",
-                        isActive ? "text-[#B48652]" : "text-slate-400"
-                      )}
-                    >
-                      {stg.tag}
-                    </span>
-                    {isActive && (
-                      <span className="size-1.5 rounded-full bg-emerald-400 animate-ping" />
-                    )}
-                  </div>
-                  <span className="font-semibold text-[8.5px] sm:text-[9.5px] truncate block leading-tight">
-                    {stg.badge}
+        {/* Unified 4-Zone Bento Grid: All 4 Left-Side Capabilities Visible at Once */}
+        <div className="flex-1 p-2 sm:p-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5 overflow-hidden">
+          {/* Zone 1: Centralized Matter Workspace with Instant File Retrieval */}
+          <div
+            onClick={() => setActiveZone(0)}
+            className={cn(
+              "rounded-lg p-2 sm:p-2.5 text-left flex flex-col justify-between transition-all duration-300 cursor-pointer relative overflow-hidden border",
+              activeZone === 0
+                ? "bg-white border-[#17324D] shadow-md ring-1 ring-[#B48652]/40"
+                : "bg-slate-50/70 hover:bg-white border-slate-200/80"
+            )}
+          >
+            <div>
+              <div className="flex items-center justify-between pb-1 border-b border-slate-100 mb-1.5">
+                <div className="flex items-center gap-1 truncate">
+                  <span className="text-[7.5px] font-bold text-white bg-[#17324D] px-1 py-0.2 rounded shrink-0">
+                    POINT 01
                   </span>
+                  <span className="text-[9.5px] font-bold text-slate-900 truncate">
+                    Centralized Matter Workspace
+                  </span>
+                </div>
+                {activeZone === 0 && (
+                  <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+                )}
+              </div>
 
-                  {/* Dynamic 5s countdown fill line */}
-                  {isActive && (
-                    <motion.div
-                      key={`fill-${activeStage}`}
-                      initial={{ scaleX: 0 }}
-                      animate={{ scaleX: 1 }}
-                      transition={{ duration: 5, ease: "linear" }}
-                      className="absolute bottom-0 inset-x-0 h-[2px] bg-[#B48652] origin-left"
-                    />
-                  )}
-                </button>
-              );
-            })}
+              {/* OCR Search Highlight */}
+              <div className="p-1.5 rounded bg-white border border-slate-200 text-[8.5px] space-y-1">
+                <div className="flex items-center justify-between text-slate-500 font-mono text-[8px]">
+                  <span className="flex items-center gap-1 truncate">
+                    <Search className="size-2.5 text-[#B48652] shrink-0" />
+                    <span className="truncate">OCR: &quot;bank guarantee stay&quot;</span>
+                  </span>
+                  <span className="text-emerald-700 font-semibold shrink-0">0.38s match</span>
+                </div>
+                <p className="text-slate-800 font-serif leading-tight text-[8.5px] italic line-clamp-2">
+                  &ldquo;Para 14. Injunction on unconditional Bank Guarantee where special equity is established...&rdquo;
+                </p>
+              </div>
+            </div>
+
+            {/* Instant File Pills */}
+            <div className="pt-1 border-t border-slate-100 flex items-center justify-between text-[8px]">
+              <span className="text-slate-500">CNR DL-HC-2026-9042</span>
+              <div className="flex items-center gap-1">
+                <span className="px-1 py-0.2 rounded bg-emerald-50 text-emerald-800 font-semibold border border-emerald-200">
+                  86 Pages Ready
+                </span>
+                <span className="px-1 py-0.2 rounded bg-slate-100 text-slate-700 font-semibold">
+                  1-Click Repo
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Zone 2: Court Hearing Preparation Checklists & Cause List Alerts */}
+          <div
+            onClick={() => setActiveZone(1)}
+            className={cn(
+              "rounded-lg p-2 sm:p-2.5 text-left flex flex-col justify-between transition-all duration-300 cursor-pointer relative overflow-hidden border",
+              activeZone === 1
+                ? "bg-white border-[#17324D] shadow-md ring-1 ring-[#B48652]/40"
+                : "bg-slate-50/70 hover:bg-white border-slate-200/80"
+            )}
+          >
+            <div>
+              <div className="flex items-center justify-between pb-1 border-b border-slate-100 mb-1.5">
+                <div className="flex items-center gap-1 truncate">
+                  <span className="text-[7.5px] font-bold text-white bg-amber-600 px-1 py-0.2 rounded shrink-0">
+                    POINT 02
+                  </span>
+                  <span className="text-[9.5px] font-bold text-slate-900 truncate">
+                    Hearing Prep &amp; Cause List Alert
+                  </span>
+                </div>
+                {activeZone === 1 && (
+                  <span className="size-1.5 rounded-full bg-amber-500 animate-pulse shrink-0" />
+                )}
+              </div>
+
+              {/* Cause List Alert Box */}
+              <div className="p-1.5 rounded bg-amber-50/80 border border-amber-200/80 text-[8.5px] space-y-0.5">
+                <div className="flex items-center justify-between font-bold text-amber-950 text-[9px]">
+                  <span>Court Hall 3 · Item #24</span>
+                  <span className="text-emerald-800 font-semibold text-[8px]">Live eCourts</span>
+                </div>
+                <p className="text-amber-900 text-[8px] leading-tight">
+                  Division Bench II · Passing Item #19 (Est. 35 mins)
+                </p>
+                <div className="flex items-center gap-1 text-[8px] text-slate-700 pt-0.5">
+                  <Check className="size-2.5 text-emerald-600 stroke-[3]" />
+                  <span>Tabbed brief delivered to Court Master</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="pt-1 border-t border-slate-100 flex items-center justify-between text-[8px]">
+              <span className="text-slate-500">Checklist 4/4 Complete</span>
+              <span className="px-1 py-0.2 rounded bg-amber-100 text-amber-950 font-bold">
+                100% Hearing Ready
+              </span>
+            </div>
+          </div>
+
+          {/* Zone 3: Integrated Legal Research Notes & Indexed Case Law */}
+          <div
+            onClick={() => setActiveZone(2)}
+            className={cn(
+              "rounded-lg p-2 sm:p-2.5 text-left flex flex-col justify-between transition-all duration-300 cursor-pointer relative overflow-hidden border",
+              activeZone === 2
+                ? "bg-white border-[#17324D] shadow-md ring-1 ring-[#B48652]/40"
+                : "bg-slate-50/70 hover:bg-white border-slate-200/80"
+            )}
+          >
+            <div>
+              <div className="flex items-center justify-between pb-1 border-b border-slate-100 mb-1.5">
+                <div className="flex items-center gap-1 truncate">
+                  <span className="text-[7.5px] font-bold text-white bg-indigo-600 px-1 py-0.2 rounded shrink-0">
+                    POINT 03
+                  </span>
+                  <span className="text-[9.5px] font-bold text-slate-900 truncate">
+                    Integrated Precedents &amp; Case Law
+                  </span>
+                </div>
+                {activeZone === 2 && (
+                  <span className="size-1.5 rounded-full bg-indigo-500 animate-pulse shrink-0" />
+                )}
+              </div>
+
+              {/* Precedent Ratio Excerpt */}
+              <div className="p-1.5 rounded bg-white border border-slate-200 text-[8.5px] space-y-0.5 font-sans">
+                <div className="flex items-center justify-between font-bold text-slate-900 text-[8.5px]">
+                  <span>(2024) 4 SCC 112</span>
+                  <span className="text-[#17324D] text-[8px]">Constitution Bench</span>
+                </div>
+                <p className="text-slate-700 font-serif leading-tight text-[8px] line-clamp-2">
+                  &ldquo;Courts will not interfere with bank guarantees unless irretrievable harm is demonstrated.&rdquo;
+                </p>
+                <div className="text-[7.5px] text-[#B48652] font-semibold pt-0.5">
+                  • Cross-referenced to petition Ground 14
+                </div>
+              </div>
+            </div>
+
+            <div className="pt-1 border-t border-slate-100 flex items-center justify-between text-[8px]">
+              <span className="text-slate-500">4 Ratios Indexed</span>
+              <span className="px-1 py-0.2 rounded bg-indigo-50 text-indigo-900 font-semibold border border-indigo-200">
+                Injected in Oral Brief
+              </span>
+            </div>
+          </div>
+
+          {/* Zone 4: Direct Team Chat & Verified Client Communication Updates */}
+          <div
+            onClick={() => setActiveZone(3)}
+            className={cn(
+              "rounded-lg p-2 sm:p-2.5 text-left flex flex-col justify-between transition-all duration-300 cursor-pointer relative overflow-hidden border",
+              activeZone === 3
+                ? "bg-white border-[#17324D] shadow-md ring-1 ring-[#B48652]/40"
+                : "bg-slate-50/70 hover:bg-white border-slate-200/80"
+            )}
+          >
+            <div>
+              <div className="flex items-center justify-between pb-1 border-b border-slate-100 mb-1.5">
+                <div className="flex items-center gap-1 truncate">
+                  <span className="text-[7.5px] font-bold text-white bg-emerald-700 px-1 py-0.2 rounded shrink-0">
+                    POINT 04
+                  </span>
+                  <span className="text-[9.5px] font-bold text-slate-900 truncate">
+                    Team Chat &amp; Client Updates
+                  </span>
+                </div>
+                {activeZone === 3 && (
+                  <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+                )}
+              </div>
+
+              {/* Chat & Dispatch Preview */}
+              <div className="p-1.5 rounded bg-emerald-50/70 border border-emerald-200/80 text-[8.5px] space-y-0.5">
+                <div className="flex items-center justify-between font-bold text-emerald-950 text-[8.5px]">
+                  <span>Authenticated Client Portal</span>
+                  <span className="text-emerald-800 text-[8px]">Sent 08:30 AM</span>
+                </div>
+                <p className="text-emerald-900 text-[8px] leading-tight">
+                  &ldquo;Item #24 listed in Hall 3. Sr. Counsel briefed. Certified stay copy queued.&rdquo;
+                </p>
+                <div className="flex items-center gap-1 text-[7.5px] text-emerald-800 font-medium pt-0.5">
+                  <ShieldCheck className="size-2.5 text-emerald-700" />
+                  <span>Encrypted · Zero WhatsApp leakage</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="pt-1 border-t border-slate-100 flex items-center justify-between text-[8px]">
+              <span className="text-slate-500">Chamber Privileged Log</span>
+              <span className="px-1 py-0.2 rounded bg-emerald-100 text-emerald-900 font-semibold">
+                Delivered &amp; Verified
+              </span>
+            </div>
           </div>
         </div>
 
-        {/* Center Stage: Interactive Living Court Dossier */}
-        <div className="flex-1 p-3 sm:p-3.5 overflow-hidden flex flex-col justify-between">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={current.id}
-              initial={{ opacity: 0, scale: 0.98, y: 6 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.98, y: -6 }}
-              transition={{ duration: 0.35, ease: framerEase }}
-              className="w-full h-full flex flex-col justify-between space-y-2.5"
-            >
-              {/* Active Capability Header Card */}
-              <div className="p-2.5 sm:p-3 rounded-xl bg-gradient-to-r from-slate-50 via-white to-slate-50/60 border border-slate-200/90 shadow-xs flex items-center justify-between gap-3">
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-1.5 mb-0.5">
-                    <span className="text-[8px] font-bold uppercase tracking-wider px-1.5 py-0.2 rounded bg-[#17324D] text-white">
-                      {current.badge}
-                    </span>
-                    <span className="text-[10px] text-slate-500 font-medium truncate">
-                      {current.leftBullet}
-                    </span>
-                  </div>
-                  <h3 className="font-serif text-xs sm:text-sm font-bold text-slate-900 truncate">
-                    {current.title}
-                  </h3>
-                  <p className="text-[9.5px] sm:text-[10px] text-slate-600 leading-snug truncate mt-0.5">
-                    {current.description}
-                  </p>
-                </div>
-
-                {/* Key Metric Badge */}
-                <div className="px-2.5 py-1.5 rounded-lg bg-[#17324D] text-white text-right shrink-0 shadow-xs">
-                  <span className="font-mono text-xs sm:text-sm font-bold block text-[#B48652]">
-                    {current.metric}
-                  </span>
-                  <span className="text-[7.5px] sm:text-[8px] text-slate-300 block uppercase tracking-wider">
-                    {current.metricLabel}
-                  </span>
-                </div>
-              </div>
-
-              {/* Dynamic Visual Simulator View */}
-              <div className="flex-1 rounded-xl bg-slate-50/80 border border-slate-200/90 p-2.5 sm:p-3 flex flex-col justify-between overflow-hidden relative">
-                {/* Simulated Laser Scanner Beam */}
-                <motion.div
-                  key={`laser-${activeStage}`}
-                  initial={{ top: "-10%", opacity: 0 }}
-                  animate={{ top: ["0%", "100%"], opacity: [0, 0.8, 0.8, 0] }}
-                  transition={{ duration: 2.2, ease: "easeInOut", repeat: 1, repeatDelay: 0.8 }}
-                  className="absolute inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#B48652] to-transparent pointer-events-none z-20 shadow-[0_0_8px_#B48652]"
-                />
-
-                <div>
-                  <div className="flex items-center justify-between pb-1 border-b border-slate-200 text-[9.5px]">
-                    <div className="flex items-center gap-1.5 font-semibold text-slate-800">
-                      <Scale className="size-3 text-[#17324D]" />
-                      <span>{current.docketDetail.heading}</span>
-                    </div>
-                    <span className="text-[8.5px] font-mono text-slate-500">
-                      {current.docketDetail.subtext}
-                    </span>
-                  </div>
-
-                  {/* Highlight Excerpt Box with glowing left border */}
-                  <div className="mt-2 p-2 rounded-lg bg-white border border-amber-200/90 shadow-xs text-left relative overflow-hidden">
-                    <div className="absolute top-0 left-0 bottom-0 w-1 bg-[#B48652]" />
-                    <div className="text-[8px] font-bold text-amber-800 uppercase tracking-wider mb-0.5 flex items-center gap-1">
-                      <span className="size-1 rounded-full bg-amber-500 animate-ping" />
-                      <span>LIVE ADVOCATE DOCKET STREAM</span>
-                    </div>
-                    <p className="text-[9.5px] sm:text-[10px] text-slate-800 font-serif leading-relaxed italic pl-1">
-                      &ldquo;{current.docketDetail.highlight}&rdquo;
-                    </p>
-                  </div>
-                </div>
-
-                {/* Status Execution Footprint */}
-                <div className="pt-1.5 border-t border-slate-200 flex items-center justify-between text-[9px]">
-                  <div className="flex items-center gap-1.5 text-slate-700 font-medium">
-                    <CheckCircle2 className="size-3 text-emerald-600 shrink-0" />
-                    <span className="truncate">{current.docketDetail.status}</span>
-                  </div>
-                  <span className="text-[8px] font-bold text-emerald-800 bg-emerald-100/80 px-1.5 py-0.2 rounded border border-emerald-200 shrink-0">
-                    VERIFIED
-                  </span>
-                </div>
-              </div>
-            </motion.div>
-          </AnimatePresence>
-        </div>
-
-        {/* Bottom Interactive Control Footer */}
-        <div className="px-3.5 py-2 border-t border-slate-100 bg-white flex items-center justify-between text-[9.5px] text-slate-500 shrink-0">
+        {/* Bottom Cockpit Status Footer */}
+        <div className="px-3.5 py-1.5 border-t border-slate-100 bg-slate-50/60 flex items-center justify-between text-[9px] text-slate-500 shrink-0">
           <div className="flex items-center gap-1.5">
             <span className="size-1.5 rounded-full bg-emerald-500" />
-            <span className="font-medium text-slate-700">Matter Auto-Tracking Active</span>
+            <span className="font-medium text-slate-700">All 4 Advocate Capabilities Synchronized</span>
           </div>
-          <div className="flex items-center gap-2">
-            <span className="text-slate-400">Click any mode to inspect</span>
-            <span className="font-semibold text-[#17324D] cursor-pointer hover:underline">
-              Open Full Docket &rarr;
-            </span>
-          </div>
+          <span className="text-slate-400">Click any quadrant to inspect</span>
         </div>
       </motion.div>
     </div>
