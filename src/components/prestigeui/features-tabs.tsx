@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -76,40 +76,17 @@ const TABS: PracticeTab[] = [
 ];
 
 /* ─────────────────────────────────────────────────────────────
-   Mockup 1: M&A (Parallel Review Matrix with Auto Mouse Click)
+   Mockup 1: M&A (Parallel Review Matrix with Docked Details)
    Exact match to Image 4 (uploaded_media_3_1795765984234.jpg)
-   Corner radius: rounded-2xl (canvas), rounded-xl (window/card)
+   Manual interactive row click without automatic timer
    ───────────────────────────────────────────────────────────── */
 function MnAPreview() {
   const [selectedRow, setSelectedRow] = useState(2); // Row 3: Lease Deed - F...
-  const [isDetailsOpen, setIsDetailsOpen] = useState(false);
-  const [isClicking, setIsClicking] = useState(false);
-  const [cursorPhase, setCursorPhase] = useState<"idle" | "moving" | "clicking" | "done">("moving");
-
-  // Automatic mouse glide and click animation cycle
-  useEffect(() => {
-    const moveTimer = setTimeout(() => {
-      setCursorPhase("clicking");
-      setIsClicking(true);
-
-      setTimeout(() => {
-        setIsDetailsOpen(true);
-        setIsClicking(false);
-        setCursorPhase("done");
-      }, 350);
-    }, 850);
-
-    return () => clearTimeout(moveTimer);
-  }, []);
+  const [isDetailsOpen, setIsDetailsOpen] = useState(true);
 
   const handleRowClick = (index: number) => {
     setSelectedRow(index);
-    setIsClicking(true);
-    setTimeout(() => {
-      setIsClicking(false);
-      setIsDetailsOpen(true);
-      setCursorPhase("done");
-    }, 250);
+    setIsDetailsOpen(true);
   };
 
   const rows = [
@@ -234,7 +211,6 @@ function MnAPreview() {
                     <div className="flex items-start justify-between gap-1">
                       <span className="line-clamp-2">{r.termination}</span>
 
-                      {/* Interactive Inspect Button on Target Row */}
                       {isTargetRow && (
                         <div className="relative inline-flex items-center justify-center shrink-0 ml-1.5 mt-0.5">
                           <button
@@ -249,44 +225,6 @@ function MnAPreview() {
                           >
                             <Search className="size-2.5 stroke-[2.5]" />
                           </button>
-
-                          {/* Expanding Click Ripple Wave */}
-                          {isClicking && (
-                            <motion.span
-                              initial={{ scale: 0.6, opacity: 1 }}
-                              animate={{ scale: 2.8, opacity: 0 }}
-                              transition={{ duration: 0.45, ease: "easeOut" }}
-                              className="absolute size-4 rounded-full border-2 border-blue-500 pointer-events-none"
-                            />
-                          )}
-
-                          {/* Automatic Animated Mouse Cursor */}
-                          {cursorPhase !== "done" && (
-                            <motion.div
-                              initial={{ opacity: 0, x: 90, y: 60, scale: 1 }}
-                              animate={{
-                                opacity: [0, 1, 1, 1, 0],
-                                x: [90, 0, 0, 0, 0],
-                                y: [60, 0, 0, 0, 0],
-                                scale: [1, 1, 0.8, 1, 1],
-                              }}
-                              transition={{
-                                duration: 1.4,
-                                times: [0, 0.55, 0.75, 0.9, 1],
-                                ease: "easeInOut",
-                              }}
-                              className="absolute -bottom-1 -right-1 z-30 pointer-events-none drop-shadow-xl"
-                            >
-                              <svg
-                                className="size-5 fill-slate-900 text-white"
-                                viewBox="0 0 24 24"
-                                stroke="currentColor"
-                                strokeWidth="1.5"
-                              >
-                                <path d="M3 3l7 18 3-7 7-3L3 3z" />
-                              </svg>
-                            </motion.div>
-                          )}
                         </div>
                       )}
                     </div>
@@ -302,13 +240,13 @@ function MnAPreview() {
           </tbody>
         </table>
 
-        {/* Floating File Details Card (rounded-xl with subtle shadow) */}
+        {/* Floating File Details Card */}
         <AnimatePresence>
           {isDetailsOpen && (
             <motion.div
-              initial={{ opacity: 0, y: 20, scale: 0.96 }}
+              initial={{ opacity: 0, y: 16, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 16, scale: 0.96 }}
+              exit={{ opacity: 0, y: 12, scale: 0.97 }}
               transition={{ type: "spring", stiffness: 420, damping: 28 }}
               className="absolute bottom-2.5 right-2.5 sm:bottom-3 sm:right-3 max-w-[340px] sm:max-w-[400px] w-[90%] bg-white rounded-xl border border-slate-200/95 shadow-2xl p-3.5 sm:p-4 text-left text-xs z-20"
             >
@@ -367,7 +305,6 @@ function InHousePreview() {
     <div className="relative w-full rounded-2xl bg-[#B8D3E5] p-3.5 sm:p-5 lg:p-6 select-none shadow-sm flex flex-col justify-start">
       {/* Background Word Document Sheet with centered Word icon */}
       <div className="w-[92%] mx-auto rounded-t-xl bg-white border border-slate-200/90 pt-2 pb-6 px-4 text-left text-slate-700 space-y-1.5 opacity-65 shadow-xs -mb-4 sm:-mb-5">
-        {/* Word Document Icon Centered at top */}
         <div className="flex justify-center pb-1">
           <div className="size-3.5 rounded-xs bg-[#005A9E] flex items-center justify-center text-[7px] font-bold text-white shadow-xs">
             W
@@ -735,7 +672,7 @@ function RealEstatePreview() {
 }
 
 /* ─────────────────────────────────────────────────────────────
-   Main FeaturesTabs Component
+   Main FeaturesTabs Component (Tabs change ONLY on user click)
    ───────────────────────────────────────────────────────────── */
 export function FeaturesTabs({
   tabs = TABS,
@@ -747,25 +684,8 @@ export function FeaturesTabs({
   const [activeTabId, setActiveTabId] = useState<string>(tabs[0]?.id || "mna");
   const activeTab = tabs.find((t) => t.id === activeTabId) || tabs[0];
 
-  const [isHovered, setIsHovered] = useState(false);
-
-  useEffect(() => {
-    if (isHovered) return;
-    const timer = setInterval(() => {
-      setActiveTabId((prevId) => {
-        const currIdx = tabs.findIndex((t) => t.id === prevId);
-        const nextIdx = (currIdx + 1) % tabs.length;
-        return tabs[nextIdx].id;
-      });
-    }, 7000);
-
-    return () => clearInterval(timer);
-  }, [tabs, isHovered]);
-
   return (
     <section
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
       className={cn(
         "py-16 sm:py-24 lg:py-28 bg-[#FAFAFA] border-b border-slate-200/80 font-sans overflow-hidden",
         className
@@ -847,7 +767,7 @@ export function FeaturesTabs({
               </div>
             </div>
 
-            {/* Right Column: High-Fidelity Practice Area Mockup with authentic corner radius */}
+            {/* Right Column: High-Fidelity Practice Area Mockup */}
             <div className="lg:col-span-7">
               {activeTab.id === "mna" && <MnAPreview />}
               {activeTab.id === "inhouse" && <InHousePreview />}
