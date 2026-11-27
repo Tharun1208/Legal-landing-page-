@@ -1,11 +1,13 @@
 "use client";
 
+import React from "react";
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
+import { cn } from "@/utils/cn";
 
 const framerEase = [0.22, 1, 0.36, 1] as const;
 
-const COMPARISON_ROWS = [
+export const COMPARISON_ROWS = [
   { category: "Matter Management", name: "Cases & matters records", starter: "Included", pro: "Included", ent: "Included" },
   { category: "Matter Management", name: "Hierarchical matter tags & priority", starter: "Included", pro: "Included", ent: "Included" },
   { category: "Matter Management", name: "Restricted matter confidentiality", starter: "—", pro: "Included", ent: "Included" },
@@ -23,25 +25,28 @@ const COMPARISON_ROWS = [
   { category: "Support", name: "Assistance & onboarding", starter: "Standard email", pro: "Priority advocate", ent: "Dedicated manager" },
 ];
 
-type PricingCompareProps = {
+export type PricingCompareProps = {
   className?: string;
 };
 
 export function PricingCompare({ className }: PricingCompareProps) {
   return (
-    <section className={className ?? "border-b border-[#D8DDD9] bg-[#F6F5F0] py-20"}>
+    <section className={cn("border-b border-[#D8DDD9] bg-[#F6F5F0] py-20 lg:py-24 font-sans", className)}>
       <div className="mx-auto max-w-[1280px] px-6 sm:px-10">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.8, ease: framerEase }}
-          className="mx-auto mb-14 max-w-2xl space-y-4 text-center"
+          className="mx-auto mb-12 sm:mb-14 max-w-2xl space-y-3 text-center"
         >
-          <h2 className="font-gambetta text-3xl font-normal text-[#111820] sm:text-4xl">
+          <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652]">
+            Complete Feature Breakdown
+          </div>
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#111820]">
             Compare all features.
           </h2>
-          <p className="text-sm text-[#111820]/70 sm:text-base">
+          <p className="text-sm sm:text-base text-[#657078] leading-relaxed">
             Detailed module breakdown across Starter, Professional, and Enterprise tiers.
           </p>
         </motion.div>
@@ -51,25 +56,25 @@ export function PricingCompare({ className }: PricingCompareProps) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.85, delay: 0.1, ease: framerEase }}
-          className="mx-auto max-w-5xl overflow-x-auto rounded-md border border-[#D8DDD9] bg-white shadow-sm"
+          className="mx-auto max-w-5xl overflow-x-auto rounded-lg border border-[#D8DDD9] bg-white shadow-sm"
         >
           <table className="w-full min-w-[720px] border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-[#D8DDD9] bg-stone-50 font-semibold text-[#111820]">
-                <th className="p-4">Feature & Capability</th>
+              <tr className="border-b border-[#D8DDD9] bg-[#F6F5F0] font-semibold text-[#111820]">
+                <th className="p-4">Feature &amp; Capability</th>
                 <th className="p-4 text-center">Starter</th>
                 <th className="p-4 text-center text-[#B48652]">Professional</th>
                 <th className="p-4 text-center">Enterprise</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-200/70">
+            <tbody className="divide-y divide-[#D8DDD9]">
               {COMPARISON_ROWS.map((row) => (
-                <tr key={row.name} className="hover:bg-stone-50/50">
-                  <td className="p-3.5 text-stone-700">
+                <tr key={row.name} className="hover:bg-[#F6F5F0]/60 transition-colors">
+                  <td className="p-3.5">
                     <span className="block font-medium text-[#111820]">{row.name}</span>
-                    <span className="text-[10px] text-stone-500">{row.category}</span>
+                    <span className="text-[10px] text-[#657078]">{row.category}</span>
                   </td>
-                  <td className="p-3.5 text-center text-stone-600">
+                  <td className="p-3.5 text-center text-[#657078]">
                     {row.starter === "Included" ? (
                       <Check className="mx-auto size-4 text-[#B48652]" aria-label="Included" />
                     ) : (
@@ -83,7 +88,7 @@ export function PricingCompare({ className }: PricingCompareProps) {
                       row.pro
                     )}
                   </td>
-                  <td className="p-3.5 text-center text-stone-600">
+                  <td className="p-3.5 text-center text-[#657078]">
                     {row.ent === "Included" ? (
                       <Check className="mx-auto size-4 text-[#B48652]" aria-label="Included" />
                     ) : (
@@ -98,6 +103,10 @@ export function PricingCompare({ className }: PricingCompareProps) {
       </div>
     </section>
   );
+}
+
+export function Example() {
+  return <PricingCompare />;
 }
 
 export default PricingCompare;

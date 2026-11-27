@@ -7,6 +7,7 @@ import { Check, ChevronDown } from "lucide-react";
 import { MarketingHeader } from "@/components/marketing/layout/MarketingHeader";
 import { MarketingFooter } from "@/components/marketing/layout/MarketingFooter";
 import { PreFooterCTA } from "@/components/marketing/layout/PreFooterCTA";
+import { TrustSection } from "@/components/marketing/home/TrustSection";
 import { Container } from "@/components/marketing/common/Container";
 import { FeaturesSteps } from "@/components/prestigeui/features-steps";
 import { PricingCompare } from "@/components/prestigeui/pricing-compare";
@@ -21,7 +22,7 @@ const PLANS = [
     annualPrice: "₹1,999",
     period: "per user / month",
     cta: "Start free",
-    href: "/login?mode=signup&plan=starter",
+    href: "/auth/signup?plan=starter",
     popular: false,
     features: [
       "Cases & matters workspace",
@@ -39,7 +40,7 @@ const PLANS = [
     annualPrice: "₹3,999",
     period: "per user / month",
     cta: "Start free trial",
-    href: "/login?mode=signup&plan=professional",
+    href: "/auth/signup?plan=professional",
     popular: true,
     features: [
       "Everything in Starter",
@@ -58,7 +59,7 @@ const PLANS = [
     annualPrice: "Custom",
     period: "tailored to your firm",
     cta: "Book a demo",
-    href: "/company#contact",
+    href: "/contact",
     popular: false,
     features: [
       "Everything in Professional",
@@ -107,7 +108,7 @@ export default function PricingPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#111820] font-general">
+    <div className="min-h-screen flex flex-col bg-[#F6F5F0] text-[#111820] font-sans selection:bg-[#E8EFF3] selection:text-[#17324D]">
       <MarketingHeader />
 
       <main className="flex-1">
@@ -118,28 +119,28 @@ export default function PricingPage() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: framerEase }}
-              className="max-w-3xl mx-auto text-center space-y-6"
+              className="max-w-3xl mx-auto text-center space-y-5"
             >
               <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652]">
-                Pricing / Transparent & Matter-Centric
+                Pricing / Transparent &amp; Matter-Centric
               </div>
-              <h1 className="font-gambetta text-4xl sm:text-5xl lg:text-[56px] font-normal leading-[1.06] tracking-tight text-[#111820]">
+              <h1 className="font-serif text-4xl sm:text-5xl lg:text-[56px] font-normal leading-[1.06] tracking-tight text-[#111820]">
                 Start small. Bring the firm in when you’re ready.
               </h1>
-              <p className="text-base sm:text-lg text-[#111820]/75 max-w-xl mx-auto leading-relaxed">
+              <p className="text-base sm:text-lg text-[#657078] max-w-xl mx-auto leading-relaxed">
                 Choose the right starting point for your firm. Every plan is built around matters, people, and client visibility.
               </p>
 
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                 <Link
-                  href="/login?mode=signup"
-                  className="inline-flex items-center gap-2 bg-[#17324D] text-white px-6 py-3.5 rounded-md text-sm font-medium hover:bg-[#10263B] transition-colors"
+                  href="/auth/signup"
+                  className="inline-flex items-center gap-2 bg-[#17324D] text-white px-6 py-3 rounded-md text-sm font-medium hover:bg-[#10263B] transition-colors shadow-sm"
                 >
                   Start free
                 </Link>
                 <Link
-                  href="/company#contact"
-                  className="inline-flex items-center gap-2 border border-[#D8DDD9] text-[#111820] px-6 py-3.5 rounded-md text-sm font-medium hover:border-[#111820]/40 transition-colors"
+                  href="/contact"
+                  className="inline-flex items-center gap-2 border border-[#111820] text-[#111820] px-6 py-3 rounded-md text-sm font-medium hover:bg-[#E8EFF3] transition-colors"
                 >
                   Book a demo
                 </Link>
@@ -147,12 +148,12 @@ export default function PricingPage() {
 
               {/* Billing Toggle */}
               <div className="pt-4">
-                <div className="inline-flex items-center gap-3 bg-white border border-[#D8DDD9] p-1 rounded-full">
+                <div className="inline-flex items-center gap-2 bg-white border border-[#D8DDD9] p-1.5 rounded-full shadow-xs">
                   <button
                     type="button"
                     onClick={() => setAnnual(false)}
-                    className={`px-4 py-1.5 rounded-full text-xs font-medium transition-colors ${
-                      !annual ? "bg-[#17324D] text-white" : "text-[#111820]/70 hover:text-[#111820]"
+                    className={`px-4 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                      !annual ? "bg-[#17324D] text-white font-semibold" : "text-[#657078] hover:text-[#111820]"
                     }`}
                   >
                     Monthly
@@ -160,8 +161,8 @@ export default function PricingPage() {
                   <button
                     type="button"
                     onClick={() => setAnnual(true)}
-                    className={`px-4 py-1.5 rounded-full text-xs font-medium transition-colors inline-flex items-center gap-1.5 ${
-                      annual ? "bg-[#17324D] text-white" : "text-[#111820]/70 hover:text-[#111820]"
+                    className={`px-4 py-1.5 rounded-full text-xs font-medium transition-colors inline-flex items-center gap-1.5 cursor-pointer ${
+                      annual ? "bg-[#17324D] text-white font-semibold" : "text-[#657078] hover:text-[#111820]"
                     }`}
                   >
                     Annual
@@ -176,7 +177,7 @@ export default function PricingPage() {
         </section>
 
         {/* 2. Pricing Plans */}
-        <section className="py-20 border-b border-[#D8DDD9] bg-white">
+        <section className="py-20 lg:py-24 border-b border-[#D8DDD9] bg-white">
           <Container>
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
               {PLANS.map((plan, idx) => (
@@ -186,37 +187,37 @@ export default function PricingPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-60px" }}
                   transition={{ delay: idx * 0.1, duration: 0.85, ease: framerEase }}
-                  className={`rounded-md p-8 flex flex-col justify-between transition-all ${
+                  className={`rounded-lg p-8 flex flex-col justify-between transition-all ${
                     plan.popular
-                      ? "bg-[#141414] text-white border border-[#141414] shadow-2xl"
-                      : "bg-[#F6F5F0] text-[#111820] border border-[#D8DDD9]"
+                      ? "bg-[#17324D] text-white border border-[#17324D] shadow-xl"
+                      : "bg-[#F6F5F0] text-[#111820] border border-[#D8DDD9] shadow-xs"
                   }`}
                 >
                   <div className="space-y-6">
                     <div className="flex items-center justify-between">
                       <h2
-                        className={`font-gambetta text-2xl font-medium ${
+                        className={`font-serif text-2xl font-normal ${
                           plan.popular ? "!text-white" : "text-[#111820]"
                         }`}
                       >
                         {plan.name}
                       </h2>
                       {plan.popular && (
-                        <span className="text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#B48652] text-white">
+                        <span className="text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded bg-[#B48652] text-white">
                           Most Popular
                         </span>
                       )}
                     </div>
 
-                    <p className={`text-sm ${plan.popular ? "text-white/75" : "text-[#111820]/65"}`}>
+                    <p className={`text-sm ${plan.popular ? "text-white/80" : "text-[#657078]"}`}>
                       {plan.tagline}
                     </p>
 
                     <div className="pt-2">
-                      <div className="font-gambetta text-4xl font-medium">
+                      <div className="font-serif text-4xl font-normal">
                         {annual ? plan.annualPrice : plan.monthlyPrice}
                       </div>
-                      <div className={`text-xs mt-1 ${plan.popular ? "text-white/60" : "text-[#111820]/55"}`}>
+                      <div className={`text-xs mt-1 ${plan.popular ? "text-white/70" : "text-[#657078]"}`}>
                         {plan.period}
                       </div>
                     </div>
@@ -225,7 +226,7 @@ export default function PricingPage() {
                       {plan.features.map((feat) => (
                         <li key={feat} className="flex items-start gap-2.5">
                           <Check className="w-4 h-4 mt-0.5 shrink-0 text-[#B48652]" />
-                          <span className={plan.popular ? "text-white/85" : "text-[#111820]/80"}>
+                          <span className={plan.popular ? "text-white/90" : "text-[#111820]"}>
                             {feat}
                           </span>
                         </li>
@@ -238,7 +239,7 @@ export default function PricingPage() {
                       href={plan.href}
                       className={`w-full inline-flex items-center justify-center py-3 px-5 rounded-md text-sm font-medium transition-colors ${
                         plan.popular
-                          ? "bg-white text-[#141414] hover:bg-stone-100"
+                          ? "bg-white text-[#17324D] hover:bg-[#F6F5F0] font-semibold shadow-sm"
                           : "bg-[#17324D] text-white hover:bg-[#10263B]"
                       }`}
                     >
@@ -251,23 +252,26 @@ export default function PricingPage() {
           </Container>
         </section>
 
-        {/* 3. Feature Comparison Table */}
+        {/* 3. Feature Comparison Table (Prestige UI PricingCompare) */}
         <PricingCompare />
 
-        {/* 4. Signup Journey */}
-        <section className="py-20 border-b border-[#D8DDD9] bg-white">
+        {/* 4. Fast Setup Rail */}
+        <section className="py-20 lg:py-24 border-b border-[#D8DDD9] bg-white">
           <Container>
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.8, ease: framerEase }}
-              className="text-center max-w-2xl mx-auto space-y-4 mb-14"
+              className="text-center max-w-2xl mx-auto space-y-3 mb-12 sm:mb-14"
             >
-              <h2 className="font-gambetta text-3xl sm:text-4xl font-normal text-[#111820]">
+              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652]">
+                Instant Chamber Setup
+              </div>
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#111820]">
                 Your first workspace can be ready in minutes.
               </h2>
-              <p className="text-sm sm:text-base text-[#111820]/70">
+              <p className="text-sm sm:text-base text-[#657078]">
                 No complex enterprise onboarding cycles. Start practicing immediately.
               </p>
             </motion.div>
@@ -305,19 +309,22 @@ export default function PricingPage() {
         </section>
 
         {/* 5. FAQ Accordion */}
-        <section className="py-20 border-b border-[#D8DDD9] bg-[#F6F5F0]">
+        <section className="py-20 lg:py-24 border-b border-[#D8DDD9] bg-[#F6F5F0]">
           <Container>
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.8, ease: framerEase }}
-              className="text-center max-w-2xl mx-auto space-y-4 mb-14"
+              className="text-center max-w-2xl mx-auto space-y-3 mb-12 sm:mb-14"
             >
-              <h2 className="font-gambetta text-3xl sm:text-4xl font-normal text-[#111820]">
+              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652]">
+                Questions &amp; Clarity
+              </div>
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#111820]">
                 Frequently answered questions.
               </h2>
-              <p className="text-sm sm:text-base text-[#111820]/70">
+              <p className="text-sm sm:text-base text-[#657078]">
                 Clear answers to common questions about onboarding, plans, and court sync.
               </p>
             </motion.div>
@@ -330,22 +337,22 @@ export default function PricingPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-40px" }}
                   transition={{ delay: idx * 0.05, duration: 0.6, ease: framerEase }}
-                  className="border border-[#111820]/12 rounded-md bg-white overflow-hidden transition-colors"
+                  className="border border-[#D8DDD9] rounded-lg bg-white overflow-hidden shadow-xs transition-colors"
                 >
                   <button
                     type="button"
                     onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                    className="w-full px-6 py-4 flex items-center justify-between text-left text-sm font-medium text-[#111820]"
+                    className="w-full px-6 py-4 flex items-center justify-between text-left text-sm font-medium text-[#111820] cursor-pointer"
                   >
                     <span>{faq.q}</span>
                     <ChevronDown
-                      className={`w-4 h-4 text-stone-500 transition-transform ${
+                      className={`w-4 h-4 text-[#657078] transition-transform ${
                         openFaq === idx ? "rotate-180" : ""
                       }`}
                     />
                   </button>
                   {openFaq === idx && (
-                    <div className="px-6 pb-5 text-xs text-[#111820]/75 leading-relaxed border-t border-[#D8DDD9] pt-3">
+                    <div className="px-6 pb-5 text-xs text-[#657078] leading-relaxed border-t border-[#D8DDD9] pt-3">
                       {faq.a}
                     </div>
                   )}
@@ -354,6 +361,9 @@ export default function PricingPage() {
             </div>
           </Container>
         </section>
+
+        {/* 6. Expert legal care you can trust */}
+        <TrustSection />
 
         {/* Pre-footer CTA */}
         <PreFooterCTA />
