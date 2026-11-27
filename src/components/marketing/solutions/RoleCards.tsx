@@ -30,6 +30,7 @@ const SHARED_CARD_CONTAINER =
 
 /* ─────────────────────────────────────────────────────────────
    Mockup 1: MANAGING PARTNERS (Chamber Matter & Limitation Matrix)
+   All 5 rows 100% visible, perfectly proportioned, zero bottom clipping
    ───────────────────────────────────────────────────────────── */
 export function PartnerRoleCard() {
   const [selectedRow, setSelectedRow] = useState(2); // Row 3: WP(C) 1042/2026
@@ -58,68 +59,78 @@ export function PartnerRoleCard() {
     setTimeout(() => {
       setIsClicking(false);
       setIsDetailsOpen(true);
-    }, 200);
+    }, 150);
   };
 
   const rows = [
     {
+      badge: "ARB",
       matter: "Arb. Pet. 88/2026",
       forum: "Arbitral Tribunal",
       parties: "Tata Power v. EPC Infrastructure Ltd.",
       limitation: "Cross-examination scheduled · 28 Nov",
-      limitationStatus: "Hearing Soon",
-      assigned: "Lead: Adv. Rajeshwar Sharma",
-      workload: "Normal load · Briefs filed",
+      limitationStatus: "Scheduled",
+      statusColor: "emerald",
+      assigned: "Adv. Rajeshwar Sharma",
+      workload: "Briefs filed · Normal load",
       detailsTitle: "Arbitration Cross-Examination Docket",
-      detailsSummary: "Claim amount ₹48.2 Cr. Witness statements of Claimant No. 1 and 2 filed under Section 24.",
-      detailsQuote: "Tribunal directed cross-examination of technical expert on delay analysis to commence at 11:00 AM on 28 Nov 2026.",
+      detailsSummary: "Claim amount ₹48.2 Cr. Witness statements of Claimant No. 1 & 2 filed under Section 24.",
+      detailsQuote: "Tribunal directed cross-examination of technical expert to commence at 11:00 AM on 28 Nov 2026.",
     },
     {
+      badge: "COMM",
       matter: "CS(COMM) 512/2026",
       forum: "Commercial Court 3",
       parties: "DLF Commercial v. State Bank & Anr.",
-      limitation: "Injunction Application Item #12 tomorrow",
-      limitationStatus: "Listed Tomorrow",
-      assigned: "Lead: Adv. Vikramaditya Roy",
+      limitation: "Injunction Hearing · Item #12 tomorrow",
+      limitationStatus: "Urgent",
+      statusColor: "amber",
+      assigned: "Adv. Vikramaditya Roy",
       workload: "Senior Associate assisting",
       detailsTitle: "Commercial Injunction Urgency",
       detailsSummary: "Ad-interim ex-parte injunction sought against encashment of performance guarantee.",
       detailsQuote: "Notice issued with returnable date. Caveat filed by opposite counsel verified on eCourts registry.",
     },
     {
+      badge: "HC",
       matter: "WP(C) 1042/2026",
       forum: "High Court of Delhi",
       parties: "Reliance Retail Ltd. v. Union of India",
-      limitation: "Statutory Limitation: 4 Days Left to File Appeal",
-      limitationStatus: "Critical Limitation",
-      assigned: "Lead: Adv. Ananya Sen (Partner Review)",
-      workload: "Urgent · Final review required",
-      detailsTitle: "Statutory Limitation Alert — 4 Days Remaining",
-      detailsSummary: "Appeal under Section 37 against interim arbitral award. 90-day limitation expires 02 Dec 2026.",
-      detailsQuote: "Section 37 appeal petition drafted and annexures compiled. Partner sign-off and court-fee calculation required before 3:00 PM today.",
+      limitation: "Limitation Alert: 4 Days Left to File",
+      limitationStatus: "Critical",
+      statusColor: "red",
+      assigned: "Adv. Ananya Sen (Partner Review)",
+      workload: "Partner sign-off required today",
+      detailsTitle: "Statutory Limitation Alert — 4 Days Left",
+      detailsSummary: "Section 37 appeal against arbitral award. 90-day statutory limitation expires 02 Dec 2026.",
+      detailsQuote: "Petition drafted and annexures compiled. Partner sign-off and court-fee calculation required before 3:00 PM today.",
     },
     {
+      badge: "NCLT",
       matter: "Comp. App. 94/2026",
       forum: "NCLT Principal Bench",
       parties: "Monarch Aviation v. SpiceJet Ltd.",
       limitation: "Section 9 insolvency reply due in 7 days",
-      limitationStatus: "Due in 7 Days",
-      assigned: "Lead: Adv. Kabir Sen",
-      workload: "Assisted by 2 interns",
-      detailsTitle: "Section 9 Corporate Insolvency Docket",
+      limitationStatus: "Filing Due",
+      statusColor: "blue",
+      assigned: "Adv. Kabir Sen",
+      workload: "Assisted by 2 associates",
+      detailsTitle: "Corporate Insolvency Docket",
       detailsSummary: "Operational creditor demand notice served. Affidavit in reply under preparation.",
-      detailsQuote: "Requisite debt acknowledgment letters verified through OCR. Registry physical filing booked.",
+      detailsQuote: "Debt acknowledgment letters verified through OCR. Physical registry filing slot booked.",
     },
     {
+      badge: "SC",
       matter: "SLP(C) 18492/2026",
       forum: "Supreme Court of India",
       parties: "Horizon Infra v. State of Maharashtra",
       limitation: "Cause list Item #24 · CJI Court Hall 3",
-      limitationStatus: "Today's Docket",
-      assigned: "Lead: Sr. Adv. Rajeshwar Sharma",
+      limitationStatus: "Listed Today",
+      statusColor: "emerald",
+      assigned: "Sr. Adv. Rajeshwar Sharma",
       workload: "Complete brief ready",
-      detailsTitle: "Supreme Court Regular Board Appearance",
-      detailsSummary: "Special Leave Petition challenging High Court division bench order on land acquisition compensation.",
+      detailsTitle: "Supreme Court Regular Board",
+      detailsSummary: "Special Leave Petition challenging High Court order on land acquisition compensation.",
       detailsQuote: "Senior counsel briefed. Digital compilation bookmarked with citations (2024) 4 SCC 112.",
     },
   ];
@@ -133,43 +144,43 @@ export function PartnerRoleCard() {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: framerEase }}
-        className="relative w-full h-full rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left flex flex-col"
+        className="relative w-full h-full rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left flex flex-col justify-between"
       >
         {/* Top Header Bar */}
-        <div className="flex items-center justify-between border-b border-slate-100 px-3.5 py-2.5 bg-white text-xs shrink-0">
+        <div className="flex items-center justify-between border-b border-slate-100 px-3.5 py-2 bg-white text-xs shrink-0">
           <div className="flex items-center gap-1.5 text-slate-500 font-medium">
             <span className="text-[#17324D] font-bold text-[11px] sm:text-xs">
               Singhania Chamber Operations
             </span>
             <ChevronRight className="size-3 text-slate-400" />
-            <span className="text-slate-400">142 Active Matters</span>
+            <span className="text-slate-400 text-[10px] sm:text-[11px]">142 Active Matters</span>
           </div>
 
           <div className="flex items-center gap-2">
-            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 text-[10px] sm:text-[11px] font-medium border border-emerald-200/80">
+            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 text-[10px] font-medium border border-emerald-200/80">
               <span className="size-1.5 rounded-full bg-emerald-600 animate-pulse" />
               <span>eCourts Live Sync</span>
             </div>
-            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-slate-50 text-slate-700 text-[10px] sm:text-[11px] font-medium border border-slate-200/80">
+            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-slate-50 text-slate-700 text-[10px] font-medium border border-slate-200/80">
               <Sparkles className="size-2.5 text-[#B48652]" />
               <span>Ask Zobay Legal</span>
             </div>
           </div>
         </div>
 
-        {/* Table Rows: Spanned cleanly to fill the entire card */}
-        <div className="flex-1 flex flex-col justify-between overflow-hidden">
+        {/* Table Rows: Exactly distributed so all 5 rows fit 100% cleanly without clipping */}
+        <div className="flex-1 flex flex-col overflow-hidden">
           <table className="w-full h-full table-fixed text-left text-[10px] sm:text-[10.5px]">
             <thead className="shrink-0">
-              <tr className="border-b border-slate-100 bg-slate-50/70 text-[9px] sm:text-[9.5px] font-semibold text-slate-500 uppercase tracking-wider">
-                <th className="py-2 px-3.5 w-[28%]">MATTER &amp; FORUM</th>
-                <th className="py-2 px-3.5 w-[44%]">
+              <tr className="border-b border-slate-100 bg-slate-50/70 text-[9px] sm:text-[9.5px] font-semibold text-slate-500 uppercase tracking-wider h-7">
+                <th className="py-1 px-3 sm:px-3.5 w-[30%]">MATTER &amp; FORUM</th>
+                <th className="py-1 px-3 sm:px-3.5 w-[42%]">
                   <div className="flex items-center gap-1">
                     <span className="size-1.5 rounded-full bg-amber-500" />
                     <span>LIMITATION &amp; DEADLINE STATUS</span>
                   </div>
                 </th>
-                <th className="py-2 px-3.5 w-[28%]">
+                <th className="py-1 px-3 sm:px-3.5 w-[28%]">
                   <div className="flex items-center gap-1">
                     <span className="size-1.5 rounded-full bg-[#17324D]" />
                     <span>LEAD ADVOCATE</span>
@@ -177,7 +188,7 @@ export function PartnerRoleCard() {
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-slate-100 h-[calc(100%-1.75rem)]">
               {rows.map((r, i) => {
                 const isTargetRow = i === 2; // Row 3
                 const isSelected = selectedRow === i;
@@ -187,34 +198,58 @@ export function PartnerRoleCard() {
                     key={i}
                     onClick={() => handleRowClick(i)}
                     className={cn(
-                      "transition-colors cursor-pointer select-none",
+                      "h-[20%] transition-colors cursor-pointer select-none",
                       isSelected ? "bg-amber-50/70" : "hover:bg-slate-50/70"
                     )}
                   >
                     {/* Matter & Forum */}
-                    <td className="py-2.5 px-3.5 font-medium text-slate-800 align-middle">
-                      <div className="flex items-center gap-1.5">
-                        <span className="text-[8px] font-bold text-[#17324D] bg-[#17324D]/10 border border-[#17324D]/20 px-1 py-0.2 rounded shrink-0">
-                          {r.matter.split(" ")[0]}
+                    <td className="py-1 px-3 sm:px-3.5 font-medium text-slate-800 align-middle">
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <span className="text-[7.5px] sm:text-[8px] font-bold text-[#17324D] bg-[#17324D]/10 border border-[#17324D]/20 px-1 py-0.2 rounded shrink-0">
+                          {r.badge}
                         </span>
-                        <div className="truncate">
-                          <span className="truncate block font-semibold text-slate-900">{r.matter}</span>
-                          <span className="text-[9px] text-slate-500 block truncate">{r.forum}</span>
+                        <div className="min-w-0 flex-1">
+                          <span className="truncate block font-semibold text-slate-900 text-[10px] sm:text-[10.5px] leading-tight">
+                            {r.matter}
+                          </span>
+                          <span className="text-[8.5px] sm:text-[9px] text-slate-500 block truncate leading-tight">
+                            {r.forum} · {r.parties}
+                          </span>
                         </div>
                       </div>
                     </td>
 
                     {/* Limitation */}
-                    <td className="py-2.5 px-3.5 text-slate-700 leading-snug align-middle">
-                      <div className="relative flex items-center justify-between gap-1">
-                        <div>
-                          <span className={cn(
-                            "font-medium block",
-                            r.limitationStatus === "Critical Limitation" ? "text-red-700 font-bold" : "text-slate-800"
-                          )}>
-                            {r.limitation}
+                    <td className="py-1 px-3 sm:px-3.5 text-slate-700 leading-snug align-middle">
+                      <div className="relative flex items-center justify-between gap-1 min-w-0">
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center gap-1.5 min-w-0">
+                            <span
+                              className={cn(
+                                "size-1.5 rounded-full shrink-0",
+                                r.statusColor === "red"
+                                  ? "bg-red-500 animate-pulse"
+                                  : r.statusColor === "amber"
+                                  ? "bg-amber-500"
+                                  : r.statusColor === "blue"
+                                  ? "bg-blue-500"
+                                  : "bg-emerald-500"
+                              )}
+                            />
+                            <span
+                              className={cn(
+                                "font-medium truncate block text-[10px] sm:text-[10.5px] leading-tight",
+                                r.statusColor === "red"
+                                  ? "text-red-700 font-bold"
+                                  : "text-slate-800"
+                              )}
+                            >
+                              {r.limitation}
+                            </span>
+                          </div>
+                          <span className="text-[8.5px] sm:text-[9px] text-slate-500 block truncate pl-3 leading-tight">
+                            {r.parties}
                           </span>
-                          <span className="text-[9px] text-slate-500 truncate block">{r.parties}</span>
                         </div>
 
                         {/* Animated Mouse Pointer on Row 3 */}
@@ -261,9 +296,15 @@ export function PartnerRoleCard() {
                     </td>
 
                     {/* Assigned Lead */}
-                    <td className="py-2.5 px-3.5 text-slate-600 leading-snug align-middle">
-                      <span className="font-medium text-slate-800 block truncate">{r.assigned}</span>
-                      <span className="text-[9px] text-slate-500 block truncate">{r.workload}</span>
+                    <td className="py-1 px-3 sm:px-3.5 text-slate-600 leading-snug align-middle">
+                      <div className="min-w-0">
+                        <span className="font-semibold text-slate-900 block truncate text-[10px] sm:text-[10.5px] leading-tight">
+                          {r.assigned}
+                        </span>
+                        <span className="text-[8.5px] sm:text-[9px] text-slate-500 block truncate leading-tight">
+                          {r.workload}
+                        </span>
+                      </div>
                     </td>
                   </tr>
                 );
@@ -272,7 +313,7 @@ export function PartnerRoleCard() {
           </table>
         </div>
 
-        {/* Floating Details Modal */}
+        {/* Floating Details Modal: Compact and positioned gracefully so rows remain inspectable */}
         <AnimatePresence>
           {isDetailsOpen && (
             <motion.div
@@ -280,11 +321,11 @@ export function PartnerRoleCard() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.96 }}
               transition={{ type: "spring", stiffness: 400, damping: 28 }}
-              className="absolute bottom-2.5 right-2.5 sm:bottom-3.5 sm:right-3.5 max-w-[340px] sm:max-w-[420px] w-[90%] bg-white rounded-xl border border-slate-200/95 shadow-2xl p-3 sm:p-3.5 text-left text-xs z-30"
+              className="absolute bottom-2 right-2 sm:bottom-3 sm:right-3 max-w-[320px] sm:max-w-[380px] w-[90%] bg-white rounded-xl border border-slate-200/95 shadow-2xl p-2.5 sm:p-3 text-left text-xs z-30"
             >
-              <div className="flex items-center justify-between pb-1.5 border-b border-slate-100">
-                <span className="text-[9.5px] font-bold text-red-600 uppercase tracking-wider flex items-center gap-1">
-                  <AlertTriangle className="size-3 text-red-600" />
+              <div className="flex items-center justify-between pb-1 border-b border-slate-100">
+                <span className="text-[9px] font-bold text-red-600 uppercase tracking-wider flex items-center gap-1">
+                  <AlertTriangle className="size-2.5 text-red-600" />
                   PARTNER ESCALATION DETAIL
                 </span>
                 <button
@@ -297,19 +338,19 @@ export function PartnerRoleCard() {
                 </button>
               </div>
 
-              <div className="pt-1.5">
-                <h4 className="font-serif text-xs sm:text-sm font-bold text-slate-900 leading-snug">
+              <div className="pt-1">
+                <h4 className="font-serif text-xs font-bold text-slate-900 leading-snug">
                   {activeRow.detailsTitle}
                 </h4>
-                <p className="mt-0.5 text-slate-600 text-[10px] sm:text-[10.5px] leading-relaxed">
+                <p className="mt-0.5 text-slate-600 text-[9.5px] sm:text-[10px] leading-relaxed">
                   {activeRow.detailsSummary}
                 </p>
 
-                <div className="mt-1.5 text-[10px] sm:text-[10.5px]">
+                <div className="mt-1 text-[9.5px] sm:text-[10px]">
                   <span className="font-semibold block text-slate-900 mb-0.5">
                     Statutory Compliance Action Required
                   </span>
-                  <p className="p-2 rounded-lg bg-red-50/70 border border-red-200 text-red-950 leading-relaxed font-sans shadow-xs">
+                  <p className="p-1.5 rounded-lg bg-red-50/70 border border-red-200 text-red-950 leading-relaxed font-sans shadow-xs">
                     {activeRow.detailsQuote}
                   </p>
                 </div>
