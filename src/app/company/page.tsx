@@ -49,25 +49,39 @@ export default function CompanyPage() {
 
       <main className="flex-1">
         {/* 1. Company Hero */}
-        <section className="py-20 lg:py-28 border-b border-[#D8DDD9] bg-white">
-          <Container>
+        <section className="relative overflow-hidden py-24 sm:py-28 lg:py-36 border-b border-[#D8DDD9] bg-[#111820]">
+          {/* Background Image & Atmospheric Legal Lighting */}
+          <div className="absolute inset-0 z-0">
+            <img
+              src="/images/company/hero_bg.jpg"
+              alt="Statue of Justice, Indian Courtroom and Constitution of India"
+              className="w-full h-full object-cover object-center lg:object-right select-none"
+            />
+            {/* Ambient vignette & directional gradient ensuring crystal clear left-aligned typography */}
+            <div className="absolute inset-0 bg-gradient-to-r from-[#111820]/95 via-[#111820]/75 sm:via-[#111820]/60 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#111820]/70 via-transparent to-[#111820]/40" />
+          </div>
+
+          <Container className="relative z-10">
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: framerEase }}
-              className="max-w-3xl space-y-6"
+              className="max-w-2xl space-y-6"
             >
-              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652]">
-                Company & Purpose / Zobay Legal
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-xs border border-white/20 text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652] shadow-xs">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#B48652]" />
+                Company &amp; Purpose / Zobay Legal
               </div>
-              <h1 className="font-serif text-4xl sm:text-5xl lg:text-[56px] font-normal leading-[1.06] tracking-tight text-[#111820]">
+              <h1 className="font-serif text-4xl sm:text-5xl lg:text-[60px] font-normal leading-[1.06] tracking-tight text-white drop-shadow-sm">
                 Legal work should feel connected.
               </h1>
-              <p className="text-base sm:text-lg text-[#111820]/75 leading-relaxed max-w-2xl">
+              <p className="text-base sm:text-lg text-white/90 leading-relaxed max-w-xl font-normal drop-shadow-sm">
                 Zobay Legal helps law firms spend less time searching, switching, and asking for updates—and more time moving matters forward.
               </p>
-              <div className="pt-2 text-xs text-stone-500 font-medium">
-                A product by Zobay · Built for the work around every matter.
+              <div className="pt-2 text-xs text-white/70 font-medium flex items-center gap-2">
+                <span className="w-1 h-1 rounded-full bg-[#B48652]" />
+                <span>A product by Zobay · Built for the work around every matter.</span>
               </div>
             </motion.div>
           </Container>
