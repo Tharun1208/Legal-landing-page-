@@ -756,6 +756,22 @@ export function FeaturesTabs({
       )}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* ── Section Header ── */}
+        <div className="max-w-3xl mx-auto text-center space-y-3 mb-10 sm:mb-12">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-slate-200 bg-white text-[10.5px] font-semibold uppercase tracking-[0.16em] text-slate-700 shadow-xs">
+            <Sparkles className="size-3 text-amber-500" />
+            <span>Practice Areas</span>
+          </div>
+
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-slate-900 leading-[1.12]">
+            Local court context. Clear product experience.
+          </h2>
+
+          <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto font-normal">
+            Tailored AI workflows across core Indian practice areas — from transactional diligence and contract playbooks to statutory synthesis and vernacular title deed translation.
+          </p>
+        </div>
+
         {/* ── Top Tabs Bar ── */}
         <div className="relative mb-8 sm:mb-10">
           <div className="relative w-full border-t border-slate-200">
