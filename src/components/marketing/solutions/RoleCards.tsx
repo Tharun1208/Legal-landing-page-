@@ -54,7 +54,7 @@ export function PartnerRoleCard() {
   const rows = [
     {
       badge: "ARB",
-      category: "1. PRACTICE OVERVIEW",
+      category: "PRACTICE OVERVIEW",
       leftBullet: "Firm-wide matter overview across all practice areas",
       matter: "Arb. Pet. 88/2026",
       forum: "Arbitral Tribunal",
@@ -70,7 +70,7 @@ export function PartnerRoleCard() {
     },
     {
       badge: "HC",
-      category: "2. LIMITATION TRACKER",
+      category: "LIMITATION TRACKER",
       leftBullet: "Critical court limitation and filing deadlines tracker",
       matter: "WP(C) 1042/2026",
       forum: "High Court of Delhi",
@@ -86,7 +86,7 @@ export function PartnerRoleCard() {
     },
     {
       badge: "COMM",
-      category: "3. WORKLOAD BALANCE",
+      category: "WORKLOAD BALANCE",
       leftBullet: "Workload distribution to prevent advocate burnout",
       matter: "CS(COMM) 512/2026",
       forum: "Commercial Court 3",
@@ -102,7 +102,7 @@ export function PartnerRoleCard() {
     },
     {
       badge: "SC",
-      category: "4. RISK MONITORING",
+      category: "RISK MONITORING",
       leftBullet: "Matter risk alerts and high-stakes case monitoring",
       matter: "SLP(C) 18492/2026",
       forum: "Supreme Court of India",
@@ -118,7 +118,7 @@ export function PartnerRoleCard() {
     },
     {
       badge: "NCLT",
-      category: "5. ROLE PERMISSIONS",
+      category: "ROLE PERMISSIONS",
       leftBullet: "Multi-role user and security permission administration",
       matter: "Comp. App. 94/2026",
       forum: "NCLT Principal Bench",
@@ -613,18 +613,8 @@ export function AdvocateRoleCard() {
                     : "text-slate-500 hover:text-slate-800 hover:bg-slate-100/50"
                 )}
               >
-                <div className="flex items-center gap-1 min-w-0">
-                  <span
-                    className={cn(
-                      "text-[8px] font-mono px-1 py-0.2 rounded shrink-0",
-                      isActive
-                        ? "bg-[#17324D] text-white"
-                        : "bg-slate-200 text-slate-600"
-                    )}
-                  >
-                    0{idx + 1}
-                  </span>
-                  <span className="text-[10px] sm:text-[10.5px] truncate block font-medium">
+                <div className="flex items-center justify-center min-w-0 w-full px-1">
+                  <span className="text-[10px] sm:text-[11px] truncate block font-medium">
                     {tab.tabLabel}
                   </span>
                 </div>
@@ -667,7 +657,7 @@ export function AdvocateRoleCard() {
                   <div className="flex items-center gap-1.5 min-w-0">
                     <span className="size-2 rounded-full bg-emerald-500" />
                     <span className="font-semibold text-slate-900 truncate">
-                      Point 1: Centralized matter workspace with instant file retrieval
+                      Centralized matter workspace with instant file retrieval
                     </span>
                   </div>
                   <span className="text-emerald-700 font-semibold shrink-0 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200 text-[9px]">
@@ -791,7 +781,7 @@ export function AdvocateRoleCard() {
                   <div className="flex items-center gap-1.5 min-w-0">
                     <span className="size-2 rounded-full bg-amber-500" />
                     <span className="font-semibold text-slate-900 truncate">
-                      Point 2: Court hearing preparation checklists and cause list alerts
+                      Court hearing preparation checklists and cause list alerts
                     </span>
                   </div>
                   <span className="text-amber-800 font-semibold shrink-0 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200 text-[9px]">
@@ -904,7 +894,7 @@ export function AdvocateRoleCard() {
                   <div className="flex items-center gap-1.5 min-w-0">
                     <span className="size-2 rounded-full bg-indigo-500" />
                     <span className="font-semibold text-slate-900 truncate">
-                      Point 3: Integrated legal research notes and indexed case law
+                      Integrated legal research notes and indexed case law
                     </span>
                   </div>
                   <span className="text-indigo-800 font-semibold shrink-0 bg-indigo-50 px-1.5 py-0.5 rounded border border-indigo-200 text-[9px]">
@@ -1000,7 +990,7 @@ export function AdvocateRoleCard() {
                   <div className="flex items-center gap-1.5 min-w-0">
                     <span className="size-2 rounded-full bg-emerald-600" />
                     <span className="font-semibold text-slate-900 truncate">
-                      Point 4: Direct team chat and verified client communication updates
+                      Direct team chat and verified client communication updates
                     </span>
                   </div>
                   <span className="text-emerald-800 font-semibold shrink-0 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200 text-[9px] flex items-center gap-1">
@@ -1087,7 +1077,7 @@ export function AdvocateRoleCard() {
           <div className="flex items-center gap-1.5 min-w-0">
             <span className="size-1.5 rounded-full bg-[#B48652] shrink-0" />
             <span className="font-semibold text-slate-900 truncate">
-              Currently Displaying Point 0{activeTab + 1}:
+              Active Capability:
             </span>
             <span className="text-slate-600 truncate hidden sm:inline">
               {TABS[activeTab].leftBullet}
