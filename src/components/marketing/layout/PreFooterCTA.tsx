@@ -1,28 +1,72 @@
 "use client";
 
 import React from "react";
-import { CtaSectionWithFloatingBookingIcons } from "@/components/wensity/blocks/cta-section-with-floating-booking-icons";
+import Link from "next/link";
+import { motion } from "framer-motion";
+import { ArrowRight, CheckCircle2, ShieldCheck, Scale, Sparkles } from "lucide-react";
 
 export function PreFooterCTA() {
   return (
-    <CtaSectionWithFloatingBookingIcons
-      badgeText="⚡ Instant Chamber Onboarding & Scheduling"
-      title="Bring the next matter into focus."
-      description="Set up your firm in minutes. Invite your team when you're ready. Everything around a matter stays connected, from the first client record to the final hearing order."
-      primaryAction={{
-        label: "Start free workspace",
-        href: "/login?mode=signup",
-      }}
-      secondaryAction={{
-        label: "See the platform",
-        href: "/platform",
-      }}
-      trustFeatures={[
-        "No credit card required",
-        "Automated eCourts CNR sync",
-        "Chamber setup takes 2 minutes",
-      ]}
-    />
+    <section className="relative overflow-hidden bg-[#17324D] text-white py-20 lg:py-24 px-4 sm:px-6 lg:px-8 border-b border-[#D8DDD9] font-sans">
+      {/* Ambient background lighting */}
+      <div
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-[#49657B]/30 blur-[120px] rounded-full select-none"
+        aria-hidden="true"
+      />
+
+      {/* Center Content Column */}
+      <div className="relative z-10 max-w-3xl mx-auto text-center space-y-6 sm:space-y-7">
+        {/* Eyebrow Badge */}
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-[#B48652] text-xs font-semibold tracking-wide">
+          <Sparkles className="size-3.5 text-[#B48652]" />
+          <span>Start with one matter</span>
+        </div>
+
+        {/* Headline */}
+        <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-normal tracking-tight text-white leading-[1.14]">
+          Get your firm into focus.
+        </h2>
+
+        {/* Supporting Copy */}
+        <p className="text-base sm:text-lg text-white/80 max-w-xl mx-auto font-normal leading-relaxed">
+          Create your workspace, add your first matter, and invite your team when you are ready.
+        </p>
+
+        {/* Action Buttons: Standardized rounded-md and exact designer specs */}
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 pt-2">
+          <Link
+            href="/auth/signup"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3 rounded-md bg-white hover:bg-[#F6F5F0] text-[#17324D] font-semibold text-sm shadow-md transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] group cursor-pointer"
+          >
+            <span>Start free</span>
+            <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+          </Link>
+
+          <Link
+            href="/contact"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-transparent hover:bg-white/10 text-white font-medium text-sm border border-white/60 hover:border-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
+          >
+            <span>Book a demo</span>
+          </Link>
+        </div>
+
+        {/* Micro Trust Guarantees */}
+        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-4 text-xs text-white/70">
+          <span className="inline-flex items-center gap-1.5">
+            <CheckCircle2 className="size-3.5 text-[#B48652]" />
+            <span>No credit card required</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <CheckCircle2 className="size-3.5 text-[#B48652]" />
+            <span>Automated eCourts CNR sync</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <CheckCircle2 className="size-3.5 text-[#B48652]" />
+            <span>Chamber setup takes 2 minutes</span>
+          </span>
+        </div>
+      </div>
+    </section>
   );
 }
 

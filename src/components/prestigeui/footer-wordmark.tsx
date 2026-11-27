@@ -103,18 +103,18 @@ export function FooterWordmark({
     >
       {/* ── Top Main Footer Area ── */}
       <div className="max-w-[1360px] mx-auto px-6 sm:px-10 pt-16 sm:pt-20 lg:pt-24 pb-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 pb-16 border-b border-stone-200">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 pb-16 border-b border-[#D8DDD9]">
           {/* Brand Info & Newsletter (Left 5 Cols) */}
           <div className="lg:col-span-5 space-y-7">
             {/* Logo */}
             <div className="space-y-3.5">
               <Link href="/" className="inline-flex items-center gap-2.5 group">
-                <BrandMark className="size-6 text-[#1C130C] transition-transform group-hover:scale-105" />
-                <span className="font-gambetta text-2xl font-bold tracking-tight text-[#1C130C]">
+                <BrandMark className="size-6 text-[#111820] transition-transform group-hover:scale-105" />
+                <span className="font-gambetta text-2xl font-bold tracking-tight text-[#111820]">
                   {brandName}
                 </span>
               </Link>
-              <p className="text-sm text-[#1C130C]/70 leading-relaxed max-w-sm">
+              <p className="text-sm text-[#111820]/70 leading-relaxed max-w-sm">
                 {brandTagline}
               </p>
             </div>
@@ -163,7 +163,7 @@ export function FooterWordmark({
             </div>
 
             {/* Live Operational System Status Pill */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-stone-200 shadow-2xs text-xs text-[#1C130C]/75 font-mono">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-[#D8DDD9] shadow-2xs text-xs text-[#111820]/75 font-mono">
               <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
               <span className="text-[11.5px]">{statusText}</span>
             </div>
@@ -173,7 +173,7 @@ export function FooterWordmark({
           <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-8">
             {columns.map((col) => (
               <div key={col.title} className="space-y-4">
-                <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#9a6a35]">
+                <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#B48652]">
                   {col.title}
                 </h4>
                 <ul className="space-y-2.5">
@@ -181,7 +181,7 @@ export function FooterWordmark({
                     <li key={link.label}>
                       <Link
                         href={link.href}
-                        className="text-[13px] text-[#1C130C]/70 hover:text-[#1C130C] transition-colors hover:underline decoration-stone-300 underline-offset-4"
+                        className="text-[13px] text-[#111820]/70 hover:text-[#111820] transition-colors hover:underline decoration-stone-300 underline-offset-4"
                       >
                         {link.label}
                       </Link>
@@ -194,19 +194,19 @@ export function FooterWordmark({
         </div>
 
         {/* ── Mid Bottom Sub-bar: Legal, Security & Copyright ── */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#1C130C]/60">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#111820]/60">
           <div>{copyrightText}</div>
-          <div className="flex items-center gap-5 text-xs text-[#1C130C]/70">
-            <Link href="/privacy" className="hover:text-[#1C130C] transition-colors">
+          <div className="flex items-center gap-5 text-xs text-[#111820]/70">
+            <Link href="/privacy" className="hover:text-[#111820] transition-colors">
               Privacy Policy
             </Link>
             <span className="text-stone-300">·</span>
-            <Link href="/terms" className="hover:text-[#1C130C] transition-colors">
+            <Link href="/terms" className="hover:text-[#111820] transition-colors">
               Terms of Engagement
             </Link>
             <span className="text-stone-300">·</span>
-            <Link href="/platform" className="hover:text-[#1C130C] transition-colors flex items-center gap-1">
-              <ShieldCheck className="size-3.5 text-[#9a6a35]" />
+            <Link href="/platform" className="hover:text-[#111820] transition-colors flex items-center gap-1">
+              <ShieldCheck className="size-3.5 text-[#B48652]" />
               <span>SOC 2 Type II</span>
             </Link>
           </div>
@@ -214,8 +214,8 @@ export function FooterWordmark({
       </div>
 
       {/* ── Signature Giant Prestige Wordmark ── */}
-      <div className="relative w-full overflow-hidden select-none pointer-events-none pb-2 sm:pb-4 border-t border-stone-200/50">
-        <div className="w-full text-center font-gambetta font-normal text-[17vw] sm:text-[18vw] leading-[0.78] tracking-[-0.04em] text-[#1C130C]/[0.055] uppercase whitespace-nowrap overflow-hidden [mask-image:linear-gradient(to_bottom,black_45%,transparent_100%)]">
+      <div className="relative w-full overflow-hidden select-none pointer-events-none pb-2 sm:pb-4 border-t border-[#D8DDD9]/50">
+        <div className="w-full text-center font-gambetta font-normal text-[17vw] sm:text-[18vw] leading-[0.78] tracking-[-0.04em] text-[#111820]/[0.055] uppercase whitespace-nowrap overflow-hidden [mask-image:linear-gradient(to_bottom,black_45%,transparent_100%)]">
           {wordmark}
         </div>
       </div>

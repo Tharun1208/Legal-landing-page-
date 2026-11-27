@@ -29,7 +29,7 @@ type PricingCompareProps = {
 
 export function PricingCompare({ className }: PricingCompareProps) {
   return (
-    <section className={className ?? "border-b border-[#1C130C]/10 bg-[#FAF9F7] py-20"}>
+    <section className={className ?? "border-b border-[#D8DDD9] bg-[#F6F5F0] py-20"}>
       <div className="mx-auto max-w-[1280px] px-6 sm:px-10">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -38,10 +38,10 @@ export function PricingCompare({ className }: PricingCompareProps) {
           transition={{ duration: 0.8, ease: framerEase }}
           className="mx-auto mb-14 max-w-2xl space-y-4 text-center"
         >
-          <h2 className="font-gambetta text-3xl font-normal text-[#1C130C] sm:text-4xl">
+          <h2 className="font-gambetta text-3xl font-normal text-[#111820] sm:text-4xl">
             Compare all features.
           </h2>
-          <p className="text-sm text-[#1C130C]/70 sm:text-base">
+          <p className="text-sm text-[#111820]/70 sm:text-base">
             Detailed module breakdown across Starter, Professional, and Enterprise tiers.
           </p>
         </motion.div>
@@ -51,14 +51,14 @@ export function PricingCompare({ className }: PricingCompareProps) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.85, delay: 0.1, ease: framerEase }}
-          className="mx-auto max-w-5xl overflow-x-auto rounded-md border border-[#1C130C]/15 bg-white shadow-sm"
+          className="mx-auto max-w-5xl overflow-x-auto rounded-md border border-[#D8DDD9] bg-white shadow-sm"
         >
           <table className="w-full min-w-[720px] border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-[#1C130C]/10 bg-stone-50 font-semibold text-[#1C130C]">
+              <tr className="border-b border-[#D8DDD9] bg-stone-50 font-semibold text-[#111820]">
                 <th className="p-4">Feature & Capability</th>
                 <th className="p-4 text-center">Starter</th>
-                <th className="p-4 text-center text-[#9A6A35]">Professional</th>
+                <th className="p-4 text-center text-[#B48652]">Professional</th>
                 <th className="p-4 text-center">Enterprise</th>
               </tr>
             </thead>
@@ -66,26 +66,26 @@ export function PricingCompare({ className }: PricingCompareProps) {
               {COMPARISON_ROWS.map((row) => (
                 <tr key={row.name} className="hover:bg-stone-50/50">
                   <td className="p-3.5 text-stone-700">
-                    <span className="block font-medium text-[#1C130C]">{row.name}</span>
+                    <span className="block font-medium text-[#111820]">{row.name}</span>
                     <span className="text-[10px] text-stone-500">{row.category}</span>
                   </td>
                   <td className="p-3.5 text-center text-stone-600">
                     {row.starter === "Included" ? (
-                      <Check className="mx-auto size-4 text-[#9A6A35]" aria-label="Included" />
+                      <Check className="mx-auto size-4 text-[#B48652]" aria-label="Included" />
                     ) : (
                       row.starter
                     )}
                   </td>
-                  <td className="bg-[#9A6A35]/5 p-3.5 text-center font-medium text-[#1C130C]">
+                  <td className="bg-[#B48652]/5 p-3.5 text-center font-medium text-[#111820]">
                     {row.pro === "Included" ? (
-                      <Check className="mx-auto size-4 text-[#9A6A35]" aria-label="Included" />
+                      <Check className="mx-auto size-4 text-[#B48652]" aria-label="Included" />
                     ) : (
                       row.pro
                     )}
                   </td>
                   <td className="p-3.5 text-center text-stone-600">
                     {row.ent === "Included" ? (
-                      <Check className="mx-auto size-4 text-[#9A6A35]" aria-label="Included" />
+                      <Check className="mx-auto size-4 text-[#B48652]" aria-label="Included" />
                     ) : (
                       row.ent
                     )}

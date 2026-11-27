@@ -55,12 +55,12 @@ export function TestimonialsSection() {
   const current = FEEDBACKS[activeIndex];
 
   return (
-    <section className="py-24 bg-[#f4f3ef] border-b border-stone-200">
+    <section className="py-20 lg:py-24 bg-[#F6F5F0] border-b border-[#D8DDD9] font-sans">
       <div className="max-w-[1200px] mx-auto px-6 sm:px-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-16 items-center">
           {/* Left Portrait */}
           <div className="md:col-span-5">
-            <div className="aspect-square w-full max-w-[380px] mx-auto rounded-md overflow-hidden bg-stone-300 shadow-sm">
+            <div className="aspect-square w-full max-w-[380px] mx-auto rounded-lg overflow-hidden bg-stone-300 shadow-sm border border-[#D8DDD9]">
               <AnimatePresence mode="wait">
                 <motion.img
                   key={current.id}
@@ -85,20 +85,23 @@ export function TestimonialsSection() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                className="space-y-8"
+                className="space-y-6"
               >
-                <blockquote className="font-gambetta text-2xl sm:text-3xl lg:text-[34px] leading-[1.28] text-[#1c130c] font-normal">
+                <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652]">
+                  Trusted by Chambers &amp; Firms
+                </div>
+                <blockquote className="font-serif text-2xl sm:text-3xl lg:text-[32px] leading-[1.3] text-[#111820] font-normal">
                   {current.quote}
                 </blockquote>
 
                 <div className="space-y-1">
-                  <div className="text-sm font-semibold text-[#1c130c]">
+                  <div className="text-sm font-semibold text-[#111820]">
                     {current.name}
                   </div>
-                  <div className="text-xs text-[#1c130c]/60">{current.role}</div>
+                  <div className="text-xs text-[#657078]">{current.role}</div>
                 </div>
 
-                <div className="font-gambetta text-lg text-[#1c130c]/85 tracking-tight">
+                <div className="font-serif text-base text-[#111820]/80 tracking-tight">
                   {current.firm}
                 </div>
               </motion.div>
@@ -107,19 +110,19 @@ export function TestimonialsSection() {
         </div>
 
         {/* Bottom Segmented Progress Bar */}
-        <div className="mt-16 grid grid-cols-4 gap-3 max-w-3xl">
+        <div className="mt-14 grid grid-cols-4 gap-3 max-w-3xl">
           {FEEDBACKS.map((item, idx) => (
             <button
               key={item.id}
               type="button"
               onClick={() => setActiveIndex(idx)}
               aria-label={`View feedback from ${item.name}`}
-              className="group py-2 text-left focus:outline-none"
+              className="group py-2 text-left focus:outline-none cursor-pointer"
             >
-              <div className="h-[2px] w-full bg-stone-300 overflow-hidden rounded-full">
+              <div className="h-[2px] w-full bg-[#D8DDD9] overflow-hidden rounded-full">
                 <div
                   className={`h-full transition-all duration-500 ${
-                    idx <= activeIndex ? "bg-[#1c130c] w-full" : "bg-transparent w-0"
+                    idx <= activeIndex ? "bg-[#17324D] w-full" : "bg-transparent w-0"
                   }`}
                 />
               </div>

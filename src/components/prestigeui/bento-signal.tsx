@@ -93,7 +93,7 @@ function RevenueChartTile() {
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.p
                 key={range}
-                className="text-[34px] leading-none font-medium tracking-[-0.035em] tabular-nums text-[#1c130c]"
+                className="text-[34px] leading-none font-medium tracking-[-0.035em] tabular-nums text-[#111820]"
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8, transition: { duration: 0.15 } }}
@@ -148,7 +148,7 @@ function RevenueChartTile() {
           <span key={pct} className="absolute inset-x-0 border-t border-dashed border-black/[0.07]" style={{ top: `${pct}%` }} />
         ))}
 
-        <svg viewBox="0 0 600 200" preserveAspectRatio="none" className="absolute inset-0 size-full overflow-visible text-[#1c130c]" aria-hidden="true">
+        <svg viewBox="0 0 600 200" preserveAspectRatio="none" className="absolute inset-0 size-full overflow-visible text-[#111820]" aria-hidden="true">
           <defs>
             <linearGradient id={`${id}-fill`} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stopColor="currentColor" stopOpacity="0.08" />
@@ -179,13 +179,13 @@ function RevenueChartTile() {
           className="pointer-events-none absolute inset-y-0 transition-opacity duration-150"
           style={{ left: `${px}%`, opacity: hoverIndex !== null ? 1 : 0 }}
         >
-          <div className="absolute inset-y-0 -left-px w-px bg-[#1c130c]/30" />
+          <div className="absolute inset-y-0 -left-px w-px bg-[#111820]/30" />
           <div
             className="absolute -left-1.5 size-3 rounded-full border-2 border-white shadow-xs"
             style={{ top: `${py}%`, transform: "translateY(-50%)", background: ACCENT_COLOR }}
           />
           <div
-            className="absolute top-2 -translate-x-1/2 whitespace-nowrap rounded bg-[#1c130c] px-2 py-1 text-[11px] font-medium text-white shadow-md"
+            className="absolute top-2 -translate-x-1/2 whitespace-nowrap rounded bg-[#111820] px-2 py-1 text-[11px] font-medium text-white shadow-md"
             style={{ left: 0 }}
           >
             {data.at(activeIdx)}
@@ -237,7 +237,7 @@ function LiveVisitorsTile() {
           Active advocates online
         </p>
 
-        <p aria-label={`${count} active advocates online`} className="mt-3 flex text-[52px] leading-none font-medium tracking-[-0.045em] tabular-nums text-[#1c130c]">
+        <p aria-label={`${count} active advocates online`} className="mt-3 flex text-[52px] leading-none font-medium tracking-[-0.045em] tabular-nums text-[#111820]">
           {count.split("").map((ch, idx) =>
             /\d/.test(ch) ? (
               <DigitArc key={count.length - idx} value={Number(ch)} />
@@ -360,7 +360,7 @@ function AlertThresholdDial() {
         <span className="absolute top-[7px] left-1/2 h-[13px] w-[3px] -translate-x-1/2 rounded-full" style={{ background: ACCENT_COLOR }} />
       </div>
 
-      <span className={cn(NUM_CLASSES, "pointer-events-none absolute inset-0 flex items-center justify-center text-[13px] font-bold text-[#1c130c]")}>
+      <span className={cn(NUM_CLASSES, "pointer-events-none absolute inset-0 flex items-center justify-center text-[13px] font-bold text-[#111820]")}>
         {val}%
       </span>
     </div>
@@ -376,7 +376,7 @@ function LatencyBar({ label, lit, ms }: { label: string; lit: number; ms: number
           <span
             key={n}
             className={cn(
-              "h-6 rounded-[2px] transition-colors duration-300",
+              "h-6 rounded-md transition-colors duration-300",
               n >= lit ? "bg-black/[0.06]" : n >= 19 ? "" : "bg-black/75"
             )}
             style={{
@@ -386,7 +386,7 @@ function LatencyBar({ label, lit, ms }: { label: string; lit: number; ms: number
           />
         ))}
       </div>
-      <span className={cn(NUM_CLASSES, "w-12 text-right text-[12px] font-semibold text-[#1c130c]")}>
+      <span className={cn(NUM_CLASSES, "w-12 text-right text-[12px] font-semibold text-[#111820]")}>
         {ms} ms
       </span>
     </div>
@@ -407,7 +407,7 @@ function LatencyTile() {
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.span
             key={n}
-            className="text-[40px] leading-none font-medium tracking-[-0.04em] tabular-nums text-[#1c130c]"
+            className="text-[40px] leading-none font-medium tracking-[-0.04em] tabular-nums text-[#111820]"
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6, transition: { duration: 0.12 } }}
@@ -511,10 +511,10 @@ function WorldSignalMap() {
 export function BentoSignal({ className }: { className?: string }) {
   return (
     <BentoSection
-      className={cn("bg-[#FAF9F7] text-[#1c130c] border-b border-stone-200", className)}
+      className={cn("bg-[#F6F5F0] text-[#111820] border-b border-[#D8DDD9]", className)}
       title="Less switching. More legal work."
       lead="Everything around a matter stays connected, from the first client record to the next hearing."
-      leadClassName="text-[#1c130c]/70"
+      leadClassName="text-[#111820]/70"
     >
       <div className="grid gap-4 lg:grid-cols-12">
         {/* Tile 0: Revenue / Recovery Chart */}
@@ -531,10 +531,10 @@ export function BentoSignal({ className }: { className?: string }) {
         <Tile index={2} className={cn(TILE_CLASSES, "min-h-[320px] p-6 lg:col-span-5")}>
           <div className="flex items-baseline justify-between">
             <p className={cn("text-[13px] font-medium", MUTED_TEXT)}>Judicial Court Network</p>
-            <p className={cn(NUM_CLASSES, "text-[11px] font-semibold text-[#9a6a35]")}>28 High Courts & Tribunals</p>
+            <p className={cn(NUM_CLASSES, "text-[11px] font-semibold text-[#B48652]")}>28 High Courts & Tribunals</p>
           </div>
           <WorldSignalMap />
-          <Caption title="Live Court Grid." mutedClassName={MUTED_TEXT} className="absolute bottom-6 left-6 text-xs text-[#1c130c]">
+          <Caption title="Live Court Grid." mutedClassName={MUTED_TEXT} className="absolute bottom-6 left-6 text-xs text-[#111820]">
             Real-time cause lists and bench updates sync across every Indian jurisdiction.
           </Caption>
         </Tile>
@@ -542,14 +542,14 @@ export function BentoSignal({ className }: { className?: string }) {
         {/* Tile 3: Alert Threshold Dial */}
         <Tile index={3} className={cn(TILE_CLASSES, "flex flex-col items-center justify-between gap-6 p-6 lg:col-span-3 min-h-[320px]")}>
           <AlertThresholdDial />
-          <Caption title="Limitation Alerts." mutedClassName={MUTED_TEXT} className="text-center text-xs text-[#1c130c]">
+          <Caption title="Limitation Alerts." mutedClassName={MUTED_TEXT} className="text-center text-xs text-[#111820]">
             Set deadline thresholds to trigger automated chamber notifications.
           </Caption>
         </Tile>
 
         {/* Tile 4: Latency & eCourts Sync */}
         <Tile index={4} className={cn(TILE_CLASSES, "flex flex-col justify-between gap-6 p-6 lg:col-span-4 min-h-[320px]")}>
-          <Caption title="Real-time Court Sync." mutedClassName={MUTED_TEXT} className="text-xs text-[#1c130c]">
+          <Caption title="Real-time Court Sync." mutedClassName={MUTED_TEXT} className="text-xs text-[#111820]">
             Median and 95th percentile latency across district eCourts feeds.
           </Caption>
           <LatencyTile />

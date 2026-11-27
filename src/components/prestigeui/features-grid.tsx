@@ -47,8 +47,8 @@ function UserAvatar({
         whileTap={{ scale: 0.95 }}
         className={`inline-grid shrink-0 place-items-center rounded-[5px] font-medium tracking-tight select-none cursor-pointer shadow-xs transition-shadow ${
           tone === "accent"
-            ? "bg-[#9A6A35] text-white"
-            : "bg-[#1C130C]/10 text-[#1C130C]"
+            ? "bg-[#B48652] text-white"
+            : "bg-[#111820]/10 text-[#111820]"
         } ${className}`}
       >
         {initials}
@@ -60,10 +60,10 @@ function UserAvatar({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, scale: 0.92 }}
             transition={{ duration: 0.15 }}
-            className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 z-30 whitespace-nowrap rounded-[4px] bg-[#1D140E] px-2 py-0.5 text-[10px] text-white shadow-md pointer-events-none"
+            className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 z-30 whitespace-nowrap rounded-md bg-[#17324D] px-2 py-0.5 text-[10px] text-white shadow-md pointer-events-none"
           >
             <p className="font-semibold">{name}</p>
-            {role && <p className="text-[9px] text-[#9A6A35]">{role}</p>}
+            {role && <p className="text-[9px] text-[#B48652]">{role}</p>}
           </motion.div>
         )}
       </AnimatePresence>
@@ -94,18 +94,18 @@ function DocumentCollaborationTile() {
     <motion.div
       whileHover={{ y: -2 }}
       transition={{ duration: 0.3 }}
-      className="relative w-full max-w-[460px] rounded-[10px] border border-stone-200/90 bg-white shadow-[0_1px_3px_rgba(0,0,0,0.04),0_12px_28px_-10px_rgba(28,19,12,0.12)] overflow-hidden text-left font-sans"
+      className="relative w-full max-w-[460px] rounded-[10px] border border-[#D8DDD9]/90 bg-white shadow-[0_1px_3px_rgba(0,0,0,0.04),0_12px_28px_-10px_rgba(28,19,12,0.12)] overflow-hidden text-left font-sans"
     >
       {/* Workspace Top Bar */}
-      <div className="flex h-10 items-center gap-2 border-b border-stone-200/80 px-4 text-xs bg-stone-50/50">
-        <span className="text-[#1C130C]/50">Matters</span>
-        <span className="text-[#1C130C]/30">/</span>
-        <span className="font-semibold text-[#1C130C] truncate">
+      <div className="flex h-10 items-center gap-2 border-b border-[#D8DDD9]/80 px-4 text-xs bg-stone-50/50">
+        <span className="text-[#111820]/50">Matters</span>
+        <span className="text-[#111820]/30">/</span>
+        <span className="font-semibold text-[#111820] truncate">
           Aarav v. State Â· Submissions
         </span>
         <div className="ml-auto flex items-center gap-1.5">
-          <UserAvatar name="Priya Sharma" role="Senior Counsel" tone="accent" className="size-5 rounded-[4px] text-[9px]" />
-          <UserAvatar name="Aditya Rao" role="Litigation Associate" className="size-5 rounded-[4px] text-[9px]" />
+          <UserAvatar name="Priya Sharma" role="Senior Counsel" tone="accent" className="size-5 rounded-md text-[9px]" />
+          <UserAvatar name="Aditya Rao" role="Litigation Associate" className="size-5 rounded-md text-[9px]" />
           <span className="ml-1 flex items-center gap-1 text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
             <span className="relative flex h-1.5 w-1.5">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
@@ -117,24 +117,24 @@ function DocumentCollaborationTile() {
       </div>
 
       {/* Editor Body */}
-      <div className="p-5 text-[13px] leading-[1.7] text-[#1C130C]/80 relative min-h-[220px]">
-        <div className="flex items-center justify-between pb-1 text-[11px] text-[#1C130C]/40 border-b border-stone-100 mb-2">
+      <div className="p-5 text-[13px] leading-[1.7] text-[#111820]/80 relative min-h-[220px]">
+        <div className="flex items-center justify-between pb-1 text-[11px] text-[#111820]/40 border-b border-stone-100 mb-2">
           <span className="font-mono">BENCH: HON. JUSTICE RAO</span>
           <span>STAMP: 26-NOV-2026</span>
         </div>
-        <p className="text-xs font-serif text-[#1C130C]/60 italic mb-1.5">
+        <p className="text-xs font-serif text-[#111820]/60 italic mb-1.5">
           IN THE HIGH COURT OF KARNATAKA AT BENGALURU
         </p>
-        <p className="text-xs text-[#1C130C]/75">
+        <p className="text-xs text-[#111820]/75">
           1. The Petitioner respectfully submits that the impugned notice exceeds statutory jurisdiction...
         </p>
 
         {/* Dynamic Highlight with animated cursor */}
-        <p className="mt-2.5 text-xs text-[#1C130C]/85">
+        <p className="mt-2.5 text-xs text-[#111820]/85">
           2. The interim prayer seeks{" "}
           <motion.span
             layout
-            className="bg-[#9A6A35]/15 text-[#1C130C] px-1 py-0.5 rounded relative font-medium inline-block"
+            className="bg-[#B48652]/15 text-[#111820] px-1 py-0.5 rounded relative font-medium inline-block"
           >
             <AnimatePresence mode="wait">
               <motion.span
@@ -152,14 +152,14 @@ function DocumentCollaborationTile() {
             <motion.span
               animate={{ opacity: [1, 0, 1] }}
               transition={{ repeat: Infinity, duration: 0.9, ease: "easeInOut" }}
-              className="inline-block w-[2px] h-[14px] bg-[#9A6A35] ml-0.5 align-middle shadow-[0_0_6px_rgba(154,106,53,0.8)]"
+              className="inline-block w-[2px] h-[14px] bg-[#B48652] ml-0.5 align-middle shadow-[0_0_6px_rgba(154,106,53,0.8)]"
             />
 
             {/* Interactive Cursor Badge */}
             <motion.span
               animate={{ y: [-1, 1, -1] }}
               transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-              className="absolute -top-5 right-0 whitespace-nowrap bg-[#9A6A35] text-white text-[9.5px] px-1.5 py-0.5 rounded shadow-sm font-medium flex items-center gap-1 select-none"
+              className="absolute -top-5 right-0 whitespace-nowrap bg-[#B48652] text-white text-[9.5px] px-1.5 py-0.5 rounded shadow-sm font-medium flex items-center gap-1 select-none"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-amber-200" />
               Priya Sharma
@@ -176,15 +176,15 @@ function DocumentCollaborationTile() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9, y: 8 }}
               transition={{ duration: 0.35, ease: framerEase }}
-              className="mt-4 p-3 bg-[#FAF9F7] border border-stone-200 rounded-[8px] shadow-sm flex items-start gap-2.5 group"
+              className="mt-4 p-3 bg-[#F6F5F0] border border-[#D8DDD9] rounded-[8px] shadow-sm flex items-start gap-2.5 group"
             >
               <UserAvatar name="Aditya Rao" role="Associate" className="size-6 text-[10px] mt-0.5" />
               <div className="flex-1 text-xs space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="font-semibold text-[#1C130C]">Aditya Rao</span>
-                  <span className="text-[10px] text-[#1C130C]/50">Just now</span>
+                  <span className="font-semibold text-[#111820]">Aditya Rao</span>
+                  <span className="text-[10px] text-[#111820]/50">Just now</span>
                 </div>
-                <p className="text-[#1C130C]/75 text-[11.5px] leading-snug">
+                <p className="text-[#111820]/75 text-[11.5px] leading-snug">
                   Verified against the Supreme Court 2024 precedent. Ready to file once settled.
                 </p>
               </div>
@@ -194,7 +194,7 @@ function DocumentCollaborationTile() {
                 type="button"
                 onClick={() => setCommentResolved(true)}
                 title="Resolve comment"
-                className="p-1.5 bg-white border border-stone-200 hover:border-emerald-500 rounded text-stone-500 hover:text-emerald-700 transition-colors shadow-2xs"
+                className="p-1.5 bg-white border border-[#D8DDD9] hover:border-emerald-500 rounded text-stone-500 hover:text-emerald-700 transition-colors shadow-2xs"
               >
                 <Check className="size-3.5" />
               </motion.button>
@@ -264,15 +264,15 @@ function IntegrationsTile() {
     <motion.div
       whileHover={{ y: -2 }}
       transition={{ duration: 0.3 }}
-      className="w-full max-w-[360px] rounded-[10px] border border-stone-200/90 bg-white shadow-[0_1px_3px_rgba(0,0,0,0.04),0_12px_28px_-10px_rgba(28,19,12,0.12)] overflow-hidden text-left font-sans"
+      className="w-full max-w-[360px] rounded-[10px] border border-[#D8DDD9]/90 bg-white shadow-[0_1px_3px_rgba(0,0,0,0.04),0_12px_28px_-10px_rgba(28,19,12,0.12)] overflow-hidden text-left font-sans"
     >
-      <div className="flex h-10 items-center justify-between border-b border-stone-200/80 px-4 text-xs bg-stone-50/50">
-        <span className="font-semibold text-[#1C130C]">Integrations & Registers</span>
+      <div className="flex h-10 items-center justify-between border-b border-[#D8DDD9]/80 px-4 text-xs bg-stone-50/50">
+        <span className="font-semibold text-[#111820]">Integrations & Registers</span>
         <motion.span
           key={connectedCount}
           initial={{ scale: 0.85, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
-          className="text-[#9A6A35] tabular-nums font-mono text-[11px] font-semibold bg-amber-50 px-2 py-0.5 rounded border border-amber-200"
+          className="text-[#B48652] tabular-nums font-mono text-[11px] font-semibold bg-amber-50 px-2 py-0.5 rounded border border-amber-200"
         >
           {connectedCount} connected
         </motion.span>
@@ -280,12 +280,12 @@ function IntegrationsTile() {
 
       <div className="p-3 space-y-2">
         {/* Dynamic rotating search placeholder */}
-        <div className="flex h-8 items-center gap-2 rounded-[6px] bg-[#FAF9F7] px-2.5 text-xs text-[#1C130C]/60 border border-stone-200/70 overflow-hidden">
+        <div className="flex h-8 items-center gap-2 rounded-[6px] bg-[#F6F5F0] px-2.5 text-xs text-[#111820]/60 border border-[#D8DDD9]/70 overflow-hidden">
           <motion.div
             animate={{ rotate: [0, 15, 0] }}
             transition={{ repeat: Infinity, duration: 4 }}
           >
-            <Search className="size-3.5 text-[#9A6A35]" />
+            <Search className="size-3.5 text-[#B48652]" />
           </motion.div>
           <div className="relative flex-1 h-4 overflow-hidden">
             <AnimatePresence mode="wait">
@@ -310,16 +310,16 @@ function IntegrationsTile() {
               key={app.id}
               whileHover={{ x: 2 }}
               transition={{ duration: 0.2 }}
-              className="flex items-center justify-between gap-3 p-2 rounded-[6px] hover:bg-[#FAF9F7] transition-colors border border-transparent hover:border-stone-200/60"
+              className="flex items-center justify-between gap-3 p-2 rounded-[6px] hover:bg-[#F6F5F0] transition-colors border border-transparent hover:border-[#D8DDD9]/60"
             >
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-xs font-semibold text-[#1C130C]">{app.name}</span>
+                  <span className="text-xs font-semibold text-[#111820]">{app.name}</span>
                   <span className="text-[10px] px-1.5 py-0.2 rounded bg-stone-100 text-stone-600 font-medium">
                     {app.badge}
                   </span>
                 </div>
-                <p className="text-[11px] text-[#1C130C]/60 truncate">{app.description}</p>
+                <p className="text-[11px] text-[#111820]/60 truncate">{app.description}</p>
               </div>
 
               {/* Interactive micro toggle button */}
@@ -331,7 +331,7 @@ function IntegrationsTile() {
                 className={`text-[11px] font-medium px-2.5 py-1 rounded transition-all duration-300 flex items-center gap-1 ${
                   app.connected
                     ? "bg-emerald-50 text-emerald-700 border border-emerald-300 shadow-[0_0_8px_rgba(16,185,129,0.15)]"
-                    : "bg-stone-100 text-stone-600 border border-stone-200 hover:bg-stone-200"
+                    : "bg-stone-100 text-stone-600 border border-[#D8DDD9] hover:bg-stone-200"
                 }`}
               >
                 {app.connected ? (
@@ -378,10 +378,10 @@ function WorkflowRoutingTile() {
     <motion.div
       whileHover={{ y: -2 }}
       transition={{ duration: 0.3 }}
-      className="w-full max-w-[360px] rounded-[10px] border border-stone-200/90 bg-white shadow-[0_1px_3px_rgba(0,0,0,0.04),0_12px_28px_-10px_rgba(28,19,12,0.12)] overflow-hidden text-left font-sans"
+      className="w-full max-w-[360px] rounded-[10px] border border-[#D8DDD9]/90 bg-white shadow-[0_1px_3px_rgba(0,0,0,0.04),0_12px_28px_-10px_rgba(28,19,12,0.12)] overflow-hidden text-left font-sans"
     >
-      <div className="flex h-10 items-center justify-between border-b border-stone-200/80 px-4 text-xs bg-stone-50/50">
-        <span className="font-semibold text-[#1C130C]">Automated Matter Routing</span>
+      <div className="flex h-10 items-center justify-between border-b border-[#D8DDD9]/80 px-4 text-xs bg-stone-50/50">
+        <span className="font-semibold text-[#111820]">Automated Matter Routing</span>
         <div className="flex items-center gap-1.5">
           <span className="text-[11px] text-emerald-700 font-medium">Auto-trigger</span>
           <span className="relative flex h-2 w-2">
@@ -427,8 +427,8 @@ function WorkflowRoutingTile() {
                     isDone
                       ? "border-emerald-500 bg-emerald-500 text-white shadow-xs"
                       : isCurrent
-                      ? "border-[#9A6A35] bg-white text-[#9A6A35] ring-3 ring-[#9A6A35]/20 font-bold"
-                      : "border-stone-200 bg-stone-50 text-stone-400"
+                      ? "border-[#B48652] bg-white text-[#B48652] ring-3 ring-[#B48652]/20 font-bold"
+                      : "border-[#D8DDD9] bg-stone-50 text-stone-400"
                   }`}
                 >
                   {isDone ? (
@@ -449,14 +449,14 @@ function WorkflowRoutingTile() {
                   <div className="flex items-center justify-between">
                     <span
                       className={`text-xs font-semibold transition-colors ${
-                        isDone || isCurrent ? "text-[#1C130C]" : "text-stone-400"
+                        isDone || isCurrent ? "text-[#111820]" : "text-stone-400"
                       }`}
                     >
                       {step.title}
                     </span>
                     <span className="text-[10px] text-stone-400 font-mono">{step.time}</span>
                   </div>
-                  <p className="text-[11px] text-[#1C130C]/60 truncate">{step.detail}</p>
+                  <p className="text-[11px] text-[#111820]/60 truncate">{step.detail}</p>
                 </div>
               </li>
             );
@@ -508,11 +508,11 @@ function AnalyticsTile() {
     <motion.div
       whileHover={{ y: -2 }}
       transition={{ duration: 0.3 }}
-      className="w-full max-w-[460px] rounded-[10px] border border-stone-200/90 bg-white shadow-[0_1px_3px_rgba(0,0,0,0.04),0_12px_28px_-10px_rgba(28,19,12,0.12)] overflow-hidden text-left font-sans"
+      className="w-full max-w-[460px] rounded-[10px] border border-[#D8DDD9]/90 bg-white shadow-[0_1px_3px_rgba(0,0,0,0.04),0_12px_28px_-10px_rgba(28,19,12,0.12)] overflow-hidden text-left font-sans"
     >
       <div className="flex items-start justify-between gap-4 p-5 pb-2">
         <div>
-          <p className="text-xs text-[#1C130C]/55">{data.label}</p>
+          <p className="text-xs text-[#111820]/55">{data.label}</p>
           <div className="mt-1 flex items-baseline gap-2">
             <AnimatePresence mode="wait">
               <motion.span
@@ -521,7 +521,7 @@ function AnalyticsTile() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.2 }}
-                className="font-serif text-3xl font-bold tracking-tight text-[#1C130C]"
+                className="font-serif text-3xl font-bold tracking-tight text-[#111820]"
               >
                 {data.total}
               </motion.span>
@@ -533,7 +533,7 @@ function AnalyticsTile() {
         </div>
 
         {/* Period Selector Tabs with sliding indicator */}
-        <div className="flex h-7 rounded-[6px] bg-[#FAF9F7] border border-stone-200 p-0.5 text-xs font-medium relative">
+        <div className="flex h-7 rounded-[6px] bg-[#F6F5F0] border border-[#D8DDD9] p-0.5 text-xs font-medium relative">
           {(["7d", "30d", "90d"] as const).map((p) => {
             const isSelected = period === p;
             return (
@@ -544,16 +544,16 @@ function AnalyticsTile() {
                   setPeriod(p);
                   setHoverIndex(null);
                 }}
-                className={`relative z-10 px-2.5 py-0.5 rounded-[4px] transition-colors ${
+                className={`relative z-10 px-2.5 py-0.5 rounded-md transition-colors ${
                   isSelected
-                    ? "text-[#1C130C] font-semibold"
-                    : "text-[#1C130C]/60 hover:text-[#1C130C]"
+                    ? "text-[#111820] font-semibold"
+                    : "text-[#111820]/60 hover:text-[#111820]"
                 }`}
               >
                 {isSelected && (
                   <motion.div
                     layoutId="activePeriodIndicator"
-                    className="absolute inset-0 bg-white rounded-[4px] shadow-xs"
+                    className="absolute inset-0 bg-white rounded-md shadow-xs"
                     transition={{ type: "spring", bounce: 0.15, duration: 0.4 }}
                   />
                 )}
@@ -585,8 +585,8 @@ function AnalyticsTile() {
         >
           <defs>
             <linearGradient id="curveGradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#9A6A35" stopOpacity="0.28" />
-              <stop offset="100%" stopColor="#9A6A35" stopOpacity="0.0" />
+              <stop offset="0%" stopColor="#B48652" stopOpacity="0.28" />
+              <stop offset="100%" stopColor="#B48652" stopOpacity="0.0" />
             </linearGradient>
           </defs>
 
@@ -599,7 +599,7 @@ function AnalyticsTile() {
             animate={{ pathLength: 1, opacity: 1 }}
             transition={{ duration: 0.9, ease: framerEase }}
             fill="none"
-            stroke="#9A6A35"
+            stroke="#B48652"
             strokeWidth="2.5"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -611,7 +611,7 @@ function AnalyticsTile() {
             cx={width}
             cy={height - ((data.points[data.points.length - 1] - min) / range) * (height - 20) - 10}
             r="4"
-            fill="#9A6A35"
+            fill="#B48652"
             stroke="#ffffff"
             strokeWidth="2"
           />
@@ -624,7 +624,7 @@ function AnalyticsTile() {
                 y1={0}
                 x2={currentHoverPoint.x}
                 y2={height}
-                stroke="#9A6A35"
+                stroke="#B48652"
                 strokeWidth="1"
                 strokeDasharray="2 2"
                 opacity="0.6"
@@ -633,7 +633,7 @@ function AnalyticsTile() {
                 cx={currentHoverPoint.x}
                 cy={currentHoverPoint.y}
                 r="5"
-                fill="#9A6A35"
+                fill="#B48652"
                 stroke="#ffffff"
                 strokeWidth="2"
               />
@@ -644,14 +644,14 @@ function AnalyticsTile() {
         {/* Hover Tooltip Value */}
         {currentHoverPoint && (
           <div
-            className="absolute -top-3 z-30 -translate-x-1/2 bg-[#1D140E] text-white px-2 py-0.5 rounded text-[11px] font-mono pointer-events-none shadow-md"
+            className="absolute -top-3 z-30 -translate-x-1/2 bg-[#17324D] text-white px-2 py-0.5 rounded text-[11px] font-mono pointer-events-none shadow-md"
             style={{ left: `${currentHoverPoint.x + 20}px` }}
           >
             {currentHoverPoint.val} matters
           </div>
         )}
 
-        <div className="flex justify-between items-center text-[10px] text-[#1C130C]/45 pt-1 border-t border-stone-100">
+        <div className="flex justify-between items-center text-[10px] text-[#111820]/45 pt-1 border-t border-stone-100">
           <span>Intake filed</span>
           <span>Bench active</span>
           <span>Disposed / Listed</span>
@@ -691,16 +691,16 @@ function BentoTileWrapper({
       className={`flex flex-col p-4 sm:p-5 group ${className}`}
     >
       <div
-        className={`relative flex items-center justify-center rounded-xl p-4 sm:p-8 min-h-[360px] border border-stone-200/80 overflow-hidden shadow-xs transition-shadow duration-300 group-hover:shadow-md ${bgGradients[stage]}`}
+        className={`relative flex items-center justify-center rounded-xl p-4 sm:p-8 min-h-[360px] border border-[#D8DDD9]/80 overflow-hidden shadow-xs transition-shadow duration-300 group-hover:shadow-md ${bgGradients[stage]}`}
       >
         <span className="pointer-events-none absolute inset-0 rounded-xl shadow-[inset_0_0_0_1px_rgba(255,255,255,0.7)]" />
         <div className="relative z-10 w-full flex justify-center">{children}</div>
       </div>
       <div className="px-2 pt-5 pb-2">
-        <h3 className="font-serif text-lg font-semibold text-[#1C130C] group-hover:text-[#9A6A35] transition-colors">
+        <h3 className="font-serif text-lg font-semibold text-[#111820] group-hover:text-[#B48652] transition-colors">
           {title}
         </h3>
-        <p className="mt-1 text-sm text-[#1C130C]/70 leading-relaxed max-w-md">
+        <p className="mt-1 text-sm text-[#111820]/70 leading-relaxed max-w-md">
           {description}
         </p>
       </div>
@@ -712,7 +712,7 @@ function BentoTileWrapper({
 function RoleSelectorPreview() {
   const [role, setRole] = useState("Partner");
   return (
-    <div className="flex h-8 rounded-[6px] border border-stone-200 bg-white p-0.5 text-[11px] font-medium shadow-xs relative">
+    <div className="flex h-8 rounded-[6px] border border-[#D8DDD9] bg-white p-0.5 text-[11px] font-medium shadow-xs relative">
       {["Partner", "Associate", "Clerk"].map((r) => {
         const isCurrent = role === r;
         return (
@@ -720,16 +720,16 @@ function RoleSelectorPreview() {
             key={r}
             type="button"
             onClick={() => setRole(r)}
-            className={`relative z-10 px-2.5 py-0.5 rounded-[4px] transition-colors ${
+            className={`relative z-10 px-2.5 py-0.5 rounded-md transition-colors ${
               isCurrent
                 ? "text-white font-semibold"
-                : "text-[#1C130C]/60 hover:text-[#1C130C]"
+                : "text-[#111820]/60 hover:text-[#111820]"
             }`}
           >
             {isCurrent && (
               <motion.div
                 layoutId="activeRoleIndicator"
-                className="absolute inset-0 bg-[#1D140E] rounded-[4px]"
+                className="absolute inset-0 bg-[#17324D] rounded-md"
                 transition={{ type: "spring", stiffness: 350, damping: 25 }}
               />
             )}
@@ -745,9 +745,9 @@ function SsoPreview() {
   return (
     <motion.div
       whileHover={{ scale: 1.03 }}
-      className="flex h-8 items-center gap-2 rounded-[6px] border border-stone-200 bg-white px-2.5 text-[11px] font-medium text-[#1C130C]/80 shadow-xs cursor-default"
+      className="flex h-8 items-center gap-2 rounded-[6px] border border-[#D8DDD9] bg-white px-2.5 text-[11px] font-medium text-[#111820]/80 shadow-xs cursor-default"
     >
-      <KeyRound className="size-3.5 text-[#9A6A35]" />
+      <KeyRound className="size-3.5 text-[#B48652]" />
       <span>firm.saml.okta.com</span>
       <span className="bg-stone-100 text-stone-600 text-[10px] px-1.5 py-0.5 rounded font-mono">
         SSO
@@ -760,11 +760,11 @@ function AuditLogPreview() {
   return (
     <motion.div
       whileHover={{ scale: 1.02 }}
-      className="flex h-8 items-center gap-2 rounded-[6px] border border-stone-200 bg-white px-2 text-[11px] text-[#1C130C]/80 shadow-xs max-w-full truncate cursor-default"
+      className="flex h-8 items-center gap-2 rounded-[6px] border border-[#D8DDD9] bg-white px-2 text-[11px] text-[#111820]/80 shadow-xs max-w-full truncate cursor-default"
     >
       <UserAvatar name="Maya Sen" className="size-5 rounded text-[8px]" />
       <span className="truncate">
-        <strong className="font-semibold text-[#1C130C]">Maya</strong> logged Vakalatnama
+        <strong className="font-semibold text-[#111820]">Maya</strong> logged Vakalatnama
       </span>
       <span className="text-[10px] text-stone-400 tabular-nums ml-auto shrink-0 flex items-center gap-1">
         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
@@ -778,10 +778,10 @@ function WebhooksPreview() {
   return (
     <motion.div
       whileHover={{ scale: 1.03 }}
-      className="flex h-8 items-center gap-2 rounded-[6px] border border-stone-200 bg-white px-2.5 text-[11px] font-medium shadow-xs cursor-default"
+      className="flex h-8 items-center gap-2 rounded-[6px] border border-[#D8DDD9] bg-white px-2.5 text-[11px] font-medium shadow-xs cursor-default"
     >
       <span className="text-emerald-700 font-bold font-mono">POST</span>
-      <span className="text-[#1C130C]/75 font-mono text-[11px]">/v1/ecourts/sync</span>
+      <span className="text-[#111820]/75 font-mono text-[11px]">/v1/ecourts/sync</span>
       <motion.span
         animate={{ scale: [1, 1.06, 1] }}
         transition={{ repeat: Infinity, duration: 2.5 }}
@@ -829,7 +829,7 @@ export function FeaturesGrid({
   className = "",
 }: FeaturesGridProps) {
   return (
-    <section className={`relative w-full bg-[#FAF9F7] py-20 lg:py-28 border-b border-[#1C130C]/10 text-[#1C130C] ${className}`}>
+    <section className={`relative w-full bg-[#F6F5F0] py-20 lg:py-24 border-b border-[#D8DDD9] text-[#111820] font-sans ${className}`}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header with Staggered Entrance */}
         <motion.div
@@ -837,30 +837,30 @@ export function FeaturesGrid({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.8, ease: framerEase }}
-          className="text-center max-w-3xl mx-auto mb-14 sm:mb-16 space-y-4"
+          className="text-center max-w-3xl mx-auto mb-12 sm:mb-14 space-y-3"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#9A6A35]/10 border border-[#9A6A35]/20 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A6A35]">
-            <Sparkles className="size-3 text-[#9A6A35]" />
-            One connected practice system
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#B48652]/10 border border-[#B48652]/20 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B48652]">
+            <Sparkles className="size-3 text-[#B48652]" />
+            Everything around the matter
           </div>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-[44px] font-normal leading-tight text-[#1C130C]">
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-[44px] font-normal leading-tight text-[#111820]">
             {title}
           </h2>
-          <p className="text-base sm:text-lg text-[#1C130C]/70 leading-relaxed">
+          <p className="text-base sm:text-lg text-[#657078] leading-relaxed">
             {subtitle}
           </p>
         </motion.div>
 
         {/* Bento Grid Container */}
-        <div className="overflow-hidden rounded-2xl border border-stone-200/90 bg-white shadow-sm">
+        <div className="overflow-hidden rounded-lg border border-[#D8DDD9] bg-white shadow-sm">
           {/* Top 4 Bento Tiles (12-col grid) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-stone-200/80">
+          <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-[#D8DDD9]">
             {/* Tile 1: Document Collaboration (7 cols) */}
             <BentoTileWrapper
               stage="sky"
               title="Work together on pleadings in real time"
               description="Draft submissions, review clauses with associates, mention senior counsel, and settle drafts in one shared workspace."
-              className="border-b lg:border-b-0 lg:border-r border-stone-200/80 lg:col-span-7"
+              className="border-b lg:border-b-0 lg:border-r border-[#D8DDD9] lg:col-span-7"
             >
               <DocumentCollaborationTile />
             </BentoTileWrapper>
@@ -870,19 +870,19 @@ export function FeaturesGrid({
               stage="sand"
               title="Connect eCourts and firm tools"
               description="Bring in live daily cause lists, High Court digital registries, and cloud document vaults in one seamless sync."
-              className="border-b lg:border-b-0 border-stone-200/80 lg:col-span-5"
+              className="border-b lg:border-b-0 border-[#D8DDD9] lg:col-span-5"
             >
               <IntegrationsTile />
             </BentoTileWrapper>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-stone-200/80">
+          <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-[#D8DDD9]">
             {/* Tile 3: Automated Workflow Routing (5 cols) */}
             <BentoTileWrapper
               stage="sage"
               title="Automate court filing & hearing workflows"
               description="Turn procedural milestones into reliable triggers that notify advocates, client contacts, and calendar diaries."
-              className="border-b lg:border-b-0 lg:border-r border-stone-200/80 lg:col-span-5"
+              className="border-b lg:border-b-0 lg:border-r border-[#D8DDD9] lg:col-span-5"
             >
               <WorkflowRoutingTile />
             </BentoTileWrapper>
@@ -899,7 +899,7 @@ export function FeaturesGrid({
           </div>
 
           {/* Bottom 4 Feature Pillars */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-stone-200/80 bg-[#FAF9F7]/50">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#D8DDD9] bg-[#F6F5F0]/60">
             {BOTTOM_PILLARS.map((pillar) => (
               <motion.div
                 key={pillar.title}
@@ -909,10 +909,10 @@ export function FeaturesGrid({
               >
                 <div className="flex h-8 items-center">{pillar.preview}</div>
                 <div>
-                  <h3 className="font-serif text-[15px] font-semibold text-[#1C130C]">
+                  <h3 className="font-serif text-[15px] font-semibold text-[#111820]">
                     {pillar.title}
                   </h3>
-                  <p className="mt-1.5 text-xs text-[#1C130C]/65 leading-relaxed">
+                  <p className="mt-1.5 text-xs text-[#657078] leading-relaxed">
                     {pillar.description}
                   </p>
                 </div>

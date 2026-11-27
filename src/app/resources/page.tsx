@@ -60,12 +60,12 @@ export default function ResourcesPage() {
       : GUIDES.filter((g) => g.category.toLowerCase() === activeCategory.toLowerCase());
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF9F7] text-[#1C130C] font-general">
+    <div className="min-h-screen flex flex-col bg-[#F6F5F0] text-[#111820] font-general">
       <MarketingHeader />
 
       <main className="flex-1">
         {/* 1. Resources Hero */}
-        <section className="py-20 lg:py-28 border-b border-[#1C130C]/10 bg-white">
+        <section className="py-20 lg:py-28 border-b border-[#D8DDD9] bg-white">
           <Container>
             <motion.div
               initial={{ opacity: 0, y: 24 }}
@@ -73,13 +73,13 @@ export default function ResourcesPage() {
               transition={{ duration: 0.8, ease: framerEase }}
               className="max-w-3xl space-y-5"
             >
-              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9A6A35]">
+              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652]">
                 Resources / Practical Firm Operations
               </div>
-              <h1 className="font-gambetta text-4xl sm:text-5xl lg:text-[56px] font-normal leading-[1.06] tracking-tight text-[#1C130C]">
+              <h1 className="font-gambetta text-4xl sm:text-5xl lg:text-[56px] font-normal leading-[1.06] tracking-tight text-[#111820]">
                 Useful ideas for a better-run firm.
               </h1>
-              <p className="text-base sm:text-lg text-[#1C130C]/75 leading-relaxed max-w-xl">
+              <p className="text-base sm:text-lg text-[#111820]/75 leading-relaxed max-w-xl">
                 Short guides for organizing matters, deadlines, documents, clients, and the work between hearings.
               </p>
             </motion.div>
@@ -87,23 +87,23 @@ export default function ResourcesPage() {
         </section>
 
         {/* 2. Featured Guide: Before and After */}
-        <section className="py-20 border-b border-[#1C130C]/10 bg-[#FAF9F7]">
+        <section className="py-20 border-b border-[#D8DDD9] bg-[#F6F5F0]">
           <Container>
             <motion.div
               initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.85, ease: framerEase }}
-              className="max-w-5xl mx-auto border border-[#1C130C]/15 rounded-md bg-white p-8 sm:p-12 shadow-sm space-y-8"
+              className="max-w-5xl mx-auto border border-[#D8DDD9] rounded-md bg-white p-8 sm:p-12 shadow-sm space-y-8"
             >
               <div className="space-y-3">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#9A6A35]">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#B48652]">
                   Featured Operational Guide
                 </span>
-                <h2 className="font-gambetta text-3xl sm:text-4xl font-normal text-[#1C130C]">
+                <h2 className="font-gambetta text-3xl sm:text-4xl font-normal text-[#111820]">
                   From scattered files to one matter workspace.
                 </h2>
-                <p className="text-sm sm:text-base text-[#1C130C]/70 max-w-2xl leading-relaxed">
+                <p className="text-sm sm:text-base text-[#111820]/70 max-w-2xl leading-relaxed">
                   How Indian law firms transition from unlinked WhatsApp messages, local desktop folders, and physical paper diaries into a single connected record.
                 </p>
               </div>
@@ -132,7 +132,7 @@ export default function ResourcesPage() {
                 <span className="text-xs text-stone-500">8 min read · Practical workflow</span>
                 <Link
                   href="/login?mode=signup"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1C130C] hover:text-[#9A6A35] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111820] hover:text-[#B48652] transition-colors"
                 >
                   Start free workspace <span>→</span>
                 </Link>
@@ -142,7 +142,7 @@ export default function ResourcesPage() {
         </section>
 
         {/* 3. Live eCourts Status Preview Module */}
-        <section className="py-20 border-b border-[#1C130C]/10 bg-white">
+        <section className="py-20 border-b border-[#D8DDD9] bg-white">
           <Container>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
               <motion.div
@@ -152,13 +152,13 @@ export default function ResourcesPage() {
                 transition={{ duration: 0.8, ease: framerEase }}
                 className="lg:col-span-5 space-y-4"
               >
-                <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[#9A6A35]">
+                <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[#B48652]">
                   Court Intelligence in Action
                 </div>
-                <h2 className="font-gambetta text-3xl font-normal text-[#1C130C]">
+                <h2 className="font-gambetta text-3xl font-normal text-[#111820]">
                   See what changed before the next call.
                 </h2>
-                <p className="text-sm text-[#1C130C]/70 leading-relaxed">
+                <p className="text-sm text-[#111820]/70 leading-relaxed">
                   Real-time synchronization ensures lawyers and clients never enter a courtroom or partner briefing with stale hearing information.
                 </p>
               </motion.div>
@@ -170,27 +170,27 @@ export default function ResourcesPage() {
                 transition={{ duration: 0.85, delay: 0.1, ease: framerEase }}
                 className="lg:col-span-7"
               >
-                <div className="border border-[#1C130C]/15 rounded-md p-6 bg-[#FAF9F7] space-y-4 shadow-sm hover:border-[#9A6A35]/40 transition-colors">
-                  <div className="flex items-center justify-between text-xs border-b border-stone-200 pb-3">
+                <div className="border border-[#D8DDD9] rounded-md p-6 bg-[#F6F5F0] space-y-4 shadow-sm hover:border-[#B48652]/40 transition-colors">
+                  <div className="flex items-center justify-between text-xs border-b border-[#D8DDD9] pb-3">
                     <span className="font-semibold text-emerald-800 flex items-center gap-1.5">
                       <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
                       Live sync · 4 min ago
                     </span>
                     <span className="text-stone-500">3 changes across 8 linked matters</span>
                   </div>
-                  <div className="text-xs font-semibold text-[#1C130C]">
+                  <div className="text-xs font-semibold text-[#111820]">
                     Karnataka High Court · Bengaluru Urban · Court Hall 4
                   </div>
                   <div className="space-y-2 text-xs pt-1">
-                    <div className="p-2.5 bg-white border border-stone-200 rounded flex justify-between">
+                    <div className="p-2.5 bg-white border border-[#D8DDD9] rounded flex justify-between">
                       <span>10:42 AM</span>
-                      <strong className="text-[#1C130C]">Hearing date updated to 30 Oct 2026</strong>
+                      <strong className="text-[#111820]">Hearing date updated to 30 Oct 2026</strong>
                     </div>
-                    <div className="p-2.5 bg-white border border-stone-200 rounded flex justify-between">
+                    <div className="p-2.5 bg-white border border-[#D8DDD9] rounded flex justify-between">
                       <span>10:40 AM</span>
                       <span>Daily cause list refreshed for Court 4</span>
                     </div>
-                    <div className="p-2.5 bg-white border border-stone-200 rounded flex justify-between">
+                    <div className="p-2.5 bg-white border border-[#D8DDD9] rounded flex justify-between">
                       <span>10:38 AM</span>
                       <span>Interim order transcript recorded</span>
                     </div>
@@ -202,7 +202,7 @@ export default function ResourcesPage() {
         </section>
 
         {/* 4. Category Filters and Guide Cards */}
-        <section className="py-20 border-b border-[#1C130C]/10 bg-[#FAF9F7]">
+        <section className="py-20 border-b border-[#D8DDD9] bg-[#F6F5F0]">
           <Container>
             {/* Category Filter Pills */}
             <motion.div
@@ -219,8 +219,8 @@ export default function ResourcesPage() {
                   onClick={() => setActiveCategory(cat)}
                   className={`px-4 py-1.5 rounded-full text-xs font-medium transition-all ${
                     activeCategory === cat
-                      ? "bg-[#1D140E] text-white"
-                      : "bg-white border border-[#1C130C]/15 text-[#1C130C]/70 hover:text-[#1C130C]"
+                      ? "bg-[#17324D] text-white"
+                      : "bg-white border border-[#D8DDD9] text-[#111820]/70 hover:text-[#111820]"
                   }`}
                 >
                   {cat}
@@ -237,23 +237,23 @@ export default function ResourcesPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-60px" }}
                   transition={{ delay: idx * 0.08, duration: 0.75, ease: framerEase }}
-                  className="p-6 bg-white border border-[#1C130C]/12 rounded-md flex flex-col justify-between space-y-4 hover:border-[#9A6A35]/50 transition-colors shadow-sm"
+                  className="p-6 bg-white border border-[#111820]/12 rounded-md flex flex-col justify-between space-y-4 hover:border-[#B48652]/50 transition-colors shadow-sm"
                 >
                   <div className="space-y-3">
-                    <div className="flex items-center justify-between text-[11px] text-[#9A6A35] font-semibold">
+                    <div className="flex items-center justify-between text-[11px] text-[#B48652] font-semibold">
                       <span>{g.category}</span>
                       <span className="text-stone-400 font-normal">{g.readTime}</span>
                     </div>
-                    <h3 className="font-gambetta text-xl font-medium text-[#1C130C] leading-snug">
+                    <h3 className="font-gambetta text-xl font-medium text-[#111820] leading-snug">
                       {g.title}
                     </h3>
-                    <p className="text-xs text-[#1C130C]/65 leading-relaxed">{g.desc}</p>
+                    <p className="text-xs text-[#111820]/65 leading-relaxed">{g.desc}</p>
                   </div>
-                  <div className="pt-4 border-t border-stone-100 flex items-center justify-between text-xs">
+                  <div className="pt-4 border-t border-[#D8DDD9] flex items-center justify-between text-xs">
                     <span className="text-stone-400">{g.date}</span>
                     <Link
                       href="/login?mode=signup"
-                      className="font-semibold text-[#1C130C] hover:text-[#9A6A35] transition-colors inline-flex items-center gap-1"
+                      className="font-semibold text-[#111820] hover:text-[#B48652] transition-colors inline-flex items-center gap-1"
                     >
                       Read guide →
                     </Link>

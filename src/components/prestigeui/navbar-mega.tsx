@@ -43,13 +43,13 @@ type NavbarMegaProps = {
 };
 
 const defaultBrand = (
-  <span className="flex items-center gap-2.5 text-[#1c130c]">
-    <span className="font-serif text-[18px] font-semibold tracking-tight text-[#1c130c] border border-[#1c130c]/20 px-1.5 py-0.5 rounded-[2px] bg-[#ffffff]">
-      <span className="text-[#9a6a35]">Z</span>L
+  <span className="flex items-center gap-2.5 text-[#111820]">
+    <span className="font-serif text-[18px] font-semibold tracking-tight text-[#111820] border border-[#D8DDD9] px-1.5 py-0.5 rounded-md bg-[#ffffff]">
+      <span className="text-[#B48652]">Z</span>L
     </span>
     <span className="flex items-baseline gap-1 text-[20px] font-medium tracking-tight font-serif">
       <span>Zobay</span>
-      <span className="text-[11px] font-semibold tracking-widest text-[#9a6a35] font-sans">
+      <span className="text-[11px] font-semibold tracking-widest text-[#B48652] font-sans">
         LEGAL
       </span>
     </span>
@@ -115,7 +115,7 @@ function Measure({
 }
 
 const press =
-  "cursor-pointer transition-[transform,background-color,color,border-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9a6a35]";
+  "cursor-pointer transition-[transform,background-color,color,border-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B48652]";
 
 function NavbarMega({
   brand = defaultBrand,
@@ -221,7 +221,7 @@ function NavbarMega({
     <MotionConfig reducedMotion="user">
       <header
         className={cn(
-          "sticky top-0 z-50 w-full border-b border-[#1c130c]/10 bg-white/95 font-sans text-[#1c130c] backdrop-blur-md transition-colors",
+          "sticky top-0 z-50 w-full border-b border-[#D8DDD9] bg-white/95 font-sans text-[#111820] backdrop-blur-md transition-colors",
           className,
         )}
       >
@@ -257,16 +257,16 @@ function NavbarMega({
                       onPointerEnter={(event) => hoverTrigger(event, index)}
                       onClick={() => pressTrigger(index)}
                       className={cn(
-                        "inline-flex h-9 cursor-pointer items-center gap-1.5 px-3.5 text-[14px] font-medium transition-colors duration-150 focus-visible:outline-none rounded-[3px]",
-                        isOpen ? "text-[#1c130c] font-semibold" : "text-[#1c130c]/70 hover:text-[#1c130c]",
+                        "inline-flex h-9 cursor-pointer items-center gap-1.5 px-3.5 text-[14px] font-medium transition-colors duration-150 focus-visible:outline-none rounded-md",
+                        isOpen ? "text-[#111820] font-semibold" : "text-[#111820]/70 hover:text-[#111820]",
                       )}
                     >
                       {menu.label}
                       <ChevronDown
                         aria-hidden
                         className={cn(
-                          "size-3.5 text-[#1c130c]/60 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]",
-                          isOpen && "rotate-180 text-[#1c130c]",
+                          "size-3.5 text-[#111820]/60 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]",
+                          isOpen && "rotate-180 text-[#111820]",
                         )}
                         strokeWidth={2}
                       />
@@ -284,13 +284,13 @@ function NavbarMega({
                       href={link.href}
                       onPointerEnter={scheduleClose}
                       className={cn(
-                        "inline-flex h-9 items-center gap-1.5 px-3.5 text-[14px] transition-colors duration-150 rounded-[3px] focus-visible:outline-none",
+                        "inline-flex h-9 items-center gap-1.5 px-3.5 text-[14px] transition-colors duration-150 rounded-md focus-visible:outline-none",
                         isActive
-                          ? "text-[#1c130c] font-semibold"
-                          : "text-[#1c130c]/70 hover:text-[#1c130c] font-medium",
+                          ? "text-[#111820] font-semibold"
+                          : "text-[#111820]/70 hover:text-[#111820] font-medium",
                       )}
                     >
-                      {isActive && <span className="w-1.5 h-1.5 rounded-full bg-[#9a6a35]" />}
+                      {isActive && <span className="w-1.5 h-1.5 rounded-full bg-[#B48652]" />}
                       {link.label}
                     </Link>
                   );
@@ -331,7 +331,7 @@ function NavbarMega({
                         height: size ? size.height + 2 : undefined,
                         transition: reduce ? undefined : SIZE_TRANSITION,
                       }}
-                      className="relative overflow-hidden rounded-lg border border-[#1c130c]/12 bg-white shadow-[0_20px_50px_-20px_rgba(28,19,12,0.18)]"
+                      className="relative overflow-hidden rounded-lg border border-[#111820]/12 bg-white shadow-[0_20px_50px_-20px_rgba(28,19,12,0.18)]"
                     >
                       <AnimatePresence
                         mode="popLayout"
@@ -450,7 +450,7 @@ function NavbarMega({
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.28, ease: EASE }}
-              className="overflow-hidden border-t border-[#1c130c]/10 bg-white lg:hidden"
+              className="overflow-hidden border-t border-[#D8DDD9] bg-white lg:hidden"
             >
               <div className="px-6 py-6 font-sans space-y-1">
                 {links.map((link) => {
@@ -464,14 +464,14 @@ function NavbarMega({
                       href={link.href}
                       onClick={() => setMobileOpen(false)}
                       className={cn(
-                        "flex items-center justify-between border-b border-[#1c130c]/10 py-3.5 text-[15px]",
+                        "flex items-center justify-between border-b border-[#D8DDD9] py-3.5 text-[15px]",
                         isActive
-                          ? "text-[#1c130c] font-semibold"
-                          : "text-[#1c130c]/75 font-medium hover:text-[#1c130c]",
+                          ? "text-[#111820] font-semibold"
+                          : "text-[#111820]/75 font-medium hover:text-[#111820]",
                       )}
                     >
                       <span>{link.label}</span>
-                      {isActive && <span className="w-1.5 h-1.5 rounded-full bg-[#9a6a35]" />}
+                      {isActive && <span className="w-1.5 h-1.5 rounded-full bg-[#B48652]" />}
                     </Link>
                   );
                 })}
@@ -479,14 +479,14 @@ function NavbarMega({
                   <Link
                     href={signInHref}
                     onClick={() => setMobileOpen(false)}
-                    className="inline-flex h-10 items-center justify-center rounded-[3px] border border-[#1c130c]/20 text-[14px] font-medium text-[#1c130c]"
+                    className="inline-flex h-10 items-center justify-center rounded-md border border-[#D8DDD9] text-[14px] font-medium text-[#111820]"
                   >
                     Sign in
                   </Link>
                   <Link
                     href={ctaHref}
                     onClick={() => setMobileOpen(false)}
-                    className="inline-flex h-10 items-center justify-center rounded-[3px] bg-[#1d140e] text-[14px] font-medium text-white"
+                    className="inline-flex h-10 items-center justify-center rounded-md bg-[#17324D] text-[14px] font-medium text-white"
                   >
                     {ctaLabel}
                   </Link>

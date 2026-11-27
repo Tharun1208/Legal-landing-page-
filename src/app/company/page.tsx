@@ -44,12 +44,12 @@ const BELIEFS = [
 
 export default function CompanyPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF9F7] text-[#1C130C] font-sans">
+    <div className="min-h-screen flex flex-col bg-[#F6F5F0] text-[#111820] font-sans">
       <MarketingHeader />
 
       <main className="flex-1">
         {/* 1. Company Hero */}
-        <section className="py-20 lg:py-28 border-b border-[#1C130C]/10 bg-white">
+        <section className="py-20 lg:py-28 border-b border-[#D8DDD9] bg-white">
           <Container>
             <motion.div
               initial={{ opacity: 0, y: 24 }}
@@ -57,13 +57,13 @@ export default function CompanyPage() {
               transition={{ duration: 0.8, ease: framerEase }}
               className="max-w-3xl space-y-6"
             >
-              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9A6A35]">
+              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652]">
                 Company & Purpose / Zobay Legal
               </div>
-              <h1 className="font-serif text-4xl sm:text-5xl lg:text-[56px] font-normal leading-[1.06] tracking-tight text-[#1C130C]">
+              <h1 className="font-serif text-4xl sm:text-5xl lg:text-[56px] font-normal leading-[1.06] tracking-tight text-[#111820]">
                 Legal work should feel connected.
               </h1>
-              <p className="text-base sm:text-lg text-[#1C130C]/75 leading-relaxed max-w-2xl">
+              <p className="text-base sm:text-lg text-[#111820]/75 leading-relaxed max-w-2xl">
                 Zobay Legal helps law firms spend less time searching, switching, and asking for updates—and more time moving matters forward.
               </p>
               <div className="pt-2 text-xs text-stone-500 font-medium">
@@ -74,7 +74,7 @@ export default function CompanyPage() {
         </section>
 
         {/* 2. Why Zobay Legal Exists */}
-        <section className="py-20 border-b border-[#1C130C]/10 bg-[#FAF9F7]">
+        <section className="py-20 border-b border-[#D8DDD9] bg-[#F6F5F0]">
           <Container>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
               <motion.div
@@ -84,13 +84,13 @@ export default function CompanyPage() {
                 transition={{ duration: 0.8, ease: framerEase }}
                 className="lg:col-span-6 space-y-5"
               >
-                <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[#9A6A35]">
+                <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[#B48652]">
                   Our Purpose
                 </div>
-                <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#1C130C]">
+                <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#111820]">
                   Make the work around the law easier to see.
                 </h2>
-                <p className="text-[#1C130C]/70 text-base leading-relaxed">
+                <p className="text-[#111820]/70 text-base leading-relaxed">
                   Every legal matter is more than just a case number. It encompasses clients, advocates, appearance dates, statutory limitation periods, evidentiary documents, client correspondence, and next actions.
                 </p>
                 <p className="text-sm text-stone-600 leading-relaxed">
@@ -106,12 +106,12 @@ export default function CompanyPage() {
                 transition={{ duration: 0.8, delay: 0.15, ease: framerEase }}
                 className="lg:col-span-6"
               >
-                <div className="border border-[#1C130C]/15 rounded-md p-8 bg-white shadow-sm space-y-4">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#9A6A35] block">
+                <div className="border border-[#D8DDD9] rounded-md p-8 bg-white shadow-sm space-y-4">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#B48652] block">
                     The Connected Matter Structure
                   </span>
-                  <div className="font-mono text-xs text-[#1C130C] space-y-2 bg-[#FAF9F7] p-5 rounded border border-stone-200">
-                    <div className="font-bold text-sm text-[#1C130C]">Matter (Aarav v. State)</div>
+                  <div className="font-mono text-xs text-[#111820] space-y-2 bg-[#F6F5F0] p-5 rounded border border-[#D8DDD9]">
+                    <div className="font-bold text-sm text-[#111820]">Matter (Aarav v. State)</div>
                     <div className="pl-4 text-stone-600">├── Client (Aarav Infrastructure Ltd.)</div>
                     <div className="pl-4 text-stone-600">├── Team (Lead Counsel, Associate, Clerk)</div>
                     <div className="pl-4 text-stone-600">├── Hearings (High Court · Court Hall 4)</div>
@@ -126,7 +126,7 @@ export default function CompanyPage() {
         </section>
 
         {/* 3. Product Principles */}
-        <section className="py-20 border-b border-[#1C130C]/10 bg-white">
+        <section className="py-20 border-b border-[#D8DDD9] bg-white">
           <Container>
             <motion.div
               initial={{ opacity: 0, y: 24 }}
@@ -135,10 +135,10 @@ export default function CompanyPage() {
               transition={{ duration: 0.8, ease: framerEase }}
               className="text-center max-w-2xl mx-auto space-y-4 mb-14"
             >
-              <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[#9A6A35]">
+              <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[#B48652]">
                 Core Architecture
               </div>
-              <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#1C130C]">
+              <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#111820]">
                 Product principles that guide our design.
               </h2>
             </motion.div>
@@ -151,13 +151,13 @@ export default function CompanyPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ margin: "-40px" }}
                   transition={{ duration: 0.7, delay: idx * 0.1, ease: framerEase }}
-                  className="p-6 border border-[#1C130C]/12 rounded-md bg-[#FAF9F7] space-y-3 hover:border-[#1C130C]/30 transition-colors"
+                  className="p-6 border border-[#111820]/12 rounded-md bg-[#F6F5F0] space-y-3 hover:border-[#111820]/30 transition-colors"
                 >
-                  <h3 className="font-serif text-xl font-medium text-[#1C130C]">
+                  <h3 className="font-serif text-xl font-medium text-[#111820]">
                     {p.title}
                   </h3>
-                  <p className="text-xs text-[#1C130C]/70 leading-relaxed">{p.desc}</p>
-                  <div className="pt-2 text-[11px] font-semibold text-[#9A6A35] border-t border-stone-200/60">
+                  <p className="text-xs text-[#111820]/70 leading-relaxed">{p.desc}</p>
+                  <div className="pt-2 text-[11px] font-semibold text-[#B48652] border-t border-[#D8DDD9]/60">
                     Proof: {p.proof}
                   </div>
                 </motion.div>
@@ -167,20 +167,20 @@ export default function CompanyPage() {
         </section>
 
         {/* 4. Zobay Relationship */}
-        <section className="py-20 border-b border-[#1C130C]/10 bg-[#FAF9F7]">
+        <section className="py-20 border-b border-[#D8DDD9] bg-[#F6F5F0]">
           <Container>
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ margin: "-60px" }}
               transition={{ duration: 0.8, ease: framerEase }}
-              className="max-w-3xl mx-auto border border-[#1C130C]/15 rounded-md bg-white p-8 sm:p-12 space-y-6"
+              className="max-w-3xl mx-auto border border-[#D8DDD9] rounded-md bg-white p-8 sm:p-12 space-y-6"
             >
               <div className="space-y-2">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#9A6A35]">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#B48652]">
                   Brand Architecture
                 </span>
-                <h2 className="font-serif text-3xl font-normal text-[#1C130C]">
+                <h2 className="font-serif text-3xl font-normal text-[#111820]">
                   A focused legal product by Zobay.
                 </h2>
               </div>
@@ -190,9 +190,9 @@ export default function CompanyPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ margin: "-40px" }}
                   transition={{ duration: 0.6, delay: 0.1, ease: framerEase }}
-                  className="p-4 bg-stone-50 rounded border border-stone-200 space-y-1.5"
+                  className="p-4 bg-stone-50 rounded border border-[#D8DDD9] space-y-1.5"
                 >
-                  <strong className="text-sm font-semibold text-[#1C130C] block font-serif">Zobay</strong>
+                  <strong className="text-sm font-semibold text-[#111820] block font-serif">Zobay</strong>
                   <p className="text-stone-600 leading-relaxed">
                     Parent brand and technology foundation providing enterprise infrastructure, security controls, and long-term engineering commitment.
                   </p>
@@ -202,9 +202,9 @@ export default function CompanyPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ margin: "-40px" }}
                   transition={{ duration: 0.6, delay: 0.2, ease: framerEase }}
-                  className="p-4 bg-stone-50 rounded border border-stone-200 space-y-1.5"
+                  className="p-4 bg-stone-50 rounded border border-[#D8DDD9] space-y-1.5"
                 >
-                  <strong className="text-sm font-semibold text-[#1C130C] block font-serif">Zobay Legal</strong>
+                  <strong className="text-sm font-semibold text-[#111820] block font-serif">Zobay Legal</strong>
                   <p className="text-stone-600 leading-relaxed">
                     Dedicated legal practice-management workspace engineered specifically for the jurisdictional realities of Indian law firms.
                   </p>
@@ -215,7 +215,7 @@ export default function CompanyPage() {
         </section>
 
         {/* 5. Product Beliefs */}
-        <section className="py-20 border-b border-[#1C130C]/10 bg-white">
+        <section className="py-20 border-b border-[#D8DDD9] bg-white">
           <Container>
             <motion.div
               initial={{ opacity: 0, y: 24 }}
@@ -225,10 +225,10 @@ export default function CompanyPage() {
               className="max-w-3xl mx-auto space-y-8"
             >
               <div className="space-y-3">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#9A6A35]">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#B48652]">
                   Our Convictions
                 </span>
-                <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#1C130C]">
+                <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#111820]">
                   What we believe about legal software.
                 </h2>
               </div>
@@ -241,9 +241,9 @@ export default function CompanyPage() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ margin: "-30px" }}
                     transition={{ duration: 0.6, delay: idx * 0.08, ease: framerEase }}
-                    className="p-4 border border-stone-200 rounded bg-[#FAF9F7] flex items-start gap-3.5 text-xs text-[#1C130C]/85 leading-relaxed font-medium"
+                    className="p-4 border border-[#D8DDD9] rounded bg-[#F6F5F0] flex items-start gap-3.5 text-xs text-[#111820]/85 leading-relaxed font-medium"
                   >
-                    <span className="w-5 h-5 rounded-full bg-[#1D140E] text-white flex items-center justify-center text-[10px] shrink-0 font-bold">
+                    <span className="w-5 h-5 rounded-md bg-[#17324D] text-white flex items-center justify-center text-[10px] shrink-0 font-bold">
                       {idx + 1}
                     </span>
                     <span>{b}</span>
@@ -255,23 +255,23 @@ export default function CompanyPage() {
         </section>
 
         {/* 6. Contact and Demo */}
-        <section id="contact" className="py-20 border-b border-[#1C130C]/10 bg-[#FAF9F7]">
+        <section id="contact" className="py-20 border-b border-[#D8DDD9] bg-[#F6F5F0]">
           <Container>
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ margin: "-60px" }}
               transition={{ duration: 0.8, ease: framerEase }}
-              className="max-w-3xl mx-auto border border-[#1C130C]/15 rounded-md bg-white p-8 sm:p-12 text-center space-y-6"
+              className="max-w-3xl mx-auto border border-[#D8DDD9] rounded-md bg-white p-8 sm:p-12 text-center space-y-6"
             >
               <div className="space-y-3">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#9A6A35]">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#B48652]">
                   Get In Touch
                 </span>
-                <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#1C130C]">
+                <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#111820]">
                   Talk to the team.
                 </h2>
-                <p className="text-xs sm:text-sm text-[#1C130C]/70 max-w-md mx-auto leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#111820]/70 max-w-md mx-auto leading-relaxed">
                   For product questions, chamber onboarding, guided platform demos, or enterprise requirements, reach out to our team:
                 </p>
               </div>
@@ -279,16 +279,16 @@ export default function CompanyPage() {
               <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-6">
                 <a
                   href="mailto:support.legal@zobay.in"
-                  className="inline-flex items-center gap-2 text-base sm:text-lg font-serif font-semibold text-[#1C130C] hover:text-[#9A6A35] transition-colors"
+                  className="inline-flex items-center gap-2 text-base sm:text-lg font-serif font-semibold text-[#111820] hover:text-[#B48652] transition-colors"
                 >
-                  <Mail className="w-5 h-5 text-[#9A6A35]" />
+                  <Mail className="w-5 h-5 text-[#B48652]" />
                   <span>support.legal@zobay.in</span>
                 </a>
                 <a
                   href="tel:+919845066216"
-                  className="inline-flex items-center gap-2 text-base sm:text-lg font-serif font-semibold text-[#1C130C] hover:text-[#9A6A35] transition-colors"
+                  className="inline-flex items-center gap-2 text-base sm:text-lg font-serif font-semibold text-[#111820] hover:text-[#B48652] transition-colors"
                 >
-                  <Phone className="w-5 h-5 text-[#9A6A35]" />
+                  <Phone className="w-5 h-5 text-[#B48652]" />
                   <span>+91 98450 66216</span>
                 </a>
               </div>
@@ -296,13 +296,13 @@ export default function CompanyPage() {
               <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
                 <Link
                   href="/login?mode=signup"
-                  className="inline-flex items-center gap-2 bg-[#1D140E] text-white px-6 py-3 rounded-[3px] text-xs font-medium hover:bg-black transition-colors"
+                  className="inline-flex items-center gap-2 bg-[#17324D] text-white px-6 py-3 rounded-md text-xs font-medium hover:bg-[#10263B] transition-colors"
                 >
                   Start free workspace
                 </Link>
                 <a
                   href="mailto:support.legal@zobay.in"
-                  className="inline-flex items-center gap-2 border border-[#1C130C]/20 text-[#1C130C] px-6 py-3 rounded-[3px] text-xs font-medium hover:border-[#1C130C]/40 transition-colors"
+                  className="inline-flex items-center gap-2 border border-[#D8DDD9] text-[#111820] px-6 py-3 rounded-md text-xs font-medium hover:border-[#111820]/40 transition-colors"
                 >
                   Request a demo
                 </a>

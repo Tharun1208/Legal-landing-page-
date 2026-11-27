@@ -102,12 +102,12 @@ export default function SolutionsPage() {
   const activeRole = ROLES.find((r) => r.id === activeRoleId) || ROLES[0];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF9F7] text-[#1C130C] font-sans">
+    <div className="min-h-screen flex flex-col bg-[#F6F5F0] text-[#111820] font-sans">
       <MarketingHeader />
 
       <main className="flex-1">
         {/* 1. Solutions Hero & Interactive Role Line Switching Section */}
-        <section className="py-16 sm:py-20 lg:py-24 border-b border-[#1C130C]/10 bg-white">
+        <section className="py-16 sm:py-20 lg:py-24 border-b border-[#D8DDD9] bg-white">
           <Container>
             {/* Header */}
             <motion.div
@@ -116,13 +116,13 @@ export default function SolutionsPage() {
               transition={{ duration: 0.8, ease: framerEase }}
               className="max-w-3xl mx-auto text-center space-y-4 sm:space-y-5 mb-12 sm:mb-16"
             >
-              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9A6A35]">
+              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652]">
                 Solutions / Built for Indian Law Firms
               </div>
-              <h1 className="font-serif text-3xl sm:text-5xl lg:text-[54px] font-normal leading-[1.08] tracking-tight text-[#1C130C]">
+              <h1 className="font-serif text-3xl sm:text-5xl lg:text-[54px] font-normal leading-[1.08] tracking-tight text-[#111820]">
                 Built for the way your firm works.
               </h1>
-              <p className="text-base sm:text-lg text-[#1C130C]/75 leading-relaxed max-w-2xl mx-auto">
+              <p className="text-base sm:text-lg text-[#111820]/75 leading-relaxed max-w-2xl mx-auto">
                 Give every person the right context without making them learn a different system. One matter viewed through four tailored role lenses.
               </p>
             </motion.div>
@@ -183,19 +183,19 @@ export default function SolutionsPage() {
               >
                 {/* Left Column: Heading, Narrative, Bullets, CTAs */}
                 <div className="lg:col-span-5 space-y-5 text-left">
-                  <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[#9A6A35]">
+                  <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[#B48652]">
                     {activeRole.roleBadge}
                   </div>
-                  <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal text-[#1C130C] leading-tight">
+                  <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal text-[#111820] leading-tight">
                     {activeRole.title}
                   </h2>
-                  <p className="text-[#1C130C]/70 text-sm sm:text-base leading-relaxed">
+                  <p className="text-[#111820]/70 text-sm sm:text-base leading-relaxed">
                     {activeRole.description}
                   </p>
-                  <ul className="space-y-2.5 text-xs sm:text-sm text-[#1C130C]/85 pt-1">
+                  <ul className="space-y-2.5 text-xs sm:text-sm text-[#111820]/85 pt-1">
                     {activeRole.points.map((pt) => (
                       <li key={pt} className="flex items-start gap-2.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#9A6A35] mt-2 shrink-0" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#B48652] mt-2 shrink-0" />
                         <span className="leading-snug">{pt}</span>
                       </li>
                     ))}
@@ -203,14 +203,14 @@ export default function SolutionsPage() {
                   <div className="pt-3 flex flex-wrap items-center gap-3">
                     <Link
                       href="/auth/signup"
-                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#0E1B38] text-white text-xs sm:text-sm font-medium hover:bg-[#1a2d54] transition-all shadow-sm group cursor-pointer"
+                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-[#17324D] text-white text-xs sm:text-sm font-medium hover:bg-[#10263B] transition-all shadow-sm group cursor-pointer"
                     >
                       <span>Start free workspace</span>
                       <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
                     </Link>
                     <Link
                       href="/contact"
-                      className="inline-flex items-center justify-center px-4 py-2.5 rounded-full border border-slate-300 text-slate-700 text-xs sm:text-sm font-medium hover:bg-slate-100 transition-colors"
+                      className="inline-flex items-center justify-center px-4 py-2.5 rounded-md border border-[#111820] text-[#111820] hover:bg-[#E8EFF3] text-xs sm:text-sm font-medium hover:bg-slate-100 transition-colors"
                     >
                       Request a demo
                     </Link>

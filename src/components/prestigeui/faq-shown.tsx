@@ -59,7 +59,7 @@ function VirtualCursorClick() {
           duration: 0.55,
           ease: "easeOut",
         }}
-        className="absolute -top-1 -left-1 size-6 rounded-full border border-stone-800 bg-[#9a6a35]/30 pointer-events-none"
+        className="absolute -top-1 -left-1 size-6 rounded-full border border-stone-800 bg-[#B48652]/30 pointer-events-none"
       />
 
       {/* Modern OS Pointer Cursor SVG */}
@@ -72,7 +72,7 @@ function VirtualCursorClick() {
       >
         <path
           d="M4.5 3L11.5 21L14.8 13.8L22 10.5L4.5 3Z"
-          fill="#1C130C"
+          fill="#111820"
           stroke="#FFFFFF"
           strokeWidth="1.75"
           strokeLinejoin="round"
@@ -136,7 +136,7 @@ function Field({
       {label && (
         <div className="mb-1 text-[10px] font-medium text-stone-400">{label}</div>
       )}
-      <div className="truncate rounded-md border border-stone-200 bg-stone-50 px-2.5 py-1.5 text-[11px] text-stone-600">
+      <div className="truncate rounded-md border border-[#D8DDD9] bg-stone-50 px-2.5 py-1.5 text-[11px] text-stone-600">
         {value}
       </div>
     </div>
@@ -186,7 +186,7 @@ function HighlightButton({
           "relative inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-[11px] font-medium transition-all duration-300 shadow-xs cursor-pointer overflow-hidden",
           clicked
             ? "bg-emerald-700 text-white ring-4 ring-emerald-500/30 shadow-emerald-700/25"
-            : "bg-[#1c130c] text-white ring-2 ring-[#b07c42]/70 ring-offset-2 ring-offset-white hover:bg-black",
+            : "bg-[#111820] text-white ring-2 ring-[#b07c42]/70 ring-offset-2 ring-offset-white hover:bg-[#10263B]",
           className,
         )}
       >
@@ -283,7 +283,7 @@ function TrialPreview({ active = true }: { active?: boolean }) {
     <PreviewFrame crumb={["Zobay", "Onboarding"]} initials="PS">
       <div className="mb-4 flex items-start justify-between gap-3">
         <div>
-          <div className="text-[13px] font-semibold text-[#1c130c]">
+          <div className="text-[13px] font-semibold text-[#111820]">
             Create your firm workspace
           </div>
           <div className="mt-0.5 text-[10.5px] text-stone-400">
@@ -336,7 +336,7 @@ function MembersPreview({ active = true }: { active?: boolean }) {
     <PreviewFrame crumb={["Zobay", "Settings", "Members"]} initials="PS">
       <div className="mb-3 flex items-center justify-between">
         <div>
-          <div className="text-[13px] font-semibold text-[#1c130c]">Invite people</div>
+          <div className="text-[13px] font-semibold text-[#111820]">Invite people</div>
           <div className="mt-0.5 text-[10.5px] text-stone-400">
             {isSuccess ? "8 of 10 seats used" : "6 of 10 seats used"}
           </div>
@@ -350,11 +350,11 @@ function MembersPreview({ active = true }: { active?: boolean }) {
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        <div className="flex min-w-0 flex-1 items-center gap-1.5 rounded-md border border-stone-200 bg-stone-50 px-2 py-1.5">
+        <div className="flex min-w-0 flex-1 items-center gap-1.5 rounded-md border border-[#D8DDD9] bg-stone-50 px-2 py-1.5">
           <span className="truncate text-[11px] text-stone-600">arjun@zobay.legal</span>
           <span className="truncate text-[11px] text-stone-500">counsel@zobay.legal</span>
         </div>
-        <span className="inline-flex items-center gap-1 rounded-md border border-stone-200 px-2 py-1.5 text-[11px] text-stone-500">
+        <span className="inline-flex items-center gap-1 rounded-md border border-[#D8DDD9] px-2 py-1.5 text-[11px] text-stone-500">
           Member
           <ChevronDown className="size-3" aria-hidden="true" />
         </span>
@@ -393,7 +393,7 @@ function EcourtsPreview({ active = true }: { active?: boolean }) {
     <PreviewFrame crumb={["Zobay", "Matters", "Aarav v. State"]} initials="PS">
       <div className="mb-3 flex items-start justify-between gap-3">
         <div>
-          <div className="text-[13px] font-semibold text-[#1c130c]">Aarav v. State</div>
+          <div className="text-[13px] font-semibold text-[#111820]">Aarav v. State</div>
           <div className="mt-0.5 font-mono text-[10px] text-stone-400">
             CNR · KAR-HC-2026-0042
           </div>
@@ -405,17 +405,17 @@ function EcourtsPreview({ active = true }: { active?: boolean }) {
       </div>
 
       <div className="space-y-1.5">
-        <div className="flex items-center justify-between rounded-md border border-stone-200 bg-stone-50 px-2.5 py-1.5">
+        <div className="flex items-center justify-between rounded-md border border-[#D8DDD9] bg-stone-50 px-2.5 py-1.5">
           <span className="text-[11px] text-stone-500">Next hearing</span>
-          <span className="text-[11px] font-medium text-[#1c130c]">30 Oct · Court Hall 4</span>
+          <span className="text-[11px] font-medium text-[#111820]">30 Oct · Court Hall 4</span>
         </div>
-        <div className="flex items-center justify-between rounded-md border border-stone-200 bg-stone-50 px-2.5 py-1.5">
+        <div className="flex items-center justify-between rounded-md border border-[#D8DDD9] bg-stone-50 px-2.5 py-1.5">
           <span className="text-[11px] text-stone-500">Daily cause list</span>
-          <span className="text-[11px] font-medium text-[#1c130c]">Refreshed 10:40 AM</span>
+          <span className="text-[11px] font-medium text-[#111820]">Refreshed 10:40 AM</span>
         </div>
-        <div className="flex items-center justify-between rounded-md border border-stone-200 bg-stone-50 px-2.5 py-1.5">
+        <div className="flex items-center justify-between rounded-md border border-[#D8DDD9] bg-stone-50 px-2.5 py-1.5">
           <span className="text-[11px] text-stone-500">Interim order</span>
-          <span className="text-[11px] font-medium text-[#1c130c]">Uploaded 10:38 AM</span>
+          <span className="text-[11px] font-medium text-[#111820]">Uploaded 10:38 AM</span>
         </div>
       </div>
 
@@ -459,7 +459,7 @@ function PortalPreview({ active = true }: { active?: boolean }) {
   return (
     <PreviewFrame crumb={["Zobay", "Client Portal", "Aarav Infrastructure"]} initials="AI">
       <div className="mb-3">
-        <div className="text-[13px] font-semibold text-[#1c130c]">What your client sees</div>
+        <div className="text-[13px] font-semibold text-[#111820]">What your client sees</div>
         <div className="mt-0.5 text-[10.5px] text-stone-400">
           Aarav Infrastructure Ltd. · Portal access
         </div>
@@ -469,7 +469,7 @@ function PortalPreview({ active = true }: { active?: boolean }) {
         {rows.map((row) => (
           <div
             key={row.label}
-            className="flex items-center justify-between rounded-md border border-stone-200 bg-stone-50 px-2.5 py-1.5"
+            className="flex items-center justify-between rounded-md border border-[#D8DDD9] bg-stone-50 px-2.5 py-1.5"
           >
             <span className="text-[11px] text-stone-600">{row.label}</span>
             <span
@@ -529,7 +529,7 @@ function PricingPreview({ active = true }: { active?: boolean }) {
   return (
     <PreviewFrame crumb={["Zobay", "Billing", "Plans"]} initials="PS">
       <div className="mb-3 flex items-center justify-between">
-        <div className="text-[13px] font-semibold text-[#1c130c]">Choose a plan</div>
+        <div className="text-[13px] font-semibold text-[#111820]">Choose a plan</div>
         <span className="rounded-full bg-stone-100 px-2 py-0.5 text-[9px] font-semibold text-stone-500">
           Billed per user
         </span>
@@ -542,8 +542,8 @@ function PricingPreview({ active = true }: { active?: boolean }) {
             className={cn(
               "rounded-md border p-2.5 transition-all duration-300",
               plan.active
-                ? "border-[#1c130c] bg-[#1c130c] text-white shadow-sm"
-                : "border-stone-200 bg-stone-50 text-[#1c130c]",
+                ? "border-[#111820] bg-[#111820] text-white shadow-sm"
+                : "border-[#D8DDD9] bg-stone-50 text-[#111820]",
             )}
           >
             <div className="text-[10px] font-semibold">{plan.name}</div>
@@ -595,7 +595,7 @@ function ExportPreview({ active = true }: { active?: boolean }) {
   return (
     <PreviewFrame crumb={["Zobay", "Settings", "Data"]} initials="PS">
       <div className="mb-3">
-        <div className="text-[13px] font-semibold text-[#1c130c]">Data &amp; export</div>
+        <div className="text-[13px] font-semibold text-[#111820]">Data &amp; export</div>
         <div className="mt-0.5 text-[10.5px] text-stone-400">
           Your firm owns its data, always.
         </div>
@@ -605,7 +605,7 @@ function ExportPreview({ active = true }: { active?: boolean }) {
         {rows.map((row) => (
           <div
             key={row.label}
-            className="flex items-center justify-between rounded-md border border-stone-200 bg-stone-50 px-2.5 py-1.5"
+            className="flex items-center justify-between rounded-md border border-[#D8DDD9] bg-stone-50 px-2.5 py-1.5"
           >
             <div className="flex items-center gap-2">
               <span className="rounded bg-white px-1.5 py-0.5 text-[9px] font-semibold text-stone-500 ring-1 ring-stone-200">
@@ -740,10 +740,10 @@ export function FaqShown({
   return (
     <section
       id="faq"
-      className={cn("bg-white py-16 font-sans sm:py-20 lg:py-24", className)}
+      className={cn("bg-[#F6F5F0] py-20 lg:py-24 border-b border-[#D8DDD9] font-sans", className)}
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
-        <div className="relative overflow-hidden rounded-[24px] border border-[#1c130c]/10 bg-[#FAF9F7] px-6 py-10 shadow-[0_24px_60px_-40px_rgba(28,19,12,0.25)] sm:rounded-[28px] sm:px-10 sm:py-12 lg:px-14 lg:py-16">
+        <div className="relative overflow-hidden rounded-lg border border-[#D8DDD9] bg-white px-6 py-10 shadow-sm sm:px-10 sm:py-12 lg:px-14 lg:py-16">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-14">
             {/* Left: heading + question list */}
             <motion.div
@@ -753,17 +753,17 @@ export function FaqShown({
               transition={{ duration: 0.7, ease: EASE }}
             >
               {eyebrow ? (
-                <div className="mb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9a6a35]">
+                <div className="mb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#B48652]">
                   {eyebrow}
                 </div>
               ) : null}
 
-              <h2 className="max-w-md text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#1c130c] sm:text-[38px]">
+              <h2 className="max-w-md text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#111820] sm:text-[38px]">
                 {title}
-                <span className="mt-1 block text-[#1c130c]/35">{titleMuted}</span>
+                <span className="mt-1 block text-[#657078]">{titleMuted}</span>
               </h2>
 
-              <p className="mt-5 max-w-sm text-[14px] leading-relaxed text-[#1c130c]/60">
+              <p className="mt-5 max-w-sm text-[14px] leading-relaxed text-[#657078]">
                 {description}
               </p>
 
@@ -777,22 +777,22 @@ export function FaqShown({
                       onClick={() => handleSelect(item.id)}
                       aria-current={isActive ? "true" : undefined}
                       className={cn(
-                        "group relative flex w-full items-center gap-4 border-b border-[#1c130c]/10 py-3.5 pl-4 pr-1 text-left transition-colors duration-200 sm:py-4 cursor-pointer",
-                        isActive ? "bg-white/80" : "hover:bg-white/50",
+                        "group relative flex w-full items-center gap-4 border-b border-[#D8DDD9] py-3.5 pl-4 pr-1 text-left transition-colors duration-200 sm:py-4 cursor-pointer",
+                        isActive ? "bg-[#F6F5F0]" : "hover:bg-[#F6F5F0]/60",
                       )}
                     >
                       {/* Active indicator bar with countdown progress */}
                       <span
                         aria-hidden="true"
                         className={cn(
-                          "absolute left-0 top-0 bottom-0 w-[2.5px] rounded-full bg-[#b5652f] transition-all duration-300",
+                          "absolute left-0 top-0 bottom-0 w-[2.5px] rounded-full bg-[#B48652] transition-all duration-300",
                           isActive ? "opacity-100" : "opacity-0",
                         )}
                       />
                       <span
                         className={cn(
                           "w-6 shrink-0 text-[11px] font-medium tabular-nums transition-colors",
-                          isActive ? "text-[#b5652f]" : "text-[#1c130c]/30",
+                          isActive ? "text-[#B48652]" : "text-[#657078]/60",
                         )}
                         aria-hidden="true"
                       >
@@ -802,8 +802,8 @@ export function FaqShown({
                         className={cn(
                           "text-[14px] leading-snug transition-colors sm:text-[15px]",
                           isActive
-                            ? "font-semibold text-[#1c130c]"
-                            : "text-[#1c130c]/55 group-hover:text-[#1c130c]/85",
+                            ? "font-semibold text-[#111820]"
+                            : "text-[#657078] group-hover:text-[#111820]",
                         )}
                       >
                         {item.question}
@@ -838,16 +838,16 @@ export function FaqShown({
                     )}
 
                     <div className="mt-6">
-                      <h3 className="text-[14px] font-semibold text-[#1c130c] sm:text-[15px]">
+                      <h3 className="text-[14px] font-semibold text-[#111820] sm:text-[15px]">
                         {activeItem?.question}
                       </h3>
-                      <p className="mt-2 max-w-lg text-[12.5px] leading-relaxed text-[#1c130c]/65 sm:text-[13px]">
+                      <p className="mt-2 max-w-lg text-[12.5px] leading-relaxed text-[#657078] sm:text-[13px]">
                         {activeItem?.answer}
                       </p>
                       {activeItem?.link && (
                         <a
                           href={activeItem.link.href}
-                          className="group/link mt-3 inline-flex items-center gap-1 text-[12.5px] font-medium text-[#1c130c] underline decoration-[#1c130c]/30 underline-offset-4 transition-colors hover:text-[#b5652f] hover:decoration-[#b5652f]/50"
+                          className="group/link mt-3 inline-flex items-center gap-1 text-[12.5px] font-medium text-[#17324D] underline decoration-[#17324D]/30 underline-offset-4 transition-colors hover:text-[#B48652] hover:decoration-[#B48652]/50"
                         >
                           {activeItem.link.label}
                           <ArrowUpRight

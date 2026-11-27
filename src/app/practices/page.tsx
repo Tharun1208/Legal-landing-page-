@@ -512,12 +512,12 @@ export default function PracticesPage() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#1c130c] font-general selection:bg-amber-100">
+    <div className="min-h-screen flex flex-col bg-white text-[#111820] font-general selection:bg-amber-100">
       <MarketingHeader />
 
       <main className="flex-1">
         {/* ── Top Hero: Word-by-Word Title Reveal & Zoom Photo (Exact Framer Animations) ── */}
-        <section className="pt-10 pb-8 sm:pt-16 sm:pb-12 bg-white border-b border-stone-200">
+        <section className="pt-10 pb-8 sm:pt-16 sm:pb-12 bg-white border-b border-[#D8DDD9]">
           <div className="max-w-[1400px] mx-auto px-6 sm:px-10">
             {/* Breadcrumb Slide */}
             <motion.nav
@@ -526,11 +526,11 @@ export default function PracticesPage() {
               transition={{ duration: 0.8, ease: framerEase }}
               className="flex items-center gap-2 text-xs font-medium text-stone-500 mb-6 font-general"
             >
-              <Link href="/" className="hover:text-[#1c130c] transition-colors">
+              <Link href="/" className="hover:text-[#111820] transition-colors">
                 Home
               </Link>
               <span>/</span>
-              <span className="text-[#1c130c] font-semibold">Capabilities</span>
+              <span className="text-[#111820] font-semibold">Capabilities</span>
             </motion.nav>
 
             {/* Word-by-word staggered reveal heading */}
@@ -546,7 +546,7 @@ export default function PracticesPage() {
                     },
                   },
                 }}
-                className="font-gambetta text-[44px] sm:text-[64px] lg:text-[76px] font-normal leading-[0.98] tracking-[-0.04em] text-[#1c130c] mb-6"
+                className="font-gambetta text-[44px] sm:text-[64px] lg:text-[76px] font-normal leading-[0.98] tracking-[-0.04em] text-[#111820] mb-6"
               >
                 <span className="inline-block overflow-hidden">
                   {["Six", "capabilities,"].map((word, i) => (
@@ -567,7 +567,7 @@ export default function PracticesPage() {
                   ))}
                 </span>
                 <br />
-                <span className="inline-block overflow-hidden text-[#9a6a35]">
+                <span className="inline-block overflow-hidden text-[#B48652]">
                   {["one", "workspace."].map((word, i) => (
                     <motion.span
                       key={i}
@@ -591,7 +591,7 @@ export default function PracticesPage() {
                 initial={{ opacity: 0.001, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.25, duration: 1.0, ease: framerEase }}
-                className="font-general text-[16px] sm:text-[18px] leading-relaxed text-[#1c130c]/75"
+                className="font-general text-[16px] sm:text-[18px] leading-relaxed text-[#111820]/75"
               >
                 Everything around a matter stays connected, from the first client record to the next hearing. Below: how each capability connects your firm.
               </motion.p>
@@ -602,7 +602,7 @@ export default function PracticesPage() {
               initial={{ opacity: 0.4, scale: 1.06 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.1, duration: 1.6, ease: framerEase }}
-              className="relative aspect-[21/9] sm:aspect-[2.5/1] rounded-[3px] overflow-hidden border border-stone-200 shadow-sm"
+              className="relative aspect-[21/9] sm:aspect-[2.5/1] rounded-md overflow-hidden border border-[#D8DDD9] shadow-sm"
             >
               <img
                 src="/images/landing/practices/practices_hero_panoramic.webp"
@@ -620,7 +620,7 @@ export default function PracticesPage() {
           <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 items-start">
             
             {/* ── Left Sticky Sidebar (Pinned through all 6 sections) ── */}
-            <aside className="w-full lg:w-[260px] shrink-0 lg:sticky lg:top-28 self-start bg-white z-30 pb-6 border-b lg:border-b-0 border-stone-200">
+            <aside className="w-full lg:w-[260px] shrink-0 lg:sticky lg:top-28 self-start bg-white z-30 pb-6 border-b lg:border-b-0 border-[#D8DDD9]">
               <nav className="space-y-3.5" aria-label="Capabilities navigation">
                 {PRACTICES.map((p) => {
                   const isActive = activeSlug === p.slug;
@@ -642,7 +642,7 @@ export default function PracticesPage() {
                         {isActive && (
                           <motion.span
                             layoutId="active-dash"
-                            className="text-[#1c130c] font-semibold text-sm leading-none"
+                            className="text-[#111820] font-semibold text-sm leading-none"
                           >
                             —
                           </motion.span>
@@ -650,8 +650,8 @@ export default function PracticesPage() {
                         <span
                           className={`text-[15px] transition-colors leading-snug ${
                             isActive
-                              ? "font-semibold text-[#1c130c]"
-                              : "text-[#1c130c]/60 group-hover:text-[#1c130c] font-normal"
+                              ? "font-semibold text-[#111820]"
+                              : "text-[#111820]/60 group-hover:text-[#111820] font-normal"
                           }`}
                         >
                           {p.name}
@@ -660,8 +660,8 @@ export default function PracticesPage() {
                       <div
                         className={`text-[12px] font-general mt-0.5 ${
                           isActive
-                            ? "text-[#1c130c]/75 font-medium pl-4"
-                            : "text-[#1c130c]/40 pl-0 group-hover:text-[#1c130c]/60"
+                            ? "text-[#111820]/75 font-medium pl-4"
+                            : "text-[#111820]/40 pl-0 group-hover:text-[#111820]/60"
                         }`}
                       >
                         {p.sidebarBadge}
@@ -672,11 +672,11 @@ export default function PracticesPage() {
               </nav>
 
               {/* Sidebar bottom product prompt */}
-              <div className="mt-10 pt-6 border-t border-stone-200 text-xs text-[#1c130c]/70 space-y-1.5 font-general">
+              <div className="mt-10 pt-6 border-t border-[#D8DDD9] text-xs text-[#111820]/70 space-y-1.5 font-general">
                 <p className="leading-relaxed">All capabilities connected around each matter.</p>
                 <Link
                   href="/login"
-                  className="font-semibold text-[#1c130c] hover:underline block text-sm pt-0.5"
+                  className="font-semibold text-[#111820] hover:underline block text-sm pt-0.5"
                 >
                   Explore in demo →
                 </Link>
@@ -693,7 +693,7 @@ export default function PracticesPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-80px" }}
                   transition={{ delay: 0.05, duration: 1.1, ease: framerEase }}
-                  className="scroll-mt-28 border-b border-stone-200 pb-20 sm:pb-28 last:border-b-0"
+                  className="scroll-mt-28 border-b border-[#D8DDD9] pb-20 sm:pb-28 last:border-b-0"
                 >
                   {/* Alias anchor targets for backward compatibility */}
                   {practice.slug === "matters" && <span id="disputes" className="sr-only" />}
@@ -715,7 +715,7 @@ export default function PracticesPage() {
                         practice.imagePosition === "right" ? "md:col-start-8" : ""
                       }`}
                     >
-                      <div className="relative aspect-[4/5] rounded-[3px] overflow-hidden border border-stone-200 shadow-xs group">
+                      <div className="relative aspect-[4/5] rounded-md overflow-hidden border border-[#D8DDD9] shadow-xs group">
                         <img
                           src={practice.image}
                           alt={practice.name}
@@ -732,35 +732,35 @@ export default function PracticesPage() {
                       }`}
                     >
                       <div>
-                        <h2 className="font-gambetta text-[36px] sm:text-[46px] font-normal leading-[1.05] tracking-[-0.03em] text-[#1c130c]">
+                        <h2 className="font-gambetta text-[36px] sm:text-[46px] font-normal leading-[1.05] tracking-[-0.03em] text-[#111820]">
                           <span>{practice.title}</span>{" "}
-                          <span className="text-[#9a6a35]">{practice.subtitle}</span>
+                          <span className="text-[#B48652]">{practice.subtitle}</span>
                         </h2>
-                        <p className="text-[15px] sm:text-[16px] leading-relaxed text-[#1c130c]/75 font-general mt-4 max-w-xl">
+                        <p className="text-[15px] sm:text-[16px] leading-relaxed text-[#111820]/75 font-general mt-4 max-w-xl">
                           {practice.summary}
                         </p>
                       </div>
 
                       {/* Tier Feature Card */}
                       <div className="pt-2">
-                        <div className="inline-block bg-stone-50/70 p-5 rounded-[3px] border border-stone-200 shadow-2xs max-w-lg">
-                          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#9a6a35]">
+                        <div className="inline-block bg-stone-50/70 p-5 rounded-md border border-[#D8DDD9] shadow-2xs max-w-lg">
+                          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#B48652]">
                             Plan Inclusion
                           </div>
                           <div className="flex items-baseline gap-1 mt-1">
-                            <span className="font-gambetta text-3xl sm:text-4xl font-normal text-[#1c130c]">
+                            <span className="font-gambetta text-3xl sm:text-4xl font-normal text-[#111820]">
                               {practice.feeAmount}
                             </span>
                             {practice.feeUnit && (
-                              <span className="text-sm font-medium text-[#1c130c]/70">
+                              <span className="text-sm font-medium text-[#111820]/70">
                                 {practice.feeUnit}
                               </span>
                             )}
                           </div>
-                          <div className="text-xs font-semibold text-[#1c130c] mt-2 font-general">
+                          <div className="text-xs font-semibold text-[#111820] mt-2 font-general">
                             {practice.feeSubtitle}
                           </div>
-                          <div className="text-xs text-[#1c130c]/70 mt-1 font-general leading-relaxed">
+                          <div className="text-xs text-[#111820]/70 mt-1 font-general leading-relaxed">
                             {practice.feeDesc}
                           </div>
                         </div>
@@ -769,19 +769,19 @@ export default function PracticesPage() {
                   </div>
 
                   {/* Bottom Structured Grid: 2 Columns */}
-                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 pt-6 border-t border-stone-200">
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 pt-6 border-t border-[#D8DDD9]">
                     
                     {/* Left Sub-Column: What we handle & When clients call us */}
                     <div className="space-y-10">
                       {/* What we handle */}
                       <div>
-                        <h3 className="font-gambetta text-[20px] font-medium text-[#1c130c] mb-4">
+                        <h3 className="font-gambetta text-[20px] font-medium text-[#111820] mb-4">
                           What is included
                         </h3>
-                        <ul className="space-y-2.5 text-[14px] text-[#1c130c]/80 font-general">
+                        <ul className="space-y-2.5 text-[14px] text-[#111820]/80 font-general">
                           {practice.whatWeHandle.map((item, idx) => (
                             <li key={idx} className="flex items-start gap-2.5">
-                              <span className="text-[#9a6a35] mt-1 shrink-0 font-bold">•</span>
+                              <span className="text-[#B48652] mt-1 shrink-0 font-bold">•</span>
                               <span>{item}</span>
                             </li>
                           ))}
@@ -789,15 +789,15 @@ export default function PracticesPage() {
                       </div>
 
                       {/* When clients need this */}
-                      <div className="pt-6 border-t border-stone-200">
-                        <h3 className="font-gambetta text-[20px] font-medium text-[#1c130c] mb-4">
+                      <div className="pt-6 border-t border-[#D8DDD9]">
+                        <h3 className="font-gambetta text-[20px] font-medium text-[#111820] mb-4">
                           When firms need this
                         </h3>
                         <div className="space-y-3">
                           {practice.whenClientsCallUs.map((quote, idx) => (
                             <div
                               key={idx}
-                              className="p-4 rounded-[2px] bg-stone-50/70 border border-stone-200 text-[13.5px] text-[#1c130c]/85 leading-relaxed font-general italic"
+                              className="p-4 rounded-md bg-stone-50/70 border border-[#D8DDD9] text-[13.5px] text-[#111820]/85 leading-relaxed font-general italic"
                             >
                               “{quote}”
                             </div>
@@ -811,14 +811,14 @@ export default function PracticesPage() {
                       {/* Where we argue / Court connectivity */}
                       {practice.whereWeArgue && (
                         <div>
-                          <h3 className="font-gambetta text-[20px] font-medium text-[#1c130c] mb-3">
+                          <h3 className="font-gambetta text-[20px] font-medium text-[#111820] mb-3">
                             Supported Courts & Benches
                           </h3>
                           <div className="flex flex-wrap gap-2">
                             {practice.whereWeArgue.map((forum, idx) => (
                               <span
                                 key={idx}
-                                className="px-3 py-1 bg-stone-50 border border-stone-200 text-xs text-[#1c130c]/85 rounded-[2px] font-medium"
+                                className="px-3 py-1 bg-stone-50 border border-[#D8DDD9] text-xs text-[#111820]/85 rounded-md font-medium"
                               >
                                 {forum}
                               </span>
@@ -833,23 +833,23 @@ export default function PracticesPage() {
                           {practice.fixedPackages.map((pkg, idx) => (
                             <div
                               key={idx}
-                              className="p-5 rounded-[3px] bg-stone-50/70 border border-stone-200 shadow-2xs space-y-3"
+                              className="p-5 rounded-md bg-stone-50/70 border border-[#D8DDD9] shadow-2xs space-y-3"
                             >
                               <div className="flex items-baseline justify-between">
-                                <span className="font-gambetta text-2xl font-normal text-[#1c130c]">
+                                <span className="font-gambetta text-2xl font-normal text-[#111820]">
                                   {pkg.price}
                                 </span>
-                                <span className="text-xs font-semibold text-[#9a6a35] bg-[#9a6a35]/12 border border-[#9a6a35]/25 px-2 py-0.5 rounded-[2px]">
+                                <span className="text-xs font-semibold text-[#B48652] bg-[#B48652]/12 border border-[#B48652]/25 px-2 py-0.5 rounded-md">
                                   {pkg.timeline}
                                 </span>
                               </div>
-                              <div className="text-sm font-semibold text-[#1c130c] font-general">
+                              <div className="text-sm font-semibold text-[#111820] font-general">
                                 {pkg.title}
                               </div>
-                              <ul className="text-xs text-[#1c130c]/75 space-y-1 font-general">
+                              <ul className="text-xs text-[#111820]/75 space-y-1 font-general">
                                 {pkg.bullets.map((b, bIdx) => (
                                   <li key={bIdx} className="flex items-start gap-1.5">
-                                    <span className="text-[#9a6a35]">•</span>
+                                    <span className="text-[#B48652]">•</span>
                                     <span>{b}</span>
                                   </li>
                                 ))}
@@ -861,15 +861,15 @@ export default function PracticesPage() {
 
                       {/* Best Practice Protocol */}
                       {practice.subpoenaChecklist && (
-                        <div className="p-5 rounded-[3px] bg-stone-50/70 border border-stone-200 shadow-2xs space-y-3">
-                          <h4 className="font-gambetta text-[17px] font-medium text-[#1c130c]">
+                        <div className="p-5 rounded-md bg-stone-50/70 border border-[#D8DDD9] shadow-2xs space-y-3">
+                          <h4 className="font-gambetta text-[17px] font-medium text-[#111820]">
                             Document intelligence best practices
                           </h4>
                           <div className="space-y-2.5 text-xs font-general">
                             {practice.subpoenaChecklist.map((item, idx) => (
                               <div key={idx} className="flex items-start gap-2.5">
                                 <span
-                                  className={`px-1.5 py-0.5 rounded-[2px] text-[10px] font-bold uppercase shrink-0 ${
+                                  className={`px-1.5 py-0.5 rounded-md text-[10px] font-bold uppercase shrink-0 ${
                                     item.type === "do"
                                       ? "bg-emerald-100 text-emerald-800"
                                       : "bg-rose-100 text-rose-800"
@@ -877,7 +877,7 @@ export default function PracticesPage() {
                                 >
                                   {item.type === "do" ? "Do" : "Don’t"}
                                 </span>
-                                <span className="text-[#1c130c]/85 leading-relaxed">
+                                <span className="text-[#111820]/85 leading-relaxed">
                                   {item.text}
                                 </span>
                               </div>
@@ -887,20 +887,20 @@ export default function PracticesPage() {
                       )}
 
                       {/* Operations Wing */}
-                      <div className="pt-4 border-t border-stone-200">
-                        <h3 className="font-gambetta text-[20px] font-medium text-[#1c130c] mb-3">
+                      <div className="pt-4 border-t border-[#D8DDD9]">
+                        <h3 className="font-gambetta text-[20px] font-medium text-[#111820] mb-3">
                           Product Architecture
                         </h3>
                         <div className="space-y-3">
                           {practice.leads.map((lead, idx) => (
                             <div key={idx} className="flex items-baseline justify-between text-sm">
                               <div>
-                                <span className="font-semibold text-[#1c130c]">{lead.name}</span>
-                                <span className="text-xs text-[#1c130c]/60 ml-2 font-general">
+                                <span className="font-semibold text-[#111820]">{lead.name}</span>
+                                <span className="text-xs text-[#111820]/60 ml-2 font-general">
                                   {lead.role} · {lead.years}
                                 </span>
                               </div>
-                              <span className="text-xs font-semibold text-[#9a6a35] shrink-0 ml-4 font-mono">
+                              <span className="text-xs font-semibold text-[#B48652] shrink-0 ml-4 font-mono">
                                 {lead.phone}
                               </span>
                             </div>
@@ -910,27 +910,27 @@ export default function PracticesPage() {
 
                       {/* Measured Outcomes */}
                       {practice.results && practice.results.length > 0 && (
-                        <div className="pt-4 border-t border-stone-200">
-                          <h3 className="font-gambetta text-[20px] font-medium text-[#1c130c] mb-3">
+                        <div className="pt-4 border-t border-[#D8DDD9]">
+                          <h3 className="font-gambetta text-[20px] font-medium text-[#111820] mb-3">
                             Measured Impact
                           </h3>
                           <div className="space-y-3">
                             {practice.results.map((res, idx) => (
                               <div
                                 key={idx}
-                                className="p-4 rounded-[2px] bg-stone-50/70 border border-stone-200 space-y-1.5 text-xs font-general"
+                                className="p-4 rounded-md bg-stone-50/70 border border-[#D8DDD9] space-y-1.5 text-xs font-general"
                               >
                                 <div className="flex items-baseline gap-2">
-                                  <span className="font-gambetta text-xl font-normal text-[#1c130c]">
+                                  <span className="font-gambetta text-xl font-normal text-[#111820]">
                                     {res.stat}
                                     {res.unit && <span className="text-sm ml-0.5">{res.unit}</span>}
                                   </span>
-                                  <span className="text-xs font-semibold text-[#1c130c]">
+                                  <span className="text-xs font-semibold text-[#111820]">
                                     {res.headline}
                                   </span>
                                 </div>
-                                <p className="text-[#1c130c]/75 leading-relaxed">{res.desc}</p>
-                                <div className="text-[11px] text-[#1c130c]/50 font-medium pt-1">
+                                <p className="text-[#111820]/75 leading-relaxed">{res.desc}</p>
+                                <div className="text-[11px] text-[#111820]/50 font-medium pt-1">
                                   {res.tag} · {res.year}
                                 </div>
                               </div>
@@ -952,30 +952,30 @@ export default function PracticesPage() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 1.0, ease: framerEase }}
-          className="py-20 sm:py-28 bg-stone-50 border-t border-b border-stone-200"
+          className="py-20 sm:py-28 bg-stone-50 border-t border-b border-[#D8DDD9]"
         >
           <div className="max-w-[1000px] mx-auto px-6 text-center space-y-6">
-            <h2 className="font-gambetta text-[40px] sm:text-[52px] font-normal tracking-[-0.03em] text-[#1c130c]">
+            <h2 className="font-gambetta text-[40px] sm:text-[52px] font-normal tracking-[-0.03em] text-[#111820]">
               Bring your firm
               <br />
-              <span className="text-[#9a6a35]">into one clear workspace.</span>
+              <span className="text-[#B48652]">into one clear workspace.</span>
             </h2>
 
-            <p className="text-[16px] sm:text-[18px] text-[#1c130c]/75 max-w-xl mx-auto font-general leading-relaxed">
+            <p className="text-[16px] sm:text-[18px] text-[#111820]/75 max-w-xl mx-auto font-general leading-relaxed">
               Every matter, hearing, document and client interaction stays connected. Start your firm workspace in under two minutes.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
               <Link
                 href="/login"
-                className="inline-flex items-center gap-3 bg-[#1c130c] text-white px-6 py-3 rounded-[3px] text-xs font-semibold hover:bg-black transition-colors"
+                className="inline-flex items-center gap-3 bg-[#17324D] text-white px-6 py-3 rounded-md text-xs font-semibold hover:bg-[#10263B] transition-colors"
               >
                 <span>Login to workspace</span>
                 <span>→</span>
               </Link>
               <Link
                 href="/"
-                className="inline-flex items-center gap-2 bg-white text-[#1c130c] border border-stone-300 px-5 py-3 rounded-[3px] text-xs font-semibold hover:border-[#1c130c] transition-colors"
+                className="inline-flex items-center gap-2 bg-white text-[#111820] border border-stone-300 px-5 py-3 rounded-md text-xs font-semibold hover:border-[#111820] transition-colors"
               >
                 <span>Back to overview</span>
               </Link>

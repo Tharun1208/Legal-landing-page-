@@ -45,7 +45,7 @@ const STEPS: FeaturesStepsItem[] = [
 
 export function HomeGetStartedSection() {
   return (
-    <section className="py-20 lg:py-28 bg-[#FAF9F7] text-[#1c130c] border-b border-stone-200 font-sans">
+    <section className="py-20 lg:py-24 bg-[#F6F5F0] text-[#111820] border-b border-[#D8DDD9] font-sans">
       <div className="max-w-[1360px] mx-auto px-6 sm:px-10">
         {/* Section Header */}
         <motion.div
@@ -53,19 +53,22 @@ export function HomeGetStartedSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.8, ease: framerEase }}
-          className="text-center max-w-3xl mx-auto space-y-4 mb-14 sm:mb-16"
+          className="text-center max-w-3xl mx-auto space-y-3 mb-12 sm:mb-14"
         >
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-[#1c130c]">
+          <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652]">
+            Fast Onboarding
+          </div>
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-[#111820]">
             Your first workspace can be ready in minutes.
           </h2>
 
-          <p className="text-sm sm:text-base text-[#1c130c]/70 leading-relaxed max-w-xl mx-auto">
-            No complex installations, consultant retainers, or weeks of training. Start with your active matters and invite your team when youâ€™re ready.
+          <p className="text-sm sm:text-base text-[#657078] leading-relaxed max-w-xl mx-auto">
+            No complex installations, consultant retainers, or weeks of training. Start with your active matters and invite your team when you are ready.
           </p>
         </motion.div>
 
         {/* 4-Step Interactive Onboarding Rail with Micro-Animations */}
-        <FeaturesSteps steps={STEPS} className="mb-12" />
+        <FeaturesSteps steps={STEPS} className="mb-10" />
 
         {/* Action Strip & Migration Support Banner */}
         <motion.div
@@ -74,32 +77,32 @@ export function HomeGetStartedSection() {
           whileHover={{ y: -2 }}
           viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: 0.8, ease: framerEase }}
-          className="bg-white border border-stone-200 rounded-xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm hover:shadow-md hover:border-stone-300 transition-all duration-300"
+          className="bg-white border border-[#D8DDD9] rounded-lg p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm hover:shadow-md transition-all duration-300"
         >
           <div className="space-y-1.5 text-center sm:text-left">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#9a6a35]">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#B48652]">
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#9a6a35] opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#9a6a35]" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#B48652] opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#B48652]" />
               </span>
               <span>Complimentary Migration Assistance</span>
             </div>
-            <p className="text-xs sm:text-sm text-stone-600 max-w-xl leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#657078] max-w-xl leading-relaxed">
               Moving from Excel diaries, WhatsApp groups, or another legal CRM? Our team handles matter mapping, contact migration, and cause list imports at zero fee.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
-              href="/login?mode=signup"
-              className="inline-flex items-center gap-2 bg-[#1c130c] text-white px-5 py-3 rounded-[4px] text-xs font-medium hover:bg-black transition-all hover:gap-2.5 shadow-sm group"
+              href="/auth/signup"
+              className="inline-flex items-center gap-2 bg-[#17324D] text-white px-5 py-2.5 rounded-md text-xs font-semibold hover:bg-[#10263B] transition-all hover:gap-2.5 shadow-sm group"
             >
               <span>Start free workspace</span>
               <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
             </Link>
             <Link
-              href="/company#contact"
-              className="inline-flex items-center px-4 py-3 border border-stone-300 text-[#1c130c] rounded-[4px] text-xs font-medium hover:border-[#1c130c] hover:bg-stone-50 transition-colors"
+              href="/contact"
+              className="inline-flex items-center px-4 py-2.5 border border-[#111820] text-[#111820] rounded-md text-xs font-medium hover:bg-[#E8EFF3] transition-colors"
             >
               Book a guided onboarding
             </Link>

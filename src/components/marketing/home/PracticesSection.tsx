@@ -3,17 +3,17 @@
 import React from "react";
 import { FeaturesGrid } from "@/components/prestigeui/features-grid";
 
-export function Example() {
-  return <FeaturesGrid />;
-}
-
 export function PracticesSection() {
   return (
     <FeaturesGrid
-      title="Less switching. More legal work."
-      subtitle="Everything around a matter stays connected, from the first client record to the next hearing."
+      title="The tools your firm uses every day, connected in one workspace."
+      subtitle="Stop switching between case lists, calendars, folders, messages, and spreadsheets. Zobay Legal keeps the work connected to the matter."
     />
   );
+}
+
+export function Example() {
+  return <PracticesSection />;
 }
 
 export default PracticesSection;

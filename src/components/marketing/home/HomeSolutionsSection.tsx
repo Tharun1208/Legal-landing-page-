@@ -145,7 +145,7 @@ export function HomeSolutionsSection() {
   };
 
   return (
-    <section className="py-20 lg:py-28 bg-[#FFFFFF] text-[#1c130c] border-b border-stone-200 font-sans">
+    <section className="py-20 lg:py-24 bg-[#F6F5F0] text-[#111820] border-b border-[#D8DDD9] font-sans">
       <div className="max-w-[1360px] mx-auto px-6 sm:px-10">
         {/* Section Header */}
         <motion.div
@@ -153,22 +153,22 @@ export function HomeSolutionsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.8, ease: framerEase }}
-          className="text-center max-w-3xl mx-auto space-y-4 mb-12 sm:mb-16"
+          className="text-center max-w-3xl mx-auto space-y-3 mb-12 sm:mb-14"
         >
-          <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9a6a35]">
+          <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652]">
             Tailored Role Lenses
           </div>
 
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-[#1c130c]">
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-[#111820]">
             Built for the way your firm works.
           </h2>
 
-          <p className="text-sm sm:text-base text-[#1c130c]/70 leading-relaxed max-w-2xl mx-auto">
+          <p className="text-sm sm:text-base text-[#657078] leading-relaxed max-w-2xl mx-auto">
             Give every person the right context without making them learn a different system. One connected matter viewed through four tailored role lenses.
           </p>
 
           {/* 4 Tabs with 5-Second Automatic Rotation & Animated Progress */}
-          <div className="inline-flex items-center gap-1.5 p-1.5 bg-[#FAF9F7] border border-stone-200 rounded-full flex-wrap justify-center mt-6 shadow-xs relative">
+          <div className="inline-flex items-center gap-1.5 p-1.5 bg-white border border-[#D8DDD9] rounded-full flex-wrap justify-center mt-6 shadow-xs relative">
             {ROLES.map((role) => {
               const isActive = activeTab === role.id;
               return (
@@ -179,14 +179,14 @@ export function HomeSolutionsSection() {
                   className={`relative px-4 py-2 rounded-full text-xs font-medium transition-all duration-300 cursor-pointer overflow-hidden ${
                     isActive
                       ? "text-white shadow-xs font-semibold"
-                      : "text-[#1c130c]/70 hover:text-[#1c130c] hover:bg-stone-200/60"
+                      : "text-[#657078] hover:text-[#111820] hover:bg-[#F6F5F0]"
                   }`}
                 >
                   {/* Sliding active pill background */}
                   {isActive && (
                     <motion.div
                       layoutId="activeHomeSolutionsTab"
-                      className="absolute inset-0 bg-[#1c130c] rounded-full z-0"
+                      className="absolute inset-0 bg-[#17324D] rounded-full z-0"
                       transition={{ type: "spring", stiffness: 350, damping: 28 }}
                     />
                   )}
@@ -198,7 +198,7 @@ export function HomeSolutionsSection() {
                       initial={{ width: "0%" }}
                       animate={{ width: "100%" }}
                       transition={{ duration: 5, ease: "linear" }}
-                      className="absolute bottom-0 left-0 h-[2px] bg-[#9a6a35] z-10"
+                      className="absolute bottom-0 left-0 h-[2px] bg-[#B48652] z-10"
                     />
                   )}
 
@@ -217,12 +217,12 @@ export function HomeSolutionsSection() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -16 }}
             transition={{ duration: 0.45, ease: framerEase }}
-            className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#FAF9F7] border border-stone-200/90 rounded-xl p-8 sm:p-12 shadow-[0_4px_24px_rgba(0,0,0,0.03)]"
+            className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white border border-[#D8DDD9] rounded-lg p-8 sm:p-12 shadow-sm"
           >
             {/* Left Column: Role Details with TextReveal on Headline */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-stone-200 text-xs font-semibold uppercase tracking-wider text-[#9a6a35]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#9a6a35]" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F6F5F0] border border-[#D8DDD9] text-xs font-semibold uppercase tracking-wider text-[#B48652]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#B48652]" />
                 <span>{selectedRole.roleTitle}</span>
               </div>
 
@@ -231,18 +231,18 @@ export function HomeSolutionsSection() {
                 key={selectedRole.headline}
                 as="h3"
                 text={selectedRole.headline}
-                className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal tracking-tight text-[#1c130c]"
+                className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal tracking-tight text-[#111820]"
               />
 
-              <p className="text-sm sm:text-base text-[#1c130c]/75 leading-relaxed max-w-xl">
+              <p className="text-sm sm:text-base text-[#657078] leading-relaxed max-w-xl">
                 {selectedRole.description}
               </p>
 
               {/* Checklist of highlights */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                 {selectedRole.highlights.map((h, i) => (
-                  <div key={i} className="flex items-start gap-2.5 text-xs text-[#1c130c]/85 font-medium">
-                    <CheckCircle2 className="w-4 h-4 text-[#9a6a35] shrink-0 mt-0.5" />
+                  <div key={i} className="flex items-start gap-2.5 text-xs text-[#111820] font-medium">
+                    <CheckCircle2 className="w-4 h-4 text-[#B48652] shrink-0 mt-0.5" />
                     <span>{h}</span>
                   </div>
                 ))}
@@ -251,7 +251,7 @@ export function HomeSolutionsSection() {
               <div className="pt-4 flex items-center gap-4">
                 <Link
                   href="/solutions"
-                  className="inline-flex items-center gap-2 text-xs font-semibold text-[#1c130c] hover:text-[#9a6a35] transition-colors group"
+                  className="inline-flex items-center gap-2 text-xs font-semibold text-[#111820] hover:text-[#B48652] transition-colors group"
                 >
                   <span>See complete role workflow</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
@@ -261,12 +261,12 @@ export function HomeSolutionsSection() {
 
             {/* Right Column: Live Data Proof Mockup */}
             <div className="lg:col-span-5">
-              <div className="bg-white border border-stone-200 rounded-lg p-6 shadow-sm space-y-4">
-                <div className="flex items-center justify-between border-b border-stone-100 pb-3">
-                  <span className="font-serif text-sm font-semibold text-[#1c130c]">
+              <div className="bg-[#F6F5F0] border border-[#D8DDD9] rounded-md p-6 shadow-xs space-y-4">
+                <div className="flex items-center justify-between border-b border-[#D8DDD9] pb-3">
+                  <span className="font-serif text-sm font-semibold text-[#111820]">
                     {selectedRole.proofTitle}
                   </span>
-                  <span className="px-2 py-0.5 bg-stone-100 text-[#9a6a35] rounded-full text-[10px] font-semibold tracking-wide uppercase">
+                  <span className="px-2 py-0.5 bg-white text-[#B48652] rounded-full text-[10px] font-semibold tracking-wide uppercase border border-[#D8DDD9]">
                     {selectedRole.proofBadge}
                   </span>
                 </div>
@@ -275,16 +275,16 @@ export function HomeSolutionsSection() {
                   {selectedRole.proofItems.map((item, idx) => (
                     <div
                       key={idx}
-                      className="flex items-center justify-between py-2 px-3 rounded bg-[#FAF9F7] border border-stone-100"
+                      className="flex items-center justify-between py-2 px-3 rounded-md bg-white border border-[#D8DDD9]"
                     >
-                      <span className="text-stone-600">{item.label}</span>
+                      <span className="text-[#657078]">{item.label}</span>
                       <span
                         className={`font-semibold ${
                           item.status === "warning"
-                            ? "text-amber-700"
+                            ? "text-[#A66A24]"
                             : item.status === "success"
-                            ? "text-emerald-700"
-                            : "text-[#1c130c]"
+                            ? "text-[#2F7D59]"
+                            : "text-[#111820]"
                         }`}
                       >
                         {item.value}
@@ -293,10 +293,10 @@ export function HomeSolutionsSection() {
                   ))}
                 </div>
 
-                <div className="pt-2 flex items-center justify-between text-[11px] text-stone-500 border-t border-stone-100">
+                <div className="pt-2 flex items-center justify-between text-[11px] text-[#657078] border-t border-[#D8DDD9]">
                   <span>Matter: Arb. No. 412 / 2026</span>
-                  <span className="text-emerald-700 flex items-center gap-1 font-medium">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
+                  <span className="text-[#2F7D59] flex items-center gap-1 font-medium">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#2F7D59]" />
                     eCourts Synced
                   </span>
                 </div>

@@ -107,12 +107,12 @@ export default function PricingPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#1C130C] font-general">
+    <div className="min-h-screen flex flex-col bg-white text-[#111820] font-general">
       <MarketingHeader />
 
       <main className="flex-1">
         {/* 1. Pricing Hero */}
-        <section className="py-20 lg:py-24 border-b border-[#1C130C]/10 bg-[#FAF9F7]">
+        <section className="py-20 lg:py-24 border-b border-[#D8DDD9] bg-[#F6F5F0]">
           <Container>
             <motion.div
               initial={{ opacity: 0, y: 24 }}
@@ -120,26 +120,26 @@ export default function PricingPage() {
               transition={{ duration: 0.8, ease: framerEase }}
               className="max-w-3xl mx-auto text-center space-y-6"
             >
-              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9A6A35]">
+              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652]">
                 Pricing / Transparent & Matter-Centric
               </div>
-              <h1 className="font-gambetta text-4xl sm:text-5xl lg:text-[56px] font-normal leading-[1.06] tracking-tight text-[#1C130C]">
+              <h1 className="font-gambetta text-4xl sm:text-5xl lg:text-[56px] font-normal leading-[1.06] tracking-tight text-[#111820]">
                 Start small. Bring the firm in when you’re ready.
               </h1>
-              <p className="text-base sm:text-lg text-[#1C130C]/75 max-w-xl mx-auto leading-relaxed">
+              <p className="text-base sm:text-lg text-[#111820]/75 max-w-xl mx-auto leading-relaxed">
                 Choose the right starting point for your firm. Every plan is built around matters, people, and client visibility.
               </p>
 
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                 <Link
                   href="/login?mode=signup"
-                  className="inline-flex items-center gap-2 bg-[#1D140E] text-white px-6 py-3.5 rounded-[3px] text-sm font-medium hover:bg-black transition-colors"
+                  className="inline-flex items-center gap-2 bg-[#17324D] text-white px-6 py-3.5 rounded-md text-sm font-medium hover:bg-[#10263B] transition-colors"
                 >
                   Start free
                 </Link>
                 <Link
                   href="/company#contact"
-                  className="inline-flex items-center gap-2 border border-[#1C130C]/20 text-[#1C130C] px-6 py-3.5 rounded-[3px] text-sm font-medium hover:border-[#1C130C]/40 transition-colors"
+                  className="inline-flex items-center gap-2 border border-[#D8DDD9] text-[#111820] px-6 py-3.5 rounded-md text-sm font-medium hover:border-[#111820]/40 transition-colors"
                 >
                   Book a demo
                 </Link>
@@ -147,12 +147,12 @@ export default function PricingPage() {
 
               {/* Billing Toggle */}
               <div className="pt-4">
-                <div className="inline-flex items-center gap-3 bg-white border border-[#1C130C]/15 p-1 rounded-full">
+                <div className="inline-flex items-center gap-3 bg-white border border-[#D8DDD9] p-1 rounded-full">
                   <button
                     type="button"
                     onClick={() => setAnnual(false)}
                     className={`px-4 py-1.5 rounded-full text-xs font-medium transition-colors ${
-                      !annual ? "bg-[#1D140E] text-white" : "text-[#1C130C]/70 hover:text-[#1C130C]"
+                      !annual ? "bg-[#17324D] text-white" : "text-[#111820]/70 hover:text-[#111820]"
                     }`}
                   >
                     Monthly
@@ -161,11 +161,11 @@ export default function PricingPage() {
                     type="button"
                     onClick={() => setAnnual(true)}
                     className={`px-4 py-1.5 rounded-full text-xs font-medium transition-colors inline-flex items-center gap-1.5 ${
-                      annual ? "bg-[#1D140E] text-white" : "text-[#1C130C]/70 hover:text-[#1C130C]"
+                      annual ? "bg-[#17324D] text-white" : "text-[#111820]/70 hover:text-[#111820]"
                     }`}
                   >
                     Annual
-                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#9A6A35] text-white font-semibold">
+                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#B48652] text-white font-semibold">
                       -20%
                     </span>
                   </button>
@@ -176,7 +176,7 @@ export default function PricingPage() {
         </section>
 
         {/* 2. Pricing Plans */}
-        <section className="py-20 border-b border-[#1C130C]/10 bg-white">
+        <section className="py-20 border-b border-[#D8DDD9] bg-white">
           <Container>
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
               {PLANS.map((plan, idx) => (
@@ -189,26 +189,26 @@ export default function PricingPage() {
                   className={`rounded-md p-8 flex flex-col justify-between transition-all ${
                     plan.popular
                       ? "bg-[#141414] text-white border border-[#141414] shadow-2xl"
-                      : "bg-[#FAF9F7] text-[#1C130C] border border-[#1C130C]/15"
+                      : "bg-[#F6F5F0] text-[#111820] border border-[#D8DDD9]"
                   }`}
                 >
                   <div className="space-y-6">
                     <div className="flex items-center justify-between">
                       <h2
                         className={`font-gambetta text-2xl font-medium ${
-                          plan.popular ? "!text-white" : "text-[#1C130C]"
+                          plan.popular ? "!text-white" : "text-[#111820]"
                         }`}
                       >
                         {plan.name}
                       </h2>
                       {plan.popular && (
-                        <span className="text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#9A6A35] text-white">
+                        <span className="text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#B48652] text-white">
                           Most Popular
                         </span>
                       )}
                     </div>
 
-                    <p className={`text-sm ${plan.popular ? "text-white/75" : "text-[#1C130C]/65"}`}>
+                    <p className={`text-sm ${plan.popular ? "text-white/75" : "text-[#111820]/65"}`}>
                       {plan.tagline}
                     </p>
 
@@ -216,7 +216,7 @@ export default function PricingPage() {
                       <div className="font-gambetta text-4xl font-medium">
                         {annual ? plan.annualPrice : plan.monthlyPrice}
                       </div>
-                      <div className={`text-xs mt-1 ${plan.popular ? "text-white/60" : "text-[#1C130C]/55"}`}>
+                      <div className={`text-xs mt-1 ${plan.popular ? "text-white/60" : "text-[#111820]/55"}`}>
                         {plan.period}
                       </div>
                     </div>
@@ -224,8 +224,8 @@ export default function PricingPage() {
                     <ul className="space-y-3 pt-4 border-t border-current/10 text-sm">
                       {plan.features.map((feat) => (
                         <li key={feat} className="flex items-start gap-2.5">
-                          <Check className="w-4 h-4 mt-0.5 shrink-0 text-[#9A6A35]" />
-                          <span className={plan.popular ? "text-white/85" : "text-[#1C130C]/80"}>
+                          <Check className="w-4 h-4 mt-0.5 shrink-0 text-[#B48652]" />
+                          <span className={plan.popular ? "text-white/85" : "text-[#111820]/80"}>
                             {feat}
                           </span>
                         </li>
@@ -236,10 +236,10 @@ export default function PricingPage() {
                   <div className="pt-8">
                     <Link
                       href={plan.href}
-                      className={`w-full inline-flex items-center justify-center py-3 px-5 rounded-[3px] text-sm font-medium transition-colors ${
+                      className={`w-full inline-flex items-center justify-center py-3 px-5 rounded-md text-sm font-medium transition-colors ${
                         plan.popular
                           ? "bg-white text-[#141414] hover:bg-stone-100"
-                          : "bg-[#1D140E] text-white hover:bg-black"
+                          : "bg-[#17324D] text-white hover:bg-[#10263B]"
                       }`}
                     >
                       {plan.cta}
@@ -255,7 +255,7 @@ export default function PricingPage() {
         <PricingCompare />
 
         {/* 4. Signup Journey */}
-        <section className="py-20 border-b border-[#1C130C]/10 bg-white">
+        <section className="py-20 border-b border-[#D8DDD9] bg-white">
           <Container>
             <motion.div
               initial={{ opacity: 0, y: 24 }}
@@ -264,10 +264,10 @@ export default function PricingPage() {
               transition={{ duration: 0.8, ease: framerEase }}
               className="text-center max-w-2xl mx-auto space-y-4 mb-14"
             >
-              <h2 className="font-gambetta text-3xl sm:text-4xl font-normal text-[#1C130C]">
+              <h2 className="font-gambetta text-3xl sm:text-4xl font-normal text-[#111820]">
                 Your first workspace can be ready in minutes.
               </h2>
-              <p className="text-sm sm:text-base text-[#1C130C]/70">
+              <p className="text-sm sm:text-base text-[#111820]/70">
                 No complex enterprise onboarding cycles. Start practicing immediately.
               </p>
             </motion.div>
@@ -305,7 +305,7 @@ export default function PricingPage() {
         </section>
 
         {/* 5. FAQ Accordion */}
-        <section className="py-20 border-b border-[#1C130C]/10 bg-[#FAF9F7]">
+        <section className="py-20 border-b border-[#D8DDD9] bg-[#F6F5F0]">
           <Container>
             <motion.div
               initial={{ opacity: 0, y: 24 }}
@@ -314,10 +314,10 @@ export default function PricingPage() {
               transition={{ duration: 0.8, ease: framerEase }}
               className="text-center max-w-2xl mx-auto space-y-4 mb-14"
             >
-              <h2 className="font-gambetta text-3xl sm:text-4xl font-normal text-[#1C130C]">
+              <h2 className="font-gambetta text-3xl sm:text-4xl font-normal text-[#111820]">
                 Frequently answered questions.
               </h2>
-              <p className="text-sm sm:text-base text-[#1C130C]/70">
+              <p className="text-sm sm:text-base text-[#111820]/70">
                 Clear answers to common questions about onboarding, plans, and court sync.
               </p>
             </motion.div>
@@ -330,12 +330,12 @@ export default function PricingPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-40px" }}
                   transition={{ delay: idx * 0.05, duration: 0.6, ease: framerEase }}
-                  className="border border-[#1C130C]/12 rounded-md bg-white overflow-hidden transition-colors"
+                  className="border border-[#111820]/12 rounded-md bg-white overflow-hidden transition-colors"
                 >
                   <button
                     type="button"
                     onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                    className="w-full px-6 py-4 flex items-center justify-between text-left text-sm font-medium text-[#1C130C]"
+                    className="w-full px-6 py-4 flex items-center justify-between text-left text-sm font-medium text-[#111820]"
                   >
                     <span>{faq.q}</span>
                     <ChevronDown
@@ -345,7 +345,7 @@ export default function PricingPage() {
                     />
                   </button>
                   {openFaq === idx && (
-                    <div className="px-6 pb-5 text-xs text-[#1C130C]/75 leading-relaxed border-t border-stone-100 pt-3">
+                    <div className="px-6 pb-5 text-xs text-[#111820]/75 leading-relaxed border-t border-[#D8DDD9] pt-3">
                       {faq.a}
                     </div>
                   )}

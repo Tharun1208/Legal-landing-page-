@@ -90,7 +90,7 @@ function VirtualCursorClick() {
           duration: 0.55,
           ease: "easeOut",
         }}
-        className="absolute -top-1 -left-1 size-6 rounded-full border border-stone-800 bg-[#9a6a35]/25 pointer-events-none"
+        className="absolute -top-1 -left-1 size-6 rounded-full border border-stone-800 bg-[#B48652]/25 pointer-events-none"
       />
 
       {/* Modern OS Pointer Cursor SVG */}
@@ -103,7 +103,7 @@ function VirtualCursorClick() {
       >
         <path
           d="M4.5 3L11.5 21L14.8 13.8L22 10.5L4.5 3Z"
-          fill="#1C130C"
+          fill="#111820"
           stroke="#FFFFFF"
           strokeWidth="1.75"
           strokeLinejoin="round"
@@ -131,14 +131,14 @@ function MockShell({
   return (
     <div className="rounded-lg bg-white p-3 shadow-[0_1px_3px_rgba(28,19,12,0.06),0_6px_16px_-4px_rgba(28,19,12,0.08)] sm:p-3.5 transition-all duration-300 flex h-full flex-col justify-between w-full">
       <div className="flex items-center gap-2">
-        <span className="flex size-6 shrink-0 items-center justify-center rounded-[5px] bg-[#1c130c] text-[9px] font-bold text-white shadow-xs">
+        <span className="flex size-6 shrink-0 items-center justify-center rounded-[5px] bg-[#111820] text-[9px] font-bold text-white shadow-xs">
           {initial}
         </span>
         <div className="min-w-0">
-          <div className="truncate text-[10.5px] font-semibold leading-tight text-[#1c130c]">
+          <div className="truncate text-[10.5px] font-semibold leading-tight text-[#111820]">
             {title}
           </div>
-          <div className="truncate text-[8.5px] leading-tight text-[#1c130c]/45">
+          <div className="truncate text-[8.5px] leading-tight text-[#111820]/45">
             {subtitle}
           </div>
         </div>
@@ -161,13 +161,13 @@ function MockField({
 }) {
   return (
     <div className="mt-2 first:mt-0">
-      <div className="text-[8px] font-medium text-[#1c130c]/45">{label}</div>
+      <div className="text-[8px] font-medium text-[#111820]/45">{label}</div>
       <div
         className={cn(
           "mt-1 flex items-center justify-between gap-2 rounded border px-2 py-1 text-[9.5px] transition-all duration-500",
           state === "next"
-            ? "border-[#1c130c]/10 text-[#1c130c]/35 bg-stone-50/50"
-            : "border-[#1c130c]/15 text-[#1c130c]/80 bg-white",
+            ? "border-[#D8DDD9] text-[#111820]/35 bg-stone-50/50"
+            : "border-[#D8DDD9] text-[#111820]/80 bg-white",
         )}
       >
         <span className="truncate">{value}</span>
@@ -215,10 +215,10 @@ function MockButton({
         className={cn(
           "flex w-full items-center justify-center gap-1.5 rounded-[5px] py-1.5 text-[9.5px] font-semibold transition-all duration-500 shadow-2xs relative overflow-hidden",
           state === "next"
-            ? "bg-[#1c130c]/10 text-[#1c130c]/35"
+            ? "bg-[#111820]/10 text-[#111820]/35"
             : isResolved
             ? "bg-emerald-700 text-white shadow-xs"
-            : "bg-[#1c130c] text-white",
+            : "bg-[#111820] text-white",
         )}
       >
         {isResolved && (
@@ -246,8 +246,8 @@ function Chip({ children, active }: { children: React.ReactNode; active?: boolea
       className={cn(
         "rounded-full px-1.5 py-0.5 text-[8.5px] font-medium transition-all duration-300 inline-block",
         active
-          ? "bg-[#1c130c] text-white shadow-2xs"
-          : "border border-[#1c130c]/15 text-[#1c130c]/45 bg-white",
+          ? "bg-[#111820] text-white shadow-2xs"
+          : "border border-[#D8DDD9] text-[#111820]/45 bg-white",
       )}
     >
       {children}
@@ -292,7 +292,7 @@ function FirmPreview({ state }: { state: StepState }) {
     <MockShell initial="HC" title="Jurisdiction Setup" subtitle="Primary court benches">
       <div className="my-auto space-y-1.5 py-0.5">
         <div className="space-y-1">
-          <div className="text-[8px] font-medium text-[#1c130c]/45">Practice Areas</div>
+          <div className="text-[8px] font-medium text-[#111820]/45">Practice Areas</div>
           <div className="flex flex-wrap gap-1">
             <Chip active={state !== "next"}>Commercial</Chip>
             <Chip active={state !== "next"}>Arbitration</Chip>
@@ -353,10 +353,10 @@ function TeamPreview({ state }: { state: StepState }) {
       <div className="my-auto space-y-1 py-0.5 text-[8.5px]">
         <div className="flex items-center justify-between p-1 rounded bg-stone-50 border border-stone-100">
           <div className="flex items-center gap-1.5">
-            <span className="size-4 rounded-full bg-[#9a6a35] text-white flex items-center justify-center text-[7px] font-bold">
+            <span className="size-4 rounded-full bg-[#B48652] text-white flex items-center justify-center text-[7px] font-bold">
               PS
             </span>
-            <span className="font-medium text-[#1c130c]">Priya Sharma</span>
+            <span className="font-medium text-[#111820]">Priya Sharma</span>
           </div>
           <span className="text-stone-500 text-[8px]">Senior Partner</span>
         </div>
@@ -365,7 +365,7 @@ function TeamPreview({ state }: { state: StepState }) {
             <span className="size-4 rounded-full bg-stone-300 text-stone-700 flex items-center justify-center text-[7px] font-bold">
               AR
             </span>
-            <span className="font-medium text-[#1c130c]">Aditya Rao</span>
+            <span className="font-medium text-[#111820]">Aditya Rao</span>
           </div>
           <span className="text-stone-500 text-[8px]">Associate</span>
         </div>
@@ -414,8 +414,8 @@ const STATUS_LABEL: Record<StepState, string> = {
 
 const STATUS_CLASS: Record<StepState, string> = {
   done: "text-emerald-700 font-semibold",
-  active: "text-[#9a6a35] font-semibold",
-  next: "text-[#1c130c]/40 font-normal",
+  active: "text-[#B48652] font-semibold",
+  next: "text-[#111820]/40 font-normal",
 };
 
 function StepMarker({ index, state }: { index: number; state: StepState }) {
@@ -434,14 +434,14 @@ function StepMarker({ index, state }: { index: number; state: StepState }) {
 
   if (state === "active") {
     return (
-      <span className="relative flex size-5 shrink-0 items-center justify-center rounded-full border border-[#9a6a35] bg-white text-[10px] font-bold text-[#9a6a35] shadow-xs ring-3 ring-[#9a6a35]/20">
-        <span className="size-1.5 rounded-full bg-[#9a6a35] animate-ping" />
+      <span className="relative flex size-5 shrink-0 items-center justify-center rounded-full border border-[#B48652] bg-white text-[10px] font-bold text-[#B48652] shadow-xs ring-3 ring-[#B48652]/20">
+        <span className="size-1.5 rounded-full bg-[#B48652] animate-ping" />
       </span>
     );
   }
 
   return (
-    <span className="flex size-5 shrink-0 items-center justify-center rounded-full border border-stone-200 bg-stone-50 text-[10px] text-stone-400">
+    <span className="flex size-5 shrink-0 items-center justify-center rounded-full border border-[#D8DDD9] bg-stone-50 text-[10px] text-stone-400">
       {index + 1}
     </span>
   );
@@ -493,18 +493,18 @@ export function FeaturesSteps({
       {title && (
         <div className="mb-10 max-w-2xl space-y-3">
           {eyebrow && (
-            <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9a6a35]">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#B48652]">
               {eyebrow}
             </div>
           )}
-          <h2 className="font-serif text-[28px] font-normal leading-[1.1] tracking-[-0.03em] text-[#1c130c] sm:text-[36px]">
+          <h2 className="font-serif text-[28px] font-normal leading-[1.1] tracking-[-0.03em] text-[#111820] sm:text-[36px]">
             {title}
             {titleMuted && (
-              <span className="mt-1 block text-[#1c130c]/35">{titleMuted}</span>
+              <span className="mt-1 block text-[#111820]/35">{titleMuted}</span>
             )}
           </h2>
           {description && (
-            <p className="max-w-xl text-[14px] leading-relaxed text-[#1c130c]/60">
+            <p className="max-w-xl text-[14px] leading-relaxed text-[#111820]/60">
               {description}
             </p>
           )}
@@ -512,7 +512,7 @@ export function FeaturesSteps({
       )}
 
       {/* 4-Step Interactive Board */}
-      <div className="overflow-hidden rounded-2xl border border-stone-200/90 bg-white shadow-sm">
+      <div className="overflow-hidden rounded-2xl border border-[#D8DDD9]/90 bg-white shadow-sm">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, index) => {
             const state: StepState =
@@ -527,8 +527,8 @@ export function FeaturesSteps({
                 transition={{ duration: 0.25 }}
                 onClick={() => handleStepClick(index)}
                 className={cn(
-                  "flex flex-col border-b border-stone-200/80 p-4 last:border-b-0 sm:p-5 lg:border-b-0 lg:border-r lg:last:border-r-0 cursor-pointer transition-colors duration-300 group relative",
-                  isActive ? "bg-stone-50/40" : "hover:bg-[#FAF9F7]/70",
+                  "flex flex-col border-b border-[#D8DDD9]/80 p-4 last:border-b-0 sm:p-5 lg:border-b-0 lg:border-r lg:last:border-r-0 cursor-pointer transition-colors duration-300 group relative",
+                  isActive ? "bg-stone-50/40" : "hover:bg-[#F6F5F0]/70",
                 )}
               >
                 {/* Uniform-Height Tinted App Preview */}
@@ -540,7 +540,7 @@ export function FeaturesSteps({
                       ? "opacity-65 saturate-50"
                       : "opacity-100 saturate-100",
                     isActive
-                      ? "ring-2 ring-[#9a6a35]/35 shadow-[0_0_20px_rgba(154,106,53,0.12)]"
+                      ? "ring-2 ring-[#B48652]/35 shadow-[0_0_20px_rgba(154,106,53,0.12)]"
                       : "ring-1 ring-stone-200/60 shadow-xs",
                   )}
                 >
@@ -576,20 +576,20 @@ export function FeaturesSteps({
                   )}
                 </div>
 
-                <h3 className="mt-3 font-serif text-[16px] font-semibold leading-snug tracking-tight text-[#1c130c] group-hover:text-[#9a6a35] transition-colors">
+                <h3 className="mt-3 font-serif text-[16px] font-semibold leading-snug tracking-tight text-[#111820] group-hover:text-[#B48652] transition-colors">
                   {step.title}
                 </h3>
-                <p className="mt-1 text-[11.5px] leading-relaxed text-[#1c130c]/65">
+                <p className="mt-1 text-[11.5px] leading-relaxed text-[#111820]/65">
                   {step.description}
                 </p>
 
                 {/* Time Indicator with clock hover tick */}
-                <div className="mt-auto flex items-center gap-1.5 pt-3 text-[10.5px] text-[#1c130c]/50">
+                <div className="mt-auto flex items-center gap-1.5 pt-3 text-[10.5px] text-[#111820]/50">
                   <motion.div
                     whileHover={{ rotate: [0, 15, -15, 0] }}
                     transition={{ duration: 0.4 }}
                   >
-                    <Clock3 className="size-3 text-[#9a6a35]" strokeWidth={2} aria-hidden="true" />
+                    <Clock3 className="size-3 text-[#B48652]" strokeWidth={2} aria-hidden="true" />
                   </motion.div>
                   <span>{step.time ?? "About 1 minute"}</span>
                 </div>
