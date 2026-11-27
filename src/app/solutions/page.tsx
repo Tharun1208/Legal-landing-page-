@@ -75,7 +75,7 @@ export default function SolutionsPage() {
                 </ul>
               </motion.div>
 
-              {/* Managing Partner Realistic UI Image Preview */}
+              {/* Managing Partner UI Card with Exact #B8D3E5 Canvas Effect */}
               <motion.div
                 initial={{ opacity: 0, y: 28 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -83,13 +83,28 @@ export default function SolutionsPage() {
                 transition={{ duration: 0.85, delay: 0.1, ease: framerEase }}
                 className="lg:col-span-6"
               >
-                <div className="border border-stone-200 rounded-xl overflow-hidden bg-white shadow-md hover:shadow-xl hover:border-stone-400 transition-all duration-300 group">
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-stone-100">
-                    <img
-                      src="/images/landing/for-law-firms-dashboard.jpg"
-                      alt="Managing Partner Executive Dashboard - Practice Oversight & Firm Metrics"
-                      className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                    />
+                <div className="relative w-full rounded-2xl bg-[#B8D3E5] p-3.5 sm:p-5 select-none shadow-sm overflow-hidden flex items-center justify-center">
+                  <div className="relative w-full rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left flex flex-col group">
+                    {/* Window Top Bar Chrome */}
+                    <div className="flex items-center justify-between border-b border-slate-100 px-3.5 py-2 sm:py-2.5 bg-white text-xs shrink-0">
+                      <div className="flex items-center gap-2">
+                        <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
+                        <span className="font-semibold text-slate-900 text-[11px] sm:text-xs">
+                          Zobay Legal · Managing Partner Dashboard
+                        </span>
+                      </div>
+                      <span className="text-[10px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded">
+                        Executive View
+                      </span>
+                    </div>
+
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-stone-100">
+                      <img
+                        src="/images/landing/for-law-firms-dashboard.jpg"
+                        alt="Managing Partner Executive Dashboard - Practice Oversight & Firm Metrics"
+                        className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                      />
+                    </div>
                   </div>
                 </div>
               </motion.div>
@@ -101,7 +116,7 @@ export default function SolutionsPage() {
         <section id="advocate" className="py-20 lg:py-24 border-b border-[#1C130C]/10 bg-[#FAF9F7] scroll-mt-20">
           <Container>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-              {/* Advocate Realistic Hearing Docket Image Preview */}
+              {/* Advocate UI Card with Exact #B8D3E5 Canvas Effect */}
               <motion.div
                 initial={{ opacity: 0, y: 28 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -109,13 +124,28 @@ export default function SolutionsPage() {
                 transition={{ duration: 0.85, ease: framerEase }}
                 className="lg:col-span-6 order-2 lg:order-1"
               >
-                <div className="border border-stone-200 rounded-xl overflow-hidden bg-white shadow-md hover:shadow-xl hover:border-stone-400 transition-all duration-300 group">
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-stone-100">
-                    <img
-                      src="/images/platform/hearings-preview.jpg"
-                      alt="Advocate & Counsel Hearing Docket - High Court Cause List & Milestone Preparation"
-                      className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                    />
+                <div className="relative w-full rounded-2xl bg-[#B8D3E5] p-3.5 sm:p-5 select-none shadow-sm overflow-hidden flex items-center justify-center">
+                  <div className="relative w-full rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left flex flex-col group">
+                    {/* Window Top Bar Chrome */}
+                    <div className="flex items-center justify-between border-b border-slate-100 px-3.5 py-2 sm:py-2.5 bg-white text-xs shrink-0">
+                      <div className="flex items-center gap-2">
+                        <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
+                        <span className="font-semibold text-slate-900 text-[11px] sm:text-xs">
+                          Zobay Legal · High Court Hearing Docket
+                        </span>
+                      </div>
+                      <span className="text-[10px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded">
+                        Live Cause List
+                      </span>
+                    </div>
+
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-stone-100">
+                      <img
+                        src="/images/platform/hearings-preview.jpg"
+                        alt="Advocate & Counsel Hearing Docket - High Court Cause List & Milestone Preparation"
+                        className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                      />
+                    </div>
                   </div>
                 </div>
               </motion.div>
@@ -189,7 +219,7 @@ export default function SolutionsPage() {
                 </ul>
               </motion.div>
 
-              {/* Associate Realistic Document & Research Image Preview */}
+              {/* Associate UI Card with Exact #B8D3E5 Canvas Effect */}
               <motion.div
                 initial={{ opacity: 0, y: 28 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -197,13 +227,28 @@ export default function SolutionsPage() {
                 transition={{ duration: 0.85, delay: 0.1, ease: framerEase }}
                 className="lg:col-span-6"
               >
-                <div className="border border-stone-200 rounded-xl overflow-hidden bg-white shadow-md hover:shadow-xl hover:border-stone-400 transition-all duration-300 group">
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-stone-100">
-                    <img
-                      src="/images/platform/documents-preview.jpg"
-                      alt="Associate Legal Research & Document Management - OCR Extraction & Filing Workspace"
-                      className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                    />
+                <div className="relative w-full rounded-2xl bg-[#B8D3E5] p-3.5 sm:p-5 select-none shadow-sm overflow-hidden flex items-center justify-center">
+                  <div className="relative w-full rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left flex flex-col group">
+                    {/* Window Top Bar Chrome */}
+                    <div className="flex items-center justify-between border-b border-slate-100 px-3.5 py-2 sm:py-2.5 bg-white text-xs shrink-0">
+                      <div className="flex items-center gap-2">
+                        <span className="size-2 rounded-full bg-blue-500 animate-pulse" />
+                        <span className="font-semibold text-slate-900 text-[11px] sm:text-xs">
+                          Zobay Legal · Case Law Research & OCR
+                        </span>
+                      </div>
+                      <span className="text-[10px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded">
+                        High Court Synthesis
+                      </span>
+                    </div>
+
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-stone-100">
+                      <img
+                        src="/images/platform/documents-preview.jpg"
+                        alt="Associate Legal Research & Document Management - OCR Extraction & Filing Workspace"
+                        className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                      />
+                    </div>
                   </div>
                 </div>
               </motion.div>
@@ -215,7 +260,7 @@ export default function SolutionsPage() {
         <section id="client" className="py-20 lg:py-24 border-b border-[#1C130C]/10 bg-[#FAF9F7] scroll-mt-20">
           <Container>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-              {/* Client Portal Realistic UI Image Preview */}
+              {/* Client Portal UI Card with Exact #B8D3E5 Canvas Effect */}
               <motion.div
                 initial={{ opacity: 0, y: 28 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -223,13 +268,28 @@ export default function SolutionsPage() {
                 transition={{ duration: 0.85, ease: framerEase }}
                 className="lg:col-span-6 order-2 lg:order-1"
               >
-                <div className="border border-stone-200 rounded-xl overflow-hidden bg-white shadow-md hover:shadow-xl hover:border-stone-400 transition-all duration-300 group">
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-stone-100">
-                    <img
-                      src="/images/landing/for-in-house-portal.jpg"
-                      alt="Client Portal & Litigant Workspace - Case Milestones, Hearing Dates & Secure Orders"
-                      className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                    />
+                <div className="relative w-full rounded-2xl bg-[#B8D3E5] p-3.5 sm:p-5 select-none shadow-sm overflow-hidden flex items-center justify-center">
+                  <div className="relative w-full rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left flex flex-col group">
+                    {/* Window Top Bar Chrome */}
+                    <div className="flex items-center justify-between border-b border-slate-100 px-3.5 py-2 sm:py-2.5 bg-white text-xs shrink-0">
+                      <div className="flex items-center gap-2">
+                        <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
+                        <span className="font-semibold text-slate-900 text-[11px] sm:text-xs">
+                          Zobay Legal · Client Portal Workspace
+                        </span>
+                      </div>
+                      <span className="text-[10px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded">
+                        Privileged Counsel View
+                      </span>
+                    </div>
+
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-stone-100">
+                      <img
+                        src="/images/landing/for-in-house-portal.jpg"
+                        alt="Client Portal & Litigant Workspace - Case Milestones, Hearing Dates & Secure Orders"
+                        className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                      />
+                    </div>
                   </div>
                 </div>
               </motion.div>
