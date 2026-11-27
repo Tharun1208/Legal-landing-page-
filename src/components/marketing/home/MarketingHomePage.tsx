@@ -11,7 +11,6 @@ import { PlatformShowcaseSection } from "./PlatformShowcaseSection";
 import { HomeSolutionsSection } from "./HomeSolutionsSection";
 import { HomeGetStartedSection } from "./HomeGetStartedSection";
 import { TestimonialsSection } from "./TestimonialsSection";
-import { TrustSection } from "./TrustSection";
 import { InsightsSection } from "./InsightsSection";
 import { FaqShown } from "@/components/prestigeui/faq-shown";
 
@@ -43,9 +42,7 @@ export function MarketingHomePage() {
         {/* 6. Client & Firm Feedback */}
         <TestimonialsSection />
 
-        {/* 7. Built for Professional Control: Security & Permissions */}
-        <TrustSection />
-
+        
         {/* 8. From the Desk: Practical Guidance Resources & Blog */}
         <InsightsSection />
 

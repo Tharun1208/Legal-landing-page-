@@ -3,11 +3,10 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Check, ChevronDown } from "lucide-react";
+import { Check, ChevronDown, ArrowRight, ShieldCheck, Sparkles } from "lucide-react";
 import { MarketingHeader } from "@/components/marketing/layout/MarketingHeader";
 import { MarketingFooter } from "@/components/marketing/layout/MarketingFooter";
 import { PreFooterCTA } from "@/components/marketing/layout/PreFooterCTA";
-import { TrustSection } from "@/components/marketing/home/TrustSection";
 import { Container } from "@/components/marketing/common/Container";
 import { FeaturesSteps } from "@/components/prestigeui/features-steps";
 import { PricingCompare } from "@/components/prestigeui/pricing-compare";
@@ -72,34 +71,38 @@ const PLANS = [
   },
 ];
 
-const FAQS = [
+const PRICING_FAQS = [
   {
-    q: "Can I start without a demo?",
-    a: "Yes. You can start a free 14-day workspace instantly without speaking to anyone or providing credit card details.",
+    q: "Is there a free trial available?",
+    a: "Yes. Every plan includes an instant 14-day free trial with full feature access. No credit card is required to sign up or begin managing your matters.",
   },
   {
-    q: "Can I invite my team later?",
-    a: "Absolutely. Many managing partners set up their first matter first, test the workflow, and then invite associates, clerks, and clients when ready.",
+    q: "How does per-user pricing work?",
+    a: "Pricing is calculated per active team member (partners, advocates, associates, and litigation clerks) per month. You can add or remove seats at any time with automated prorated billing.",
   },
   {
-    q: "Can clients use the platform?",
-    a: "Yes. Clients receive their own simplified Client Portal where they can view only their active matters, next hearings, shared documents, and counsel notes.",
+    q: "Do clients pay for Client Portal access?",
+    a: "No. Client Portal access is completely free and unlimited across all tiers. Clients can view their active matters, next hearings, shared filings, and case updates without consuming any billable team seats.",
   },
   {
-    q: "Can I move from Starter to Professional?",
-    a: "Yes. You can upgrade or adjust your plan at any time directly from firm settings with immediate access to eCourts sync and OCR features.",
+    q: "What is included with annual billing?",
+    a: "Annual billing gives your firm a 20% discount compared to monthly subscriptions. Annual plans can be paid via credit card, UPI, Net Banking, or corporate invoice.",
   },
   {
-    q: "Do you help migrate existing matters?",
-    a: "Yes. We provide automated spreadsheet import tools, and our enterprise onboarding team assists larger firms with historical case file migration.",
+    q: "Can we upgrade, downgrade, or cancel at any time?",
+    a: "Yes. You can upgrade from Starter to Professional at any time directly from Firm Settings for immediate access to eCourts sync and OCR tools. You can also cancel your subscription anytime with zero penalty fees.",
   },
   {
-    q: "Is eCourts included in every plan?",
-    a: "eCourts automated CNR synchronization and live daily cause-list monitoring are included starting on the Professional plan.",
+    q: "Do you provide GST invoices for law firms and LLPs?",
+    a: "Yes. Complete tax-compliant GST invoices containing your firm's legal entity name, address, and GSTIN are automatically generated and emailed to your billing admin with every payment.",
   },
   {
-    q: "Can I talk to someone before starting?",
-    a: "Of course. Contact our practice advisors at support.legal@zobay.in or call +91 98450 66216 to review your firm's specific docket requirements.",
+    q: "Is automated eCourts CNR sync included in every plan?",
+    a: "Automated eCourts CNR tracking, daily cause list sync, and bench listing alerts are fully included in the Professional and Enterprise tiers without any extra per-case or per-search API charges.",
+  },
+  {
+    q: "What is included in the Enterprise plan?",
+    a: "Enterprise is designed for multi-branch firms and large chambers. It includes bespoke matter migration assistance, custom CNR integration, dedicated account management, full RBAC and audit logging, and tailored SLAs.",
   },
 ];
 
@@ -128,26 +131,11 @@ export default function PricingPage() {
                 Start small. Bring the firm in when you’re ready.
               </h1>
               <p className="text-base sm:text-lg text-[#657078] max-w-xl mx-auto leading-relaxed">
-                Choose the right starting point for your firm. Every plan is built around matters, people, and client visibility.
+                Simple, transparent, and matter-centric pricing for modern Indian law practices.
               </p>
 
-              <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-                <Link
-                  href="/auth/signup"
-                  className="inline-flex items-center gap-2 bg-[#17324D] text-white px-6 py-3 rounded-md text-sm font-medium hover:bg-[#10263B] transition-colors shadow-sm"
-                >
-                  Start free
-                </Link>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 border border-[#111820] text-[#111820] px-6 py-3 rounded-md text-sm font-medium hover:bg-[#E8EFF3] transition-colors"
-                >
-                  Book a demo
-                </Link>
-              </div>
-
               {/* Billing Toggle */}
-              <div className="pt-4">
+              <div className="pt-2">
                 <div className="inline-flex items-center gap-2 bg-white border border-[#D8DDD9] p-1.5 rounded-full shadow-xs">
                   <button
                     type="button"
@@ -255,7 +243,7 @@ export default function PricingPage() {
         {/* 3. Feature Comparison Table (Prestige UI PricingCompare) */}
         <PricingCompare />
 
-        {/* 4. Fast Setup Rail */}
+        {/* 4. Fast Setup Rail: Your first workspace can be ready in minutes */}
         <section className="py-20 lg:py-24 border-b border-[#D8DDD9] bg-white">
           <Container>
             <motion.div
@@ -308,8 +296,57 @@ export default function PricingPage() {
           </Container>
         </section>
 
-        {/* 5. FAQ Accordion */}
+        {/* 5. User Requested Section (immediately after 'Your first workspace can be ready in minutes') */}
         <section className="py-20 lg:py-24 border-b border-[#D8DDD9] bg-[#F6F5F0]">
+          <Container>
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.8, ease: framerEase }}
+              className="max-w-3xl mx-auto text-center space-y-6 bg-white border border-[#D8DDD9] rounded-lg p-10 sm:p-14 shadow-sm"
+            >
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F6F5F0] border border-[#D8DDD9] text-xs font-semibold uppercase tracking-wider text-[#B48652]">
+                <Sparkles className="size-3 text-[#B48652]" />
+                <span>Get Started Today</span>
+              </div>
+
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-[44px] font-normal text-[#111820] leading-tight">
+                Choose the right starting point for your firm.
+              </h2>
+
+              <p className="text-base sm:text-lg text-[#657078] max-w-xl mx-auto leading-relaxed">
+                Every plan is built around matters, people, and client visibility.
+              </p>
+
+              <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
+                <Link
+                  href="/auth/signup"
+                  className="inline-flex items-center gap-2 bg-[#17324D] text-white px-7 py-3 rounded-md text-sm font-semibold hover:bg-[#10263B] transition-all shadow-sm group cursor-pointer"
+                >
+                  <span>Start free</span>
+                  <ArrowRight className="size-4 text-[#B48652] transition-transform group-hover:translate-x-0.5" />
+                </Link>
+
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-2 border border-[#111820] text-[#111820] px-6 py-3 rounded-md text-sm font-medium hover:bg-[#E8EFF3] transition-all cursor-pointer"
+                >
+                  <span>Book a demo</span>
+                </Link>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-2 text-xs text-[#657078]">
+                <span>✓ 14-day free trial on all plans</span>
+                <span>✓ No credit card required</span>
+                <span>✓ Chamber setup takes 2 minutes</span>
+              </div>
+            </motion.div>
+          </Container>
+        </section>
+
+        {/* 6. Pricing-Specific FAQ Accordion */}
+        <section className="py-20 lg:py-24 border-b border-[#D8DDD9] bg-white">
           <Container>
             <motion.div
               initial={{ opacity: 0, y: 24 }}
@@ -319,25 +356,25 @@ export default function PricingPage() {
               className="text-center max-w-2xl mx-auto space-y-3 mb-12 sm:mb-14"
             >
               <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652]">
-                Questions &amp; Clarity
+                Pricing &amp; Billing Clarity
               </div>
               <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#111820]">
-                Frequently answered questions.
+                Frequently answered pricing questions.
               </h2>
               <p className="text-sm sm:text-base text-[#657078]">
-                Clear answers to common questions about onboarding, plans, and court sync.
+                Clear answers about plans, team seats, billing cycles, trials, and invoices.
               </p>
             </motion.div>
 
             <div className="max-w-3xl mx-auto space-y-3">
-              {FAQS.map((faq, idx) => (
+              {PRICING_FAQS.map((faq, idx) => (
                 <motion.div
                   key={idx}
                   initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-40px" }}
                   transition={{ delay: idx * 0.05, duration: 0.6, ease: framerEase }}
-                  className="border border-[#D8DDD9] rounded-lg bg-white overflow-hidden shadow-xs transition-colors"
+                  className="border border-[#D8DDD9] rounded-lg bg-[#F6F5F0] overflow-hidden shadow-xs transition-colors"
                 >
                   <button
                     type="button"
@@ -352,7 +389,7 @@ export default function PricingPage() {
                     />
                   </button>
                   {openFaq === idx && (
-                    <div className="px-6 pb-5 text-xs text-[#657078] leading-relaxed border-t border-[#D8DDD9] pt-3">
+                    <div className="px-6 pb-5 text-xs text-[#657078] leading-relaxed border-t border-[#D8DDD9] pt-3 bg-white">
                       {faq.a}
                     </div>
                   )}
@@ -362,9 +399,7 @@ export default function PricingPage() {
           </Container>
         </section>
 
-        {/* 6. Expert legal care you can trust */}
-        <TrustSection />
-
+        
         {/* Pre-footer CTA */}
         <PreFooterCTA />
       </main>
