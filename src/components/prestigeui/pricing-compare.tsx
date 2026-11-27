@@ -33,6 +33,7 @@ export interface CompareGroup {
 }
 
 export interface PricingCompareProps {
+  annual?: boolean;
   eyebrow?: string;
   title?: string;
   titleMuted?: string;
@@ -313,6 +314,7 @@ export const DEFAULT_COMPARE_GROUPS: CompareGroup[] = [
 ];
 
 export function PricingCompare({
+  annual = true,
   eyebrow = "Complete Feature Breakdown",
   title = "Compare plans.",
   titleMuted = "Everything side by side.",
@@ -324,6 +326,23 @@ export function PricingCompare({
 }: PricingCompareProps) {
   const [activeMobilePlan, setActiveMobilePlan] = useState<"starter" | "pro" | "enterprise">("pro");
   const [hoveredPlan, setHoveredPlan] = useState<string | null>("pro");
+
+  const activePlans = React.useMemo(() => {
+    if (plans !== DEFAULT_COMPARE_PLANS) return plans;
+    return [
+      {
+        ...DEFAULT_COMPARE_PLANS[0],
+        price: annual ? "₹1,999" : "₹2,499",
+        period: annual ? "per user / month (billed annually)" : "per user / month (billed monthly)",
+      },
+      {
+        ...DEFAULT_COMPARE_PLANS[1],
+        price: annual ? "₹3,999" : "₹4,999",
+        period: annual ? "per user / month (billed annually)" : "per user / month (billed monthly)",
+      },
+      DEFAULT_COMPARE_PLANS[2],
+    ];
+  }, [plans, annual]);
 
   const renderValue = (val: boolean | string, isPro: boolean = false) => {
     if (typeof val === "boolean") {
@@ -352,7 +371,7 @@ export function PricingCompare({
     );
   };
 
-  const selectedMobilePlan = plans.find((p) => p.id === activeMobilePlan) || plans[1];
+  const selectedMobilePlan = activePlans.find((p) => p.id === activeMobilePlan) || activePlans[1];
 
   return (
     <section className={cn("border-b border-[#D8DDD9] bg-[#F6F5F0] py-20 lg:py-24 font-sans relative overflow-hidden", className)}>
@@ -394,7 +413,7 @@ export function PricingCompare({
         <div className="block lg:hidden">
           {/* Mobile Plan Selector Tabs */}
           <div className="mb-6 flex rounded-lg border border-[#D8DDD9] bg-white p-1 shadow-xs">
-            {plans.map((p) => {
+            {activePlans.map((p) => {
               const isActive = activeMobilePlan === p.id;
               return (
                 <button
@@ -529,7 +548,7 @@ export function PricingCompare({
             </div>
 
             {/* Plans Columns Header */}
-            {plans.map((p) => {
+            {activePlans.map((p) => {
               const isHovered = hoveredPlan === p.id;
               return (
                 <div
@@ -664,7 +683,7 @@ export function PricingCompare({
                 Every plan comes with a 14-day free trial. No credit card required.
               </span>
             </div>
-            {plans.map((p) => (
+            {activePlans.map((p) => (
               <div
                 key={p.id}
                 className="px-4 border-l border-[#D8DDD9] flex justify-center"

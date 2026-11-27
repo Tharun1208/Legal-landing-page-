@@ -13,64 +13,6 @@ import { PricingCompare } from "@/components/prestigeui/pricing-compare";
 
 const framerEase = [0.22, 1, 0.36, 1] as const;
 
-const PLANS = [
-  {
-    name: "Starter",
-    tagline: "For solo advocates and small boutique practices.",
-    monthlyPrice: "₹2,499",
-    annualPrice: "₹1,999",
-    period: "per user / month",
-    cta: "Start free",
-    href: "/auth/signup?plan=starter",
-    popular: false,
-    features: [
-      "Cases & matters workspace",
-      "Clients & relationships directory",
-      "Hearings & deadlines calendar",
-      "Documents and folder storage",
-      "Basic Client Portal access",
-      "Email & community support",
-    ],
-  },
-  {
-    name: "Professional",
-    tagline: "For growing law firms needing court synchronization and OCR intelligence.",
-    monthlyPrice: "₹4,999",
-    annualPrice: "₹3,999",
-    period: "per user / month",
-    cta: "Start free trial",
-    href: "/auth/signup?plan=professional",
-    popular: true,
-    features: [
-      "Everything in Starter",
-      "Team permissions & member chat",
-      "eCourts CNR synchronization & cause lists",
-      "OCR text extraction & legal intelligence",
-      "Advanced matter workflows & task delegation",
-      "Dedicated Client Portal for all clients",
-      "Priority advocate support & onboarding",
-    ],
-  },
-  {
-    name: "Enterprise",
-    tagline: "For multi-office firms, chambers, and in-house legal departments.",
-    monthlyPrice: "Custom",
-    annualPrice: "Custom",
-    period: "tailored to your firm",
-    cta: "Book a demo",
-    href: "/contact",
-    popular: false,
-    features: [
-      "Everything in Professional",
-      "Custom onboarding & data migration support",
-      "Advanced firm administration & full audit logs",
-      "Custom CNR & document integrations",
-      "Firm-level security & bespoke SLA",
-      "Dedicated account manager",
-    ],
-  },
-];
-
 const PRICING_FAQS = [
   {
     q: "Is there a free trial available?",
@@ -164,84 +106,8 @@ export default function PricingPage() {
           </Container>
         </section>
 
-        {/* 2. Pricing Plans */}
-        <section className="py-20 lg:py-24 border-b border-[#D8DDD9] bg-white">
-          <Container>
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-              {PLANS.map((plan, idx) => (
-                <motion.div
-                  key={plan.name}
-                  initial={{ opacity: 0, y: 28 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-60px" }}
-                  transition={{ delay: idx * 0.1, duration: 0.85, ease: framerEase }}
-                  className={`rounded-lg p-8 flex flex-col justify-between transition-all ${
-                    plan.popular
-                      ? "bg-[#17324D] text-white border border-[#17324D] shadow-xl"
-                      : "bg-[#F6F5F0] text-[#111820] border border-[#D8DDD9] shadow-xs"
-                  }`}
-                >
-                  <div className="space-y-6">
-                    <div className="flex items-center justify-between">
-                      <h2
-                        className={`font-serif text-2xl font-normal ${
-                          plan.popular ? "!text-white" : "text-[#111820]"
-                        }`}
-                      >
-                        {plan.name}
-                      </h2>
-                      {plan.popular && (
-                        <span className="text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded bg-[#B48652] text-white">
-                          Most Popular
-                        </span>
-                      )}
-                    </div>
-
-                    <p className={`text-sm ${plan.popular ? "text-white/80" : "text-[#657078]"}`}>
-                      {plan.tagline}
-                    </p>
-
-                    <div className="pt-2">
-                      <div className="font-serif text-4xl font-normal">
-                        {annual ? plan.annualPrice : plan.monthlyPrice}
-                      </div>
-                      <div className={`text-xs mt-1 ${plan.popular ? "text-white/70" : "text-[#657078]"}`}>
-                        {plan.period}
-                      </div>
-                    </div>
-
-                    <ul className="space-y-3 pt-4 border-t border-current/10 text-sm">
-                      {plan.features.map((feat) => (
-                        <li key={feat} className="flex items-start gap-2.5">
-                          <Check className="w-4 h-4 mt-0.5 shrink-0 text-[#B48652]" />
-                          <span className={plan.popular ? "text-white/90" : "text-[#111820]"}>
-                            {feat}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="pt-8">
-                    <Link
-                      href={plan.href}
-                      className={`w-full inline-flex items-center justify-center py-3 px-5 rounded-md text-sm font-medium transition-colors ${
-                        plan.popular
-                          ? "bg-white text-[#17324D] hover:bg-[#F6F5F0] font-semibold shadow-sm"
-                          : "bg-[#17324D] text-white hover:bg-[#10263B]"
-                      }`}
-                    >
-                      {plan.cta}
-                    </Link>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </Container>
-        </section>
-
-        {/* 3. Feature Comparison Table (Prestige UI PricingCompare) */}
-        <PricingCompare />
+        {/* Feature Comparison Table (Prestige UI PricingCompare) */}
+        <PricingCompare annual={annual} />
 
         {/* 4. Fast Setup Rail: Your first workspace can be ready in minutes */}
         <section className="py-20 lg:py-24 border-b border-[#D8DDD9] bg-white">
