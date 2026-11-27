@@ -76,29 +76,31 @@ const TABS: PracticeTab[] = [
 ];
 
 /* ─────────────────────────────────────────────────────────────
-   Mockup 1: M&A (Parallel Review Matrix with Full Card Containment)
+   Mockup 1: M&A (Parallel Review Matrix with Auto Mouse Click)
    Exact match to Image 4 (uploaded_media_3_1795765984234.jpg)
    ───────────────────────────────────────────────────────────── */
 function MnAPreview() {
   const [selectedRow, setSelectedRow] = useState(2); // Row 3: Lease Deed - F...
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
   const [isClicking, setIsClicking] = useState(false);
-  const [cursorPhase, setCursorPhase] = useState<"moving" | "clicking" | "done">("moving");
+  const [cursorPhase, setCursorPhase] = useState<"idle" | "moving" | "clicking" | "done">("moving");
 
   // Automatic mouse glide and click animation cycle
   useEffect(() => {
-    const glideTimer = setTimeout(() => {
+    // 1. Mouse glides towards row 3 blue button
+    const moveTimer = setTimeout(() => {
       setCursorPhase("clicking");
       setIsClicking(true);
 
+      // 2. Click triggers at 1150ms -> opens the File Details card
       setTimeout(() => {
         setIsDetailsOpen(true);
         setIsClicking(false);
         setCursorPhase("done");
       }, 350);
-    }, 950);
+    }, 850);
 
-    return () => clearTimeout(glideTimer);
+    return () => clearTimeout(moveTimer);
   }, []);
 
   const handleRowClick = (index: number) => {
@@ -107,6 +109,7 @@ function MnAPreview() {
     setTimeout(() => {
       setIsClicking(false);
       setIsDetailsOpen(true);
+      setCursorPhase("done");
     }, 250);
   };
 
@@ -151,18 +154,21 @@ function MnAPreview() {
   const activeRow = rows[selectedRow];
 
   return (
-    <div className="relative w-full min-h-[560px] sm:min-h-[520px] rounded-3xl bg-[#B8D3E5] p-3.5 sm:p-5 lg:p-6 select-none shadow-sm flex flex-col justify-start">
-      {/* Main Table Window */}
+    <div className="relative w-full rounded-2xl sm:rounded-3xl bg-[#B8D3E5] p-3.5 sm:p-5 lg:p-6 select-none shadow-sm flex items-center justify-center">
+      {/* 
+        The Unified White "Parallel Review" Window:
+        Fills the blue canvas completely with even blue margins all around!
+      */}
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: framerEase }}
-        className="w-full rounded-2xl bg-white border border-slate-200/90 shadow-md overflow-hidden text-left pb-1"
+        className="relative w-full rounded-xl sm:rounded-2xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left"
       >
         {/* Top Header Bar */}
-        <div className="flex items-center justify-between border-b border-slate-100 px-3.5 py-2.5 bg-white text-xs">
+        <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3 bg-white text-xs">
           <div className="flex items-center gap-1.5 text-slate-500 font-medium">
-            <span className="text-slate-700 font-semibold">Parallel Review</span>
+            <span className="text-slate-800 font-semibold">Parallel Review</span>
             <ChevronRight className="size-3 text-slate-400" />
             <span className="text-slate-400">...</span>
           </div>
@@ -184,18 +190,18 @@ function MnAPreview() {
           </div>
         </div>
 
-        {/* Clean Fixed Table: Content wraps naturally without scrollbar or ugly cuts */}
-        <table className="w-full table-fixed text-left text-[10.5px] sm:text-[11px]">
+        {/* Proportional Table: Fills the window comfortably */}
+        <table className="w-full table-fixed text-left text-[11px] sm:text-xs">
           <thead>
-            <tr className="border-b border-slate-100 bg-slate-50/70 text-[9.5px] sm:text-[10px] font-semibold text-slate-500 uppercase tracking-wider">
-              <th className="py-2 px-3 w-[24%]">FILE NAME</th>
-              <th className="py-2 px-3 w-[46%]">
+            <tr className="border-b border-slate-100 bg-slate-50/70 text-[10px] font-semibold text-slate-500 uppercase tracking-wider">
+              <th className="py-2.5 px-3.5 w-[24%]">FILE NAME</th>
+              <th className="py-2.5 px-3.5 w-[46%]">
                 <div className="flex items-center gap-1.5">
                   <span className="size-1.5 rounded-full bg-slate-400" />
                   <span>TERMINATION RIGHTS</span>
                 </div>
               </th>
-              <th className="py-2 px-3 w-[30%]">
+              <th className="py-2.5 px-3.5 w-[30%]">
                 <div className="flex items-center gap-1.5">
                   <span className="size-1.5 rounded-full bg-slate-400" />
                   <span>LEASE TERM</span>
@@ -205,7 +211,7 @@ function MnAPreview() {
           </thead>
           <tbody className="divide-y divide-slate-100">
             {rows.map((r, i) => {
-              const isTargetRow = i === 2;
+              const isTargetRow = i === 2; // Row 3
               const isSelected = selectedRow === i;
 
               return (
@@ -218,9 +224,9 @@ function MnAPreview() {
                   )}
                 >
                   {/* File Name */}
-                  <td className="py-2 px-3 font-medium text-slate-700 align-top">
+                  <td className="py-3 px-3.5 font-medium text-slate-700 align-top">
                     <div className="flex items-center gap-1.5">
-                      <span className="text-[8.5px] font-bold text-red-600 bg-red-50 border border-red-200 px-1 py-0.2 rounded shrink-0">
+                      <span className="text-[9px] font-bold text-red-600 bg-red-50 border border-red-200 px-1 py-0.2 rounded shrink-0">
                         PDF
                       </span>
                       <span className="truncate">{r.file}</span>
@@ -228,13 +234,13 @@ function MnAPreview() {
                   </td>
 
                   {/* Termination Rights */}
-                  <td className="py-2 px-3 text-slate-600 leading-snug align-top">
+                  <td className="py-3 px-3.5 text-slate-600 leading-snug align-top">
                     <div className="flex items-start justify-between gap-1">
                       <span className="line-clamp-2">{r.termination}</span>
 
                       {/* Interactive Inspect Button on Target Row */}
                       {isTargetRow && (
-                        <div className="relative inline-flex items-center justify-center shrink-0 ml-1 mt-0.5">
+                        <div className="relative inline-flex items-center justify-center shrink-0 ml-1.5 mt-0.5">
                           <button
                             type="button"
                             className={cn(
@@ -252,28 +258,28 @@ function MnAPreview() {
                           {isClicking && (
                             <motion.span
                               initial={{ scale: 0.6, opacity: 1 }}
-                              animate={{ scale: 2.6, opacity: 0 }}
-                              transition={{ duration: 0.4, ease: "easeOut" }}
+                              animate={{ scale: 2.8, opacity: 0 }}
+                              transition={{ duration: 0.45, ease: "easeOut" }}
                               className="absolute size-4 rounded-full border-2 border-blue-500 pointer-events-none"
                             />
                           )}
 
-                          {/* Animated Mouse Cursor */}
+                          {/* Automatic Animated Mouse Cursor Glide & Tap */}
                           {cursorPhase !== "done" && (
                             <motion.div
-                              initial={{ opacity: 0, x: 70, y: 45, scale: 1 }}
+                              initial={{ opacity: 0, x: 90, y: 60, scale: 1 }}
                               animate={{
                                 opacity: [0, 1, 1, 1, 0],
-                                x: [70, 0, 0, 0, 0],
-                                y: [45, 0, 0, 0, 0],
-                                scale: [1, 1, 0.82, 1, 1],
+                                x: [90, 0, 0, 0, 0],
+                                y: [60, 0, 0, 0, 0],
+                                scale: [1, 1, 0.8, 1, 1],
                               }}
                               transition={{
-                                duration: 1.35,
+                                duration: 1.4,
                                 times: [0, 0.55, 0.75, 0.9, 1],
                                 ease: "easeInOut",
                               }}
-                              className="absolute -bottom-1 -right-1 z-30 pointer-events-none drop-shadow-lg"
+                              className="absolute -bottom-1 -right-1 z-30 pointer-events-none drop-shadow-xl"
                             >
                               <svg
                                 className="size-5 fill-slate-900 text-white"
@@ -291,7 +297,7 @@ function MnAPreview() {
                   </td>
 
                   {/* Lease Term */}
-                  <td className="py-2 px-3 text-slate-600 leading-snug align-top">
+                  <td className="py-3 px-3.5 text-slate-600 leading-snug align-top">
                     <span className="line-clamp-2">{r.term}</span>
                   </td>
                 </tr>
@@ -299,56 +305,60 @@ function MnAPreview() {
             })}
           </tbody>
         </table>
-      </motion.div>
 
-      {/* Floating File Details Card: Perfectly contained inside the blue canvas */}
-      <AnimatePresence>
-        {isDetailsOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: 16, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 12, scale: 0.97 }}
-            transition={{ type: "spring", stiffness: 420, damping: 28 }}
-            className="absolute bottom-3.5 right-3.5 sm:bottom-5 sm:right-5 max-w-[340px] sm:max-w-[400px] w-full bg-white rounded-2xl border border-slate-200/90 shadow-2xl p-3.5 sm:p-4 text-left text-xs z-20"
-          >
-            <div className="flex items-center justify-between pb-1.5 border-b border-slate-100">
-              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
-                FILE DETAILS
-              </span>
-              <div className="flex items-center gap-2 text-slate-400">
-                <Download className="size-3.5 cursor-pointer hover:text-slate-600" />
-                <button
-                  type="button"
-                  onClick={() => setIsDetailsOpen(false)}
-                  className="size-5 rounded flex items-center justify-center hover:bg-slate-100 hover:text-slate-800 transition-colors cursor-pointer"
-                  title="Close card"
-                >
-                  <X className="size-3.5" />
-                </button>
-              </div>
-            </div>
-
-            <div className="pt-2">
-              <h4 className="font-serif text-sm font-bold text-slate-900 leading-snug">
-                Termination Rights
-              </h4>
-              <p className="mt-1 text-slate-600 text-[10.5px] sm:text-[11px] leading-relaxed">
-                {activeRow.detailsSummary}
-              </p>
-
-              <div className="mt-2 text-[10.5px] sm:text-[11px] text-slate-800">
-                <span className="font-semibold block text-slate-900 mb-0.5">
-                  Mutual right after the lock-in
+        {/* 
+          Floating File Details Card:
+          Docked INSIDE the bottom-right of the Parallel Review card,
+          exactly matching uploaded_media_3_1795765984234.jpg!
+        */}
+        <AnimatePresence>
+          {isDetailsOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: 20, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 16, scale: 0.96 }}
+              transition={{ type: "spring", stiffness: 420, damping: 28 }}
+              className="absolute bottom-2.5 right-2.5 sm:bottom-3 sm:right-3 max-w-[340px] sm:max-w-[400px] w-[90%] bg-white rounded-xl border border-slate-200/95 shadow-2xl p-3.5 sm:p-4 text-left text-xs z-20"
+            >
+              <div className="flex items-center justify-between pb-1.5 border-b border-slate-100">
+                <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
+                  FILE DETAILS
                 </span>
-                <p className="p-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 leading-relaxed font-sans shadow-xs">
-                  {activeRow.detailsQuote}{" "}
-                  <span className="inline-block text-[8.5px] font-bold bg-blue-100 text-blue-700 px-1 rounded">1</span>
-                </p>
+                <div className="flex items-center gap-2 text-slate-400">
+                  <Download className="size-3.5 cursor-pointer hover:text-slate-600" />
+                  <button
+                    type="button"
+                    onClick={() => setIsDetailsOpen(false)}
+                    className="size-5 rounded flex items-center justify-center hover:bg-slate-100 hover:text-slate-800 transition-colors cursor-pointer"
+                    title="Close card"
+                  >
+                    <X className="size-3.5" />
+                  </button>
+                </div>
               </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+
+              <div className="pt-2">
+                <h4 className="font-serif text-sm font-bold text-slate-900 leading-snug">
+                  Termination Rights
+                </h4>
+                <p className="mt-1 text-slate-600 text-[10.5px] sm:text-[11px] leading-relaxed">
+                  {activeRow.detailsSummary}
+                </p>
+
+                <div className="mt-2 text-[10.5px] sm:text-[11px] text-slate-800">
+                  <span className="font-semibold block text-slate-900 mb-0.5">
+                    Mutual right after the lock-in
+                  </span>
+                  <p className="p-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 leading-relaxed font-sans shadow-xs">
+                    {activeRow.detailsQuote}{" "}
+                    <span className="inline-block text-[8.5px] font-bold bg-blue-100 text-blue-700 px-1 rounded">1</span>
+                  </p>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.div>
     </div>
   );
 }
@@ -360,7 +370,7 @@ function InHousePreview() {
   const [applied, setApplied] = useState(true);
 
   return (
-    <div className="relative w-full min-h-[560px] sm:min-h-[520px] rounded-3xl bg-[#B8D3E5] p-3.5 sm:p-5 lg:p-6 select-none shadow-sm flex flex-col justify-start">
+    <div className="relative w-full rounded-2xl sm:rounded-3xl bg-[#B8D3E5] p-3.5 sm:p-5 lg:p-6 select-none shadow-sm flex flex-col justify-start">
       {/* Background Document Sheet with Track Changes (Peeking from behind) */}
       <div className="w-full rounded-t-xl bg-white border border-slate-200/90 px-4 pt-3.5 pb-6 text-left text-slate-700 space-y-1.5 opacity-60 shadow-xs -mb-3 sm:-mb-4">
         <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed font-serif">
@@ -381,7 +391,7 @@ function InHousePreview() {
         animate={{ opacity: 1, y: 0 }}
         whileHover={{ y: -2, transition: { duration: 0.2 } }}
         transition={{ delay: 0.1, duration: 0.4, ease: framerEase }}
-        className="relative z-10 w-full bg-white rounded-xl border border-slate-200/90 shadow-xl p-3.5 sm:p-4 text-left"
+        className="relative z-10 w-full bg-white rounded-xl sm:rounded-2xl border border-slate-200/90 shadow-xl p-3.5 sm:p-4 text-left"
       >
         {/* Modal Top Header */}
         <div className="flex items-center justify-between pb-2.5 border-b border-slate-100">
@@ -486,14 +496,14 @@ function InHousePreview() {
    ───────────────────────────────────────────────────────────── */
 function LitigationPreview() {
   return (
-    <div className="relative w-full min-h-[560px] sm:min-h-[520px] rounded-3xl bg-[#B8D3E5] p-3.5 sm:p-5 lg:p-6 select-none shadow-sm flex flex-col justify-center">
+    <div className="relative w-full rounded-2xl sm:rounded-3xl bg-[#B8D3E5] p-3.5 sm:p-5 lg:p-6 select-none shadow-sm flex flex-col justify-center">
       <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
         {/* Left: Court Judgment Document Viewer */}
         <motion.div
           initial={{ opacity: 0, x: -8 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.4, ease: framerEase }}
-          className="md:col-span-5 rounded-xl bg-white border border-slate-200/90 shadow-md p-3.5 text-left flex flex-col justify-between"
+          className="md:col-span-5 rounded-xl sm:rounded-2xl bg-white border border-slate-200/90 shadow-md p-3.5 text-left flex flex-col justify-between"
         >
           <div>
             {/* Document Tab Bar */}
@@ -546,7 +556,7 @@ function LitigationPreview() {
           initial={{ opacity: 0, x: 8 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.4, delay: 0.1, ease: framerEase }}
-          className="md:col-span-7 rounded-xl bg-white border border-slate-200/90 shadow-md p-3.5 sm:p-4 text-left flex flex-col justify-between"
+          className="md:col-span-7 rounded-xl sm:rounded-2xl bg-white border border-slate-200/90 shadow-md p-3.5 sm:p-4 text-left flex flex-col justify-between"
         >
           <div>
             {/* Top Bar */}
@@ -602,12 +612,12 @@ function LitigationPreview() {
    ───────────────────────────────────────────────────────────── */
 function RealEstatePreview() {
   return (
-    <div className="relative w-full min-h-[560px] sm:min-h-[520px] rounded-3xl bg-[#B8D3E5] p-3.5 sm:p-5 lg:p-6 select-none shadow-sm flex flex-col justify-center">
+    <div className="relative w-full rounded-2xl sm:rounded-3xl bg-[#B8D3E5] p-3.5 sm:p-5 lg:p-6 select-none shadow-sm flex flex-col justify-center">
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: framerEase }}
-        className="rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left"
+        className="rounded-xl sm:rounded-2xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left"
       >
         {/* Window Top Bar */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-4 py-2.5 bg-white">
