@@ -5,20 +5,26 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   FileText,
-  CheckCircle2,
   Sparkles,
   Download,
   ArrowRight,
   Check,
-  Building,
   Scale,
-  Layers,
-  ChevronRight,
-  ShieldCheck,
   Plus,
-  BookOpen,
   Search,
-  CheckCheck,
+  ExternalLink,
+  ChevronDown,
+  ChevronRight,
+  ChevronUp,
+  Maximize2,
+  ThumbsUp,
+  ThumbsDown,
+  Settings,
+  HelpCircle,
+  FileCode,
+  AlertCircle,
+  X,
+  FileCheck2,
 } from "lucide-react";
 import { cn } from "@/utils/cn";
 
@@ -73,318 +79,298 @@ const TABS: PracticeTab[] = [
 ];
 
 /* ─────────────────────────────────────────────────────────────
-   Mockup 1: M&A (Parallel Review & Clause Comparison)
+   Mockup 1: M&A (Parallel Review & Due Diligence Clause Matrix)
+   Exact match to Image 4 (uploaded_media_3_1795765984234.jpg)
    ───────────────────────────────────────────────────────────── */
 function MnAPreview() {
-  const [selectedDoc, setSelectedDoc] = useState(0);
+  const [selectedRow, setSelectedRow] = useState(2); // 3rd row selected like image
 
-  const docs = [
-    { name: "Lease Deed - 1", term: "36 mos (Clause 2.1)", notice: "3 mos prior written notice" },
-    { name: "Lease Deed - 2", term: "1 year (Clause 2.1)", notice: "1 month prior written notice" },
-    { name: "Lease Deed - 3", term: "18 mos (Clause 2.1)", notice: "3 mos prior written notice" },
-    { name: "Sub-Lease Agree...", term: "24 mos (Clause 3.1)", notice: "60 days prior notice" },
+  const rows = [
+    {
+      file: "Lease Agreeme...",
+      termination: "Only the Lessee may terminate early, on three months' written notice after the lock-in",
+      term: "9 years, from 1 June 2023 to 31 May 2032 (Clause 2).",
+    },
+    {
+      file: "Lease Deed - E...",
+      termination: "No early exit. The Lessor may terminate only for an uncured breach by the Lessee (Clause 7.2).",
+      term: "30 years, from 1 June 2019 to 31 May 2049 (Clause 2).",
+    },
+    {
+      file: "Lease Deed - F...",
+      termination: "Either party may terminate after the lock-in on six months' written notice (Clause 7.1). The",
+      term: "9 years, from 1 January 2023 to 31 December 2031 (Clause 2).",
+    },
+    {
+      file: "Lease Deed - H...",
+      termination: "Lock-in period of 24 months. Thereafter, 90 days written notice required by either party.",
+      term: "5 years, from 1 April 2021 to 31 March 2026 (Clause 3.1).",
+    },
+    {
+      file: "Sub-Lease Dee...",
+      termination: "Lessor right of re-entry on 15 days notice upon failure to remedy payment breach.",
+      term: "3 years, from 1 September 2022 to 31 August 2025 (Clause 2).",
+    },
   ];
 
   return (
-    <div className="relative w-full rounded-3xl bg-[#EEF3F8] p-4 sm:p-6 lg:p-7 select-none border border-slate-200/80 shadow-[inset_0_1px_3px_rgba(0,0,0,0.03)]">
-      {/* Main Table Card */}
+    <div className="relative w-full rounded-2xl bg-[#B8D3E5] p-3 sm:p-5 lg:p-6 select-none shadow-sm">
+      {/* Main Table Window */}
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: framerEase }}
-        className="rounded-2xl bg-white border border-slate-200/90 shadow-md overflow-hidden text-left"
+        className="rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left"
       >
-        {/* Top Mini Toolbar */}
-        <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3 bg-slate-50/70 text-xs">
-          <div className="flex items-center gap-2 text-slate-700 font-semibold">
-            <Layers className="size-4 text-blue-600" />
-            <span>Parallel Review</span>
-            <span className="text-[10px] font-normal text-slate-400 bg-slate-100 px-2 py-0.5 rounded-full border border-slate-200/60">
-              3 Active Files
-            </span>
+        {/* Top Header Bar */}
+        <div className="flex items-center justify-between border-b border-slate-100 px-3.5 py-2.5 bg-white text-xs">
+          <div className="flex items-center gap-1.5 text-slate-500 font-medium">
+            <span className="text-slate-700 font-semibold">Parallel Review</span>
+            <ChevronRight className="size-3 text-slate-400" />
+            <span className="text-slate-400">...</span>
           </div>
 
           <div className="flex items-center gap-2">
-            <motion.span
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200/70 text-slate-700 text-[11px] font-medium border border-slate-200/80 cursor-pointer transition-colors"
-            >
-              <Sparkles className="size-3 text-amber-500 animate-pulse" />
-              Ask Zobay Legal
-            </motion.span>
-            <div className="size-7 rounded-lg bg-slate-100 flex items-center justify-center text-slate-500 cursor-pointer hover:bg-slate-200 transition-colors">
-              <Plus className="size-3.5" />
-            </div>
-          </div>
-        </div>
-
-        {/* Multi-File Split Table */}
-        <div className="grid grid-cols-12 divide-x divide-slate-100 text-[11px] sm:text-xs">
-          {/* File sidebar list with micro-interaction */}
-          <div className="col-span-3 bg-slate-50/50 p-3 space-y-1.5 hidden sm:block">
-            <div className="text-[10px] uppercase tracking-wider font-semibold text-slate-400 px-1 py-0.5">
-              Documents ({docs.length})
-            </div>
-            {docs.map((f, i) => (
-              <motion.button
-                key={i}
-                type="button"
-                onClick={() => setSelectedDoc(i)}
-                whileHover={{ x: 2 }}
-                whileTap={{ scale: 0.98 }}
-                className={cn(
-                  "w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-[11px] font-medium transition-all text-left cursor-pointer",
-                  selectedDoc === i
-                    ? "bg-white text-slate-900 shadow-xs border border-slate-200/90 font-semibold"
-                    : "text-slate-500 hover:text-slate-800 hover:bg-slate-100/70"
-                )}
-              >
-                <div className="flex items-center gap-2 truncate">
-                  <FileText className={cn("size-3.5 shrink-0", selectedDoc === i ? "text-blue-600" : "text-slate-400")} />
-                  <span className="truncate">{f.name}</span>
-                </div>
-                {selectedDoc === i && (
-                  <motion.div
-                    initial={{ scale: 0 }}
-                    animate={{ scale: 1 }}
-                    className="size-4 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-600"
-                  >
-                    <Check className="size-2.5 stroke-[3]" />
-                  </motion.div>
-                )}
-              </motion.button>
-            ))}
-          </div>
-
-          {/* Table Comparison Content */}
-          <div className="col-span-12 sm:col-span-9 p-4 space-y-3">
-            <div className="grid grid-cols-2 gap-3 text-[10px] font-semibold uppercase tracking-wider text-slate-400 pb-1.5 border-b border-slate-100">
-              <span className="flex items-center gap-1">
-                <span>Termination Rights</span>
-                <span className="text-[9px] text-slate-400 font-normal">(4 clauses mapped)</span>
-              </span>
-              <span>Lease Term &amp; Duration</span>
-            </div>
-
-            {/* Row 1 */}
-            <motion.div
-              animate={{ backgroundColor: selectedDoc === 0 ? "rgba(239, 246, 255, 0.6)" : "transparent" }}
-              className="grid grid-cols-2 gap-3 text-slate-700 leading-snug p-2 rounded-lg border border-transparent transition-colors"
-            >
-              <p className="text-[11px] sm:text-xs">
-                Only the Lessee may terminate early, on <strong className="text-slate-900 font-semibold">three months&apos; prior written notice</strong> to the Lessor (Clause 7.1)
-              </p>
-              <p className="text-[11px] sm:text-xs text-slate-600">
-                <span className="font-semibold text-slate-900">36 months</span>, from 1 August 2022 to 31 July 2025 (Clause 2.1)
-              </p>
-            </motion.div>
-
-            {/* Row 2 */}
-            <motion.div
-              animate={{ backgroundColor: selectedDoc === 1 ? "rgba(239, 246, 255, 0.6)" : "transparent" }}
-              className="grid grid-cols-2 gap-3 text-slate-700 leading-snug p-2 rounded-lg border border-transparent transition-colors"
-            >
-              <p className="text-[11px] sm:text-xs">
-                Either party may terminate the lease early on <strong className="text-slate-900 font-semibold">one month&apos;s prior written notice</strong> (Clause 7.1)
-              </p>
-              <p className="text-[11px] sm:text-xs text-slate-600">
-                <span className="font-semibold text-slate-900">1 year</span>, from 1 January 2023 to 31 December 2023 (Clause 2.1)
-              </p>
-            </motion.div>
-
-            {/* Row 3 */}
-            <motion.div
-              animate={{ backgroundColor: selectedDoc === 2 ? "rgba(239, 246, 255, 0.6)" : "transparent" }}
-              className="grid grid-cols-2 gap-3 text-slate-700 leading-snug p-2 rounded-lg border border-transparent transition-colors"
-            >
-              <p className="text-[11px] sm:text-xs">
-                Only the Lessee may terminate early on <strong className="text-slate-900 font-semibold">three months&apos; prior written notice</strong> (Clause 7.1)
-              </p>
-              <p className="text-[11px] sm:text-xs text-slate-600">
-                <span className="font-semibold text-slate-900">18 months</span>, from 1 October 2023 to 31 March 2025 (Clause 2.1)
-              </p>
-            </motion.div>
-          </div>
-        </div>
-      </motion.div>
-
-      {/* Floating Foreground Card: Termination Rights Inspector (with micro-hover) */}
-      <motion.div
-        initial={{ opacity: 0, y: 16, scale: 0.98 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        whileHover={{ y: -3, transition: { duration: 0.2 } }}
-        transition={{ delay: 0.15, duration: 0.45, ease: framerEase }}
-        className="mt-4 sm:mt-0 sm:absolute sm:bottom-4 sm:right-4 sm:max-w-md w-full bg-white rounded-2xl border border-slate-200/90 shadow-2xl p-4 text-left text-xs"
-      >
-        <div className="flex items-center justify-between pb-2 border-b border-slate-100">
-          <div className="flex items-center gap-2 font-semibold text-slate-900 text-xs sm:text-sm">
-            <span className="size-2 rounded-full bg-blue-600 animate-pulse" />
-            <span>Termination Rights</span>
-          </div>
-          <span className="text-[10px] font-medium text-slate-400 bg-slate-50 px-2 py-0.5 rounded border border-slate-200/60">
-            File Details (Clause 7.2)
-          </span>
-        </div>
-
-        <p className="mt-2 text-slate-600 text-[11px] sm:text-xs leading-relaxed">
-          Lessee may terminate after the lock-in six months&apos; written notice (Clause 1.1). The Lessee must also terminate early on three months&apos; prior written notice (Clause 7.2).
-        </p>
-
-        <div className="mt-2.5 p-2.5 rounded-xl bg-amber-50/70 border-l-4 border-l-amber-500 border border-amber-200/60 text-[11px] text-amber-950 leading-relaxed font-sans shadow-xs">
-          <span className="font-bold text-amber-950 block mb-0.5">Mutual right due to lock in:</span>
-          After the initial period of 36 months, <strong className="font-semibold underline decoration-amber-400">either party may terminate the Lease</strong> by giving the other <strong className="font-semibold">six months&apos; prior written notice</strong>, without assigning any reason.
-        </div>
-      </motion.div>
-    </div>
-  );
-}
-
-/* ─────────────────────────────────────────────────────────────
-   Mockup 2: IN-HOUSE (Word Add-in Redlining & Playbook Enforcement)
-   ───────────────────────────────────────────────────────────── */
-function InHousePreview() {
-  const [selectedTerm, setSelectedTerm] = useState("15 Days");
-  const [replaced, setReplaced] = useState(false);
-
-  return (
-    <div className="relative w-full rounded-3xl bg-[#EEF3F8] p-4 sm:p-6 lg:p-7 select-none border border-slate-200/80 shadow-[inset_0_1px_3px_rgba(0,0,0,0.03)]">
-      {/* Background Word Document Sheet */}
-      <div className="rounded-2xl bg-white border border-slate-200/90 p-5 shadow-sm text-left text-slate-700 space-y-2 opacity-55">
-        <div className="text-[10px] font-mono text-slate-400 uppercase tracking-wider flex items-center justify-between">
-          <span>Master Services Agreement · Draft v4.2</span>
-          <span>Confidential</span>
-        </div>
-        <div className="text-xs font-bold text-slate-900 pt-1">
-          6. TERM AND TERMINATION
-        </div>
-        <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed">
-          6.1 Payment Terms: The Service Provider shall bill the Customer through an invoice for each user. All payments for account must be received by Service Provider within{" "}
-          {replaced ? (
-            <motion.span
-              initial={{ scale: 0.9, backgroundColor: "#D1FAE5" }}
-              animate={{ scale: 1, backgroundColor: "#ECFDF5" }}
-              className="bg-emerald-100 text-emerald-800 font-bold px-1.5 py-0.5 rounded border border-emerald-300 inline-flex items-center gap-1"
-            >
-              <Check className="size-3" /> 15 calendar days
-            </motion.span>
-          ) : (
-            <span className="bg-red-100 text-red-800 px-1.5 py-0.5 rounded font-mono font-medium line-through decoration-red-500">
-              [30] calendar days
-            </span>
-          )}{" "}
-          of the date of invoice. Failure to tender timely payment shall constitute a material breach...
-        </p>
-        <div className="text-xs font-bold text-slate-900 pt-1">
-          7. REMEDIES AND GOVERNING LAW
-        </div>
-        <p className="text-[11px] text-slate-400 leading-relaxed truncate">
-          7.1 Either party may pursue equitable relief before the competent jurisdictional benches...
-        </p>
-      </div>
-
-      {/* Floating Foreground: Zobay Legal Add-in for Word Modal */}
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        whileHover={{ y: -3, transition: { duration: 0.2 } }}
-        transition={{ delay: 0.15, duration: 0.45, ease: framerEase }}
-        className="mt-4 sm:mt-0 sm:absolute sm:inset-x-6 sm:bottom-4 bg-white rounded-2xl border border-slate-300 shadow-2xl p-4 sm:p-5 text-left z-10"
-      >
-        {/* Add-in Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-          <div className="flex items-center gap-2.5">
-            <div className="size-7 rounded-lg bg-[#005A9E] text-white flex items-center justify-center font-bold text-xs shadow-xs">
-              W
-            </div>
-            <div>
-              <span className="font-bold text-xs sm:text-sm text-slate-900 block leading-tight">
-                Zobay Legal Add-in for Word
-              </span>
-              <span className="text-[10px] text-slate-400">Playbook Engine Active</span>
-            </div>
-          </div>
-          <div className="flex items-center gap-2 text-xs">
-            <span className="font-semibold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200/60 text-[11px]">
-              Suggest (2)
-            </span>
-            <span className="text-slate-400 hover:text-slate-600 text-[11px] cursor-pointer">
-              Review Playbooks
-            </span>
-          </div>
-        </div>
-
-        {/* Suggestion Card 1 */}
-        <div className="mt-3.5 p-3.5 rounded-xl border border-red-200/90 bg-red-50/40 space-y-2.5 shadow-xs">
-          <div className="flex items-center justify-between text-xs">
-            <div className="flex items-center gap-1.5 font-bold text-slate-900">
-              <span className="size-2 rounded-full bg-red-500 animate-ping" />
-              <span>Payment Terms (Invoice Payment Period)</span>
-            </div>
-            <span className="text-[10px] font-bold text-red-700 bg-red-100 px-2 py-0.5 rounded-full border border-red-200">
-              Not Acceptable
-            </span>
-          </div>
-
-          <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed">
-            Clause 6.1 sets payment period at <strong className="text-slate-900 font-semibold">[30] days</strong>. Your enterprise playbook mandates a maximum payment term of <strong className="text-emerald-700 font-semibold">15 days</strong>, rendering standard 30-day terms not compliant.
-          </p>
-
-          {/* Interactive Options & Action Row */}
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-red-100">
-            <div className="flex items-center gap-1.5 text-[10px]">
-              {["Due on Receipt", "7 Days", "15 Days", "30 Days"].map((opt) => {
-                const isSelected = selectedTerm === opt;
-                const isPlaybook = opt === "15 Days";
-                const isRejected = opt === "30 Days";
-                return (
-                  <button
-                    key={opt}
-                    type="button"
-                    onClick={() => setSelectedTerm(opt)}
-                    className={cn(
-                      "px-2.5 py-1 rounded-md transition-all font-medium cursor-pointer",
-                      isSelected && isPlaybook
-                        ? "bg-emerald-600 text-white font-semibold shadow-xs flex items-center gap-1"
-                        : isSelected
-                        ? "bg-slate-900 text-white font-semibold shadow-xs"
-                        : isRejected
-                        ? "bg-red-100/80 text-red-700 line-through hover:bg-red-200/80"
-                        : "bg-white border border-slate-200 text-slate-600 hover:bg-slate-100"
-                    )}
-                  >
-                    {isSelected && isPlaybook && <Check className="size-2.5 stroke-[3]" />}
-                    <span>{opt}</span>
-                    {isPlaybook && <span className="text-[9px] opacity-80">(Playbook)</span>}
-                  </button>
-                );
-              })}
-            </div>
-
             <motion.button
               type="button"
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.94 }}
-              onClick={() => setReplaced(true)}
-              className={cn(
-                "px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all shadow-sm cursor-pointer",
-                replaced
-                  ? "bg-emerald-600 text-white"
-                  : "bg-[#0E1B38] text-white hover:bg-[#1a2d54]"
-              )}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-50 hover:bg-slate-100 text-slate-700 text-[11px] font-medium border border-slate-200/80 cursor-pointer"
             >
-              {replaced ? "Replaced in Doc ✓" : "Redline & Replace"}
+              <Sparkles className="size-3 text-amber-500" />
+              <span>Ask Zobay Legal</span>
             </motion.button>
+            <div className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-slate-50 border border-slate-200/80 text-[11px] text-slate-600 cursor-pointer hover:bg-slate-100">
+              <span>+ Add</span>
+              <ChevronDown className="size-3 text-slate-400" />
+            </div>
+            <div className="flex items-center gap-1.5 pl-1 border-l border-slate-200 text-slate-400">
+              <ThumbsUp className="size-3 hover:text-slate-600 cursor-pointer" />
+              <ThumbsDown className="size-3 hover:text-slate-600 cursor-pointer" />
+              <Download className="size-3 hover:text-slate-600 cursor-pointer" />
+            </div>
           </div>
         </div>
 
-        {/* Suggestion Card 2 Mini */}
-        <div className="mt-2.5 px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-between text-[11px]">
-          <span className="text-slate-700 font-medium truncate">
-            Termination for Non-Payment · Requires 15-day cure notice
+        {/* Clause Comparison Matrix Table */}
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-[11px] sm:text-xs">
+            <thead>
+              <tr className="border-b border-slate-100 bg-slate-50/60 text-[10px] font-semibold text-slate-500 uppercase tracking-wider">
+                <th className="py-2 px-3 w-1/4">File name</th>
+                <th className="py-2 px-3 w-5/12">
+                  <div className="flex items-center gap-1">
+                    <span className="size-1.5 rounded-full bg-slate-400" />
+                    <span>Termination Rights</span>
+                  </div>
+                </th>
+                <th className="py-2 px-3 w-1/3">
+                  <div className="flex items-center gap-1">
+                    <span className="size-1.5 rounded-full bg-slate-400" />
+                    <span>Lease Term</span>
+                  </div>
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {rows.map((r, i) => (
+                <tr
+                  key={i}
+                  onClick={() => setSelectedRow(i)}
+                  className={cn(
+                    "transition-colors cursor-pointer",
+                    selectedRow === i ? "bg-blue-50/60" : "hover:bg-slate-50/80"
+                  )}
+                >
+                  <td className="py-2.5 px-3 font-medium text-slate-700 whitespace-nowrap">
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-[9px] font-bold text-red-600 bg-red-50 border border-red-200 px-1 py-0.2 rounded">
+                        PDF
+                      </span>
+                      <span className="truncate max-w-[110px] sm:max-w-none">{r.file}</span>
+                    </div>
+                  </td>
+                  <td className="py-2.5 px-3 text-slate-600 leading-snug">
+                    <div className="flex items-start justify-between gap-1">
+                      <span>{r.termination}</span>
+                      {selectedRow === i && (
+                        <span className="text-blue-600 font-bold text-[10px] shrink-0 mt-0.5">
+                          🔍
+                        </span>
+                      )}
+                    </div>
+                  </td>
+                  <td className="py-2.5 px-3 text-slate-600 leading-snug">
+                    {r.term}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </motion.div>
+
+      {/* Floating File Details Card (Exact match to Image 4) */}
+      <motion.div
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        whileHover={{ y: -2, transition: { duration: 0.2 } }}
+        transition={{ delay: 0.15, duration: 0.45, ease: framerEase }}
+        className="mt-3 sm:mt-0 sm:absolute sm:bottom-4 sm:right-4 sm:max-w-md w-full bg-white rounded-xl border border-slate-200 shadow-xl p-3.5 text-left text-xs"
+      >
+        <div className="flex items-center justify-between pb-1.5 border-b border-slate-100">
+          <span className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">
+            File Details
           </span>
-          <span className="text-red-600 text-[10px] font-bold">
-            Action Needed
+          <div className="flex items-center gap-1.5 text-slate-400">
+            <Download className="size-3 cursor-pointer hover:text-slate-600" />
+            <X className="size-3 cursor-pointer hover:text-slate-600" />
+          </div>
+        </div>
+
+        <div className="pt-2">
+          <h4 className="font-bold text-xs sm:text-sm text-slate-900">
+            Termination Rights
+          </h4>
+          <p className="mt-1 text-slate-600 text-[11px] leading-relaxed">
+            Either party may terminate after the lock-in on six months&apos; written notice (Clause 7.1). The Lessor may also terminate if rent stays unpaid for 60 days (Clause 7.2).
+          </p>
+
+          <div className="mt-2 text-[11px] text-slate-800">
+            <span className="font-semibold block text-slate-900 mb-0.5">Mutual right after the lock-in</span>
+            <p className="p-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 leading-relaxed font-sans">
+              Once the lock-in period of 36 months from 1 January 2023 has run, <strong className="font-semibold text-slate-900">either party may terminate the Lease</strong> by giving the other <strong className="font-semibold text-slate-900">six months&apos; prior written notice</strong>, without assigning any reason.{" "}
+              <span className="inline-block text-[9px] font-bold bg-blue-100 text-blue-700 px-1 rounded">1</span>
+            </p>
+          </div>
+        </div>
+      </motion.div>
+    </div>
+  );
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Mockup 2: IN-HOUSE (Word Add-In Contract Redlining & Playbook)
+   Exact match to Image 3 (uploaded_media_2_1795765984234.jpg)
+   ───────────────────────────────────────────────────────────── */
+function InHousePreview() {
+  const [applied, setApplied] = useState(true);
+
+  return (
+    <div className="relative w-full rounded-2xl bg-[#B8D3E5] p-3 sm:p-5 lg:p-6 select-none shadow-sm">
+      {/* Background Document Sheet with Track Changes */}
+      <div className="rounded-xl bg-white border border-slate-200/90 p-4 sm:p-5 shadow-sm text-left text-slate-700 space-y-2 opacity-50">
+        <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed font-serif">
+          4.2 The Service Provider shall bill the Customer through an invoice, in which case, full payment for the invoices issued must be received by Service Provider within{" "}
+          <span className="text-red-600 line-through decoration-red-500 font-mono">three (3)</span>{" "}
+          <span className="text-red-600 line-through decoration-red-500 font-mono">thirty (30)</span>{" "}
+          <span className="text-blue-700 underline font-mono font-semibold">seven (7)</span>{" "}
+          days from the date of the invoice, provided that such invoice is accompanied by adequate supporting information to allow Customer to verify the charges.
+        </p>
+        <div className="text-xs font-bold text-slate-900 pt-1 font-serif">
+          5. TERM AND TERMINATION
+        </div>
+      </div>
+
+      {/* Floating Foreground: Zobay Legal Add-In for Word */}
+      <motion.div
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        whileHover={{ y: -2, transition: { duration: 0.2 } }}
+        transition={{ delay: 0.15, duration: 0.45, ease: framerEase }}
+        className="mt-3 sm:mt-0 sm:absolute sm:inset-x-5 sm:bottom-4 bg-white rounded-xl border border-slate-300 shadow-xl p-3.5 sm:p-4 text-left z-10"
+      >
+        {/* Modal Top Header */}
+        <div className="flex items-center justify-between pb-2.5 border-b border-slate-100">
+          <div className="flex items-center gap-2">
+            <span className="font-bold text-xs sm:text-sm text-slate-900">
+              Zobay Legal Add-In for Word
+            </span>
+          </div>
+          <div className="flex items-center gap-3 text-xs text-slate-500">
+            <span className="inline-flex items-center gap-1 cursor-pointer hover:text-slate-800 text-[11px]">
+              <Sparkles className="size-3 text-amber-500" />
+              Ask Zobay Legal
+            </span>
+            <span className="inline-flex items-center gap-1 font-semibold text-slate-900 border-b-2 border-slate-900 pb-0.5 text-[11px]">
+              <Check className="size-3 text-emerald-600" />
+              Review Playbooks
+            </span>
+            <span className="inline-flex items-center gap-1 cursor-pointer hover:text-slate-800 text-[11px] hidden sm:inline-flex">
+              <Settings className="size-3 text-slate-400" />
+              Settings
+            </span>
+          </div>
+        </div>
+
+        {/* Status Line */}
+        <div className="flex items-center justify-between py-2 text-xs">
+          <div className="flex items-center gap-1.5 text-red-600 font-bold text-[11px]">
+            <AlertCircle className="size-3.5 fill-red-100 text-red-600" />
+            <span>Not Acceptable</span>
+          </div>
+          <span className="text-[10px] text-slate-400">5 items</span>
+        </div>
+
+        {/* Card 1: Payment Terms Warning */}
+        <div className="p-3 rounded-lg border border-red-200 bg-red-50/20 space-y-2">
+          <div className="flex items-center justify-between text-xs">
+            <span className="font-bold text-slate-900 text-[11px] sm:text-xs">
+              Payment Terms (Invoice Payment Period): Not Acceptable
+            </span>
+            <span className="text-[9px] font-bold text-red-700 bg-red-100 px-2 py-0.5 rounded border border-red-200">
+              Mandatory
+            </span>
+          </div>
+
+          <p className="text-[11px] text-slate-600 leading-relaxed">
+            Clause 4.2 sets the invoice payment period at thirty (30) days from the date of invoice (shown as a tracked change from three (3) days), which exceeds the fourteen (14) day threshold in the Not Acceptable position for this rule.{" "}
+            <span className="text-[9px] font-bold bg-blue-100 text-blue-700 px-1 rounded">1</span>
+          </p>
+
+          <div className="flex items-center justify-center pt-0.5">
+            <span className="text-[10px] text-slate-400 flex items-center gap-0.5 cursor-pointer hover:text-slate-600">
+              <ChevronUp className="size-3" /> Hide
+            </span>
+          </div>
+
+          {/* Generated Edits Subsection */}
+          <div className="pt-2 border-t border-red-100 space-y-1.5">
+            <div className="flex items-center justify-between text-[10px] text-slate-500">
+              <span className="font-semibold text-slate-700">Generated Edits (1)</span>
+              <span className="text-slate-400 hover:text-slate-600 cursor-pointer">Clear &amp; Regenerate</span>
+            </div>
+
+            <div
+              onClick={() => setApplied(!applied)}
+              className="flex items-center justify-between p-2 rounded bg-white border border-slate-200 text-[11px] cursor-pointer hover:border-slate-300 transition-colors"
+            >
+              <span className="text-slate-800 font-medium truncate max-w-[240px] sm:max-w-none">
+                Shorten invoice payment term to 7 days (Section 4)
+              </span>
+              <div className="flex items-center gap-1.5 shrink-0">
+                {applied ? (
+                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                    <Check className="size-3 stroke-[3]" /> Applied
+                  </span>
+                ) : (
+                  <span className="text-[10px] font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
+                    Apply Edit
+                  </span>
+                )}
+                <ChevronRight className="size-3 text-slate-400" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Card 2: Termination Notice */}
+        <div className="mt-2 p-2.5 rounded-lg border border-slate-200 bg-slate-50/50 flex items-center justify-between text-[11px]">
+          <span className="text-slate-700 font-medium truncate max-w-[280px] sm:max-w-none">
+            Termination for Non-Payment: Not Acceptable - 30-day notice period exceeds cap
+          </span>
+          <span className="text-[9px] font-bold text-red-700 bg-red-100 px-2 py-0.5 rounded border border-red-200 shrink-0">
+            Mandatory
           </span>
         </div>
       </motion.div>
@@ -393,95 +379,114 @@ function InHousePreview() {
 }
 
 /* ─────────────────────────────────────────────────────────────
-   Mockup 3: LITIGATION (AI Legal Synthesis & Court Viewer)
+   Mockup 3: LITIGATION (AI Statutory Synthesis & Court Record)
+   Exact match to Image 2 (uploaded_media_1_1795765984234.jpg)
    ───────────────────────────────────────────────────────────── */
 function LitigationPreview() {
   return (
-    <div className="relative w-full rounded-3xl bg-[#EEF3F8] p-4 sm:p-6 lg:p-7 select-none border border-slate-200/80 shadow-[inset_0_1px_3px_rgba(0,0,0,0.03)]">
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-3.5">
+    <div className="relative w-full rounded-2xl bg-[#B8D3E5] p-3 sm:p-5 lg:p-6 select-none shadow-sm">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
         {/* Left: Court Judgment Document Viewer */}
         <motion.div
-          initial={{ opacity: 0, x: -10 }}
+          initial={{ opacity: 0, x: -8 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.4, ease: framerEase }}
-          className="md:col-span-5 rounded-2xl bg-white border border-slate-200/90 shadow-md p-4 text-left flex flex-col justify-between"
+          className="md:col-span-5 rounded-xl bg-white border border-slate-200/90 shadow-md p-3.5 text-left flex flex-col justify-between"
         >
           <div>
-            <div className="flex items-center justify-between pb-2 border-b border-slate-100 text-[10px] text-slate-400">
-              <span className="font-bold text-slate-700 truncate max-w-[150px]">
-                CHOWDHURY BUILDERS v. STATE
-              </span>
+            {/* Document Tab Bar */}
+            <div className="flex items-center justify-between pb-2 border-b border-slate-100 text-[10px] text-slate-500">
+              <div className="flex items-center gap-1 truncate font-medium max-w-[160px]">
+                <FileText className="size-3 text-slate-400" />
+                <span className="truncate">...DINESHCHAND SURANAVSUCO BA</span>
+              </div>
+              <div className="flex items-center gap-1.5 text-slate-400">
+                <span>...</span>
+                <span>✕</span>
+              </div>
+            </div>
+
+            {/* Document Controls */}
+            <div className="flex items-center justify-between py-1.5 border-b border-slate-100 text-[10px] text-slate-500">
+              <div className="flex items-center gap-1">
+                <Search className="size-3" />
+                <span>100% Q</span>
+              </div>
+              <div className="flex items-center gap-1 text-slate-400">
+                <span>&lt;</span>
+                <span className="text-slate-700 font-semibold">30</span>
+                <span>/ 151</span>
+                <span>&gt;</span>
+              </div>
               <span className="text-blue-600 font-medium hover:underline cursor-pointer">
                 View Source
               </span>
             </div>
 
-            <div className="mt-3 space-y-2 text-[10px] text-slate-500 font-sans leading-relaxed">
-              <div className="text-[11px] font-bold text-slate-900 flex items-center gap-1.5">
-                <Scale className="size-3 text-slate-400" />
-                <span>Calcutta High Court · S. 138 NI Act</span>
+            {/* Document Body */}
+            <div className="mt-2.5 space-y-1.5 text-[9px] sm:text-[10px] text-slate-600 font-serif leading-relaxed">
+              <div className="font-bold text-slate-900 tracking-wide text-[10px]">
+                D. ANALYSIS
               </div>
-              <div className="relative p-2 rounded-lg bg-amber-100/90 text-amber-950 border border-amber-200/70 leading-snug shadow-xs">
-                <span className="font-semibold block text-[10px] text-amber-900 mb-0.5">Judicial Finding (Para 14):</span>
-                &ldquo;...The statutory notice under proviso (b) to Section 138 must be served within thirty days of receiving information from the bank regarding dishonour...&rdquo;
-              </div>
-              <p className="leading-snug text-slate-600 pt-0.5">
-                Where the drawer of the cheque fails to make payment within fifteen days of receipt of said notice, cause of action arises for filing complaint under Section 142 within one month.
+              <p>
+                46. Before adverting to the conspectus of facts before us, we must address ourselves on the nature of the proceeding instituted under Section 138 of the NI Act and the object that is sought to be achieved therefrom.
               </p>
+              <p>47. Section 138 reads thus:</p>
+              <div className="p-2 rounded bg-amber-100/90 text-amber-950 border border-amber-200/80 leading-snug">
+                &ldquo;138. Dishonour of cheque for insufficiency, etc., of funds in the account. — Where any cheque drawn by a person on an account maintained by him with a banker for payment of any amount of money to another person... is returned by the bank unpaid, either because of the amount of money standing to the credit of that account is insufficient...&rdquo;
+              </div>
             </div>
-          </div>
-
-          <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-400">
-            <span>Page 4 of 24</span>
-            <span className="font-medium text-slate-700 bg-slate-100 px-2 py-0.5 rounded">
-              100% Zoom
-            </span>
           </div>
         </motion.div>
 
-        {/* Right: AI Intelligence Synthesis Card */}
+        {/* Right: Ask Zobay Legal & AI Synthesis */}
         <motion.div
-          initial={{ opacity: 0, x: 10 }}
+          initial={{ opacity: 0, x: 8 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.4, delay: 0.1, ease: framerEase }}
-          className="md:col-span-7 rounded-2xl bg-white border border-slate-200/90 shadow-md p-4 sm:p-5 text-left flex flex-col justify-between"
+          className="md:col-span-7 rounded-xl bg-white border border-slate-200/90 shadow-md p-3.5 sm:p-4 text-left flex flex-col justify-between"
         >
           <div>
-            {/* Ask Zobay Legal Query Bubble */}
-            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-800 font-medium flex items-start gap-2.5 shadow-xs">
-              <div className="size-5 rounded-md bg-amber-500/10 text-amber-600 flex items-center justify-center shrink-0 mt-0.5">
-                <Sparkles className="size-3" />
+            {/* Top Bar */}
+            <div className="flex items-center justify-between pb-2 border-b border-slate-100 text-[10px] text-slate-500">
+              <div className="flex items-center gap-1 truncate text-slate-600">
+                <span className="font-bold text-slate-800">Ask Zobay Legal</span>
+                <span>&gt;</span>
+                <span className="truncate max-w-[140px]">What are the limitation periods and pro...</span>
               </div>
-              <p className="leading-snug">
-                What are the limitation periods and procedure steps for a Section 138 complaint on a dishonoured cheque? Cite statutory provisions and key decisions.
-              </p>
+              <div className="flex items-center gap-1 text-[10px] text-slate-500 font-medium">
+                <span>99</span>
+                <span className="text-blue-600 font-semibold">View Sources 11</span>
+              </div>
             </div>
 
-            {/* AI Synthesized Answer */}
-            <div className="mt-3.5 space-y-2">
-              <div className="flex items-center justify-between">
-                <span className="text-xs sm:text-sm font-bold text-slate-900">
-                  Legal Framework
-                </span>
-                <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
-                  Ingredients &amp; Notice
-                </span>
-              </div>
+            {/* Prompt Card */}
+            <div className="mt-2.5 p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-[11px] text-slate-700 leading-snug">
+              What are the limitation periods and procedural steps for a Section 138 complaint on a dishonoured Rs 12 lakh cheque, and where does the Supreme Court stand on interim compensation?
+            </div>
 
-              <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed">
-                Section 138 applies only if the cheque was presented within validity. The drawer must be issued a statutory notice demanding payment within <strong className="text-slate-900 font-semibold">15 days</strong> of receiving bank memo. If drawer fails to tender payment within 15 days, complaint must be filed within <strong className="text-slate-900 font-semibold">1 month</strong> before Judicial Magistrate.
+            {/* Legal Framework Answer */}
+            <div className="mt-3 space-y-1.5">
+              <h4 className="font-bold text-xs text-slate-900">
+                Legal Framework
+              </h4>
+              <div className="text-[10px] font-semibold text-slate-600">
+                Ingredients and notice
+              </div>
+              <p className="text-[10px] sm:text-[11px] text-slate-600 leading-relaxed pl-1">
+                • Section 138 applies only if (a) the cheque was presented to the bank within six months of its date or within its validity period, whichever is earlier, (b) the payee gave a written demand notice within thirty days of receiving information from the bank of the return, and (c) the drawer failed to pay within fifteen days of receiving the notice.{" "}
+                <span className="text-[9px] font-bold bg-blue-100 text-blue-700 px-1 rounded">1</span>
               </p>
             </div>
           </div>
 
-          {/* Citations Pill Bar */}
-          <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-[10px]">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-medium border border-slate-200">
-              <Scale className="size-3 text-slate-500" />
-              4 Sources · Supreme Court of India · Sec 138 NI Act
+          <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-400">
+            <span className="inline-flex items-center gap-1 font-medium text-slate-600">
+              <Scale className="size-3 text-slate-400" />
+              Supreme Court of India Precedents
             </span>
-            <span className="text-blue-600 font-semibold hover:underline cursor-pointer flex items-center gap-1">
-              Full Precedents <ChevronRight className="size-3" />
+            <span className="text-blue-600 font-semibold cursor-pointer hover:underline">
+              Copy Synthesis
             </span>
           </div>
         </motion.div>
@@ -492,131 +497,124 @@ function LitigationPreview() {
 
 /* ─────────────────────────────────────────────────────────────
    Mockup 4: REAL ESTATE (Vernacular Deed OCR & Dual Translation)
+   Exact match to Image 1 (uploaded_media_0_1795765984234.jpg)
    ───────────────────────────────────────────────────────────── */
 function RealEstatePreview() {
-  const [viewMode, setViewMode] = useState<"dual" | "original" | "translated">("dual");
-
   return (
-    <div className="relative w-full rounded-3xl bg-[#EEF3F8] p-4 sm:p-6 lg:p-7 select-none border border-slate-200/80 shadow-[inset_0_1px_3px_rgba(0,0,0,0.03)]">
+    <div className="relative w-full rounded-2xl bg-[#B8D3E5] p-3 sm:p-5 lg:p-6 select-none shadow-sm">
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: framerEase }}
-        className="rounded-2xl bg-white border border-slate-200/90 shadow-md overflow-hidden text-left"
+        className="rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left"
       >
-        {/* Window Top Bar: Zobay Legal Translate */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-4 py-3 bg-slate-50/80">
+        {/* Window Top Bar: Zobay Legal Translate (matching image 1) */}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-4 py-2.5 bg-white">
           <div className="flex items-center gap-2">
-            <BookOpen className="size-4 text-blue-600" />
             <span className="font-bold text-xs sm:text-sm text-slate-900">
               Zobay Legal Translate
             </span>
-            <span className="text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full font-semibold border border-emerald-200">
-              Judicial OCR
-            </span>
           </div>
 
-          <div className="flex items-center gap-1.5 text-[10px]">
+          <div className="flex items-center gap-2 text-[10px]">
+            <span className="text-slate-500 hover:text-slate-800 cursor-pointer hidden sm:inline-flex items-center gap-1">
+              <HelpCircle className="size-3 text-slate-400" />
+              How it was translated
+            </span>
             <button
               type="button"
-              onClick={() => setViewMode("dual")}
-              className={cn(
-                "px-3 py-1 rounded-md font-semibold flex items-center gap-1 transition-all cursor-pointer shadow-xs",
-                viewMode === "dual"
-                  ? "bg-[#0E1B38] text-white"
-                  : "bg-white border border-slate-200 text-slate-600 hover:bg-slate-100"
-              )}
+              className="px-2.5 py-1 rounded bg-[#0E1B38] text-white font-semibold flex items-center gap-1 shadow-xs cursor-pointer hover:bg-[#1a2d54]"
             >
-              <Download className="size-3" /> Download Dual View
+              <Download className="size-3" /> Download Word file
             </button>
             <button
               type="button"
-              onClick={() => setViewMode("original")}
-              className={cn(
-                "px-2.5 py-1 rounded-md border font-medium transition-all cursor-pointer hidden sm:inline-block",
-                viewMode === "original"
-                  ? "bg-slate-900 text-white border-slate-900"
-                  : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
-              )}
+              className="px-2 py-1 rounded border border-slate-200 text-slate-600 hover:bg-slate-50 cursor-pointer"
             >
-              Original
+              Download PDF
             </button>
             <button
               type="button"
-              onClick={() => setViewMode("translated")}
-              className={cn(
-                "px-2.5 py-1 rounded-md border font-medium transition-all cursor-pointer hidden sm:inline-block",
-                viewMode === "translated"
-                  ? "bg-slate-900 text-white border-slate-900"
-                  : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
-              )}
+              className="px-2 py-1 rounded border border-slate-200 text-slate-600 hover:bg-slate-50 cursor-pointer hidden sm:inline-block"
             >
-              Translated
+              Download original
             </button>
+            <span className="text-slate-500 hover:text-slate-800 cursor-pointer hidden md:inline-block">
+              Translate another
+            </span>
           </div>
         </div>
 
-        {/* Side-by-Side Dual View */}
-        <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-100 p-4 gap-4">
-          {/* Left: Original Scanned Vernacular Document */}
-          {(viewMode === "dual" || viewMode === "original") && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="space-y-2"
-            >
-              <div className="flex items-center justify-between text-[10px] font-semibold text-slate-400 uppercase tracking-wider">
-                <span>Original Scanned Folio (Regional Registry)</span>
-                <span className="text-amber-600 font-mono">Folio 182</span>
+        {/* Side-by-Side Dual View: Original & Translation */}
+        <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-100 p-3 sm:p-4 gap-3">
+          {/* Left: Original Hindi Stamp Paper Deed */}
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between text-[10px] font-semibold text-slate-500">
+              <span>Original</span>
+              <Maximize2 className="size-3 text-slate-400 cursor-pointer hover:text-slate-600" />
+            </div>
+
+            <div className="p-3 rounded-lg bg-[#F8E8EC] border border-pink-200/80 font-serif text-[10px] text-stone-800 space-y-1.5 shadow-inner">
+              <div className="text-center font-bold border-b border-pink-200/60 pb-1 text-[9px] text-stone-700 tracking-wider">
+                खसरा नं. 4/1 भाग - विक्रय पत्र पंजीयन
+              </div>
+              <div className="text-[9px] text-stone-600 space-y-0.5">
+                <div>पूर्व में : खसरा नं. 4/1 भाग (क्रेता द्वारा पूर्व क्रय)</div>
+                <div>पश्चिम में : खसरा नं. 3 का शेष भाग</div>
+                <div>उत्तर में : मुख्य मार्ग (पक्का रोड)</div>
+                <div>दक्षिण में : नाला</div>
+              </div>
+              <p className="text-[9px] leading-relaxed italic text-stone-700 pt-1">
+                ...विक्रीत भूमि प्रधानमंत्री ग्राम सड़क योजना के अंतर्गत पक्के मार्ग पर स्थित है। उक्त भूमि शासन या न्यायालय द्वारा अधिग्रहित नहीं है। विक्रेता का उक्त भूमि पर पूर्ण स्वामित्व व आधिपत्य है तथा अंतरण का विधिक अधिकार प्राप्त है...
+              </p>
+            </div>
+          </div>
+
+          {/* Right: Certified English Translation (Exact copy from image 1) */}
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between text-[10px] font-semibold text-slate-500">
+              <span>Translation</span>
+              <Maximize2 className="size-3 text-slate-400 cursor-pointer hover:text-slate-600" />
+            </div>
+
+            <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 text-[10px] text-slate-700 space-y-2 font-sans">
+              {/* Boundaries Table */}
+              <div className="border border-slate-200 rounded overflow-hidden text-[9px]">
+                <table className="w-full divide-y divide-slate-200">
+                  <tbody className="divide-y divide-slate-100">
+                    <tr>
+                      <td className="px-2 py-0.5 font-semibold text-slate-500 bg-slate-100/60 w-1/3">In the East</td>
+                      <td className="px-2 py-0.5 text-slate-800">Khasra No. 4/1 Part (previously purchased by the Purchaser)</td>
+                    </tr>
+                    <tr>
+                      <td className="px-2 py-0.5 font-semibold text-slate-500 bg-slate-100/60">In the West</td>
+                      <td className="px-2 py-0.5 text-slate-800">Remaining land of Khasra No. 3</td>
+                    </tr>
+                    <tr>
+                      <td className="px-2 py-0.5 font-semibold text-slate-500 bg-slate-100/60">In the North</td>
+                      <td className="px-2 py-0.5 text-slate-800">Road</td>
+                    </tr>
+                    <tr>
+                      <td className="px-2 py-0.5 font-semibold text-slate-500 bg-slate-100/60">In the South</td>
+                      <td className="px-2 py-0.5 text-slate-800">Drain (Nala)</td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-[#FAF7EE] border border-amber-200/60 font-serif text-[11px] text-stone-700 space-y-2 shadow-inner">
-                <div className="flex items-center justify-between border-b border-amber-200/40 pb-1.5 text-[9px] text-amber-800 font-mono font-semibold">
-                  <span>SUB-REGISTRAR OFFICE SEAL</span>
-                  <span>REG. NO. 4582/2021</span>
-                </div>
-                <p className="leading-relaxed italic opacity-85">
-                  ಶ್ರೀ ಸೂರ್ಯೋದಯ ಪತ್ರ ... ಸದರಿ ಸರ್ವೆ ನಂ. 142/2A ರ ವ್ಯಾಪ್ತಿಯಲ್ಲಿ ಬರುವ ಸ್ವತ್ತಿನ ಪೂರ್ವಕ್ಕೆ ಮುಖ್ಯ ರಸ್ತೆ, ಪಶ್ಚಿಮಕ್ಕೆ ರಸ್ತೆ, ಉತ್ತರಕ್ಕೆ ರಾಜಕಾಲುವೆ, ದಕ್ಷಿಣಕ್ಕೆ ಖಾಸಗಿ ಜಮೀನು ...
-                </p>
-                <div className="pt-1.5 text-[9px] text-stone-500 font-sans flex items-center gap-2 border-t border-amber-200/30">
-                  <span className="size-1.5 rounded-full bg-emerald-500" />
-                  <span>Stamped Government Registry Folio Authenticated</span>
-                </div>
-              </div>
-            </motion.div>
-          )}
+              {/* Title Description */}
+              <p className="text-[9px] leading-relaxed text-slate-600">
+                That the sold land is situated on the main road and the road constructed under the Prime Minister&apos;s Scheme, which is shown in red circle in the map attached to this sale deed, which map is an important part of this document. The said land has not been acquired by the court, competent authority Bhopal, or the government, nor has the possession of the land been taken. The sold land has been in the continuous possession of the Seller till today, and is clear and free, for which the Seller has the legal right to sell.
+              </p>
 
-          {/* Right: Certified English Translation */}
-          {(viewMode === "dual" || viewMode === "translated") && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="space-y-2"
-            >
-              <div className="flex items-center justify-between text-[10px] font-semibold text-slate-400 uppercase tracking-wider">
-                <span>Certified English Translation</span>
-                <span className="text-emerald-600 font-bold">99.8% Confidence</span>
+              {/* Other Details */}
+              <div className="text-[9px] space-y-0.5 text-slate-600 pt-0.5 border-t border-slate-200/60">
+                <div className="font-semibold text-slate-800">Other Details:</div>
+                <p>1. That the above described sold land is the property of the Seller&apos;s title, ownership and possession. For which the Seller has the legal right as the land-owner under the Madhya Pradesh Land Revenue Code.</p>
+                <p>2. That the sold land has not been encumbered by the Seller anywhere by way of transfer, gift, mortgage, pledge, lien, will, etc. nor has any person&apos;s guarantee, etc. been given...</p>
               </div>
-
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-[11px] text-slate-700 space-y-2 font-sans">
-                <div className="font-bold text-xs text-slate-900 border-b border-slate-200/60 pb-1 flex items-center justify-between">
-                  <span>DEED OF ABSOLUTE SALE · SY NO. 142/2A</span>
-                  <span className="text-[10px] font-normal text-slate-400">Page 1 of 3</span>
-                </div>
-                <p className="text-[10px] leading-relaxed">
-                  <strong className="text-slate-900 font-semibold">Property Description:</strong> All that piece and parcel of residential land measuring 2,400 sq.ft situated at Survey No. 142/2A.
-                </p>
-                <div className="p-2 rounded-lg bg-white border border-slate-200 text-[10px] space-y-0.5 shadow-xs">
-                  <div className="font-semibold text-slate-900">Boundaries:</div>
-                  <div className="text-slate-600">North: 40ft Main Road | South: Smt. Gowramma</div>
-                  <div className="text-slate-600">East: Sy No. 142/1 | West: 30ft Cross Road</div>
-                </div>
-                <div className="text-[10px] text-emerald-700 font-semibold pt-0.5">
-                  Consideration: INR 48,50,000/- acknowledged and verified via RTGS.
-                </div>
-              </div>
-            </motion.div>
-          )}
+            </div>
+          </div>
         </div>
       </motion.div>
     </div>
