@@ -122,14 +122,14 @@ export default function SolutionsPage() {
               <h1 className="font-serif text-3xl sm:text-5xl lg:text-[54px] font-normal leading-[1.08] tracking-tight text-[#111820]">
                 Built for the way your firm works.
               </h1>
-              <p className="text-base sm:text-lg text-[#111820]/75 leading-relaxed max-w-2xl mx-auto">
+              <p className="text-base sm:text-lg text-[#657078] leading-relaxed max-w-2xl mx-auto">
                 Give every person the right context without making them learn a different system. One matter viewed through four tailored role lenses.
               </p>
             </motion.div>
 
             {/* ── Top Line Switching Tabs Bar ── */}
             <div className="relative mb-10 sm:mb-14">
-              <div className="relative w-full border-t border-slate-200">
+              <div className="relative w-full border-t border-[#D8DDD9]">
                 <div className="grid grid-cols-2 sm:grid-cols-4">
                   {ROLES.map((role) => {
                     const isActive = role.id === activeRoleId;
@@ -143,12 +143,12 @@ export default function SolutionsPage() {
                         {isActive && (
                           <motion.div
                             layoutId="solutions-role-tracker"
-                            className="absolute -top-[1.5px] inset-x-0 h-[2px] bg-slate-900 z-10 flex items-center justify-center"
+                            className="absolute -top-[1.5px] inset-x-0 h-[2px] bg-[#17324D] z-10 flex items-center justify-center"
                             transition={{ type: "spring", stiffness: 380, damping: 30 }}
                           >
                             <span className="relative flex size-2.5 items-center justify-center">
-                              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-slate-400 opacity-40" />
-                              <span className="relative inline-flex size-2 rounded-full bg-slate-900 border-2 border-white shadow-xs" />
+                              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#B48652] opacity-40" />
+                              <span className="relative inline-flex size-2 rounded-full bg-[#17324D] border-2 border-white shadow-xs" />
                             </span>
                           </motion.div>
                         )}
@@ -158,8 +158,8 @@ export default function SolutionsPage() {
                           className={cn(
                             "block text-xs sm:text-sm font-semibold uppercase tracking-[0.12em] transition-colors duration-200",
                             isActive
-                              ? "text-slate-900 font-bold"
-                              : "text-slate-400 group-hover:text-slate-700"
+                              ? "text-[#17324D] font-bold"
+                              : "text-[#657078] group-hover:text-[#111820]"
                           )}
                         >
                           {role.tabLabel}
@@ -189,10 +189,10 @@ export default function SolutionsPage() {
                   <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal text-[#111820] leading-tight">
                     {activeRole.title}
                   </h2>
-                  <p className="text-[#111820]/70 text-sm sm:text-base leading-relaxed">
+                  <p className="text-[#657078] text-sm sm:text-base leading-relaxed">
                     {activeRole.description}
                   </p>
-                  <ul className="space-y-2.5 text-xs sm:text-sm text-[#111820]/85 pt-1">
+                  <ul className="space-y-2.5 text-xs sm:text-sm text-[#111820] pt-1">
                     {activeRole.points.map((pt) => (
                       <li key={pt} className="flex items-start gap-2.5">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#B48652] mt-2 shrink-0" />
@@ -206,11 +206,11 @@ export default function SolutionsPage() {
                       className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-[#17324D] text-white text-xs sm:text-sm font-medium hover:bg-[#10263B] transition-all shadow-sm group cursor-pointer"
                     >
                       <span>Start free workspace</span>
-                      <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
+                      <ArrowRight className="size-3.5 text-[#B48652] transition-transform group-hover:translate-x-1" />
                     </Link>
                     <Link
                       href="/contact"
-                      className="inline-flex items-center justify-center px-4 py-2.5 rounded-md border border-[#111820] text-[#111820] hover:bg-[#E8EFF3] text-xs sm:text-sm font-medium hover:bg-slate-100 transition-colors"
+                      className="inline-flex items-center justify-center px-4 py-2.5 rounded-md border border-[#111820] text-[#111820] hover:bg-[#E8EFF3] text-xs sm:text-sm font-medium transition-colors cursor-pointer"
                     >
                       Request a demo
                     </Link>
