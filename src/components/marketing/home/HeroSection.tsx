@@ -91,17 +91,6 @@ export function HeroSection() {
       <div className="relative z-30 max-w-[1360px] mx-auto px-6 sm:px-10 w-full flex-1 flex flex-col justify-between">
         {/* Top Left Headline & Product Positioning (Designer Copy) */}
         <div className="max-w-[620px] pt-4 md:pt-8 text-left">
-          {/* Eyebrow badge */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1, duration: 0.8, ease: framerEase }}
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-[3px] bg-[#F6F5F0] text-[#111820] text-xs font-semibold tracking-wide mb-6 border border-[#D8DDD9]"
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#B48652]" />
-            <span>Legal practice management for Indian law firms</span>
-          </motion.div>
-
           {/* Main Headline */}
           <h1 className="font-serif text-[44px] sm:text-[60px] lg:text-[70px] font-normal leading-[1.02] tracking-[-0.035em] text-[#111820]">
             <motion.span

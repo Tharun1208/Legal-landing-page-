@@ -5,7 +5,11 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, ShieldCheck, Scale, Sparkles } from "lucide-react";
 
-export function PreFooterCTA() {
+export interface PreFooterCTAProps {
+  badge?: React.ReactNode;
+}
+
+export function PreFooterCTA({ badge }: PreFooterCTAProps = {}) {
   return (
     <section className="relative overflow-hidden bg-[#17324D] text-white py-20 lg:py-24 px-4 sm:px-6 lg:px-8 border-b border-[#D8DDD9] font-sans">
       {/* Ambient background lighting */}
@@ -16,11 +20,12 @@ export function PreFooterCTA() {
 
       {/* Center Content Column */}
       <div className="relative z-10 max-w-3xl mx-auto text-center space-y-6 sm:space-y-7">
-        {/* Eyebrow Badge */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-[#B48652] text-xs font-semibold tracking-wide">
-          <Sparkles className="size-3.5 text-[#B48652]" />
-          <span>Start with one matter</span>
-        </div>
+        {/* Eyebrow Badge (if provided) */}
+        {badge && (
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-[#B48652] text-xs font-semibold tracking-wide">
+            {badge}
+          </div>
+        )}
 
         {/* Headline */}
         <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-normal tracking-tight text-white leading-[1.14]">

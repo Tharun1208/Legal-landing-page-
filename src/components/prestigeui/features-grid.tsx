@@ -820,12 +820,14 @@ const BOTTOM_PILLARS = [
 export interface FeaturesGridProps {
   title?: string;
   subtitle?: string;
+  eyebrow?: string;
   className?: string;
 }
 
 export function FeaturesGrid({
   title = "Less switching. More legal work.",
   subtitle = "Everything around a matter stays connected, from the first client record to the next hearing.",
+  eyebrow,
   className = "",
 }: FeaturesGridProps) {
   return (
@@ -839,10 +841,12 @@ export function FeaturesGrid({
           transition={{ duration: 0.8, ease: framerEase }}
           className="text-center max-w-3xl mx-auto mb-12 sm:mb-14 space-y-3"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#B48652]/10 border border-[#B48652]/20 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B48652]">
-            <Sparkles className="size-3 text-[#B48652]" />
-            Everything around the matter
-          </div>
+          {eyebrow && (
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#B48652]/10 border border-[#B48652]/20 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B48652]">
+              <Sparkles className="size-3 text-[#B48652]" />
+              {eyebrow}
+            </div>
+          )}
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-[44px] font-normal leading-tight text-[#111820]">
             {title}
           </h2>

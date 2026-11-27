@@ -150,9 +150,6 @@ export function HomeFeatureProofSection() {
       <Container>
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center space-y-4 mb-14 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[3px] bg-white border border-[#D8DDD9] text-xs font-semibold uppercase tracking-[0.14em] text-[#B48652]">
-            <span>Everything around the matter</span>
-          </div>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#111820] tracking-tight leading-[1.12]">
             The tools your firm uses every day, connected in one workspace.
           </h2>

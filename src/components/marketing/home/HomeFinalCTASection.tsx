@@ -13,11 +13,6 @@ export function HomeFinalCTASection() {
     <section className="relative overflow-hidden bg-[#17324D] text-white py-20 lg:py-24 border-b border-[#D8DDD9]">
       <Container>
         <div className="max-w-3xl mx-auto text-center space-y-6">
-          {/* Eyebrow */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[3px] bg-white/10 border border-white/20 text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652]">
-            <span>Start with one matter</span>
-          </div>
-
           {/* Headline */}
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-[52px] font-normal tracking-tight text-white leading-[1.08]">
             Get your firm into focus.
