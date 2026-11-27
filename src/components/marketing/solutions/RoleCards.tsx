@@ -1,467 +1,639 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
-  Scale,
   FileText,
-  CheckCircle2,
-  Clock,
-  AlertTriangle,
+  Sparkles,
   Download,
+  Check,
+  Scale,
+  Search,
+  ChevronDown,
+  ChevronRight,
+  ThumbsUp,
+  ThumbsDown,
+  AlertTriangle,
+  X,
+  Maximize2,
+  CheckCircle2,
   ShieldCheck,
   Calendar,
-  Sparkles,
-  ArrowRight,
-  User,
-  Check,
 } from "lucide-react";
 import { cn } from "@/utils/cn";
 
-/* -------------------------------------------------------------------------- */
-/* 1. Managing Partner Role Card: Executive Oversight & Limitation Control    */
-/* -------------------------------------------------------------------------- */
+const framerEase = [0.22, 1, 0.36, 1] as const;
+
+// Unified shared card container styling for 100% identical dimensions across all 4 role tabs
+const SHARED_CARD_CONTAINER =
+  "relative w-full h-[450px] sm:h-[470px] lg:h-[485px] rounded-2xl bg-[#B8D3E5] p-3 sm:p-4 lg:p-5 select-none shadow-sm overflow-hidden flex items-center justify-center";
+
+/* ─────────────────────────────────────────────────────────────
+   Mockup 1: MANAGING PARTNERS (Chamber Matter & Limitation Matrix)
+   ───────────────────────────────────────────────────────────── */
 export function PartnerRoleCard() {
+  const [selectedRow, setSelectedRow] = useState(2); // Row 3: WP(C) 1042/2026
+  const [isDetailsOpen, setIsDetailsOpen] = useState(false);
+  const [isClicking, setIsClicking] = useState(false);
+  const [cursorPhase, setCursorPhase] = useState<"moving" | "clicking" | "done">("moving");
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setCursorPhase("clicking");
+      setIsClicking(true);
+
+      setTimeout(() => {
+        setIsDetailsOpen(true);
+        setIsClicking(false);
+        setCursorPhase("done");
+      }, 350);
+    }, 850);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  const handleRowClick = (index: number) => {
+    setSelectedRow(index);
+    setIsClicking(true);
+    setTimeout(() => {
+      setIsClicking(false);
+      setIsDetailsOpen(true);
+    }, 200);
+  };
+
+  const rows = [
+    {
+      matter: "Arb. Pet. 88/2026",
+      forum: "Arbitral Tribunal",
+      parties: "Tata Power v. EPC Infrastructure Ltd.",
+      limitation: "Cross-examination scheduled · 28 Nov",
+      limitationStatus: "Hearing Soon",
+      assigned: "Lead: Adv. Rajeshwar Sharma",
+      workload: "Normal load · Briefs filed",
+      detailsTitle: "Arbitration Cross-Examination Docket",
+      detailsSummary: "Claim amount ₹48.2 Cr. Witness statements of Claimant No. 1 and 2 filed under Section 24.",
+      detailsQuote: "Tribunal directed cross-examination of technical expert on delay analysis to commence at 11:00 AM on 28 Nov 2026.",
+    },
+    {
+      matter: "CS(COMM) 512/2026",
+      forum: "Commercial Court 3",
+      parties: "DLF Commercial v. State Bank & Anr.",
+      limitation: "Injunction Application Item #12 tomorrow",
+      limitationStatus: "Listed Tomorrow",
+      assigned: "Lead: Adv. Vikramaditya Roy",
+      workload: "Senior Associate assisting",
+      detailsTitle: "Commercial Injunction Urgency",
+      detailsSummary: "Ad-interim ex-parte injunction sought against encashment of performance guarantee.",
+      detailsQuote: "Notice issued with returnable date. Caveat filed by opposite counsel verified on eCourts registry.",
+    },
+    {
+      matter: "WP(C) 1042/2026",
+      forum: "High Court of Delhi",
+      parties: "Reliance Retail Ltd. v. Union of India",
+      limitation: "Statutory Limitation: 4 Days Left to File Appeal",
+      limitationStatus: "Critical Limitation",
+      assigned: "Lead: Adv. Ananya Sen (Partner Review)",
+      workload: "Urgent · Final review required",
+      detailsTitle: "Statutory Limitation Alert — 4 Days Remaining",
+      detailsSummary: "Appeal under Section 37 against interim arbitral award. 90-day limitation expires 02 Dec 2026.",
+      detailsQuote: "Section 37 appeal petition drafted and annexures compiled. Partner sign-off and court-fee calculation required before 3:00 PM today.",
+    },
+    {
+      matter: "Comp. App. 94/2026",
+      forum: "NCLT Principal Bench",
+      parties: "Monarch Aviation v. SpiceJet Ltd.",
+      limitation: "Section 9 insolvency reply due in 7 days",
+      limitationStatus: "Due in 7 Days",
+      assigned: "Lead: Adv. Kabir Sen",
+      workload: "Assisted by 2 interns",
+      detailsTitle: "Section 9 Corporate Insolvency Docket",
+      detailsSummary: "Operational creditor demand notice served. Affidavit in reply under preparation.",
+      detailsQuote: "Requisite debt acknowledgment letters verified through OCR. Registry physical filing booked.",
+    },
+    {
+      matter: "SLP(C) 18492/2026",
+      forum: "Supreme Court of India",
+      parties: "Horizon Infra v. State of Maharashtra",
+      limitation: "Cause list Item #24 · CJI Court Hall 3",
+      limitationStatus: "Today's Docket",
+      assigned: "Lead: Sr. Adv. Rajeshwar Sharma",
+      workload: "Complete brief ready",
+      detailsTitle: "Supreme Court Regular Board Appearance",
+      detailsSummary: "Special Leave Petition challenging High Court division bench order on land acquisition compensation.",
+      detailsQuote: "Senior counsel briefed. Digital compilation bookmarked with citations (2024) 4 SCC 112.",
+    },
+  ];
+
+  const activeRow = rows[selectedRow];
+
   return (
-    <div className="w-full rounded-lg border border-[#D8DDD9] bg-white p-5 sm:p-6 shadow-sm font-sans text-xs select-none space-y-4">
-      {/* Top Header */}
-      <div className="flex items-center justify-between border-b border-[#D8DDD9] pb-3.5">
-        <div className="flex items-center gap-2">
-          <div className="size-7 rounded bg-[#17324D] text-white flex items-center justify-center font-serif text-sm font-bold">
-            S
-          </div>
-          <div>
-            <div className="font-medium text-[#111820] text-sm">
-              Singhania &amp; Partners Chamber
-            </div>
-            <div className="text-[11px] text-[#657078]">
-              Executive Partner Operations · All Practice Areas
-            </div>
-          </div>
-        </div>
-        <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#2F7D59]/10 text-[#2F7D59] text-[11px] font-semibold">
-          <span className="size-1.5 rounded-full bg-[#2F7D59] animate-pulse" />
-          <span>Real-time Sync</span>
-        </div>
-      </div>
-
-      {/* KPI Stats Ribbon */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-        <div className="rounded border border-[#D8DDD9] bg-[#F6F5F0] p-2.5">
-          <span className="text-[10px] uppercase tracking-wider text-[#657078] block">
-            Active Matters
-          </span>
-          <span className="font-serif text-xl font-normal text-[#111820] block mt-0.5">
-            142
-          </span>
-          <span className="text-[10px] text-[#2F7D59] font-medium">+12 this month</span>
-        </div>
-
-        <div className="rounded border border-amber-200 bg-amber-50/60 p-2.5">
-          <span className="text-[10px] uppercase tracking-wider text-amber-800 block flex items-center gap-1">
-            <AlertTriangle className="size-2.5 text-amber-700" />
-            Limitations
-          </span>
-          <span className="font-serif text-xl font-normal text-amber-900 block mt-0.5">
-            04 Urgent
-          </span>
-          <span className="text-[10px] text-amber-700 font-medium">Under 48h deadline</span>
-        </div>
-
-        <div className="rounded border border-[#D8DDD9] bg-[#F6F5F0] p-2.5">
-          <span className="text-[10px] uppercase tracking-wider text-[#657078] block">
-            Hearings This Week
-          </span>
-          <span className="font-serif text-xl font-normal text-[#111820] block mt-0.5">
-            38
-          </span>
-          <span className="text-[10px] text-[#657078]">14 HC · 18 Dist · 6 Arb</span>
-        </div>
-
-        <div className="rounded border border-[#D8DDD9] bg-[#F6F5F0] p-2.5">
-          <span className="text-[10px] uppercase tracking-wider text-[#657078] block">
-            Associate Load
-          </span>
-          <span className="font-serif text-xl font-normal text-[#111820] block mt-0.5">
-            88%
-          </span>
-          <span className="text-[10px] text-[#2F7D59] font-medium">Optimal balance</span>
-        </div>
-      </div>
-
-      {/* Live Priority Matters Watchlist */}
-      <div className="space-y-2">
-        <div className="flex items-center justify-between text-[11px] font-semibold text-[#111820]">
-          <span>Priority Matter Watchlist (Escalated to Partner)</span>
-          <span className="text-[10px] text-[#B48652] uppercase tracking-wider font-semibold">
-            Auto-Escalation
-          </span>
-        </div>
-
-        <div className="divide-y divide-[#D8DDD9] rounded border border-[#D8DDD9] bg-white overflow-hidden text-[11px]">
-          <div className="p-2.5 flex items-center justify-between hover:bg-[#F6F5F0]/60 transition-colors">
-            <div className="space-y-0.5 pr-2">
-              <span className="font-medium text-[#111820] block">
-                WP(C) 1042/2026 — Reliance Retail v. Union of India
-              </span>
-              <span className="text-[#657078] text-[10px] block">
-                High Court of Delhi · Division Bench I · Lead: Adv. Vikramaditya
-              </span>
-            </div>
-            <span className="px-2 py-0.5 rounded bg-red-100 text-red-700 text-[10px] font-semibold shrink-0">
-              Limitation: 4 Days Left
+    <div className={SHARED_CARD_CONTAINER}>
+      {/* Main Table Window */}
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, ease: framerEase }}
+        className="relative w-full h-full rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left flex flex-col"
+      >
+        {/* Top Header Bar */}
+        <div className="flex items-center justify-between border-b border-slate-100 px-3.5 py-2.5 bg-white text-xs shrink-0">
+          <div className="flex items-center gap-1.5 text-slate-500 font-medium">
+            <span className="text-[#17324D] font-bold text-[11px] sm:text-xs">
+              Singhania Chamber Operations
             </span>
+            <ChevronRight className="size-3 text-slate-400" />
+            <span className="text-slate-400">142 Active Matters</span>
           </div>
 
-          <div className="p-2.5 flex items-center justify-between hover:bg-[#F6F5F0]/60 transition-colors">
-            <div className="space-y-0.5 pr-2">
-              <span className="font-medium text-[#111820] block">
-                Arb. Pet. 88/2026 — Tata Power v. EPC Infrastructure
-              </span>
-              <span className="text-[#657078] text-[10px] block">
-                Arbitral Tribunal (Justice Rao Retd.) · Evidence Cross-Examination
-              </span>
+          <div className="flex items-center gap-2">
+            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 text-[10px] sm:text-[11px] font-medium border border-emerald-200/80">
+              <span className="size-1.5 rounded-full bg-emerald-600 animate-pulse" />
+              <span>eCourts Live Sync</span>
             </div>
-            <span className="px-2 py-0.5 rounded bg-[#17324D]/10 text-[#17324D] text-[10px] font-medium shrink-0">
-              Hearing: Tomorrow
-            </span>
-          </div>
-
-          <div className="p-2.5 flex items-center justify-between hover:bg-[#F6F5F0]/60 transition-colors">
-            <div className="space-y-0.5 pr-2">
-              <span className="font-medium text-[#111820] block">
-                CS(COMM) 512/2026 — DLF Commercial v. State Bank
-              </span>
-              <span className="text-[#657078] text-[10px] block">
-                Commercial Court 3 · Injunction Application Listed Item #12
-              </span>
+            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-slate-50 text-slate-700 text-[10px] sm:text-[11px] font-medium border border-slate-200/80">
+              <Sparkles className="size-2.5 text-[#B48652]" />
+              <span>Ask Zobay Legal</span>
             </div>
-            <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-medium shrink-0">
-              Cause List Synced
-            </span>
           </div>
         </div>
-      </div>
 
-      {/* Footer Tag */}
-      <div className="flex items-center justify-between pt-2 border-t border-[#D8DDD9] text-[10px] text-[#657078]">
-        <span className="flex items-center gap-1.5">
-          <ShieldCheck className="size-3.5 text-[#B48652]" />
-          Restricted Partner Access Mode · Full Audit Logging Active
-        </span>
-        <span className="text-[#17324D] font-medium cursor-pointer hover:underline">
-          View Chamber Analytics →
-        </span>
-      </div>
+        {/* Table Rows: Spanned cleanly to fill the entire card */}
+        <div className="flex-1 flex flex-col justify-between overflow-hidden">
+          <table className="w-full h-full table-fixed text-left text-[10px] sm:text-[10.5px]">
+            <thead className="shrink-0">
+              <tr className="border-b border-slate-100 bg-slate-50/70 text-[9px] sm:text-[9.5px] font-semibold text-slate-500 uppercase tracking-wider">
+                <th className="py-2 px-3.5 w-[28%]">MATTER &amp; FORUM</th>
+                <th className="py-2 px-3.5 w-[44%]">
+                  <div className="flex items-center gap-1">
+                    <span className="size-1.5 rounded-full bg-amber-500" />
+                    <span>LIMITATION &amp; DEADLINE STATUS</span>
+                  </div>
+                </th>
+                <th className="py-2 px-3.5 w-[28%]">
+                  <div className="flex items-center gap-1">
+                    <span className="size-1.5 rounded-full bg-[#17324D]" />
+                    <span>LEAD ADVOCATE</span>
+                  </div>
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {rows.map((r, i) => {
+                const isTargetRow = i === 2; // Row 3
+                const isSelected = selectedRow === i;
+
+                return (
+                  <tr
+                    key={i}
+                    onClick={() => handleRowClick(i)}
+                    className={cn(
+                      "transition-colors cursor-pointer select-none",
+                      isSelected ? "bg-amber-50/70" : "hover:bg-slate-50/70"
+                    )}
+                  >
+                    {/* Matter & Forum */}
+                    <td className="py-2.5 px-3.5 font-medium text-slate-800 align-middle">
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-[8px] font-bold text-[#17324D] bg-[#17324D]/10 border border-[#17324D]/20 px-1 py-0.2 rounded shrink-0">
+                          {r.matter.split(" ")[0]}
+                        </span>
+                        <div className="truncate">
+                          <span className="truncate block font-semibold text-slate-900">{r.matter}</span>
+                          <span className="text-[9px] text-slate-500 block truncate">{r.forum}</span>
+                        </div>
+                      </div>
+                    </td>
+
+                    {/* Limitation */}
+                    <td className="py-2.5 px-3.5 text-slate-700 leading-snug align-middle">
+                      <div className="relative flex items-center justify-between gap-1">
+                        <div>
+                          <span className={cn(
+                            "font-medium block",
+                            r.limitationStatus === "Critical Limitation" ? "text-red-700 font-bold" : "text-slate-800"
+                          )}>
+                            {r.limitation}
+                          </span>
+                          <span className="text-[9px] text-slate-500 truncate block">{r.parties}</span>
+                        </div>
+
+                        {/* Animated Mouse Pointer on Row 3 */}
+                        {isTargetRow && (
+                          <div className="relative inline-flex items-center justify-center shrink-0">
+                            {isClicking && (
+                              <motion.span
+                                initial={{ scale: 0.4, opacity: 1 }}
+                                animate={{ scale: 2.6, opacity: 0 }}
+                                transition={{ duration: 0.35, ease: "easeOut" }}
+                                className="absolute -top-1 -right-1 size-5 rounded-full border-2 border-amber-600 pointer-events-none"
+                              />
+                            )}
+
+                            {cursorPhase !== "done" && (
+                              <motion.div
+                                initial={{ opacity: 0, x: 65, y: 45, scale: 1 }}
+                                animate={{
+                                  opacity: [0, 1, 1, 1, 0],
+                                  x: [65, 0, 0, 0, 0],
+                                  y: [45, 0, 0, 0, 0],
+                                  scale: [1, 1, 0.8, 1, 1],
+                                }}
+                                transition={{
+                                  duration: 1.4,
+                                  times: [0, 0.5, 0.72, 0.88, 1],
+                                  ease: "easeInOut",
+                                }}
+                                className="absolute -bottom-1 -right-1 z-40 pointer-events-none drop-shadow-lg"
+                              >
+                                <svg
+                                  className="size-5 fill-slate-900 text-white"
+                                  viewBox="0 0 24 24"
+                                  stroke="currentColor"
+                                  strokeWidth="1.5"
+                                >
+                                  <path d="M3 3l7 18 3-7 7-3L3 3z" />
+                                </svg>
+                              </motion.div>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    </td>
+
+                    {/* Assigned Lead */}
+                    <td className="py-2.5 px-3.5 text-slate-600 leading-snug align-middle">
+                      <span className="font-medium text-slate-800 block truncate">{r.assigned}</span>
+                      <span className="text-[9px] text-slate-500 block truncate">{r.workload}</span>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+
+        {/* Floating Details Modal */}
+        <AnimatePresence>
+          {isDetailsOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: 16, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12, scale: 0.96 }}
+              transition={{ type: "spring", stiffness: 400, damping: 28 }}
+              className="absolute bottom-2.5 right-2.5 sm:bottom-3.5 sm:right-3.5 max-w-[340px] sm:max-w-[420px] w-[90%] bg-white rounded-xl border border-slate-200/95 shadow-2xl p-3 sm:p-3.5 text-left text-xs z-30"
+            >
+              <div className="flex items-center justify-between pb-1.5 border-b border-slate-100">
+                <span className="text-[9.5px] font-bold text-red-600 uppercase tracking-wider flex items-center gap-1">
+                  <AlertTriangle className="size-3 text-red-600" />
+                  PARTNER ESCALATION DETAIL
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setIsDetailsOpen(false)}
+                  className="size-4.5 rounded flex items-center justify-center hover:bg-slate-100 hover:text-slate-800 transition-colors cursor-pointer"
+                  title="Close card"
+                >
+                  <X className="size-3 text-slate-400" />
+                </button>
+              </div>
+
+              <div className="pt-1.5">
+                <h4 className="font-serif text-xs sm:text-sm font-bold text-slate-900 leading-snug">
+                  {activeRow.detailsTitle}
+                </h4>
+                <p className="mt-0.5 text-slate-600 text-[10px] sm:text-[10.5px] leading-relaxed">
+                  {activeRow.detailsSummary}
+                </p>
+
+                <div className="mt-1.5 text-[10px] sm:text-[10.5px]">
+                  <span className="font-semibold block text-slate-900 mb-0.5">
+                    Statutory Compliance Action Required
+                  </span>
+                  <p className="p-2 rounded-lg bg-red-50/70 border border-red-200 text-red-950 leading-relaxed font-sans shadow-xs">
+                    {activeRow.detailsQuote}
+                  </p>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.div>
     </div>
   );
 }
 
-/* -------------------------------------------------------------------------- */
-/* 2. Advocates & Counsel Role Card: Courtroom Docket & Listing Center         */
-/* -------------------------------------------------------------------------- */
+/* ─────────────────────────────────────────────────────────────
+   Mockup 2: ADVOCATES & COUNSEL (Courtroom Docket & Precedent Briefs)
+   ───────────────────────────────────────────────────────────── */
 export function AdvocateRoleCard() {
   return (
-    <div className="w-full rounded-lg border border-[#D8DDD9] bg-white p-5 sm:p-6 shadow-sm font-sans text-xs select-none space-y-4">
-      {/* Top Header */}
-      <div className="flex items-center justify-between border-b border-[#D8DDD9] pb-3.5">
-        <div className="flex items-center gap-2">
-          <div className="size-7 rounded bg-[#17324D] text-white flex items-center justify-center font-serif text-sm font-bold">
-            <Scale className="size-4 text-[#B48652]" />
-          </div>
+    <div className={SHARED_CARD_CONTAINER}>
+      <div className="w-full h-full grid grid-cols-1 md:grid-cols-12 gap-2.5 sm:gap-3 text-xs overflow-hidden">
+        {/* Left 5 Cols: Supreme Court Docket & Cause List Reader */}
+        <motion.div
+          initial={{ opacity: 0, x: -8 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.4, ease: framerEase }}
+          className="md:col-span-5 h-full rounded-xl bg-white border border-slate-200/90 shadow-md p-3 sm:p-3.5 text-left flex flex-col justify-between overflow-hidden"
+        >
           <div>
-            <div className="font-medium text-[#111820] text-sm">
-              Adv. Rajeshwar Sharma · Lead Counsel
+            {/* Document Tab Bar */}
+            <div className="flex items-center justify-between pb-1.5 border-b border-slate-100 text-[9.5px] text-slate-500">
+              <div className="flex items-center gap-1 truncate font-medium max-w-[150px]">
+                <FileText className="size-2.5 text-[#17324D]" />
+                <span className="truncate">SLP_18492_Compilation.pdf</span>
+              </div>
+              <span className="text-[8.5px] font-bold text-emerald-700 bg-emerald-50 px-1 py-0.2 rounded border border-emerald-200">
+                Item #24
+              </span>
             </div>
-            <div className="text-[11px] text-[#657078]">
-              Daily Courtroom Cause Board &amp; Hearing Dockets
-            </div>
-          </div>
-        </div>
-        <span className="px-2.5 py-1 rounded bg-[#B48652]/15 text-[#B48652] text-[11px] font-semibold">
-          Supreme Court &amp; High Court
-        </span>
-      </div>
 
-      {/* Active Matter in Focus */}
-      <div className="rounded border border-[#17324D]/20 bg-[#17324D]/[0.02] p-3 space-y-2">
-        <div className="flex items-start justify-between">
+            {/* Document Controls */}
+            <div className="flex items-center justify-between py-1 border-b border-slate-100 text-[9px] text-slate-500">
+              <div className="flex items-center gap-1">
+                <Search className="size-2.5 text-slate-400" />
+                <span>CNR SC-DL-2026</span>
+              </div>
+              <div className="flex items-center gap-1 text-slate-400">
+                <span className="text-slate-700 font-semibold">Page 12</span>
+                <span>/ 86</span>
+              </div>
+              <span className="text-[#17324D] font-medium">Court Hall 3</span>
+            </div>
+
+            {/* Document Body */}
+            <div className="mt-2 space-y-1.5 text-[9px] sm:text-[9.5px] text-slate-600 font-serif leading-relaxed">
+              <div className="font-bold text-slate-900 tracking-wide text-[10px]">
+                GROUNDS FOR INTERIM RELIEF
+              </div>
+              <p>
+                14. That the Hon&apos;ble High Court erred in failing to appreciate that the invocation of unconditional Bank Guarantee was vitiated by established irretrievable injustice...
+              </p>
+              <div className="p-2 rounded-lg bg-amber-50 text-amber-950 border border-amber-200 leading-snug font-sans">
+                &ldquo;Held: The exceptional circumstances justifying injunction on bank guarantees are established fraud and irretrievable harm.&rdquo;
+              </div>
+            </div>
+          </div>
+
+          <div className="pt-1.5 border-t border-slate-100 flex items-center justify-between text-[9px] text-slate-500">
+            <span>Supreme Court of India</span>
+            <span className="font-semibold text-emerald-700">Client Notified 08:30 AM</span>
+          </div>
+        </motion.div>
+
+        {/* Right 7 Cols: Ask Zobay Legal Precedent Synthesis */}
+        <motion.div
+          initial={{ opacity: 0, x: 8 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.4, delay: 0.1, ease: framerEase }}
+          className="md:col-span-7 h-full rounded-xl bg-white border border-slate-200/90 shadow-md p-3 sm:p-3.5 text-left flex flex-col justify-between overflow-hidden"
+        >
           <div>
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-[#B48652]">
-              In Court Hall Today · Item No. 24
+            {/* Top Bar */}
+            <div className="flex items-center justify-between pb-1.5 border-b border-slate-100 text-[9.5px] text-slate-500">
+              <div className="flex items-center gap-1 truncate text-slate-600">
+                <span className="font-bold text-[#17324D]">Ask Zobay Legal</span>
+                <span>&gt;</span>
+                <span className="truncate max-w-[150px]">Precedent Search: Bank Guarantee...</span>
+              </div>
+              <span className="text-[#17324D] font-semibold text-[9px]">4 Citations</span>
+            </div>
+
+            {/* Prompt Card */}
+            <div className="mt-2 p-2 rounded-lg bg-slate-50 border border-slate-200 text-[10px] sm:text-[10.5px] text-slate-800 leading-snug">
+              What are the primary Supreme Court ratios on interim stay of bank guarantees under Section 9, and how does the 2024 Constitution Bench judgment apply?
+            </div>
+
+            {/* Legal Framework Answer */}
+            <div className="mt-2.5 space-y-1">
+              <h4 className="font-bold text-xs text-slate-900">
+                Supreme Court Precedent Framework
+              </h4>
+              <p className="text-[9.5px] sm:text-[10px] text-slate-600 leading-relaxed pl-1">
+                • <strong>(2024) 4 SCC 112</strong>: Reaffirmed that courts will not interfere with unconditional bank guarantees unless irretrievable harm of an irreversible nature is demonstrated.
+              </p>
+              <p className="text-[9.5px] sm:text-[10px] text-slate-600 leading-relaxed pl-1">
+                • <strong>(2022) 1 SCC 54</strong>: High Court powers under Section 9 confirmed prior to arbitral constitution.
+              </p>
+            </div>
+          </div>
+
+          <div className="pt-1.5 border-t border-slate-100 flex items-center justify-between text-[9px] text-slate-500">
+            <span className="inline-flex items-center gap-1 font-medium text-slate-700">
+              <Scale className="size-2.5 text-[#B48652]" />
+              Bench: Court Hall 3 · Item #24
             </span>
-            <div className="font-serif text-base font-normal text-[#111820] mt-0.5">
-              SLP (Civil) No. 18492/2026 — Horizon Infra v. State of Maharashtra
-            </div>
-            <div className="text-[10px] text-[#657078]">
-              CNR: <span className="font-mono font-medium text-[#111820]">SC-DL-2026-0018492</span> · Auto-Synced via National eCourts API
-            </div>
+            <span className="text-[#17324D] font-semibold cursor-pointer hover:underline">
+              Copy Citations to Brief
+            </span>
           </div>
-          <span className="px-2 py-0.5 rounded bg-[#2F7D59] text-white text-[10px] font-semibold shrink-0">
-            Listed: Regular Board
-          </span>
-        </div>
-
-        {/* Bench & Stage */}
-        <div className="grid grid-cols-2 gap-2 pt-1.5 border-t border-[#D8DDD9] text-[11px]">
-          <div>
-            <span className="text-[10px] text-[#657078] block">Bench</span>
-            <span className="font-medium text-[#111820]">Court Hall 3 · Hon&apos;ble CJI &amp; Bench</span>
-          </div>
-          <div>
-            <span className="text-[10px] text-[#657078] block">Opposing Senior Counsel</span>
-            <span className="font-medium text-[#111820]">Sr. Adv. K. Venugopal</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Digital Briefs & Precedent Annotations */}
-      <div className="space-y-1.5">
-        <span className="text-[11px] font-semibold text-[#111820] block">
-          Digital Compilation &amp; Precedent Briefs
-        </span>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
-          <div className="p-2.5 rounded border border-[#D8DDD9] bg-[#F6F5F0] flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <FileText className="size-4 text-[#17324D]" />
-              <div>
-                <span className="font-medium text-[#111820] block leading-tight">Rejoinder Compilation</span>
-                <span className="text-[10px] text-[#657078]">Paginated PDF · Annexures A-J</span>
-              </div>
-            </div>
-            <span className="text-[10px] font-semibold text-[#2F7D59]">Verified</span>
-          </div>
-
-          <div className="p-2.5 rounded border border-[#D8DDD9] bg-[#F6F5F0] flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <Sparkles className="size-4 text-[#B48652]" />
-              <div>
-                <span className="font-medium text-[#111820] block leading-tight">Precedents Extracted</span>
-                <span className="text-[10px] text-[#657078]">(2024) 4 SCC 112 ratio linked</span>
-              </div>
-            </div>
-            <span className="text-[10px] font-semibold text-[#17324D]">2 Ratios</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Hearing Checklist */}
-      <div className="rounded border border-[#D8DDD9] bg-white p-2.5 space-y-1.5 text-[11px]">
-        <div className="flex items-center gap-2 text-emerald-800 font-medium">
-          <Check className="size-3.5 text-emerald-600" />
-          <span>Daily Cause List position verified (Item #24 · Calling soon)</span>
-        </div>
-        <div className="flex items-center gap-2 text-[#111820]">
-          <Check className="size-3.5 text-emerald-600" />
-          <span>Client General Counsel notified via automated SMS &amp; Portal at 08:30 AM</span>
-        </div>
+        </motion.div>
       </div>
     </div>
   );
 }
 
-/* -------------------------------------------------------------------------- */
-/* 3. Associates & Interns Role Card: Execution Queue & Draft Review          */
-/* -------------------------------------------------------------------------- */
+/* ─────────────────────────────────────────────────────────────
+   Mockup 3: ASSOCIATES & INTERNS (Task Execution & Bilingual OCR)
+   ───────────────────────────────────────────────────────────── */
 export function AssociateRoleCard() {
   return (
-    <div className="w-full rounded-lg border border-[#D8DDD9] bg-white p-5 sm:p-6 shadow-sm font-sans text-xs select-none space-y-4">
-      {/* Top Header */}
-      <div className="flex items-center justify-between border-b border-[#D8DDD9] pb-3.5">
-        <div className="flex items-center gap-2">
-          <div className="size-7 rounded bg-[#17324D] text-white flex items-center justify-center font-serif text-sm font-bold">
-            <User className="size-4 text-[#B48652]" />
-          </div>
-          <div>
-            <div className="font-medium text-[#111820] text-sm">
-              Adv. Meera Joshi · Associate Desk
+    <div className={SHARED_CARD_CONTAINER}>
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, ease: framerEase }}
+        className="relative w-full h-full rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left flex flex-col justify-between"
+      >
+        <div>
+          {/* Window Top Bar */}
+          <div className="flex items-center justify-between border-b border-slate-100 px-3.5 py-2.5 bg-white text-xs">
+            <div className="flex items-center gap-1.5">
+              <span className="font-bold text-[#17324D] text-xs sm:text-[13px]">
+                Zobay Legal · Associate Drafting &amp; OCR Engine
+              </span>
             </div>
-            <div className="text-[11px] text-[#657078]">
-              Execution Queue · Drafting, Research &amp; Registry Verification
+
+            <div className="flex items-center gap-1.5 text-[9.5px]">
+              <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">
+                3 Tasks Complete Today
+              </span>
+              <button
+                type="button"
+                className="px-2 py-0.5 rounded bg-[#17324D] text-white font-medium flex items-center gap-1 shadow-xs"
+              >
+                <Download className="size-2.5 text-[#B48652]" /> Export Word Draft
+              </button>
+            </div>
+          </div>
+
+          {/* Side-by-Side Dual View: Left Scanned Order, Right Extracted Clauses */}
+          <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-100 p-2.5 sm:p-3 gap-2.5">
+            {/* Left: Original Scanned Petition / Order */}
+            <div className="space-y-1">
+              <div className="flex items-center justify-between text-[9.5px] font-semibold text-slate-500">
+                <span>Scanned Court Order &amp; Objections</span>
+                <span className="text-[9px] text-[#B48652]">OCR Extracted</span>
+              </div>
+
+              <div className="p-2 sm:p-2.5 rounded-lg bg-stone-50 border border-stone-200 font-serif text-[9px] text-stone-800 space-y-1 shadow-inner">
+                <div className="text-center font-bold border-b border-stone-300 pb-0.5 text-[8.5px] text-stone-700 tracking-wider">
+                  उच्च न्यायालय खंडपीठ — प्रकीर्ण याचिका सं. 94/2026
+                </div>
+                <div className="text-[8.5px] text-stone-600 space-y-0.5">
+                  <div>वादी : मेसर्स मोनार्क एविएशन लिमिटेड</div>
+                  <div>प्रतिवादी : स्पाइसजेट लिमिटेड एवं अन्य</div>
+                  <div>आदेश दिनांक : 24 नवंबर 2026</div>
+                </div>
+                <p className="text-[8.5px] leading-relaxed italic text-stone-700 pt-0.5">
+                  ...उभय पक्षों को सुना गया। प्रतिवादी को निर्देशित किया जाता है कि वह 14 दिनों के भीतर विस्तृत प्रत्युत्तर शपथ पत्र प्रस्तुत करे। आगामी सुनवाई दिनांक 08 दिसंबर 2026 को नियत की जाती है...
+                </p>
+              </div>
+            </div>
+
+            {/* Right: Structured English Legal Extraction Table */}
+            <div className="space-y-1">
+              <div className="flex items-center justify-between text-[9.5px] font-semibold text-slate-500">
+                <span>Extracted Legal Action Summary</span>
+                <span className="text-emerald-700 font-semibold text-[9px]">Verified 100%</span>
+              </div>
+
+              <div className="p-2 sm:p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-[9px] text-slate-700 space-y-1.5 font-sans">
+                <div className="border border-slate-200 rounded-lg overflow-hidden text-[8.5px]">
+                  <table className="w-full divide-y divide-slate-200">
+                    <tbody className="divide-y divide-slate-100">
+                      <tr>
+                        <td className="px-1.5 py-0.5 font-semibold text-slate-500 bg-slate-100/60 w-1/3">Forum</td>
+                        <td className="px-1.5 py-0.5 text-slate-800">High Court Division Bench</td>
+                      </tr>
+                      <tr>
+                        <td className="px-1.5 py-0.5 font-semibold text-slate-500 bg-slate-100/60">Registry Action</td>
+                        <td className="px-1.5 py-0.5 text-slate-800">Reply Affidavit due in 14 days</td>
+                      </tr>
+                      <tr>
+                        <td className="px-1.5 py-0.5 font-semibold text-slate-500 bg-slate-100/60">Next Listing</td>
+                        <td className="px-1.5 py-0.5 text-red-600 font-semibold">08 Dec 2026</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <p className="text-[8.5px] leading-relaxed text-slate-600">
+                  Defect-sheet cleared: Court fee receipt verified, vakalatnama notarized, and limitation certificate generated automatically.
+                </p>
+              </div>
             </div>
           </div>
         </div>
-        <span className="px-2.5 py-1 rounded bg-[#17324D]/10 text-[#17324D] text-[11px] font-semibold">
-          4 Assigned Tasks Today
-        </span>
-      </div>
 
-      {/* Prioritized Task Pipeline */}
-      <div className="space-y-2">
-        <div className="flex items-center justify-between text-[11px] font-semibold text-[#111820]">
-          <span>Assigned Work Queue (Scoped Permissions)</span>
-          <span className="text-[10px] text-[#657078]">Partner Supervised</span>
+        {/* Bottom Status */}
+        <div className="px-3.5 py-1.5 border-t border-slate-100 flex items-center justify-between text-[9px] text-slate-500 bg-slate-50/50">
+          <span>Assigned Supervisor: Adv. Vikramaditya (Partner)</span>
+          <span className="text-emerald-700 font-semibold">Ready for Partner Sign-Off</span>
         </div>
-
-        <div className="space-y-2 text-[11px]">
-          {/* Task 1 */}
-          <div className="p-3 rounded border border-amber-200 bg-amber-50/50 flex items-start justify-between">
-            <div className="space-y-1">
-              <div className="flex items-center gap-2">
-                <span className="size-2 rounded-full bg-amber-500" />
-                <span className="font-semibold text-[#111820]">Draft Written Statement &amp; Affidavit</span>
-                <span className="px-1.5 py-0.2 rounded bg-amber-100 text-amber-800 text-[9px] font-bold">DUE 3:00 PM</span>
-              </div>
-              <p className="text-[10px] text-[#657078] pl-4">
-                Matter: Arb. 412/2026 (Infra EPC Dispute) · Assigned by: Partner Vikramaditya
-              </p>
-            </div>
-            <span className="px-2 py-0.5 rounded bg-white border border-amber-300 text-amber-800 text-[10px] font-medium shrink-0">
-              In Review
-            </span>
-          </div>
-
-          {/* Task 2 */}
-          <div className="p-3 rounded border border-[#D8DDD9] bg-[#F6F5F0] flex items-start justify-between">
-            <div className="space-y-1">
-              <div className="flex items-center gap-2">
-                <span className="size-2 rounded-full bg-emerald-500" />
-                <span className="font-semibold text-[#111820]">Bilingual Scanned PDF OCR &amp; Clause Extraction</span>
-                <span className="px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-800 text-[9px] font-bold">COMPLETED</span>
-              </div>
-              <p className="text-[10px] text-[#657078] pl-4">
-                Matter: NCLT Mumbai Co. Pet. 94/2026 · Extracted 14 statutory clauses · 4.2h saved
-              </p>
-            </div>
-            <span className="text-emerald-700 text-[10px] font-semibold shrink-0">
-              Verified
-            </span>
-          </div>
-
-          {/* Task 3 */}
-          <div className="p-3 rounded border border-[#D8DDD9] bg-white flex items-start justify-between">
-            <div className="space-y-1">
-              <div className="flex items-center gap-2">
-                <span className="size-2 rounded-full bg-slate-400" />
-                <span className="font-semibold text-[#111820]">Court Registry Filing Defect-Sheet Verification</span>
-              </div>
-              <p className="text-[10px] text-[#657078] pl-4">
-                Commercial Suit 108/2026 · Check court-fee receipt and vakalatnama notarization
-              </p>
-            </div>
-            <span className="text-[10px] text-[#657078] shrink-0 font-medium">
-              Pending Registry Call
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* Guardrail Note */}
-      <div className="p-2.5 rounded bg-[#F6F5F0] border border-[#D8DDD9] flex items-center justify-between text-[10px] text-[#657078]">
-        <span className="flex items-center gap-1.5">
-          <ShieldCheck className="size-3 text-[#B48652]" />
-          Scoped Role Access: Firm-level financials &amp; billing rates restricted
-        </span>
-        <span className="text-[#17324D] font-medium">Supervisor: Vikramaditya</span>
-      </div>
+      </motion.div>
     </div>
   );
 }
 
-/* -------------------------------------------------------------------------- */
-/* 4. Clients & Litigants Role Card: Dedicated Branded Client Portal          */
-/* -------------------------------------------------------------------------- */
+/* ─────────────────────────────────────────────────────────────
+   Mockup 4: CLIENTS & LITIGANTS (Dedicated Branded Client Portal)
+   ───────────────────────────────────────────────────────────── */
 export function ClientRoleCard() {
   return (
-    <div className="w-full rounded-lg border border-[#D8DDD9] bg-white p-5 sm:p-6 shadow-sm font-sans text-xs select-none space-y-4">
-      {/* Top Header */}
-      <div className="flex items-center justify-between border-b border-[#D8DDD9] pb-3.5">
-        <div className="flex items-center gap-2">
-          <div className="size-7 rounded bg-[#17324D] text-white flex items-center justify-center font-serif text-sm font-bold">
-            <ShieldCheck className="size-4 text-[#B48652]" />
-          </div>
-          <div>
-            <div className="font-medium text-[#111820] text-sm">
-              Client Portal · Sterling Global Logistics Ltd.
+    <div className={SHARED_CARD_CONTAINER}>
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, ease: framerEase }}
+        className="relative w-full h-full rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left flex flex-col justify-between p-3.5 sm:p-4"
+      >
+        {/* Top Header */}
+        <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
+          <div className="flex items-center gap-2">
+            <div className="size-6 rounded bg-[#17324D] text-white flex items-center justify-center font-serif text-xs font-bold">
+              <ShieldCheck className="size-3.5 text-[#B48652]" />
             </div>
-            <div className="text-[11px] text-[#657078]">
-              Represented by Zobay Chamber &amp; Partners
+            <div>
+              <span className="font-semibold text-slate-900 text-xs block">
+                Client Portal · Sterling Global Logistics Ltd.
+              </span>
+              <span className="text-[10px] text-slate-500 block">
+                Zobay Chamber &amp; Partners · Authenticated Access
+              </span>
             </div>
           </div>
-        </div>
-        <span className="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-semibold">
-          Authenticated Portal
-        </span>
-      </div>
-
-      {/* Client Overview Tiles */}
-      <div className="grid grid-cols-3 gap-2.5">
-        <div className="rounded border border-[#D8DDD9] bg-[#F6F5F0] p-2.5">
-          <span className="text-[10px] text-[#657078] block">Active Court Matters</span>
-          <span className="font-serif text-lg font-normal text-[#111820] block mt-0.5">3 Cases</span>
-          <span className="text-[10px] text-[#2F7D59]">All listings current</span>
-        </div>
-
-        <div className="rounded border border-[#D8DDD9] bg-[#F6F5F0] p-2.5">
-          <span className="text-[10px] text-[#657078] block">Next Court Hearing</span>
-          <span className="font-serif text-lg font-normal text-[#111820] block mt-0.5">Friday</span>
-          <span className="text-[10px] text-[#B48652] font-semibold">29 Nov · In 2 Days</span>
-        </div>
-
-        <div className="rounded border border-[#D8DDD9] bg-[#F6F5F0] p-2.5">
-          <span className="text-[10px] text-[#657078] block">Court Forum</span>
-          <span className="font-serif text-lg font-normal text-[#111820] block mt-0.5">Bombay HC</span>
-          <span className="text-[10px] text-[#657078]">Court Hall 14</span>
-        </div>
-      </div>
-
-      {/* Case Progress Feed */}
-      <div className="rounded border border-[#D8DDD9] bg-white p-3 space-y-2">
-        <div className="flex items-start justify-between">
-          <div>
-            <span className="font-medium text-[#111820] text-xs block">
-              Comm. Suit 402/2026 — Sterling Logistics v. Port Trust
-            </span>
-            <span className="text-[10px] text-[#2F7D59] font-medium block mt-0.5">
-              ✓ Interim stay granted against invocation of Bank Guarantee
-            </span>
-          </div>
-          <span className="px-2 py-0.5 rounded bg-[#17324D]/10 text-[#17324D] text-[10px] font-semibold shrink-0">
-            Order Uploaded
+          <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-semibold">
+            All Listings Up to Date
           </span>
         </div>
-        <p className="text-[11px] text-[#657078] leading-relaxed">
-          The Hon&apos;ble High Court was pleased to issue notice and grant ad-interim protection. Certified copy applied by chamber clerk and uploaded to your documents repository below.
-        </p>
-      </div>
 
-      {/* Secure Document Downloads */}
-      <div className="space-y-1.5">
-        <span className="text-[11px] font-semibold text-[#111820] block">
-          Authorized Documents Available for Download
-        </span>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
-          <div className="p-2.5 rounded border border-[#D8DDD9] bg-[#F6F5F0] flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <FileText className="size-4 text-[#17324D]" />
-              <div>
-                <span className="font-medium text-[#111820] block leading-tight">Interim_Stay_Order.pdf</span>
-                <span className="text-[10px] text-[#657078]">1.4 MB · Court Certified</span>
-              </div>
-            </div>
-            <Download className="size-3.5 text-[#17324D] cursor-pointer" />
+        {/* 3 Metric Pills */}
+        <div className="grid grid-cols-3 gap-2 text-xs">
+          <div className="p-2 rounded-lg border border-slate-200 bg-slate-50">
+            <span className="text-[9px] text-slate-500 block">Active Matters</span>
+            <span className="font-serif text-sm font-bold text-slate-900 block">3 Court Files</span>
           </div>
 
-          <div className="p-2.5 rounded border border-[#D8DDD9] bg-[#F6F5F0] flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <FileText className="size-4 text-[#17324D]" />
-              <div>
-                <span className="font-medium text-[#111820] block leading-tight">Petition_Affidavit.pdf</span>
-                <span className="text-[10px] text-[#657078]">4.8 MB · Registered</span>
-              </div>
-            </div>
-            <Download className="size-3.5 text-[#17324D] cursor-pointer" />
+          <div className="p-2 rounded-lg border border-slate-200 bg-slate-50">
+            <span className="text-[9px] text-slate-500 block">Next Court Date</span>
+            <span className="font-serif text-sm font-bold text-[#B48652] block">Friday, 29 Nov</span>
+          </div>
+
+          <div className="p-2 rounded-lg border border-slate-200 bg-slate-50">
+            <span className="text-[9px] text-slate-500 block">Forum / Bench</span>
+            <span className="font-serif text-sm font-bold text-slate-900 block">Bombay HC · Hall 14</span>
           </div>
         </div>
-      </div>
 
-      {/* Privileged Counsel Update */}
-      <div className="p-2.5 rounded bg-emerald-50/70 border border-emerald-200 text-[11px] text-emerald-950 flex items-start gap-2">
-        <CheckCircle2 className="size-3.5 text-emerald-700 mt-0.5 shrink-0" />
-        <div>
-          <span className="font-semibold text-emerald-900">Counsel Message from Adv. Rajeshwar Sharma: </span>
-          <span>&ldquo;We secured interim relief this morning. Formal compliance notice will be served on opposite counsel by 4:00 PM.&rdquo;</span>
+        {/* Active Matter Progress Card */}
+        <div className="p-2.5 rounded-lg border border-slate-200 bg-white space-y-1">
+          <div className="flex items-center justify-between text-[10.5px]">
+            <span className="font-semibold text-slate-900">
+              Comm. Suit 402/2026 — Sterling Logistics v. Port Trust
+            </span>
+            <span className="text-[9px] font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.2 rounded">
+              Stay Granted
+            </span>
+          </div>
+          <p className="text-[9.5px] text-slate-600 leading-snug">
+            Hon&apos;ble High Court granted ad-interim protection against invocation of Bank Guarantee. Certified copy applied and uploaded to your documents repository.
+          </p>
         </div>
-      </div>
+
+        {/* Downloadable Documents */}
+        <div className="space-y-1">
+          <span className="text-[10px] font-semibold text-slate-700 block">
+            Certified Documents Available for Download
+          </span>
+          <div className="grid grid-cols-2 gap-2 text-[10px]">
+            <div className="p-2 rounded border border-slate-200 bg-slate-50 flex items-center justify-between">
+              <div className="flex items-center gap-1.5 truncate">
+                <FileText className="size-3 text-[#17324D] shrink-0" />
+                <span className="truncate font-medium text-slate-800">Interim_Stay_Order.pdf</span>
+              </div>
+              <Download className="size-3 text-[#17324D] cursor-pointer shrink-0" />
+            </div>
+
+            <div className="p-2 rounded border border-slate-200 bg-slate-50 flex items-center justify-between">
+              <div className="flex items-center gap-1.5 truncate">
+                <FileText className="size-3 text-[#17324D] shrink-0" />
+                <span className="truncate font-medium text-slate-800">Petition_Affidavit.pdf</span>
+              </div>
+              <Download className="size-3 text-[#17324D] cursor-pointer shrink-0" />
+            </div>
+          </div>
+        </div>
+
+        {/* Counsel Message */}
+        <div className="p-2 rounded-lg bg-emerald-50/80 border border-emerald-200 text-[10px] text-emerald-950 flex items-start gap-1.5">
+          <CheckCircle2 className="size-3 text-emerald-700 mt-0.5 shrink-0" />
+          <div>
+            <span className="font-semibold text-emerald-900">Advocate Rajeshwar Sharma: </span>
+            <span>&ldquo;Interim relief secured this morning. Notice being served on opposite party today.&rdquo;</span>
+          </div>
+        </div>
+      </motion.div>
     </div>
   );
 }
