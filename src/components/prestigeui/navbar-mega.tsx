@@ -224,24 +224,23 @@ function NavbarMega({
           className,
         )}
       >
-        <div className="mx-auto flex h-20 max-w-[1360px] items-center justify-between gap-6 px-6 sm:px-10">
-          <div className="flex items-center gap-10">
-            <Link
-              href="/"
-              className="flex items-center gap-2 text-[15px] font-semibold tracking-tight focus-visible:outline-none"
-            >
-              {brand}
-            </Link>
+        <div className="relative mx-auto flex h-20 max-w-[1360px] items-center justify-between gap-6 px-6 sm:px-10">
+          <Link
+            href="/"
+            className="flex items-center gap-2 text-[15px] font-semibold tracking-tight focus-visible:outline-none"
+          >
+            {brand}
+          </Link>
 
-            <div
-              ref={navRef}
-              className="relative hidden lg:block"
-              onPointerLeave={scheduleClose}
-              onBlur={(event) => {
-                const next = event.relatedTarget;
-                if (next && !event.currentTarget.contains(next)) setOpen(null);
-              }}
-            >
+          <div
+            ref={navRef}
+            className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 lg:block"
+            onPointerLeave={scheduleClose}
+            onBlur={(event) => {
+              const next = event.relatedTarget;
+              if (next && !event.currentTarget.contains(next)) setOpen(null);
+            }}
+          >
               <nav aria-label="Main" className="flex items-center gap-1.5">
                 {menus.map((menu, index) => {
                   const isOpen = open === index;
@@ -359,7 +358,6 @@ function NavbarMega({
                 ) : null}
               </AnimatePresence>
             </div>
-          </div>
 
           <div className="flex items-center gap-3">
             <Link
