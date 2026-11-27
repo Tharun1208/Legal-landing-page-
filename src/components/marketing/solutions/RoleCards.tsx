@@ -30,34 +30,123 @@ const SHARED_CARD_CONTAINER =
 
 /* ─────────────────────────────────────────────────────────────
    Mockup 1: MANAGING PARTNERS (Chamber Matter & Limitation Matrix)
-   All 5 rows 100% visible, perfectly proportioned, zero bottom clipping
+   Directly mapped to the 5 capabilities on the left side:
+   1. Firm-wide matter overview across practice areas
+   2. Critical court limitation and filing deadlines tracker
+   3. Workload distribution to prevent advocate burnout
+   4. Matter risk alerts and high-stakes case monitoring
+   5. Multi-role user and security permission administration
+   Cycles to the next row every 5 seconds automatically.
    ───────────────────────────────────────────────────────────── */
 export function PartnerRoleCard() {
-  const [selectedRow, setSelectedRow] = useState(2); // Row 3: WP(C) 1042/2026
+  const [selectedRow, setSelectedRow] = useState(1); // Start on Row 2 (Limitation Tracker)
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
   const [isClicking, setIsClicking] = useState(false);
   const [cursorVisible, setCursorVisible] = useState(true);
   const [animCycle, setAnimCycle] = useState(0);
 
-  // Replay animation sequence every 5 seconds (5000ms)
+  const rows = [
+    {
+      badge: "ARB",
+      category: "1. PRACTICE OVERVIEW",
+      leftBullet: "Firm-wide matter overview across all practice areas",
+      matter: "Arb. Pet. 88/2026",
+      forum: "Arbitral Tribunal",
+      parties: "Tata Power v. EPC Infrastructure Ltd.",
+      limitation: "Cross-examination scheduled · 28 Nov",
+      limitationStatus: "Overview",
+      statusColor: "emerald",
+      assigned: "Adv. Rajeshwar Sharma",
+      workload: "Normal load · Briefs filed",
+      detailsTitle: "Cross-Practice Arbitration Portfolio",
+      detailsSummary: "Firm-wide visibility: ₹48.2 Cr. dispute portfolio active across infrastructure & commercial practice areas.",
+      detailsQuote: "Tribunal directed technical cross-examination for 28 Nov. Pleadings, Section 24 witness statements synchronized firm-wide.",
+    },
+    {
+      badge: "HC",
+      category: "2. LIMITATION TRACKER",
+      leftBullet: "Critical court limitation and filing deadlines tracker",
+      matter: "WP(C) 1042/2026",
+      forum: "High Court of Delhi",
+      parties: "Reliance Retail Ltd. v. Union of India",
+      limitation: "Limitation Alert: 4 Days Left to File Appeal",
+      limitationStatus: "Critical",
+      statusColor: "red",
+      assigned: "Adv. Ananya Sen (Partner Review)",
+      workload: "Urgent · Partner sign-off pending",
+      detailsTitle: "Statutory Limitation Alert — 4 Days Left",
+      detailsSummary: "Section 37 appeal against arbitral award. 90-day statutory limitation period expires 02 Dec 2026.",
+      detailsQuote: "Automated countdown active. Petition drafted; partner sign-off and court-fee calculation required before 3:00 PM today.",
+    },
+    {
+      badge: "COMM",
+      category: "3. WORKLOAD BALANCE",
+      leftBullet: "Workload distribution to prevent advocate burnout",
+      matter: "CS(COMM) 512/2026",
+      forum: "Commercial Court 3",
+      parties: "DLF Commercial v. State Bank & Anr.",
+      limitation: "Injunction Hearing · Item #12 tomorrow",
+      limitationStatus: "Balanced",
+      statusColor: "blue",
+      assigned: "Adv. Vikramaditya Roy",
+      workload: "Assisted by 2 Senior Associates",
+      detailsTitle: "Advocate Workload Distribution Matrix",
+      detailsSummary: "Capacity optimization: 2 senior associates assigned to draft ex-parte injunction rejoinder with Adv. Vikramaditya.",
+      detailsQuote: "Hearing load re-balanced across commercial litigation benches to eliminate advocate fatigue before tomorrow's list call.",
+    },
+    {
+      badge: "SC",
+      category: "4. RISK MONITORING",
+      leftBullet: "Matter risk alerts and high-stakes case monitoring",
+      matter: "SLP(C) 18492/2026",
+      forum: "Supreme Court of India",
+      parties: "Horizon Infra v. State of Maharashtra",
+      limitation: "Cause list Item #24 · CJI Court Hall 3",
+      limitationStatus: "High Stakes",
+      statusColor: "amber",
+      assigned: "Sr. Adv. Rajeshwar Sharma",
+      workload: "High exposure (₹120 Cr.)",
+      detailsTitle: "Supreme Court Risk Exposure Watch",
+      detailsSummary: "High-value risk alert: Special Leave Petition challenging High Court land compensation division order.",
+      detailsQuote: "Risk alert triggered: Certified digital compendium bookmarked with constitutional precedents (2024) 4 SCC 112 for Senior Counsel.",
+    },
+    {
+      badge: "NCLT",
+      category: "5. ROLE PERMISSIONS",
+      leftBullet: "Multi-role user and security permission administration",
+      matter: "Comp. App. 94/2026",
+      forum: "NCLT Principal Bench",
+      parties: "Monarch Aviation v. SpiceJet Ltd.",
+      limitation: "Section 9 IBC reply due in 7 days",
+      limitationStatus: "Restricted",
+      statusColor: "indigo",
+      assigned: "Adv. Kabir Sen",
+      workload: "Permission-scoped access",
+      detailsTitle: "Multi-Role Access & Sign-Off Control",
+      detailsSummary: "Security permissions enforced: Associates granted task-scoped drafting access; partner billing ledgers masked.",
+      detailsQuote: "Partner sign-off required to release registry filing lock. All drafting changes tracked on immutable chamber audit log.",
+    },
+  ];
+
+  // Replay animation sequence and cycle to the next row every 5 seconds (5000ms)
   useEffect(() => {
     let clickTimeout: NodeJS.Timeout;
     let openTimeout: NodeJS.Timeout;
     let closeTimeout: NodeJS.Timeout;
 
     const runAnimationCycle = () => {
-      // 1. Reset cycle: close modal and launch cursor glide
-      setSelectedRow(2);
+      // 1. Advance to the next row on each cycle (0 -> 1 -> 2 -> 3 -> 4 -> 0...)
+      setSelectedRow((prev) => (prev + 1) % 5);
       setIsDetailsOpen(false);
       setIsClicking(false);
       setCursorVisible(true);
       setAnimCycle((prev) => prev + 1);
 
-      // 2. Cursor reaches target and clicks down
+      // 2. Cursor glides to the newly targeted row and clicks
       clickTimeout = setTimeout(() => {
         setIsClicking(true);
 
-        // 3. Click finishes, cursor fades, details modal pops open
+        // 3. Click ripple completes, cursor fades, details modal pops open for that row
         openTimeout = setTimeout(() => {
           setIsClicking(false);
           setCursorVisible(false);
@@ -65,16 +154,27 @@ export function PartnerRoleCard() {
         }, 350);
       }, 950);
 
-      // 4. Close details modal at 4.4s to smoothly prepare for next cycle at 5.0s
+      // 4. Close details modal at 4.4s so it cleanly exits before the next row cycle at 5.0s
       closeTimeout = setTimeout(() => {
         setIsDetailsOpen(false);
       }, 4400);
     };
 
-    // Initial run
-    runAnimationCycle();
+    // Run first glide and click immediately
+    clickTimeout = setTimeout(() => {
+      setIsClicking(true);
+      openTimeout = setTimeout(() => {
+        setIsClicking(false);
+        setCursorVisible(false);
+        setIsDetailsOpen(true);
+      }, 350);
+    }, 950);
 
-    // Trigger every 5 seconds
+    closeTimeout = setTimeout(() => {
+      setIsDetailsOpen(false);
+    }, 4400);
+
+    // Advance to next row every 5000ms
     const interval = setInterval(runAnimationCycle, 5000);
 
     return () => {
@@ -95,79 +195,6 @@ export function PartnerRoleCard() {
     }, 150);
   };
 
-  const rows = [
-    {
-      badge: "ARB",
-      matter: "Arb. Pet. 88/2026",
-      forum: "Arbitral Tribunal",
-      parties: "Tata Power v. EPC Infrastructure Ltd.",
-      limitation: "Cross-examination scheduled · 28 Nov",
-      limitationStatus: "Scheduled",
-      statusColor: "emerald",
-      assigned: "Adv. Rajeshwar Sharma",
-      workload: "Briefs filed · Normal load",
-      detailsTitle: "Arbitration Cross-Examination Docket",
-      detailsSummary: "Claim amount ₹48.2 Cr. Witness statements of Claimant No. 1 & 2 filed under Section 24.",
-      detailsQuote: "Tribunal directed cross-examination of technical expert to commence at 11:00 AM on 28 Nov 2026.",
-    },
-    {
-      badge: "COMM",
-      matter: "CS(COMM) 512/2026",
-      forum: "Commercial Court 3",
-      parties: "DLF Commercial v. State Bank & Anr.",
-      limitation: "Injunction Hearing · Item #12 tomorrow",
-      limitationStatus: "Urgent",
-      statusColor: "amber",
-      assigned: "Adv. Vikramaditya Roy",
-      workload: "Senior Associate assisting",
-      detailsTitle: "Commercial Injunction Urgency",
-      detailsSummary: "Ad-interim ex-parte injunction sought against encashment of performance guarantee.",
-      detailsQuote: "Notice issued with returnable date. Caveat filed by opposite counsel verified on eCourts registry.",
-    },
-    {
-      badge: "HC",
-      matter: "WP(C) 1042/2026",
-      forum: "High Court of Delhi",
-      parties: "Reliance Retail Ltd. v. Union of India",
-      limitation: "Limitation Alert: 4 Days Left to File",
-      limitationStatus: "Critical",
-      statusColor: "red",
-      assigned: "Adv. Ananya Sen (Partner Review)",
-      workload: "Partner sign-off required today",
-      detailsTitle: "Statutory Limitation Alert — 4 Days Left",
-      detailsSummary: "Section 37 appeal against arbitral award. 90-day statutory limitation expires 02 Dec 2026.",
-      detailsQuote: "Petition drafted and annexures compiled. Partner sign-off and court-fee calculation required before 3:00 PM today.",
-    },
-    {
-      badge: "NCLT",
-      matter: "Comp. App. 94/2026",
-      forum: "NCLT Principal Bench",
-      parties: "Monarch Aviation v. SpiceJet Ltd.",
-      limitation: "Section 9 insolvency reply due in 7 days",
-      limitationStatus: "Filing Due",
-      statusColor: "blue",
-      assigned: "Adv. Kabir Sen",
-      workload: "Assisted by 2 associates",
-      detailsTitle: "Corporate Insolvency Docket",
-      detailsSummary: "Operational creditor demand notice served. Affidavit in reply under preparation.",
-      detailsQuote: "Debt acknowledgment letters verified through OCR. Physical registry filing slot booked.",
-    },
-    {
-      badge: "SC",
-      matter: "SLP(C) 18492/2026",
-      forum: "Supreme Court of India",
-      parties: "Horizon Infra v. State of Maharashtra",
-      limitation: "Cause list Item #24 · CJI Court Hall 3",
-      limitationStatus: "Listed Today",
-      statusColor: "emerald",
-      assigned: "Sr. Adv. Rajeshwar Sharma",
-      workload: "Complete brief ready",
-      detailsTitle: "Supreme Court Regular Board",
-      detailsSummary: "Special Leave Petition challenging High Court order on land acquisition compensation.",
-      detailsQuote: "Senior counsel briefed. Digital compilation bookmarked with citations (2024) 4 SCC 112.",
-    },
-  ];
-
   const activeRow = rows[selectedRow];
 
   return (
@@ -186,7 +213,7 @@ export function PartnerRoleCard() {
               Singhania Chamber Operations
             </span>
             <ChevronRight className="size-3 text-slate-400" />
-            <span className="text-slate-400 text-[10px] sm:text-[11px]">142 Active Matters</span>
+            <span className="text-slate-400 text-[10px] sm:text-[11px]">Executive Management View</span>
           </div>
 
           <div className="flex items-center gap-2">
@@ -223,7 +250,7 @@ export function PartnerRoleCard() {
             </thead>
             <tbody className="divide-y divide-slate-100 h-[calc(100%-1.75rem)]">
               {rows.map((r, i) => {
-                const isTargetRow = i === 2; // Row 3
+                const isTargetRow = i === selectedRow;
                 const isSelected = selectedRow === i;
 
                 return (
@@ -231,14 +258,21 @@ export function PartnerRoleCard() {
                     key={i}
                     onClick={() => handleRowClick(i)}
                     className={cn(
-                      "h-[20%] transition-colors cursor-pointer select-none",
-                      isSelected ? "bg-amber-50/70" : "hover:bg-slate-50/70"
+                      "h-[20%] transition-colors duration-300 cursor-pointer select-none",
+                      isSelected ? "bg-amber-50/80 font-medium" : "hover:bg-slate-50/70"
                     )}
                   >
                     {/* Matter & Forum */}
                     <td className="py-1 px-3 sm:px-3.5 font-medium text-slate-800 align-middle">
                       <div className="flex items-center gap-1.5 min-w-0">
-                        <span className="text-[7.5px] sm:text-[8px] font-bold text-[#17324D] bg-[#17324D]/10 border border-[#17324D]/20 px-1 py-0.2 rounded shrink-0">
+                        <span
+                          className={cn(
+                            "text-[7.5px] sm:text-[8px] font-bold px-1 py-0.2 rounded shrink-0 border",
+                            isSelected
+                              ? "bg-[#17324D] text-white border-[#17324D]"
+                              : "text-[#17324D] bg-[#17324D]/10 border-[#17324D]/20"
+                          )}
+                        >
                           {r.badge}
                         </span>
                         <div className="min-w-0 flex-1">
@@ -252,7 +286,7 @@ export function PartnerRoleCard() {
                       </div>
                     </td>
 
-                    {/* Limitation */}
+                    {/* Limitation & Status */}
                     <td className="py-1 px-3 sm:px-3.5 text-slate-700 leading-snug align-middle">
                       <div className="relative flex items-center justify-between gap-1 min-w-0">
                         <div className="min-w-0 flex-1">
@@ -266,6 +300,8 @@ export function PartnerRoleCard() {
                                   ? "bg-amber-500"
                                   : r.statusColor === "blue"
                                   ? "bg-blue-500"
+                                  : r.statusColor === "indigo"
+                                  ? "bg-indigo-500"
                                   : "bg-emerald-500"
                               )}
                             />
@@ -274,6 +310,8 @@ export function PartnerRoleCard() {
                                 "font-medium truncate block text-[10px] sm:text-[10.5px] leading-tight",
                                 r.statusColor === "red"
                                   ? "text-red-700 font-bold"
+                                  : isSelected
+                                  ? "text-slate-900 font-semibold"
                                   : "text-slate-800"
                               )}
                             >
@@ -285,12 +323,12 @@ export function PartnerRoleCard() {
                           </span>
                         </div>
 
-                        {/* Animated Mouse Pointer on Row 3 (Loops Every 5 Seconds) */}
+                        {/* Animated Mouse Pointer on Currently Active Row (Cycles every 5 seconds) */}
                         {isTargetRow && (
                           <div className="relative inline-flex items-center justify-center shrink-0">
                             {isClicking && (
                               <motion.span
-                                key={`ripple-${animCycle}`}
+                                key={`ripple-${animCycle}-${i}`}
                                 initial={{ scale: 0.4, opacity: 1 }}
                                 animate={{ scale: 2.6, opacity: 0 }}
                                 transition={{ duration: 0.35, ease: "easeOut" }}
@@ -300,17 +338,17 @@ export function PartnerRoleCard() {
 
                             {cursorVisible && (
                               <motion.div
-                                key={`cursor-${animCycle}`}
-                                initial={{ opacity: 0, x: 65, y: 45, scale: 1 }}
+                                key={`cursor-${animCycle}-${i}`}
+                                initial={{ opacity: 0, x: 55, y: 35, scale: 1 }}
                                 animate={{
                                   opacity: [0, 1, 1, 1, 0],
-                                  x: [65, 0, 0, 0, 0],
-                                  y: [45, 0, 0, 0, 0],
+                                  x: [55, 0, 0, 0, 0],
+                                  y: [35, 0, 0, 0, 0],
                                   scale: [1, 1, 0.8, 1, 1],
                                 }}
                                 transition={{
                                   duration: 1.4,
-                                  times: [0, 0.5, 0.72, 0.88, 1],
+                                  times: [0, 0.45, 0.68, 0.85, 1],
                                   ease: "easeInOut",
                                 }}
                                 className="absolute -bottom-1 -right-1 z-40 pointer-events-none drop-shadow-lg"
@@ -330,7 +368,7 @@ export function PartnerRoleCard() {
                       </div>
                     </td>
 
-                    {/* Assigned Lead */}
+                    {/* Assigned Lead & Workload */}
                     <td className="py-1 px-3 sm:px-3.5 text-slate-600 leading-snug align-middle">
                       <div className="min-w-0">
                         <span className="font-semibold text-slate-900 block truncate text-[10px] sm:text-[10.5px] leading-tight">
@@ -348,20 +386,21 @@ export function PartnerRoleCard() {
           </table>
         </div>
 
-        {/* Floating Details Modal: Compact and positioned gracefully so rows remain inspectable */}
-        <AnimatePresence>
+        {/* Floating Details Modal: Dynamically displays the specific left-side correlated capability */}
+        <AnimatePresence mode="wait">
           {isDetailsOpen && (
             <motion.div
+              key={`modal-${selectedRow}`}
               initial={{ opacity: 0, y: 16, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.96 }}
-              transition={{ type: "spring", stiffness: 400, damping: 28 }}
+              transition={{ type: "spring", stiffness: 420, damping: 28 }}
               className="absolute bottom-2 right-2 sm:bottom-3 sm:right-3 max-w-[320px] sm:max-w-[380px] w-[90%] bg-white rounded-xl border border-slate-200/95 shadow-2xl p-2.5 sm:p-3 text-left text-xs z-30"
             >
               <div className="flex items-center justify-between pb-1 border-b border-slate-100">
-                <span className="text-[9px] font-bold text-red-600 uppercase tracking-wider flex items-center gap-1">
-                  <AlertTriangle className="size-2.5 text-red-600" />
-                  PARTNER ESCALATION DETAIL
+                <span className="text-[9px] font-bold text-[#17324D] uppercase tracking-wider flex items-center gap-1.5">
+                  <span className="size-1.5 rounded-full bg-[#B48652]" />
+                  <span>{activeRow.category}</span>
                 </span>
                 <button
                   type="button"
@@ -382,10 +421,17 @@ export function PartnerRoleCard() {
                 </p>
 
                 <div className="mt-1 text-[9.5px] sm:text-[10px]">
-                  <span className="font-semibold block text-slate-900 mb-0.5">
-                    Statutory Compliance Action Required
+                  <span className="font-semibold block text-slate-900 mb-0.5 text-[9px]">
+                    {activeRow.leftBullet}
                   </span>
-                  <p className="p-1.5 rounded-lg bg-red-50/70 border border-red-200 text-red-950 leading-relaxed font-sans shadow-xs">
+                  <p
+                    className={cn(
+                      "p-1.5 rounded-lg border leading-relaxed font-sans shadow-xs text-[9px]",
+                      activeRow.statusColor === "red"
+                        ? "bg-red-50/70 border-red-200 text-red-950"
+                        : "bg-slate-50 border-slate-200 text-slate-800"
+                    )}
+                  >
                     {activeRow.detailsQuote}
                   </p>
                 </div>
