@@ -76,8 +76,8 @@ const TABS: PracticeTab[] = [
 ];
 
 /* ─────────────────────────────────────────────────────────────
-   Mockup 1: M&A (Automatic Mouse Glide & Click to Open Details)
-   Exact match to Image 4 & user's click demonstration
+   Mockup 1: M&A (Parallel Review Matrix with Full Card Containment)
+   Exact match to Image 4 (uploaded_media_3_1795765984234.jpg)
    ───────────────────────────────────────────────────────────── */
 function MnAPreview() {
   const [selectedRow, setSelectedRow] = useState(2); // Row 3: Lease Deed - F...
@@ -87,12 +87,10 @@ function MnAPreview() {
 
   // Automatic mouse glide and click animation cycle
   useEffect(() => {
-    // 1. Mouse glides to row 3 for 900ms
     const glideTimer = setTimeout(() => {
       setCursorPhase("clicking");
       setIsClicking(true);
 
-      // 2. Click happens at 1100ms -> triggers details card opening
       setTimeout(() => {
         setIsDetailsOpen(true);
         setIsClicking(false);
@@ -124,12 +122,12 @@ function MnAPreview() {
       file: "Lease Deed - E...",
       termination: "No early exit. The Lessor may terminate only for an uncured breach by the Lessee (Clause 7.2).",
       term: "30 years, from 1 June 2019 to 31 May 2049 (Clause 2).",
-      detailsSummary: "No voluntary early exit. Lessor sole remedy for material breach.",
+      detailsSummary: "No voluntary early exit. Lessor sole remedy for uncured breach.",
       detailsQuote: "Neither party has voluntary right of premature determination except upon insolvency or uncured default.",
     },
     {
       file: "Lease Deed - F...",
-      termination: "Either party may terminate after the lock-in on six months' written notice (Clause...",
+      termination: "Either party may terminate after the lock-in on six months' written notice (Clause 7.1). The",
       term: "9 years, from 1 January 2023 to 31 December 2031 (Clause 2).",
       detailsSummary: "Either party may terminate after the lock-in on six months' written notice (Clause 7.1). The Lessor may also terminate if rent stays unpaid for 60 days (Clause 7.2).",
       detailsQuote: "Once the lock-in period of 36 months from 1 January 2023 has run, either party may terminate the Lease by giving the other six months' prior written notice, without assigning any reason.",
@@ -153,13 +151,13 @@ function MnAPreview() {
   const activeRow = rows[selectedRow];
 
   return (
-    <div className="relative w-full min-h-[500px] rounded-2xl bg-[#B8D3E5] p-3 sm:p-5 lg:p-6 select-none shadow-sm overflow-hidden flex flex-col justify-start">
+    <div className="relative w-full min-h-[560px] sm:min-h-[520px] rounded-3xl bg-[#B8D3E5] p-3.5 sm:p-5 lg:p-6 select-none shadow-sm flex flex-col justify-start">
       {/* Main Table Window */}
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: framerEase }}
-        className="rounded-xl bg-white border border-slate-200/90 shadow-md overflow-hidden text-left"
+        className="w-full rounded-2xl bg-white border border-slate-200/90 shadow-md overflow-hidden text-left pb-1"
       >
         {/* Top Header Bar */}
         <div className="flex items-center justify-between border-b border-slate-100 px-3.5 py-2.5 bg-white text-xs">
@@ -186,136 +184,134 @@ function MnAPreview() {
           </div>
         </div>
 
-        {/* Clean Fixed Columns Table (No horizontal scrollbar) */}
-        <div className="w-full">
-          <table className="w-full table-fixed text-left text-[11px] sm:text-xs">
-            <thead>
-              <tr className="border-b border-slate-100 bg-slate-50/60 text-[10px] font-semibold text-slate-500 uppercase tracking-wider">
-                <th className="py-2.5 px-3 w-[28%]">FILE NAME</th>
-                <th className="py-2.5 px-3 w-[44%]">
-                  <div className="flex items-center gap-1.5">
-                    <span className="size-1.5 rounded-full bg-slate-400" />
-                    <span>TERMINATION RIGHTS</span>
-                  </div>
-                </th>
-                <th className="py-2.5 px-3 w-[28%]">
-                  <div className="flex items-center gap-1.5">
-                    <span className="size-1.5 rounded-full bg-slate-400" />
-                    <span>LEASE TERM</span>
-                  </div>
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100">
-              {rows.map((r, i) => {
-                const isTargetRow = i === 2; // Row 3
-                const isSelected = selectedRow === i;
+        {/* Clean Fixed Table: Content wraps naturally without scrollbar or ugly cuts */}
+        <table className="w-full table-fixed text-left text-[10.5px] sm:text-[11px]">
+          <thead>
+            <tr className="border-b border-slate-100 bg-slate-50/70 text-[9.5px] sm:text-[10px] font-semibold text-slate-500 uppercase tracking-wider">
+              <th className="py-2 px-3 w-[24%]">FILE NAME</th>
+              <th className="py-2 px-3 w-[46%]">
+                <div className="flex items-center gap-1.5">
+                  <span className="size-1.5 rounded-full bg-slate-400" />
+                  <span>TERMINATION RIGHTS</span>
+                </div>
+              </th>
+              <th className="py-2 px-3 w-[30%]">
+                <div className="flex items-center gap-1.5">
+                  <span className="size-1.5 rounded-full bg-slate-400" />
+                  <span>LEASE TERM</span>
+                </div>
+              </th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-100">
+            {rows.map((r, i) => {
+              const isTargetRow = i === 2;
+              const isSelected = selectedRow === i;
 
-                return (
-                  <tr
-                    key={i}
-                    onClick={() => handleRowClick(i)}
-                    className={cn(
-                      "transition-colors cursor-pointer group",
-                      isSelected ? "bg-blue-50/70" : "hover:bg-slate-50/80"
-                    )}
-                  >
-                    {/* File Name */}
-                    <td className="py-2.5 px-3 font-medium text-slate-700 truncate">
-                      <div className="flex items-center gap-1.5 truncate">
-                        <span className="text-[9px] font-bold text-red-600 bg-red-50 border border-red-200 px-1 py-0.2 rounded shrink-0">
-                          PDF
-                        </span>
-                        <span className="truncate">{r.file}</span>
-                      </div>
-                    </td>
+              return (
+                <tr
+                  key={i}
+                  onClick={() => handleRowClick(i)}
+                  className={cn(
+                    "transition-colors cursor-pointer",
+                    isSelected ? "bg-blue-50/70" : "hover:bg-slate-50/70"
+                  )}
+                >
+                  {/* File Name */}
+                  <td className="py-2 px-3 font-medium text-slate-700 align-top">
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-[8.5px] font-bold text-red-600 bg-red-50 border border-red-200 px-1 py-0.2 rounded shrink-0">
+                        PDF
+                      </span>
+                      <span className="truncate">{r.file}</span>
+                    </div>
+                  </td>
 
-                    {/* Termination Rights with Interactive Target */}
-                    <td className="py-2.5 px-3 text-slate-600 leading-snug">
-                      <div className="flex items-center justify-between gap-1">
-                        <span className="truncate">{r.termination}</span>
+                  {/* Termination Rights */}
+                  <td className="py-2 px-3 text-slate-600 leading-snug align-top">
+                    <div className="flex items-start justify-between gap-1">
+                      <span className="line-clamp-2">{r.termination}</span>
 
-                        {isTargetRow && (
-                          <div className="relative inline-flex items-center justify-center shrink-0 ml-1">
-                            {/* Blue inspect button */}
-                            <button
-                              type="button"
-                              className={cn(
-                                "size-4 rounded-full flex items-center justify-center transition-all shadow-xs",
-                                isSelected
-                                  ? "bg-blue-600 text-white"
-                                  : "bg-blue-100 text-blue-700 hover:bg-blue-200"
-                              )}
-                              title="Click to inspect clause details"
+                      {/* Interactive Inspect Button on Target Row */}
+                      {isTargetRow && (
+                        <div className="relative inline-flex items-center justify-center shrink-0 ml-1 mt-0.5">
+                          <button
+                            type="button"
+                            className={cn(
+                              "size-4 rounded-full flex items-center justify-center shadow-xs transition-all",
+                              isSelected
+                                ? "bg-blue-600 text-white"
+                                : "bg-blue-100 text-blue-700 hover:bg-blue-200"
+                            )}
+                            title="Click to view full clause analysis"
+                          >
+                            <Search className="size-2.5 stroke-[2.5]" />
+                          </button>
+
+                          {/* Expanding Click Ripple Wave */}
+                          {isClicking && (
+                            <motion.span
+                              initial={{ scale: 0.6, opacity: 1 }}
+                              animate={{ scale: 2.6, opacity: 0 }}
+                              transition={{ duration: 0.4, ease: "easeOut" }}
+                              className="absolute size-4 rounded-full border-2 border-blue-500 pointer-events-none"
+                            />
+                          )}
+
+                          {/* Animated Mouse Cursor */}
+                          {cursorPhase !== "done" && (
+                            <motion.div
+                              initial={{ opacity: 0, x: 70, y: 45, scale: 1 }}
+                              animate={{
+                                opacity: [0, 1, 1, 1, 0],
+                                x: [70, 0, 0, 0, 0],
+                                y: [45, 0, 0, 0, 0],
+                                scale: [1, 1, 0.82, 1, 1],
+                              }}
+                              transition={{
+                                duration: 1.35,
+                                times: [0, 0.55, 0.75, 0.9, 1],
+                                ease: "easeInOut",
+                              }}
+                              className="absolute -bottom-1 -right-1 z-30 pointer-events-none drop-shadow-lg"
                             >
-                              <Search className="size-2.5 stroke-[2.5]" />
-                            </button>
-
-                            {/* Expanding click ripple effect */}
-                            {isClicking && (
-                              <motion.span
-                                initial={{ scale: 0.6, opacity: 1 }}
-                                animate={{ scale: 2.6, opacity: 0 }}
-                                transition={{ duration: 0.4, ease: "easeOut" }}
-                                className="absolute size-4 rounded-full border-2 border-blue-500 pointer-events-none"
-                              />
-                            )}
-
-                            {/* Automatic Animated Mouse Pointer Glide & Click */}
-                            {cursorPhase !== "done" && (
-                              <motion.div
-                                initial={{ opacity: 0, x: 75, y: 50, scale: 1 }}
-                                animate={{
-                                  opacity: [0, 1, 1, 1, 0],
-                                  x: [75, 0, 0, 0, 0],
-                                  y: [50, 0, 0, 0, 0],
-                                  scale: [1, 1, 0.82, 1, 1],
-                                }}
-                                transition={{
-                                  duration: 1.35,
-                                  times: [0, 0.55, 0.75, 0.9, 1],
-                                  ease: "easeInOut",
-                                }}
-                                className="absolute -bottom-1 -right-1 z-30 pointer-events-none drop-shadow-lg"
+                              <svg
+                                className="size-5 fill-slate-900 text-white"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                                strokeWidth="1.5"
                               >
-                                <svg
-                                  className="size-5 fill-slate-900 text-white"
-                                  viewBox="0 0 24 24"
-                                  stroke="currentColor"
-                                  strokeWidth="1.5"
-                                >
-                                  <path d="M3 3l7 18 3-7 7-3L3 3z" />
-                                </svg>
-                              </motion.div>
-                            )}
-                          </div>
-                        )}
-                      </div>
-                    </td>
+                                <path d="M3 3l7 18 3-7 7-3L3 3z" />
+                              </svg>
+                            </motion.div>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  </td>
 
-                    {/* Lease Term */}
-                    <td className="py-2.5 px-3 text-slate-600 leading-snug truncate">
-                      <span className="truncate block">{r.term}</span>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+                  {/* Lease Term */}
+                  <td className="py-2 px-3 text-slate-600 leading-snug align-top">
+                    <span className="line-clamp-2">{r.term}</span>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
       </motion.div>
 
-      {/* Floating File Details Card (Opens automatically after the mouse click) */}
+      {/* Floating File Details Card: Perfectly contained inside the blue canvas */}
       <AnimatePresence>
         {isDetailsOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 22, scale: 0.95 }}
+            initial={{ opacity: 0, y: 16, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 16, scale: 0.95 }}
+            exit={{ opacity: 0, y: 12, scale: 0.97 }}
             transition={{ type: "spring", stiffness: 420, damping: 28 }}
-            className="mt-3 sm:mt-0 sm:absolute sm:bottom-4 sm:right-4 sm:max-w-md w-full bg-white rounded-xl border border-slate-200 shadow-2xl p-4 text-left text-xs z-20"
+            className="absolute bottom-3.5 right-3.5 sm:bottom-5 sm:right-5 max-w-[340px] sm:max-w-[400px] w-full bg-white rounded-2xl border border-slate-200/90 shadow-2xl p-3.5 sm:p-4 text-left text-xs z-20"
           >
-            <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+            <div className="flex items-center justify-between pb-1.5 border-b border-slate-100">
               <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
                 FILE DETAILS
               </span>
@@ -332,21 +328,21 @@ function MnAPreview() {
               </div>
             </div>
 
-            <div className="pt-2.5">
-              <h4 className="font-serif text-sm sm:text-base font-bold text-slate-900">
+            <div className="pt-2">
+              <h4 className="font-serif text-sm font-bold text-slate-900 leading-snug">
                 Termination Rights
               </h4>
-              <p className="mt-1 text-slate-600 text-[11px] leading-relaxed">
+              <p className="mt-1 text-slate-600 text-[10.5px] sm:text-[11px] leading-relaxed">
                 {activeRow.detailsSummary}
               </p>
 
-              <div className="mt-2.5 text-[11px] text-slate-800">
-                <span className="font-semibold block text-slate-900 mb-1">
+              <div className="mt-2 text-[10.5px] sm:text-[11px] text-slate-800">
+                <span className="font-semibold block text-slate-900 mb-0.5">
                   Mutual right after the lock-in
                 </span>
-                <p className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 leading-relaxed font-sans shadow-xs">
+                <p className="p-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 leading-relaxed font-sans shadow-xs">
                   {activeRow.detailsQuote}{" "}
-                  <span className="inline-block text-[9px] font-bold bg-blue-100 text-blue-700 px-1 rounded">1</span>
+                  <span className="inline-block text-[8.5px] font-bold bg-blue-100 text-blue-700 px-1 rounded">1</span>
                 </p>
               </div>
             </div>
@@ -364,7 +360,7 @@ function InHousePreview() {
   const [applied, setApplied] = useState(true);
 
   return (
-    <div className="relative w-full rounded-2xl bg-[#B8D3E5] p-3 sm:p-5 lg:p-6 select-none shadow-sm flex flex-col justify-start">
+    <div className="relative w-full min-h-[560px] sm:min-h-[520px] rounded-3xl bg-[#B8D3E5] p-3.5 sm:p-5 lg:p-6 select-none shadow-sm flex flex-col justify-start">
       {/* Background Document Sheet with Track Changes (Peeking from behind) */}
       <div className="w-full rounded-t-xl bg-white border border-slate-200/90 px-4 pt-3.5 pb-6 text-left text-slate-700 space-y-1.5 opacity-60 shadow-xs -mb-3 sm:-mb-4">
         <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed font-serif">
@@ -490,7 +486,7 @@ function InHousePreview() {
    ───────────────────────────────────────────────────────────── */
 function LitigationPreview() {
   return (
-    <div className="relative w-full min-h-[500px] rounded-2xl bg-[#B8D3E5] p-3 sm:p-5 lg:p-6 select-none shadow-sm flex flex-col justify-center">
+    <div className="relative w-full min-h-[560px] sm:min-h-[520px] rounded-3xl bg-[#B8D3E5] p-3.5 sm:p-5 lg:p-6 select-none shadow-sm flex flex-col justify-center">
       <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
         {/* Left: Court Judgment Document Viewer */}
         <motion.div
@@ -606,7 +602,7 @@ function LitigationPreview() {
    ───────────────────────────────────────────────────────────── */
 function RealEstatePreview() {
   return (
-    <div className="relative w-full min-h-[500px] rounded-2xl bg-[#B8D3E5] p-3 sm:p-5 lg:p-6 select-none shadow-sm flex flex-col justify-center">
+    <div className="relative w-full min-h-[560px] sm:min-h-[520px] rounded-3xl bg-[#B8D3E5] p-3.5 sm:p-5 lg:p-6 select-none shadow-sm flex flex-col justify-center">
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
