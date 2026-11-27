@@ -39,7 +39,8 @@ const SHARED_CARD_CONTAINER =
    Cycles to the next row every 5 seconds automatically.
    ───────────────────────────────────────────────────────────── */
 export function PartnerRoleCard() {
-  const [selectedRow, setSelectedRow] = useState(1); // Start on Row 2 (Limitation Tracker)
+  const [targetedRow, setTargetedRow] = useState(1); // Row targeted by the mouse pointer
+  const [highlightedRow, setHighlightedRow] = useState<number | null>(null); // Turns yellow ONLY after mouse click!
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
   const [isClicking, setIsClicking] = useState(false);
   const [cursorVisible, setCursorVisible] = useState(true);
@@ -136,23 +137,32 @@ export function PartnerRoleCard() {
 
     const runAnimationCycle = () => {
       // 1. Advance to the next row on each cycle (0 -> 1 -> 2 -> 3 -> 4 -> 0...)
-      setSelectedRow((prev) => (prev + 1) % 5);
+      // Crucial: remove yellow highlight while mouse glides to the next row
+      setHighlightedRow(null);
       setIsDetailsOpen(false);
       setIsClicking(false);
       setCursorVisible(true);
       setAnimCycle((prev) => prev + 1);
 
-      // 2. Cursor glides to the newly targeted row and clicks
-      clickTimeout = setTimeout(() => {
-        setIsClicking(true);
+      setTargetedRow((prevTarget) => {
+        const nextTarget = (prevTarget + 1) % 5;
 
-        // 3. Click ripple completes, cursor fades, details modal pops open for that row
-        openTimeout = setTimeout(() => {
-          setIsClicking(false);
-          setCursorVisible(false);
-          setIsDetailsOpen(true);
-        }, 350);
-      }, 950);
+        // 2. Cursor glides to the newly targeted row and clicks
+        clickTimeout = setTimeout(() => {
+          setIsClicking(true);
+          // Yellow highlight activates ONLY after the mouse click!
+          setHighlightedRow(nextTarget);
+
+          // 3. Click ripple completes, cursor fades, details modal pops open for that row
+          openTimeout = setTimeout(() => {
+            setIsClicking(false);
+            setCursorVisible(false);
+            setIsDetailsOpen(true);
+          }, 350);
+        }, 950);
+
+        return nextTarget;
+      });
 
       // 4. Close details modal at 4.4s so it cleanly exits before the next row cycle at 5.0s
       closeTimeout = setTimeout(() => {
@@ -160,9 +170,10 @@ export function PartnerRoleCard() {
       }, 4400);
     };
 
-    // Run first glide and click immediately
+    // Initial glide on mount: mouse glides to row 1 and turns it yellow upon click
     clickTimeout = setTimeout(() => {
       setIsClicking(true);
+      setHighlightedRow(1); // Yellow appears when clicked!
       openTimeout = setTimeout(() => {
         setIsClicking(false);
         setCursorVisible(false);
@@ -186,7 +197,8 @@ export function PartnerRoleCard() {
   }, []);
 
   const handleRowClick = (index: number) => {
-    setSelectedRow(index);
+    setTargetedRow(index);
+    setHighlightedRow(index); // Instantly yellow when user clicks
     setIsClicking(true);
     setCursorVisible(false);
     setTimeout(() => {
@@ -195,7 +207,7 @@ export function PartnerRoleCard() {
     }, 150);
   };
 
-  const activeRow = rows[selectedRow];
+  const activeRow = rows[highlightedRow ?? targetedRow];
 
   return (
     <div className={SHARED_CARD_CONTAINER}>
@@ -250,8 +262,8 @@ export function PartnerRoleCard() {
             </thead>
             <tbody className="divide-y divide-slate-100 h-[calc(100%-1.75rem)]">
               {rows.map((r, i) => {
-                const isTargetRow = i === selectedRow;
-                const isSelected = selectedRow === i;
+                const isTargetRow = i === targetedRow;
+                const isSelected = highlightedRow === i;
 
                 return (
                   <tr
@@ -390,7 +402,7 @@ export function PartnerRoleCard() {
         <AnimatePresence mode="wait">
           {isDetailsOpen && (
             <motion.div
-              key={`modal-${selectedRow}`}
+              key={`modal-${highlightedRow ?? targetedRow}`}
               initial={{ opacity: 0, y: 16, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.96 }}
