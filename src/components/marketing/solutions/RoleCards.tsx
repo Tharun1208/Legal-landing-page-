@@ -36,26 +36,59 @@ export function PartnerRoleCard() {
   const [selectedRow, setSelectedRow] = useState(2); // Row 3: WP(C) 1042/2026
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
   const [isClicking, setIsClicking] = useState(false);
-  const [cursorPhase, setCursorPhase] = useState<"moving" | "clicking" | "done">("moving");
+  const [cursorVisible, setCursorVisible] = useState(true);
+  const [animCycle, setAnimCycle] = useState(0);
 
+  // Replay animation sequence every 5 seconds (5000ms)
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setCursorPhase("clicking");
-      setIsClicking(true);
+    let clickTimeout: NodeJS.Timeout;
+    let openTimeout: NodeJS.Timeout;
+    let closeTimeout: NodeJS.Timeout;
 
-      setTimeout(() => {
-        setIsDetailsOpen(true);
-        setIsClicking(false);
-        setCursorPhase("done");
-      }, 350);
-    }, 850);
+    const runAnimationCycle = () => {
+      // 1. Reset cycle: close modal and launch cursor glide
+      setSelectedRow(2);
+      setIsDetailsOpen(false);
+      setIsClicking(false);
+      setCursorVisible(true);
+      setAnimCycle((prev) => prev + 1);
 
-    return () => clearTimeout(timer);
+      // 2. Cursor reaches target and clicks down
+      clickTimeout = setTimeout(() => {
+        setIsClicking(true);
+
+        // 3. Click finishes, cursor fades, details modal pops open
+        openTimeout = setTimeout(() => {
+          setIsClicking(false);
+          setCursorVisible(false);
+          setIsDetailsOpen(true);
+        }, 350);
+      }, 950);
+
+      // 4. Close details modal at 4.4s to smoothly prepare for next cycle at 5.0s
+      closeTimeout = setTimeout(() => {
+        setIsDetailsOpen(false);
+      }, 4400);
+    };
+
+    // Initial run
+    runAnimationCycle();
+
+    // Trigger every 5 seconds
+    const interval = setInterval(runAnimationCycle, 5000);
+
+    return () => {
+      clearInterval(interval);
+      clearTimeout(clickTimeout);
+      clearTimeout(openTimeout);
+      clearTimeout(closeTimeout);
+    };
   }, []);
 
   const handleRowClick = (index: number) => {
     setSelectedRow(index);
     setIsClicking(true);
+    setCursorVisible(false);
     setTimeout(() => {
       setIsClicking(false);
       setIsDetailsOpen(true);
@@ -252,11 +285,12 @@ export function PartnerRoleCard() {
                           </span>
                         </div>
 
-                        {/* Animated Mouse Pointer on Row 3 */}
+                        {/* Animated Mouse Pointer on Row 3 (Loops Every 5 Seconds) */}
                         {isTargetRow && (
                           <div className="relative inline-flex items-center justify-center shrink-0">
                             {isClicking && (
                               <motion.span
+                                key={`ripple-${animCycle}`}
                                 initial={{ scale: 0.4, opacity: 1 }}
                                 animate={{ scale: 2.6, opacity: 0 }}
                                 transition={{ duration: 0.35, ease: "easeOut" }}
@@ -264,8 +298,9 @@ export function PartnerRoleCard() {
                               />
                             )}
 
-                            {cursorPhase !== "done" && (
+                            {cursorVisible && (
                               <motion.div
+                                key={`cursor-${animCycle}`}
                                 initial={{ opacity: 0, x: 65, y: 45, scale: 1 }}
                                 animate={{
                                   opacity: [0, 1, 1, 1, 0],
