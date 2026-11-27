@@ -374,7 +374,7 @@ export function PricingCompare({
   const selectedMobilePlan = activePlans.find((p) => p.id === activeMobilePlan) || activePlans[1];
 
   return (
-    <section className={cn("border-b border-[#D8DDD9] bg-[#F6F5F0] pt-6 pb-20 lg:pb-24 font-sans relative overflow-hidden", className)}>
+    <section suppressHydrationWarning className={cn("border-b border-[#D8DDD9] bg-[#F6F5F0] pt-6 pb-20 lg:pb-24 font-sans relative overflow-hidden", className)}>
       {/* Prestige UI dune horizon subtle radial atmospheric background */}
       <div
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(180,134,82,0.08),transparent)]"
@@ -448,35 +448,57 @@ export function PricingCompare({
           </div>
 
           {/* Active Mobile Plan Summary Card */}
-          <div className="mb-8 rounded-lg border border-[#D8DDD9] bg-white p-6 shadow-sm">
+          <div
+            className={cn(
+              "mb-8 rounded-lg border p-6 shadow-sm transition-all",
+              selectedMobilePlan.popular
+                ? "bg-[#17324D] text-white border-[#17324D]"
+                : "bg-white text-[#111820] border-[#D8DDD9]"
+            )}
+          >
             <div className="flex items-start justify-between">
               <div>
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#B48652]">
+                <span className={cn(
+                  "text-xs font-semibold uppercase tracking-wider",
+                  selectedMobilePlan.popular ? "text-[#B48652]" : "text-[#B48652]"
+                )}>
                   Selected Plan
                 </span>
-                <h3 className="font-serif text-2xl font-normal text-[#111820] mt-0.5">
+                <h3 className={cn(
+                  "font-serif text-2xl font-normal mt-0.5",
+                  selectedMobilePlan.popular ? "!text-white" : "text-[#111820]"
+                )}>
                   {selectedMobilePlan.name}
                 </h3>
               </div>
               <div className="text-right">
-                <div className="font-serif text-2xl font-normal text-[#111820]">
+                <div className={cn(
+                  "font-serif text-2xl font-normal",
+                  selectedMobilePlan.popular ? "!text-white" : "text-[#111820]"
+                )}>
                   {selectedMobilePlan.price}
                 </div>
-                <div className="text-[11px] text-[#657078]">
+                <div className={cn(
+                  "text-[11px]",
+                  selectedMobilePlan.popular ? "text-white/75" : "text-[#657078]"
+                )}>
                   {selectedMobilePlan.period}
                 </div>
               </div>
             </div>
-            <p className="mt-2 text-xs text-[#657078] leading-relaxed">
+            <p className={cn(
+              "mt-2 text-xs leading-relaxed",
+              selectedMobilePlan.popular ? "text-white/80" : "text-[#657078]"
+            )}>
               {selectedMobilePlan.tagline}
             </p>
-            <div className="mt-4 pt-4 border-t border-[#D8DDD9]">
+            <div className={cn("mt-4 pt-4 border-t", selectedMobilePlan.popular ? "border-white/15" : "border-[#D8DDD9]")}>
               <Link
                 href={selectedMobilePlan.href}
                 className={cn(
-                  "w-full inline-flex items-center justify-center py-2.5 px-4 rounded-md text-xs font-semibold transition-all shadow-xs",
+                  "w-full inline-flex items-center justify-center py-2.5 px-4 rounded-md text-xs font-semibold transition-all shadow-xs cursor-pointer",
                   selectedMobilePlan.popular
-                    ? "bg-[#17324D] text-white hover:bg-[#10263B]"
+                    ? "bg-white text-[#17324D] hover:bg-[#F6F5F0]"
                     : "border border-[#111820] text-[#111820] hover:bg-[#E8EFF3]"
                 )}
               >
@@ -537,9 +559,9 @@ export function PricingCompare({
           className="hidden lg:block rounded-lg border border-[#D8DDD9] bg-white shadow-sm overflow-hidden"
         >
           {/* Table Header: Plan Summaries & Actions */}
-          <div className="grid grid-cols-[1.6fr_1fr_1fr_1fr] border-b border-[#D8DDD9] bg-[#F6F5F0]">
+          <div className="grid grid-cols-[1.6fr_1fr_1fr_1fr] border-b border-[#D8DDD9] bg-white">
             {/* Feature Column Header */}
-            <div className="p-6 flex flex-col justify-end">
+            <div className="p-6 flex flex-col justify-end bg-white">
               <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652]">
                 Platform Capabilities
               </span>
@@ -554,39 +576,55 @@ export function PricingCompare({
             {/* Plans Columns Header */}
             {activePlans.map((p) => {
               const isHovered = hoveredPlan === p.id;
+              const isPro = p.popular;
+
               return (
                 <div
                   key={p.id}
                   onMouseEnter={() => setHoveredPlan(p.id)}
                   className={cn(
                     "flex-1 p-6 flex flex-col justify-between border-l border-[#D8DDD9] transition-colors relative",
-                    p.popular && "bg-[#B48652]/[0.03]",
-                    isHovered && "bg-[#17324D]/[0.02]"
+                    isPro
+                      ? "bg-[#17324D] text-white"
+                      : "bg-white text-[#111820]",
+                    !isPro && isHovered && "bg-[#F6F5F0]/60"
                   )}
                 >
-                  {p.popular && (
+                  {isPro && (
                     <div className="absolute top-0 inset-x-0 h-1 bg-[#B48652]" />
                   )}
                   <div>
                     <div className="flex items-center justify-between gap-1">
-                      <span className="font-serif text-xl font-normal text-[#111820]">
+                      <span className={cn(
+                        "font-serif text-xl font-normal",
+                        isPro ? "!text-white" : "text-[#111820]"
+                      )}>
                         {p.name}
                       </span>
-                      {p.popular && (
+                      {isPro && (
                         <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-[#B48652] text-white">
                           Popular
                         </span>
                       )}
                     </div>
                     <div className="mt-2">
-                      <span className="font-serif text-2xl font-normal text-[#111820]">
+                      <span className={cn(
+                        "font-serif text-2xl font-normal",
+                        isPro ? "!text-white" : "text-[#111820]"
+                      )}>
                         {p.price}
                       </span>
-                      <span className="block text-[11px] text-[#657078] mt-0.5">
+                      <span className={cn(
+                        "block text-[11px] mt-0.5",
+                        isPro ? "text-white/75" : "text-[#657078]"
+                      )}>
                         {p.period}
                       </span>
                     </div>
-                    <p className="mt-2 text-[11px] text-[#657078] line-clamp-2">
+                    <p className={cn(
+                      "mt-2 text-[11px] line-clamp-2",
+                      isPro ? "text-white/80" : "text-[#657078]"
+                    )}>
                       {p.tagline}
                     </p>
                   </div>
@@ -596,8 +634,8 @@ export function PricingCompare({
                       href={p.href}
                       className={cn(
                         "w-full inline-flex items-center justify-center py-2 px-3 rounded-md text-xs font-semibold transition-all shadow-xs cursor-pointer",
-                        p.popular
-                          ? "bg-[#17324D] text-white hover:bg-[#10263B]"
+                        isPro
+                          ? "bg-white text-[#17324D] hover:bg-[#F6F5F0]"
                           : "border border-[#111820] text-[#111820] hover:bg-[#E8EFF3]"
                       )}
                     >
@@ -678,7 +716,7 @@ export function PricingCompare({
           ))}
 
           {/* Bottom Table Action Rail */}
-          <div className="grid grid-cols-[1.6fr_1fr_1fr_1fr] border-t border-[#D8DDD9] bg-[#F6F5F0] p-6 items-center">
+          <div className="grid grid-cols-[1.6fr_1fr_1fr_1fr] border-t border-[#D8DDD9] bg-white p-6 items-center">
             <div>
               <span className="font-serif text-lg font-normal text-[#111820] block">
                 Ready to transform your practice?
