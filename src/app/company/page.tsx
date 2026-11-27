@@ -1,0 +1,314 @@
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import { motion } from "framer-motion";
+import { Mail } from "lucide-react";
+import { MarketingHeader } from "@/components/marketing/layout/MarketingHeader";
+import { MarketingFooter } from "@/components/marketing/layout/MarketingFooter";
+import { PreFooterCTA } from "@/components/marketing/layout/PreFooterCTA";
+import { Container } from "@/components/marketing/common/Container";
+
+const framerEase = [0.22, 1, 0.36, 1] as const;
+
+const PRINCIPLES = [
+  {
+    title: "Built around the matter",
+    desc: "The matter stays at the centre so the surrounding work does not become scattered across message threads, inboxes, and paper diaries.",
+    proof: "Single connected matter timeline",
+  },
+  {
+    title: "Clarity over noise",
+    desc: "Important court decisions, statutory deadlines, and next actions remain visible at a glance without clutter or distraction.",
+    proof: "Priority docket and deadline alerts",
+  },
+  {
+    title: "Professional control",
+    desc: "Strict multi-role permissions, confidential matter isolation, and client view limits are fundamentally built into the architecture.",
+    proof: "Granular access control and audit trail",
+  },
+  {
+    title: "Built for real court work",
+    desc: "Every workflow reflects how Indian litigation chambers and corporate practices actually operate—including CNR tracking and cause lists.",
+    proof: "eCourts and daily cause list synchronization",
+  },
+];
+
+const BELIEFS = [
+  "Important court deadlines should never depend on individual human memory.",
+  "Clients deserve calm visibility into their case progress without unnecessary complexity.",
+  "Every associate and intern should know what needs attention next on their desk.",
+  "Sensitive and high-stakes matters require clear, auditable access boundaries.",
+  "Software must support and empower advocate craftsmanship, never compromise it.",
+];
+
+export default function CompanyPage() {
+  return (
+    <div className="min-h-screen flex flex-col bg-[#FAF9F7] text-[#1C130C] font-sans">
+      <MarketingHeader />
+
+      <main className="flex-1">
+        {/* 1. Company Hero */}
+        <section className="py-20 lg:py-28 border-b border-[#1C130C]/10 bg-white">
+          <Container>
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, ease: framerEase }}
+              className="max-w-3xl space-y-6"
+            >
+              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9A6A35]">
+                Company & Purpose / Zobay Legal
+              </div>
+              <h1 className="font-serif text-4xl sm:text-5xl lg:text-[56px] font-normal leading-[1.06] tracking-tight text-[#1C130C]">
+                Legal work should feel connected.
+              </h1>
+              <p className="text-base sm:text-lg text-[#1C130C]/75 leading-relaxed max-w-2xl">
+                Zobay Legal helps law firms spend less time searching, switching, and asking for updates—and more time moving matters forward.
+              </p>
+              <div className="pt-2 text-xs text-stone-500 font-medium">
+                A product by Zobay · Built for the work around every matter.
+              </div>
+            </motion.div>
+          </Container>
+        </section>
+
+        {/* 2. Why Zobay Legal Exists */}
+        <section className="py-20 border-b border-[#1C130C]/10 bg-[#FAF9F7]">
+          <Container>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ margin: "-60px" }}
+                transition={{ duration: 0.8, ease: framerEase }}
+                className="lg:col-span-6 space-y-5"
+              >
+                <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[#9A6A35]">
+                  Our Purpose
+                </div>
+                <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#1C130C]">
+                  Make the work around the law easier to see.
+                </h2>
+                <p className="text-[#1C130C]/70 text-base leading-relaxed">
+                  Every legal matter is more than just a case number. It encompasses clients, advocates, appearance dates, statutory limitation periods, evidentiary documents, client correspondence, and next actions.
+                </p>
+                <p className="text-sm text-stone-600 leading-relaxed">
+                  When these elements live in separate places—spreadsheets, notebooks, WhatsApp, and hard drives—practitioners waste time coordinating instead of practicing law. Zobay Legal brings all of it into one clear, connected record.
+                </p>
+              </motion.div>
+
+              {/* Visual Proof: Matter Tree Card */}
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ margin: "-60px" }}
+                transition={{ duration: 0.8, delay: 0.15, ease: framerEase }}
+                className="lg:col-span-6"
+              >
+                <div className="border border-[#1C130C]/15 rounded-md p-8 bg-white shadow-sm space-y-4">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#9A6A35] block">
+                    The Connected Matter Structure
+                  </span>
+                  <div className="font-mono text-xs text-[#1C130C] space-y-2 bg-[#FAF9F7] p-5 rounded border border-stone-200">
+                    <div className="font-bold text-sm text-[#1C130C]">Matter (Aarav v. State)</div>
+                    <div className="pl-4 text-stone-600">├── Client (Aarav Infrastructure Ltd.)</div>
+                    <div className="pl-4 text-stone-600">├── Team (Lead Counsel, Associate, Clerk)</div>
+                    <div className="pl-4 text-stone-600">├── Hearings (High Court · Court Hall 4)</div>
+                    <div className="pl-4 text-stone-600">├── Deadlines (Statutory filing window)</div>
+                    <div className="pl-4 text-stone-600">├── Documents (OCR-indexed pleadings & orders)</div>
+                    <div className="pl-4 text-stone-600">└── Updates (CNR sync & Client Portal log)</div>
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+          </Container>
+        </section>
+
+        {/* 3. Product Principles */}
+        <section className="py-20 border-b border-[#1C130C]/10 bg-white">
+          <Container>
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ margin: "-60px" }}
+              transition={{ duration: 0.8, ease: framerEase }}
+              className="text-center max-w-2xl mx-auto space-y-4 mb-14"
+            >
+              <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[#9A6A35]">
+                Core Architecture
+              </div>
+              <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#1C130C]">
+                Product principles that guide our design.
+              </h2>
+            </motion.div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+              {PRINCIPLES.map((p, idx) => (
+                <motion.div
+                  key={p.title}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ margin: "-40px" }}
+                  transition={{ duration: 0.7, delay: idx * 0.1, ease: framerEase }}
+                  className="p-6 border border-[#1C130C]/12 rounded-md bg-[#FAF9F7] space-y-3 hover:border-[#1C130C]/30 transition-colors"
+                >
+                  <h3 className="font-serif text-xl font-medium text-[#1C130C]">
+                    {p.title}
+                  </h3>
+                  <p className="text-xs text-[#1C130C]/70 leading-relaxed">{p.desc}</p>
+                  <div className="pt-2 text-[11px] font-semibold text-[#9A6A35] border-t border-stone-200/60">
+                    Proof: {p.proof}
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </Container>
+        </section>
+
+        {/* 4. Zobay Relationship */}
+        <section className="py-20 border-b border-[#1C130C]/10 bg-[#FAF9F7]">
+          <Container>
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ margin: "-60px" }}
+              transition={{ duration: 0.8, ease: framerEase }}
+              className="max-w-3xl mx-auto border border-[#1C130C]/15 rounded-md bg-white p-8 sm:p-12 space-y-6"
+            >
+              <div className="space-y-2">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#9A6A35]">
+                  Brand Architecture
+                </span>
+                <h2 className="font-serif text-3xl font-normal text-[#1C130C]">
+                  A focused legal product by Zobay.
+                </h2>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2 text-xs">
+                <motion.div
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ margin: "-40px" }}
+                  transition={{ duration: 0.6, delay: 0.1, ease: framerEase }}
+                  className="p-4 bg-stone-50 rounded border border-stone-200 space-y-1.5"
+                >
+                  <strong className="text-sm font-semibold text-[#1C130C] block font-serif">Zobay</strong>
+                  <p className="text-stone-600 leading-relaxed">
+                    Parent brand and technology foundation providing enterprise infrastructure, security controls, and long-term engineering commitment.
+                  </p>
+                </motion.div>
+                <motion.div
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ margin: "-40px" }}
+                  transition={{ duration: 0.6, delay: 0.2, ease: framerEase }}
+                  className="p-4 bg-stone-50 rounded border border-stone-200 space-y-1.5"
+                >
+                  <strong className="text-sm font-semibold text-[#1C130C] block font-serif">Zobay Legal</strong>
+                  <p className="text-stone-600 leading-relaxed">
+                    Dedicated legal practice-management workspace engineered specifically for the jurisdictional realities of Indian law firms.
+                  </p>
+                </motion.div>
+              </div>
+            </motion.div>
+          </Container>
+        </section>
+
+        {/* 5. Product Beliefs */}
+        <section className="py-20 border-b border-[#1C130C]/10 bg-white">
+          <Container>
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ margin: "-60px" }}
+              transition={{ duration: 0.8, ease: framerEase }}
+              className="max-w-3xl mx-auto space-y-8"
+            >
+              <div className="space-y-3">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#9A6A35]">
+                  Our Convictions
+                </span>
+                <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#1C130C]">
+                  What we believe about legal software.
+                </h2>
+              </div>
+
+              <div className="space-y-4">
+                {BELIEFS.map((b, idx) => (
+                  <motion.div
+                    key={idx}
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ margin: "-30px" }}
+                    transition={{ duration: 0.6, delay: idx * 0.08, ease: framerEase }}
+                    className="p-4 border border-stone-200 rounded bg-[#FAF9F7] flex items-start gap-3.5 text-xs text-[#1C130C]/85 leading-relaxed font-medium"
+                  >
+                    <span className="w-5 h-5 rounded-full bg-[#1D140E] text-white flex items-center justify-center text-[10px] shrink-0 font-bold">
+                      {idx + 1}
+                    </span>
+                    <span>{b}</span>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
+          </Container>
+        </section>
+
+        {/* 6. Contact and Demo */}
+        <section id="contact" className="py-20 border-b border-[#1C130C]/10 bg-[#FAF9F7]">
+          <Container>
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ margin: "-60px" }}
+              transition={{ duration: 0.8, ease: framerEase }}
+              className="max-w-3xl mx-auto border border-[#1C130C]/15 rounded-md bg-white p-8 sm:p-12 text-center space-y-6"
+            >
+              <div className="space-y-3">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#9A6A35]">
+                  Get In Touch
+                </span>
+                <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#1C130C]">
+                  Talk to the team.
+                </h2>
+                <p className="text-xs sm:text-sm text-[#1C130C]/70 max-w-md mx-auto leading-relaxed">
+                  For product questions, chamber onboarding, guided platform demos, or enterprise requirements, reach out to our team:
+                </p>
+              </div>
+
+              <div className="pt-2">
+                <a
+                  href="mailto:hello@zobay.com"
+                  className="inline-flex items-center gap-2 text-lg sm:text-xl font-serif font-semibold text-[#1C130C] hover:text-[#9A6A35] transition-colors"
+                >
+                  <Mail className="w-5 h-5 text-[#9A6A35]" />
+                  <span>hello@zobay.com</span>
+                </a>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
+                <Link
+                  href="/login?mode=signup"
+                  className="inline-flex items-center gap-2 bg-[#1D140E] text-white px-6 py-3 rounded-[3px] text-xs font-medium hover:bg-black transition-colors"
+                >
+                  Start free workspace
+                </Link>
+                <a
+                  href="mailto:hello@zobay.com"
+                  className="inline-flex items-center gap-2 border border-[#1C130C]/20 text-[#1C130C] px-6 py-3 rounded-[3px] text-xs font-medium hover:border-[#1C130C]/40 transition-colors"
+                >
+                  Request a demo
+                </a>
+              </div>
+            </motion.div>
+          </Container>
+        </section>
+
+        {/* Pre-footer CTA */}
+        <PreFooterCTA />
+      </main>
+
+      <MarketingFooter />
+    </div>
+  );
+}

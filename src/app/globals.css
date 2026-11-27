@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Harvey Serif";
+  src: url("/fonts/HarveySerif-Regular.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Harvey Serif";
+  src: url("/fonts/HarveySerif-Italic.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Harvey Sans";
+  src: url("/fonts/HarveySans.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --background: #ffffff;
+    --foreground: #1c130c;
+    --border: rgba(28, 19, 12, 0.12);
+    --muted: #FAF9F7;
+    --muted-foreground: rgba(28, 19, 12, 0.65);
+    --ring: #9a6a35;
+    --font-serif: "Harvey Serif", "HarveySerifFont", Georgia, "Times New Roman", serif;
+    --font-sans: "Harvey Sans", "HarveySansFont", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #1c130c;
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.025em;
+  }
+}
+
+/* Map existing class names across all marketing components to Harvey fonts */
+.font-gambetta,
+.font-serif,
+.font-heading {
+  font-family: "Harvey Serif", "HarveySerifFont", Georgia, "Times New Roman", serif !important;
+}
+
+.font-general,
+.font-sans,
+.font-body {
+  font-family: "Harvey Sans", "HarveySansFont", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
