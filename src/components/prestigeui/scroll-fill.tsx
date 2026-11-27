@@ -46,8 +46,8 @@ export function ScrollFill({
   text,
   className,
   containerClassName,
-  ghostColor = "text-[#D1D5DB]",
-  activeColor = "text-[#1C130C]",
+  ghostColor = "text-[#CBD5E1]",
+  activeColor = "text-[#0E1B38]",
 }: ScrollFillProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -63,7 +63,7 @@ export function ScrollFill({
   return (
     <div
       ref={containerRef}
-      className={cn("py-20 sm:py-28 lg:py-36 bg-white border-b border-stone-200", containerClassName)}
+      className={cn("py-24 sm:py-32 lg:py-40 bg-white border-b border-stone-100", containerClassName)}
     >
       <div className="max-w-5xl mx-auto px-6 sm:px-10 lg:px-12">
         <p
