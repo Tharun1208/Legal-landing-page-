@@ -458,111 +458,389 @@ export function PartnerRoleCard() {
 
 /* ─────────────────────────────────────────────────────────────
    Mockup 2: ADVOCATES & COUNSEL (Courtroom Docket & Precedent Briefs)
+   Directly mapped to the 4 capabilities on the left side:
+   1. Centralized matter workspace with instant file retrieval
+   2. Court hearing preparation checklists and cause list alerts
+   3. Integrated legal research notes and indexed case law
+   4. Direct team chat and verified client communication updates
+   Cycles to the next row every 5 seconds, yellow highlight triggers on mouse click.
    ───────────────────────────────────────────────────────────── */
 export function AdvocateRoleCard() {
+  const [targetedRow, setTargetedRow] = useState(1); // Start on Row 2 (Hearing Prep & Cause List)
+  const [highlightedRow, setHighlightedRow] = useState<number | null>(null); // Yellow ONLY after click
+  const [isDetailsOpen, setIsDetailsOpen] = useState(false);
+  const [isClicking, setIsClicking] = useState(false);
+  const [cursorVisible, setCursorVisible] = useState(true);
+  const [animCycle, setAnimCycle] = useState(0);
+
+  const rows = [
+    {
+      badge: "FILES",
+      category: "1. CENTRALIZED WORKSPACE",
+      leftBullet: "Centralized matter workspace with instant file retrieval",
+      title: "Centralized Workspace & Pleadings Repo",
+      actionStatus: "Instant OCR search across 86-page compilation, annexures & vakalatnama",
+      statusTag: "Indexed (86 Pages)",
+      statusColor: "emerald",
+      badgeColor: "bg-[#17324D]",
+      stage: "All Files Ready",
+      detailsTitle: "Instant Pleading & Annexure Retrieval",
+      detailsSummary: "Full case record unified in one place: Petition, interim orders, defect sheet, and court-fee receipts searchable under CNR SC-DL-2026.",
+      detailsQuote: "OCR index cleared: Query \"unconditional bank guarantee\" surfaced Page 12, Grounds Para 14 in 0.4 seconds.",
+    },
+    {
+      badge: "DOCKET",
+      category: "2. CAUSE LIST & CHECKLISTS",
+      leftBullet: "Court hearing preparation checklists and cause list alerts",
+      title: "Hearing Checklist & Cause List Alert",
+      actionStatus: "Cause list Item #24 tomorrow · CJI Court Hall 3 · Briefing kit verified",
+      statusTag: "Item #24 Tomorrow",
+      statusColor: "amber",
+      badgeColor: "bg-amber-600",
+      stage: "Court Hall 3",
+      detailsTitle: "Next-Day Cause List & Hearing Preparation",
+      detailsSummary: "Live eCourts sync: Matter listed as Item #24 before Court Hall 3. Hearing preparation checklist marked 100% complete.",
+      detailsQuote: "Senior Counsel briefed with digital tabbed compilation. Bench briefing copy delivered to Court Master.",
+    },
+    {
+      badge: "RESEARCH",
+      category: "3. RESEARCH & CASE LAW",
+      leftBullet: "Integrated legal research notes and indexed case law",
+      title: "Integrated Precedents & Indexed SCC Ratios",
+      actionStatus: "(2024) 4 SCC 112 & (2022) 1 SCC 54 bookmarked for interim arguments",
+      statusTag: "4 Citations Linked",
+      statusColor: "indigo",
+      badgeColor: "bg-indigo-600",
+      stage: "SCC Bench Ratio",
+      detailsTitle: "Supreme Court Precedent Synthesis",
+      detailsSummary: "Direct ratio mapping: Landmark ruling on exceptional circumstances justifying injunction on unconditional performance guarantees.",
+      detailsQuote: "Ratio linked to petition paragraph 14: Demonstrates irreparable injury and special equity threshold for interim stay.",
+    },
+    {
+      badge: "COMMS",
+      category: "4. TEAM CHAT & CLIENT UPDATES",
+      leftBullet: "Direct team chat and verified client communication updates",
+      title: "Direct Team Coordination & Client Updates",
+      actionStatus: "Privileged team chat active · Auto-notification sent to client portal at 08:30 AM",
+      statusTag: "Client Notified",
+      statusColor: "emerald",
+      badgeColor: "bg-emerald-700",
+      stage: "Portal Synced",
+      detailsTitle: "Verified Privileged Client Communication",
+      detailsSummary: "Eliminate WhatsApp leakages: Real-time hearing status update pushed directly to client's authenticated portal.",
+      detailsQuote: "Notice served on opposing counsel confirmed. Corporate client authorized contact notified with certified interim copy.",
+    },
+  ];
+
+  // Replay animation sequence and cycle to the next row every 5 seconds (5000ms)
+  useEffect(() => {
+    let clickTimeout: NodeJS.Timeout;
+    let openTimeout: NodeJS.Timeout;
+    let closeTimeout: NodeJS.Timeout;
+
+    const runAnimationCycle = () => {
+      // 1. Advance to next row (0 -> 1 -> 2 -> 3 -> 0...)
+      setHighlightedRow(null); // Clear yellow highlight while cursor moves
+      setIsDetailsOpen(false);
+      setIsClicking(false);
+      setCursorVisible(true);
+      setAnimCycle((prev) => prev + 1);
+
+      setTargetedRow((prevTarget) => {
+        const nextTarget = (prevTarget + 1) % 4;
+
+        // 2. Cursor glides to the newly targeted row and clicks
+        clickTimeout = setTimeout(() => {
+          setIsClicking(true);
+          // Yellow highlight activates ONLY after the mouse click!
+          setHighlightedRow(nextTarget);
+
+          // 3. Click ripple completes, cursor fades, details modal pops open for that row
+          openTimeout = setTimeout(() => {
+            setIsClicking(false);
+            setCursorVisible(false);
+            setIsDetailsOpen(true);
+          }, 350);
+        }, 950);
+
+        return nextTarget;
+      });
+
+      // 4. Close details modal at 4.4s so it cleanly exits before the next row cycle at 5.0s
+      closeTimeout = setTimeout(() => {
+        setIsDetailsOpen(false);
+      }, 4400);
+    };
+
+    // Initial glide on mount: glides to row 1 and turns it yellow upon click
+    clickTimeout = setTimeout(() => {
+      setIsClicking(true);
+      setHighlightedRow(1);
+      openTimeout = setTimeout(() => {
+        setIsClicking(false);
+        setCursorVisible(false);
+        setIsDetailsOpen(true);
+      }, 350);
+    }, 950);
+
+    closeTimeout = setTimeout(() => {
+      setIsDetailsOpen(false);
+    }, 4400);
+
+    // Advance to next row every 5000ms
+    const interval = setInterval(runAnimationCycle, 5000);
+
+    return () => {
+      clearInterval(interval);
+      clearTimeout(clickTimeout);
+      clearTimeout(openTimeout);
+      clearTimeout(closeTimeout);
+    };
+  }, []);
+
+  const handleRowClick = (index: number) => {
+    setTargetedRow(index);
+    setHighlightedRow(index); // Instantly yellow when user clicks
+    setIsClicking(true);
+    setCursorVisible(false);
+    setTimeout(() => {
+      setIsClicking(false);
+      setIsDetailsOpen(true);
+    }, 150);
+  };
+
+  const activeRow = rows[highlightedRow ?? targetedRow];
+
   return (
     <div className={SHARED_CARD_CONTAINER}>
-      <div className="w-full h-full grid grid-cols-1 md:grid-cols-12 gap-2.5 sm:gap-3 text-xs overflow-hidden">
-        {/* Left 5 Cols: Supreme Court Docket & Cause List Reader */}
-        <motion.div
-          initial={{ opacity: 0, x: -8 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.4, ease: framerEase }}
-          className="md:col-span-5 h-full rounded-xl bg-white border border-slate-200/90 shadow-md p-3 sm:p-3.5 text-left flex flex-col justify-between overflow-hidden"
-        >
-          <div>
-            {/* Document Tab Bar */}
-            <div className="flex items-center justify-between pb-1.5 border-b border-slate-100 text-[9.5px] text-slate-500">
-              <div className="flex items-center gap-1 truncate font-medium max-w-[150px]">
-                <FileText className="size-2.5 text-[#17324D]" />
-                <span className="truncate">SLP_18492_Compilation.pdf</span>
-              </div>
-              <span className="text-[8.5px] font-bold text-emerald-700 bg-emerald-50 px-1 py-0.2 rounded border border-emerald-200">
-                Item #24
-              </span>
-            </div>
-
-            {/* Document Controls */}
-            <div className="flex items-center justify-between py-1 border-b border-slate-100 text-[9px] text-slate-500">
-              <div className="flex items-center gap-1">
-                <Search className="size-2.5 text-slate-400" />
-                <span>CNR SC-DL-2026</span>
-              </div>
-              <div className="flex items-center gap-1 text-slate-400">
-                <span className="text-slate-700 font-semibold">Page 12</span>
-                <span>/ 86</span>
-              </div>
-              <span className="text-[#17324D] font-medium">Court Hall 3</span>
-            </div>
-
-            {/* Document Body */}
-            <div className="mt-2 space-y-1.5 text-[9px] sm:text-[9.5px] text-slate-600 font-serif leading-relaxed">
-              <div className="font-bold text-slate-900 tracking-wide text-[10px]">
-                GROUNDS FOR INTERIM RELIEF
-              </div>
-              <p>
-                14. That the Hon&apos;ble High Court erred in failing to appreciate that the invocation of unconditional Bank Guarantee was vitiated by established irretrievable injustice...
-              </p>
-              <div className="p-2 rounded-lg bg-amber-50 text-amber-950 border border-amber-200 leading-snug font-sans">
-                &ldquo;Held: The exceptional circumstances justifying injunction on bank guarantees are established fraud and irretrievable harm.&rdquo;
-              </div>
-            </div>
-          </div>
-
-          <div className="pt-1.5 border-t border-slate-100 flex items-center justify-between text-[9px] text-slate-500">
-            <span>Supreme Court of India</span>
-            <span className="font-semibold text-emerald-700">Client Notified 08:30 AM</span>
-          </div>
-        </motion.div>
-
-        {/* Right 7 Cols: Ask Zobay Legal Precedent Synthesis */}
-        <motion.div
-          initial={{ opacity: 0, x: 8 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.4, delay: 0.1, ease: framerEase }}
-          className="md:col-span-7 h-full rounded-xl bg-white border border-slate-200/90 shadow-md p-3 sm:p-3.5 text-left flex flex-col justify-between overflow-hidden"
-        >
-          <div>
-            {/* Top Bar */}
-            <div className="flex items-center justify-between pb-1.5 border-b border-slate-100 text-[9.5px] text-slate-500">
-              <div className="flex items-center gap-1 truncate text-slate-600">
-                <span className="font-bold text-[#17324D]">Ask Zobay Legal</span>
-                <span>&gt;</span>
-                <span className="truncate max-w-[150px]">Precedent Search: Bank Guarantee...</span>
-              </div>
-              <span className="text-[#17324D] font-semibold text-[9px]">4 Citations</span>
-            </div>
-
-            {/* Prompt Card */}
-            <div className="mt-2 p-2 rounded-lg bg-slate-50 border border-slate-200 text-[10px] sm:text-[10.5px] text-slate-800 leading-snug">
-              What are the primary Supreme Court ratios on interim stay of bank guarantees under Section 9, and how does the 2024 Constitution Bench judgment apply?
-            </div>
-
-            {/* Legal Framework Answer */}
-            <div className="mt-2.5 space-y-1">
-              <h4 className="font-bold text-xs text-slate-900">
-                Supreme Court Precedent Framework
-              </h4>
-              <p className="text-[9.5px] sm:text-[10px] text-slate-600 leading-relaxed pl-1">
-                • <strong>(2024) 4 SCC 112</strong>: Reaffirmed that courts will not interfere with unconditional bank guarantees unless irretrievable harm of an irreversible nature is demonstrated.
-              </p>
-              <p className="text-[9.5px] sm:text-[10px] text-slate-600 leading-relaxed pl-1">
-                • <strong>(2022) 1 SCC 54</strong>: High Court powers under Section 9 confirmed prior to arbitral constitution.
-              </p>
-            </div>
-          </div>
-
-          <div className="pt-1.5 border-t border-slate-100 flex items-center justify-between text-[9px] text-slate-500">
-            <span className="inline-flex items-center gap-1 font-medium text-slate-700">
-              <Scale className="size-2.5 text-[#B48652]" />
-              Bench: Court Hall 3 · Item #24
+      {/* Main Window */}
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, ease: framerEase }}
+        className="relative w-full h-full rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left flex flex-col justify-between"
+      >
+        {/* Top Header Bar */}
+        <div className="flex items-center justify-between border-b border-slate-100 px-3.5 py-2 bg-white text-xs shrink-0">
+          <div className="flex items-center gap-1.5 text-slate-500 font-medium">
+            <span className="text-[#17324D] font-bold text-[11px] sm:text-xs">
+              Advocate Chamber Cockpit
             </span>
-            <span className="text-[#17324D] font-semibold cursor-pointer hover:underline">
-              Copy Citations to Brief
-            </span>
+            <ChevronRight className="size-3 text-slate-400" />
+            <span className="text-slate-400 text-[10px] sm:text-[11px]">WP(C) 1042/2026 · Delhi HC</span>
           </div>
-        </motion.div>
-      </div>
+
+          <div className="flex items-center gap-2">
+            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-amber-50 text-amber-900 text-[10px] font-medium border border-amber-200/80">
+              <span className="size-1.5 rounded-full bg-amber-500 animate-pulse" />
+              <span>Court Hall 3 · Item #24</span>
+            </div>
+            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-slate-50 text-slate-700 text-[10px] font-medium border border-slate-200/80">
+              <Sparkles className="size-2.5 text-[#B48652]" />
+              <span>Ask Zobay Legal</span>
+            </div>
+          </div>
+        </div>
+
+        {/* 4 Capability Rows: Exactly distributed across height so all 4 rows fit 100% cleanly */}
+        <div className="flex-1 flex flex-col overflow-hidden">
+          <table className="w-full h-full table-fixed text-left text-[10px] sm:text-[10.5px]">
+            <thead className="shrink-0">
+              <tr className="border-b border-slate-100 bg-slate-50/70 text-[9px] sm:text-[9.5px] font-semibold text-slate-500 uppercase tracking-wider h-7">
+                <th className="py-1 px-3 sm:px-3.5 w-[32%]">WORKFLOW CAPABILITY</th>
+                <th className="py-1 px-3 sm:px-3.5 w-[44%]">
+                  <div className="flex items-center gap-1">
+                    <span className="size-1.5 rounded-full bg-[#17324D]" />
+                    <span>ACTIVE COURT ACTION &amp; STATUS</span>
+                  </div>
+                </th>
+                <th className="py-1 px-3 sm:px-3.5 w-[24%]">
+                  <div className="flex items-center gap-1">
+                    <span className="size-1.5 rounded-full bg-emerald-600" />
+                    <span>STAGE / DISPATCH</span>
+                  </div>
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 h-[calc(100%-1.75rem)]">
+              {rows.map((r, i) => {
+                const isTargetRow = i === targetedRow;
+                const isSelected = highlightedRow === i;
+
+                return (
+                  <tr
+                    key={i}
+                    onClick={() => handleRowClick(i)}
+                    className={cn(
+                      "h-[25%] transition-colors duration-300 cursor-pointer select-none",
+                      isSelected ? "bg-amber-50/80 font-medium" : "hover:bg-slate-50/70"
+                    )}
+                  >
+                    {/* Workflow Capability */}
+                    <td className="py-1 px-3 sm:px-3.5 font-medium text-slate-800 align-middle">
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <span
+                          className={cn(
+                            "text-[7.5px] sm:text-[8px] font-bold px-1 py-0.2 rounded shrink-0 border",
+                            isSelected
+                              ? "bg-[#17324D] text-white border-[#17324D]"
+                              : "text-[#17324D] bg-[#17324D]/10 border-[#17324D]/20"
+                          )}
+                        >
+                          {r.badge}
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <span className="truncate block font-semibold text-slate-900 text-[10px] sm:text-[10.5px] leading-tight">
+                            {r.title}
+                          </span>
+                          <span className="text-[8.5px] sm:text-[9px] text-slate-500 block truncate leading-tight">
+                            {r.leftBullet}
+                          </span>
+                        </div>
+                      </div>
+                    </td>
+
+                    {/* Active Court Action & Status */}
+                    <td className="py-1 px-3 sm:px-3.5 text-slate-700 leading-snug align-middle">
+                      <div className="relative flex items-center justify-between gap-1 min-w-0">
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center gap-1.5 min-w-0">
+                            <span
+                              className={cn(
+                                "size-1.5 rounded-full shrink-0",
+                                r.statusColor === "red"
+                                  ? "bg-red-500 animate-pulse"
+                                  : r.statusColor === "amber"
+                                  ? "bg-amber-500"
+                                  : r.statusColor === "indigo"
+                                  ? "bg-indigo-500"
+                                  : "bg-emerald-500"
+                              )}
+                            />
+                            <span
+                              className={cn(
+                                "font-medium truncate block text-[10px] sm:text-[10.5px] leading-tight",
+                                isSelected ? "text-slate-900 font-semibold" : "text-slate-800"
+                              )}
+                            >
+                              {r.actionStatus}
+                            </span>
+                          </div>
+                          <span className="text-[8.5px] sm:text-[9px] text-slate-500 block truncate pl-3 leading-tight">
+                            CNR SC-DL-2026 · Delhi High Court Pleading
+                          </span>
+                        </div>
+
+                        {/* Animated Mouse Pointer on Currently Active Row (Cycles every 5 seconds) */}
+                        {isTargetRow && (
+                          <div className="relative inline-flex items-center justify-center shrink-0">
+                            {isClicking && (
+                              <motion.span
+                                key={`ripple-adv-${animCycle}-${i}`}
+                                initial={{ scale: 0.4, opacity: 1 }}
+                                animate={{ scale: 2.6, opacity: 0 }}
+                                transition={{ duration: 0.35, ease: "easeOut" }}
+                                className="absolute -top-1 -right-1 size-5 rounded-full border-2 border-amber-600 pointer-events-none"
+                              />
+                            )}
+
+                            {cursorVisible && (
+                              <motion.div
+                                key={`cursor-adv-${animCycle}-${i}`}
+                                initial={{ opacity: 0, x: 55, y: 35, scale: 1 }}
+                                animate={{
+                                  opacity: [0, 1, 1, 1, 0],
+                                  x: [55, 0, 0, 0, 0],
+                                  y: [35, 0, 0, 0, 0],
+                                  scale: [1, 1, 0.8, 1, 1],
+                                }}
+                                transition={{
+                                  duration: 1.4,
+                                  times: [0, 0.45, 0.68, 0.85, 1],
+                                  ease: "easeInOut",
+                                }}
+                                className="absolute -bottom-1 -right-1 z-40 pointer-events-none drop-shadow-lg"
+                              >
+                                <svg
+                                  className="size-5 fill-slate-900 text-white"
+                                  viewBox="0 0 24 24"
+                                  stroke="currentColor"
+                                  strokeWidth="1.5"
+                                >
+                                  <path d="M3 3l7 18 3-7 7-3L3 3z" />
+                                </svg>
+                              </motion.div>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    </td>
+
+                    {/* Stage / Dispatch */}
+                    <td className="py-1 px-3 sm:px-3.5 text-slate-600 leading-snug align-middle">
+                      <div className="min-w-0">
+                        <span className="font-semibold text-slate-900 block truncate text-[10px] sm:text-[10.5px] leading-tight">
+                          {r.statusTag}
+                        </span>
+                        <span className="text-[8.5px] sm:text-[9px] text-slate-500 block truncate leading-tight">
+                          {r.stage}
+                        </span>
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+
+        {/* Floating Details Modal: Dynamically displays the specific left-side correlated capability */}
+        <AnimatePresence mode="wait">
+          {isDetailsOpen && (
+            <motion.div
+              key={`modal-adv-${highlightedRow ?? targetedRow}`}
+              initial={{ opacity: 0, y: 16, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12, scale: 0.96 }}
+              transition={{ type: "spring", stiffness: 420, damping: 28 }}
+              className="absolute bottom-2 right-2 sm:bottom-3 sm:right-3 max-w-[320px] sm:max-w-[380px] w-[90%] bg-white rounded-xl border border-slate-200/95 shadow-2xl p-2.5 sm:p-3 text-left text-xs z-30"
+            >
+              <div className="flex items-center justify-between pb-1 border-b border-slate-100">
+                <span className="text-[9px] font-bold text-[#17324D] uppercase tracking-wider flex items-center gap-1.5">
+                  <span className="size-1.5 rounded-full bg-[#B48652]" />
+                  <span>{activeRow.category}</span>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setIsDetailsOpen(false)}
+                  className="size-4.5 rounded flex items-center justify-center hover:bg-slate-100 hover:text-slate-800 transition-colors cursor-pointer"
+                  title="Close card"
+                >
+                  <X className="size-3 text-slate-400" />
+                </button>
+              </div>
+
+              <div className="pt-1">
+                <h4 className="font-serif text-xs font-bold text-slate-900 leading-snug">
+                  {activeRow.detailsTitle}
+                </h4>
+                <p className="mt-0.5 text-slate-600 text-[9.5px] sm:text-[10px] leading-relaxed">
+                  {activeRow.detailsSummary}
+                </p>
+
+                <div className="mt-1 text-[9.5px] sm:text-[10px]">
+                  <span className="font-semibold block text-slate-900 mb-0.5 text-[9px]">
+                    {activeRow.leftBullet}
+                  </span>
+                  <p className="p-1.5 rounded-lg border leading-relaxed font-sans shadow-xs text-[9px] bg-slate-50 border-slate-200 text-slate-800">
+                    {activeRow.detailsQuote}
+                  </p>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.div>
     </div>
   );
 }
