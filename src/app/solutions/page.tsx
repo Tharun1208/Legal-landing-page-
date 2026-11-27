@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { MarketingHeader } from "@/components/marketing/layout/MarketingHeader";
 import { MarketingFooter } from "@/components/marketing/layout/MarketingFooter";
+import { TrustSection } from "@/components/marketing/home/TrustSection";
 import { PreFooterCTA } from "@/components/marketing/layout/PreFooterCTA";
 import { Container } from "@/components/marketing/common/Container";
 import {
@@ -228,6 +229,12 @@ export default function SolutionsPage() {
             </AnimatePresence>
           </Container>
         </section>
+
+        {/* Trust & Security Credentials */}
+        <TrustSection />
+
+        {/* Pre-footer CTA */}
+        <TrustSection />
 
         {/* Pre-footer CTA */}
         <PreFooterCTA />
