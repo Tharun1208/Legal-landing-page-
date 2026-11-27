@@ -77,7 +77,7 @@ const TABS: PracticeTab[] = [
 
 /* ─────────────────────────────────────────────────────────────
    Mockup 1: M&A (Parallel Review Matrix with Auto Mouse Click)
-   Exact match to Image 4 (uploaded_media_3_1795765984234.jpg)
+   Corner radius reduced to rounded-xl / rounded-lg
    ───────────────────────────────────────────────────────────── */
 function MnAPreview() {
   const [selectedRow, setSelectedRow] = useState(2); // Row 3: Lease Deed - F...
@@ -87,12 +87,10 @@ function MnAPreview() {
 
   // Automatic mouse glide and click animation cycle
   useEffect(() => {
-    // 1. Mouse glides towards row 3 blue button
     const moveTimer = setTimeout(() => {
       setCursorPhase("clicking");
       setIsClicking(true);
 
-      // 2. Click triggers at 1150ms -> opens the File Details card
       setTimeout(() => {
         setIsDetailsOpen(true);
         setIsClicking(false);
@@ -154,19 +152,16 @@ function MnAPreview() {
   const activeRow = rows[selectedRow];
 
   return (
-    <div className="relative w-full rounded-2xl sm:rounded-3xl bg-[#B8D3E5] p-3.5 sm:p-5 lg:p-6 select-none shadow-sm flex items-center justify-center">
-      {/* 
-        The Unified White "Parallel Review" Window:
-        Fills the blue canvas completely with even blue margins all around!
-      */}
+    <div className="relative w-full rounded-xl bg-[#B8D3E5] p-3.5 sm:p-5 select-none shadow-sm flex items-center justify-center">
+      {/* Main Table Window */}
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: framerEase }}
-        className="relative w-full rounded-xl sm:rounded-2xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left"
+        className="relative w-full rounded-lg bg-white border border-slate-200 shadow-md overflow-hidden text-left"
       >
         {/* Top Header Bar */}
-        <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3 bg-white text-xs">
+        <div className="flex items-center justify-between border-b border-slate-100 px-3.5 py-2.5 bg-white text-xs">
           <div className="flex items-center gap-1.5 text-slate-500 font-medium">
             <span className="text-slate-800 font-semibold">Parallel Review</span>
             <ChevronRight className="size-3 text-slate-400" />
@@ -174,11 +169,11 @@ function MnAPreview() {
           </div>
 
           <div className="flex items-center gap-2">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-50 text-slate-700 text-[11px] font-medium border border-slate-200/80">
+            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-slate-50 text-slate-700 text-[11px] font-medium border border-slate-200/80">
               <Sparkles className="size-3 text-amber-500" />
               <span>Ask Zobay Legal</span>
             </div>
-            <div className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-slate-50 border border-slate-200/80 text-[11px] text-slate-600">
+            <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-50 border border-slate-200/80 text-[11px] text-slate-600">
               <span>+ Add</span>
               <ChevronDown className="size-3 text-slate-400" />
             </div>
@@ -190,10 +185,10 @@ function MnAPreview() {
           </div>
         </div>
 
-        {/* Proportional Table: Fills the window comfortably */}
-        <table className="w-full table-fixed text-left text-[11px] sm:text-xs">
+        {/* Proportional Table */}
+        <table className="w-full table-fixed text-left text-[10.5px] sm:text-[11px]">
           <thead>
-            <tr className="border-b border-slate-100 bg-slate-50/70 text-[10px] font-semibold text-slate-500 uppercase tracking-wider">
+            <tr className="border-b border-slate-100 bg-slate-50/70 text-[9.5px] sm:text-[10px] font-semibold text-slate-500 uppercase tracking-wider">
               <th className="py-2.5 px-3.5 w-[24%]">FILE NAME</th>
               <th className="py-2.5 px-3.5 w-[46%]">
                 <div className="flex items-center gap-1.5">
@@ -224,9 +219,9 @@ function MnAPreview() {
                   )}
                 >
                   {/* File Name */}
-                  <td className="py-3 px-3.5 font-medium text-slate-700 align-top">
+                  <td className="py-2.5 px-3.5 font-medium text-slate-700 align-top">
                     <div className="flex items-center gap-1.5">
-                      <span className="text-[9px] font-bold text-red-600 bg-red-50 border border-red-200 px-1 py-0.2 rounded shrink-0">
+                      <span className="text-[8.5px] font-bold text-red-600 bg-red-50 border border-red-200 px-1 py-0.2 rounded shrink-0">
                         PDF
                       </span>
                       <span className="truncate">{r.file}</span>
@@ -234,7 +229,7 @@ function MnAPreview() {
                   </td>
 
                   {/* Termination Rights */}
-                  <td className="py-3 px-3.5 text-slate-600 leading-snug align-top">
+                  <td className="py-2.5 px-3.5 text-slate-600 leading-snug align-top">
                     <div className="flex items-start justify-between gap-1">
                       <span className="line-clamp-2">{r.termination}</span>
 
@@ -297,7 +292,7 @@ function MnAPreview() {
                   </td>
 
                   {/* Lease Term */}
-                  <td className="py-3 px-3.5 text-slate-600 leading-snug align-top">
+                  <td className="py-2.5 px-3.5 text-slate-600 leading-snug align-top">
                     <span className="line-clamp-2">{r.term}</span>
                   </td>
                 </tr>
@@ -306,21 +301,17 @@ function MnAPreview() {
           </tbody>
         </table>
 
-        {/* 
-          Floating File Details Card:
-          Docked INSIDE the bottom-right of the Parallel Review card,
-          exactly matching uploaded_media_3_1795765984234.jpg!
-        */}
+        {/* Floating File Details Card */}
         <AnimatePresence>
           {isDetailsOpen && (
             <motion.div
-              initial={{ opacity: 0, y: 20, scale: 0.96 }}
+              initial={{ opacity: 0, y: 16, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 16, scale: 0.96 }}
+              exit={{ opacity: 0, y: 12, scale: 0.97 }}
               transition={{ type: "spring", stiffness: 420, damping: 28 }}
-              className="absolute bottom-2.5 right-2.5 sm:bottom-3 sm:right-3 max-w-[340px] sm:max-w-[400px] w-[90%] bg-white rounded-xl border border-slate-200/95 shadow-2xl p-3.5 sm:p-4 text-left text-xs z-20"
+              className="absolute bottom-2 right-2 sm:bottom-2.5 sm:right-2.5 max-w-[340px] sm:max-w-[390px] w-[90%] bg-white rounded-lg border border-slate-200/95 shadow-xl p-3 sm:p-3.5 text-left text-xs z-20"
             >
-              <div className="flex items-center justify-between pb-1.5 border-b border-slate-100">
+              <div className="flex items-center justify-between pb-1 border-b border-slate-100">
                 <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
                   FILE DETAILS
                 </span>
@@ -329,27 +320,27 @@ function MnAPreview() {
                   <button
                     type="button"
                     onClick={() => setIsDetailsOpen(false)}
-                    className="size-5 rounded flex items-center justify-center hover:bg-slate-100 hover:text-slate-800 transition-colors cursor-pointer"
+                    className="size-4 rounded flex items-center justify-center hover:bg-slate-100 hover:text-slate-800 transition-colors cursor-pointer"
                     title="Close card"
                   >
-                    <X className="size-3.5" />
+                    <X className="size-3" />
                   </button>
                 </div>
               </div>
 
-              <div className="pt-2">
+              <div className="pt-1.5">
                 <h4 className="font-serif text-sm font-bold text-slate-900 leading-snug">
                   Termination Rights
                 </h4>
-                <p className="mt-1 text-slate-600 text-[10.5px] sm:text-[11px] leading-relaxed">
+                <p className="mt-0.5 text-slate-600 text-[10.5px] leading-relaxed">
                   {activeRow.detailsSummary}
                 </p>
 
-                <div className="mt-2 text-[10.5px] sm:text-[11px] text-slate-800">
+                <div className="mt-1.5 text-[10.5px] text-slate-800">
                   <span className="font-semibold block text-slate-900 mb-0.5">
                     Mutual right after the lock-in
                   </span>
-                  <p className="p-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 leading-relaxed font-sans shadow-xs">
+                  <p className="p-2 rounded bg-slate-50 border border-slate-200 text-slate-700 leading-relaxed font-sans shadow-xs">
                     {activeRow.detailsQuote}{" "}
                     <span className="inline-block text-[8.5px] font-bold bg-blue-100 text-blue-700 px-1 rounded">1</span>
                   </p>
@@ -365,14 +356,15 @@ function MnAPreview() {
 
 /* ─────────────────────────────────────────────────────────────
    Mockup 2: IN-HOUSE (Word Add-In Contract Redlining & Playbook)
+   Corner radius reduced to rounded-xl / rounded-lg
    ───────────────────────────────────────────────────────────── */
 function InHousePreview() {
   const [applied, setApplied] = useState(true);
 
   return (
-    <div className="relative w-full rounded-2xl sm:rounded-3xl bg-[#B8D3E5] p-3.5 sm:p-5 lg:p-6 select-none shadow-sm flex flex-col justify-start">
+    <div className="relative w-full rounded-xl bg-[#B8D3E5] p-3.5 sm:p-5 select-none shadow-sm flex flex-col justify-start">
       {/* Background Document Sheet with Track Changes (Peeking from behind) */}
-      <div className="w-full rounded-t-xl bg-white border border-slate-200/90 px-4 pt-3.5 pb-6 text-left text-slate-700 space-y-1.5 opacity-60 shadow-xs -mb-3 sm:-mb-4">
+      <div className="w-full rounded-t-lg bg-white border border-slate-200/90 px-4 pt-3.5 pb-6 text-left text-slate-700 space-y-1.5 opacity-60 shadow-xs -mb-3 sm:-mb-4">
         <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed font-serif">
           4.2 The Service Provider shall bill the Customer through an invoice, in which case, full payment for the invoices issued must be received by Service Provider within{" "}
           <span className="text-red-600 line-through decoration-red-500 font-mono">three (3)</span>{" "}
@@ -391,7 +383,7 @@ function InHousePreview() {
         animate={{ opacity: 1, y: 0 }}
         whileHover={{ y: -2, transition: { duration: 0.2 } }}
         transition={{ delay: 0.1, duration: 0.4, ease: framerEase }}
-        className="relative z-10 w-full bg-white rounded-xl sm:rounded-2xl border border-slate-200/90 shadow-xl p-3.5 sm:p-4 text-left"
+        className="relative z-10 w-full bg-white rounded-lg border border-slate-200/90 shadow-xl p-3.5 sm:p-4 text-left"
       >
         {/* Modal Top Header */}
         <div className="flex items-center justify-between pb-2.5 border-b border-slate-100">
@@ -426,7 +418,7 @@ function InHousePreview() {
         </div>
 
         {/* Card 1: Payment Terms Warning */}
-        <div className="p-3 rounded-lg border border-red-200 bg-red-50/20 space-y-2">
+        <div className="p-3 rounded-md border border-red-200 bg-red-50/20 space-y-2">
           <div className="flex items-center justify-between text-xs">
             <span className="font-bold text-slate-900 text-[11px] sm:text-xs">
               Payment Terms (Invoice Payment Period): Not Acceptable
@@ -478,7 +470,7 @@ function InHousePreview() {
         </div>
 
         {/* Card 2: Termination Notice */}
-        <div className="mt-2 p-2.5 rounded-lg border border-slate-200 bg-slate-50/50 flex items-center justify-between text-[11px]">
+        <div className="mt-2 p-2.5 rounded-md border border-slate-200 bg-slate-50/50 flex items-center justify-between text-[11px]">
           <span className="text-slate-700 font-medium truncate max-w-[280px] sm:max-w-none">
             Termination for Non-Payment: Not Acceptable - 30-day notice period exceeds cap
           </span>
@@ -493,17 +485,18 @@ function InHousePreview() {
 
 /* ─────────────────────────────────────────────────────────────
    Mockup 3: LITIGATION (AI Statutory Synthesis & Court Record)
+   Corner radius reduced to rounded-xl / rounded-lg
    ───────────────────────────────────────────────────────────── */
 function LitigationPreview() {
   return (
-    <div className="relative w-full rounded-2xl sm:rounded-3xl bg-[#B8D3E5] p-3.5 sm:p-5 lg:p-6 select-none shadow-sm flex flex-col justify-center">
+    <div className="relative w-full rounded-xl bg-[#B8D3E5] p-3.5 sm:p-5 select-none shadow-sm flex flex-col justify-center">
       <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
         {/* Left: Court Judgment Document Viewer */}
         <motion.div
           initial={{ opacity: 0, x: -8 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.4, ease: framerEase }}
-          className="md:col-span-5 rounded-xl sm:rounded-2xl bg-white border border-slate-200/90 shadow-md p-3.5 text-left flex flex-col justify-between"
+          className="md:col-span-5 rounded-lg bg-white border border-slate-200/90 shadow-md p-3.5 text-left flex flex-col justify-between"
         >
           <div>
             {/* Document Tab Bar */}
@@ -556,7 +549,7 @@ function LitigationPreview() {
           initial={{ opacity: 0, x: 8 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.4, delay: 0.1, ease: framerEase }}
-          className="md:col-span-7 rounded-xl sm:rounded-2xl bg-white border border-slate-200/90 shadow-md p-3.5 sm:p-4 text-left flex flex-col justify-between"
+          className="md:col-span-7 rounded-lg bg-white border border-slate-200/90 shadow-md p-3.5 sm:p-4 text-left flex flex-col justify-between"
         >
           <div>
             {/* Top Bar */}
@@ -573,7 +566,7 @@ function LitigationPreview() {
             </div>
 
             {/* Prompt Card */}
-            <div className="mt-2.5 p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-[11px] text-slate-700 leading-snug">
+            <div className="mt-2.5 p-2 rounded bg-slate-50 border border-slate-200 text-[11px] text-slate-700 leading-snug">
               What are the limitation periods and procedural steps for a Section 138 complaint on a dishonoured Rs 12 lakh cheque, and where does the Supreme Court stand on interim compensation?
             </div>
 
@@ -609,18 +602,19 @@ function LitigationPreview() {
 
 /* ─────────────────────────────────────────────────────────────
    Mockup 4: REAL ESTATE (Vernacular Deed OCR & Dual Translation)
+   Corner radius reduced to rounded-xl / rounded-lg
    ───────────────────────────────────────────────────────────── */
 function RealEstatePreview() {
   return (
-    <div className="relative w-full rounded-2xl sm:rounded-3xl bg-[#B8D3E5] p-3.5 sm:p-5 lg:p-6 select-none shadow-sm flex flex-col justify-center">
+    <div className="relative w-full rounded-xl bg-[#B8D3E5] p-3.5 sm:p-5 select-none shadow-sm flex flex-col justify-center">
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: framerEase }}
-        className="rounded-xl sm:rounded-2xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left"
+        className="rounded-lg bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left"
       >
         {/* Window Top Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-4 py-2.5 bg-white">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-4 py-2 bg-white">
           <div className="flex items-center gap-2">
             <span className="font-bold text-xs sm:text-sm text-slate-900">
               Zobay Legal Translate
@@ -634,19 +628,19 @@ function RealEstatePreview() {
             </span>
             <button
               type="button"
-              className="px-2.5 py-1 rounded bg-[#0E1B38] text-white font-semibold flex items-center gap-1 shadow-xs cursor-pointer hover:bg-[#1a2d54]"
+              className="px-2 py-0.5 rounded bg-[#0E1B38] text-white font-semibold flex items-center gap-1 shadow-xs cursor-pointer hover:bg-[#1a2d54]"
             >
               <Download className="size-3" /> Download Word file
             </button>
             <button
               type="button"
-              className="px-2 py-1 rounded border border-slate-200 text-slate-600 hover:bg-slate-50 cursor-pointer"
+              className="px-2 py-0.5 rounded border border-slate-200 text-slate-600 hover:bg-slate-50 cursor-pointer"
             >
               Download PDF
             </button>
             <button
               type="button"
-              className="px-2 py-1 rounded border border-slate-200 text-slate-600 hover:bg-slate-50 cursor-pointer hidden sm:inline-block"
+              className="px-2 py-0.5 rounded border border-slate-200 text-slate-600 hover:bg-slate-50 cursor-pointer hidden sm:inline-block"
             >
               Download original
             </button>
@@ -665,7 +659,7 @@ function RealEstatePreview() {
               <Maximize2 className="size-3 text-slate-400 cursor-pointer hover:text-slate-600" />
             </div>
 
-            <div className="p-3 rounded-lg bg-[#F8E8EC] border border-pink-200/80 font-serif text-[10px] text-stone-800 space-y-1.5 shadow-inner">
+            <div className="p-3 rounded-md bg-[#F8E8EC] border border-pink-200/80 font-serif text-[10px] text-stone-800 space-y-1.5 shadow-inner">
               <div className="text-center font-bold border-b border-pink-200/60 pb-1 text-[9px] text-stone-700 tracking-wider">
                 खसरा नं. 4/1 भाग - विक्रय पत्र पंजीयन
               </div>
@@ -688,7 +682,7 @@ function RealEstatePreview() {
               <Maximize2 className="size-3 text-slate-400 cursor-pointer hover:text-slate-600" />
             </div>
 
-            <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 text-[10px] text-slate-700 space-y-2 font-sans">
+            <div className="p-3 rounded-md bg-slate-50 border border-slate-200 text-[10px] text-slate-700 space-y-2 font-sans">
               {/* Boundaries Table */}
               <div className="border border-slate-200 rounded overflow-hidden text-[9px]">
                 <table className="w-full divide-y divide-slate-200">
@@ -845,7 +839,7 @@ export function FeaturesTabs({
               </div>
             </div>
 
-            {/* Right Column: High-Fidelity Practice Area Mockup */}
+            {/* Right Column: High-Fidelity Practice Area Mockup with reduced corner radius */}
             <div className="lg:col-span-7">
               {activeTab.id === "mna" && <MnAPreview />}
               {activeTab.id === "inhouse" && <InHousePreview />}
