@@ -29,7 +29,7 @@ const framerEase = [0.22, 1, 0.36, 1] as const;
 
 // Unified shared card container styling for 100% identical dimensions across all 4 practice tabs
 const SHARED_CARD_CONTAINER =
-  "relative w-full h-[430px] sm:h-[450px] lg:h-[465px] rounded-2xl bg-[#B8D3E5] p-3 sm:p-4 lg:p-5 select-none shadow-sm overflow-hidden flex items-center justify-center";
+  "relative w-full h-[450px] sm:h-[470px] lg:h-[485px] rounded-2xl bg-[#B8D3E5] p-3 sm:p-4 lg:p-5 select-none shadow-sm overflow-hidden flex items-center justify-center";
 
 export interface PracticeTab {
   id: string;
@@ -80,8 +80,8 @@ const TABS: PracticeTab[] = [
 ];
 
 /* ─────────────────────────────────────────────────────────────
-   Mockup 1: M&A (Parallel Review Matrix with Dynamic Row Pop-up)
-   Pop-up card appears directly below whichever row is selected.
+   Mockup 1: M&A (Parallel Review Matrix with Complete Pop-up Visibility)
+   Pop-up card is 100% completely visible inside the window without clipping.
    No search icon. Table evenly fills the entire card with zero bottom gap.
    ───────────────────────────────────────────────────────────── */
 function MnAPreview() {
@@ -89,27 +89,6 @@ function MnAPreview() {
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
   const [isClicking, setIsClicking] = useState(false);
   const [cursorPhase, setCursorPhase] = useState<"moving" | "clicking" | "done">("moving");
-  const [popupTop, setPopupTop] = useState<number>(185);
-  const rowRefs = React.useRef<(HTMLTableRowElement | null)[]>([]);
-
-  // Calculate dynamic top position directly below whichever row is selected
-  const updatePopupPosition = (rowIndex: number) => {
-    const el = rowRefs.current[rowIndex];
-    if (el) {
-      const top = el.offsetTop + el.offsetHeight + 4;
-      // If popup height (~195px) would overflow the bottom of the card (~390px),
-      // anchor it to stay comfortably contained inside the window
-      if (top + 195 > 385) {
-        setPopupTop(Math.max(105, 385 - 195));
-      } else {
-        setPopupTop(top);
-      }
-    }
-  };
-
-  useEffect(() => {
-    updatePopupPosition(selectedRow);
-  }, [selectedRow]);
 
   // Automatic mouse glide and click animation to Row 3 (index 2)
   useEffect(() => {
@@ -117,12 +96,11 @@ function MnAPreview() {
       setCursorPhase("clicking");
       setIsClicking(true);
 
-      // Click happens -> opens details card directly below Row 3
+      // Click happens -> opens details card overlapping cleanly and 100% visible
       setTimeout(() => {
         setIsDetailsOpen(true);
         setIsClicking(false);
         setCursorPhase("done");
-        updatePopupPosition(2);
       }, 350);
     }, 850);
 
@@ -132,7 +110,6 @@ function MnAPreview() {
   const handleRowClick = (index: number) => {
     setSelectedRow(index);
     setIsClicking(true);
-    updatePopupPosition(index);
     setTimeout(() => {
       setIsClicking(false);
       setIsDetailsOpen(true);
@@ -241,9 +218,6 @@ function MnAPreview() {
                 return (
                   <tr
                     key={i}
-                    ref={(el) => {
-                      rowRefs.current[i] = el;
-                    }}
                     onClick={() => handleRowClick(i)}
                     className={cn(
                       "transition-colors cursor-pointer select-none",
@@ -321,16 +295,15 @@ function MnAPreview() {
           </table>
         </div>
 
-        {/* Floating File Details Card: Positioned DIRECTLY BELOW whichever row is selected */}
+        {/* Floating File Details Card: 100% COMPLETELY VISIBLE inside the window */}
         <AnimatePresence>
           {isDetailsOpen && (
             <motion.div
-              initial={{ opacity: 0, y: 10, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1, top: popupTop }}
-              exit={{ opacity: 0, y: 8, scale: 0.96 }}
-              transition={{ type: "spring", stiffness: 380, damping: 28 }}
-              style={{ top: popupTop }}
-              className="absolute right-2 sm:right-3 max-w-[340px] sm:max-w-[390px] w-[90%] bg-white rounded-xl border border-slate-200/95 shadow-2xl p-3 sm:p-3.5 text-left text-xs z-30"
+              initial={{ opacity: 0, y: 16, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12, scale: 0.96 }}
+              transition={{ type: "spring", stiffness: 400, damping: 28 }}
+              className="absolute bottom-2.5 right-2.5 sm:bottom-3.5 sm:right-3.5 max-w-[340px] sm:max-w-[400px] w-[90%] bg-white rounded-xl border border-slate-200/95 shadow-2xl p-3 sm:p-3.5 text-left text-xs z-30"
             >
               <div className="flex items-center justify-between pb-1.5 border-b border-slate-100">
                 <span className="text-[9.5px] font-bold text-slate-500 uppercase tracking-wider">
