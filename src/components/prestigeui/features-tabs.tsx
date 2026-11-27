@@ -22,7 +22,6 @@ import {
   HelpCircle,
   AlertCircle,
   X,
-  MousePointer2,
 } from "lucide-react";
 import { cn } from "@/utils/cn";
 
@@ -77,36 +76,40 @@ const TABS: PracticeTab[] = [
 ];
 
 /* ─────────────────────────────────────────────────────────────
-   Mockup 1: M&A (Parallel Review with Click-to-Open Details Card)
+   Mockup 1: M&A (Automatic Mouse Glide & Click to Open Details)
    Exact match to Image 4 & user's click demonstration
    ───────────────────────────────────────────────────────────── */
 function MnAPreview() {
-  const [selectedRow, setSelectedRow] = useState(2); // 3rd row (Lease Deed - F...)
+  const [selectedRow, setSelectedRow] = useState(2); // Row 3: Lease Deed - F...
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
-  const [hasClicked, setHasClicked] = useState(false);
-  const [rippleActive, setRippleActive] = useState(false);
+  const [isClicking, setIsClicking] = useState(false);
+  const [cursorPhase, setCursorPhase] = useState<"moving" | "clicking" | "done">("moving");
 
-  // Auto-simulate mouse cursor glide and click on mount
+  // Automatic mouse glide and click animation cycle
   useEffect(() => {
-    // 1. Cursor moves to row 3 and clicks at 900ms
-    const clickTimer = setTimeout(() => {
-      setRippleActive(true);
+    // 1. Mouse glides to row 3 for 900ms
+    const glideTimer = setTimeout(() => {
+      setCursorPhase("clicking");
+      setIsClicking(true);
+
+      // 2. Click happens at 1100ms -> triggers details card opening
       setTimeout(() => {
         setIsDetailsOpen(true);
-        setHasClicked(true);
-        setRippleActive(false);
-      }, 300);
-    }, 1100);
+        setIsClicking(false);
+        setCursorPhase("done");
+      }, 350);
+    }, 950);
 
-    return () => clearTimeout(clickTimer);
+    return () => clearTimeout(glideTimer);
   }, []);
 
   const handleRowClick = (index: number) => {
     setSelectedRow(index);
-    setRippleActive(true);
-    setTimeout(() => setRippleActive(false), 400);
-    setIsDetailsOpen(true);
-    setHasClicked(true);
+    setIsClicking(true);
+    setTimeout(() => {
+      setIsClicking(false);
+      setIsDetailsOpen(true);
+    }, 250);
   };
 
   const rows = [
@@ -114,31 +117,43 @@ function MnAPreview() {
       file: "Lease Agreeme...",
       termination: "Only the Lessee may terminate early, on three months' written notice after the lock-in",
       term: "9 years, from 1 June 2023 to 31 May 2032 (Clause 2).",
+      detailsSummary: "Only Lessee termination right after lock-in period of 36 months.",
+      detailsQuote: "Lessee may terminate after lock-in on three months' prior written notice to Lessor (Clause 7.1).",
     },
     {
       file: "Lease Deed - E...",
       termination: "No early exit. The Lessor may terminate only for an uncured breach by the Lessee (Clause 7.2).",
       term: "30 years, from 1 June 2019 to 31 May 2049 (Clause 2).",
+      detailsSummary: "No voluntary early exit. Lessor sole remedy for material breach.",
+      detailsQuote: "Neither party has voluntary right of premature determination except upon insolvency or uncured default.",
     },
     {
       file: "Lease Deed - F...",
       termination: "Either party may terminate after the lock-in on six months' written notice (Clause...",
       term: "9 years, from 1 January 2023 to 31 December 2031 (Clause 2).",
+      detailsSummary: "Either party may terminate after the lock-in on six months' written notice (Clause 7.1). The Lessor may also terminate if rent stays unpaid for 60 days (Clause 7.2).",
+      detailsQuote: "Once the lock-in period of 36 months from 1 January 2023 has run, either party may terminate the Lease by giving the other six months' prior written notice, without assigning any reason.",
     },
     {
       file: "Lease Deed - H...",
       termination: "Lock-in period of 24 months. Thereafter, 90 days written notice required by either party.",
       term: "5 years, from 1 April 2021 to 31 March 2026 (Clause 3.1).",
+      detailsSummary: "Standard 24-month lock-in. Mutual exit on 90 days notice.",
+      detailsQuote: "Upon completion of twenty-four months, either party may terminate by 90 days notice in writing.",
     },
     {
       file: "Sub-Lease Dee...",
       termination: "Lessor right of re-entry on 15 days notice upon failure to remedy payment breach.",
       term: "3 years, from 1 September 2022 to 31 August 2025 (Clause 2).",
+      detailsSummary: "Right of re-entry on default after 15 days statutory cure notice.",
+      detailsQuote: "Lessor reserves immediate right of re-entry and forfeiture of sub-lease upon failure of payment.",
     },
   ];
 
+  const activeRow = rows[selectedRow];
+
   return (
-    <div className="relative w-full min-h-[490px] rounded-2xl bg-[#B8D3E5] p-3 sm:p-5 lg:p-6 select-none shadow-sm overflow-hidden flex flex-col justify-start">
+    <div className="relative w-full min-h-[500px] rounded-2xl bg-[#B8D3E5] p-3 sm:p-5 lg:p-6 select-none shadow-sm overflow-hidden flex flex-col justify-start">
       {/* Main Table Window */}
       <motion.div
         initial={{ opacity: 0, y: 10 }}
@@ -155,40 +170,35 @@ function MnAPreview() {
           </div>
 
           <div className="flex items-center gap-2">
-            <motion.button
-              type="button"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-50 hover:bg-slate-100 text-slate-700 text-[11px] font-medium border border-slate-200/80 cursor-pointer"
-            >
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-50 text-slate-700 text-[11px] font-medium border border-slate-200/80">
               <Sparkles className="size-3 text-amber-500" />
               <span>Ask Zobay Legal</span>
-            </motion.button>
-            <div className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-slate-50 border border-slate-200/80 text-[11px] text-slate-600 cursor-pointer hover:bg-slate-100">
+            </div>
+            <div className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-slate-50 border border-slate-200/80 text-[11px] text-slate-600">
               <span>+ Add</span>
               <ChevronDown className="size-3 text-slate-400" />
             </div>
             <div className="flex items-center gap-1.5 pl-1 border-l border-slate-200 text-slate-400">
-              <ThumbsUp className="size-3 hover:text-slate-600 cursor-pointer" />
-              <ThumbsDown className="size-3 hover:text-slate-600 cursor-pointer" />
-              <Download className="size-3 hover:text-slate-600 cursor-pointer" />
+              <ThumbsUp className="size-3" />
+              <ThumbsDown className="size-3" />
+              <Download className="size-3" />
             </div>
           </div>
         </div>
 
-        {/* Clause Comparison Matrix Table */}
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-[11px] sm:text-xs">
+        {/* Clean Fixed Columns Table (No horizontal scrollbar) */}
+        <div className="w-full">
+          <table className="w-full table-fixed text-left text-[11px] sm:text-xs">
             <thead>
               <tr className="border-b border-slate-100 bg-slate-50/60 text-[10px] font-semibold text-slate-500 uppercase tracking-wider">
-                <th className="py-2.5 px-3 w-1/4">FILE NAME</th>
-                <th className="py-2.5 px-3 w-5/12">
+                <th className="py-2.5 px-3 w-[28%]">FILE NAME</th>
+                <th className="py-2.5 px-3 w-[44%]">
                   <div className="flex items-center gap-1.5">
                     <span className="size-1.5 rounded-full bg-slate-400" />
                     <span>TERMINATION RIGHTS</span>
                   </div>
                 </th>
-                <th className="py-2.5 px-3 w-1/3">
+                <th className="py-2.5 px-3 w-[28%]">
                   <div className="flex items-center gap-1.5">
                     <span className="size-1.5 rounded-full bg-slate-400" />
                     <span>LEASE TERM</span>
@@ -199,71 +209,74 @@ function MnAPreview() {
             <tbody className="divide-y divide-slate-100">
               {rows.map((r, i) => {
                 const isTargetRow = i === 2; // Row 3
+                const isSelected = selectedRow === i;
+
                 return (
                   <tr
                     key={i}
                     onClick={() => handleRowClick(i)}
                     className={cn(
-                      "transition-colors cursor-pointer group relative",
-                      selectedRow === i ? "bg-blue-50/60" : "hover:bg-slate-50/80"
+                      "transition-colors cursor-pointer group",
+                      isSelected ? "bg-blue-50/70" : "hover:bg-slate-50/80"
                     )}
                   >
-                    <td className="py-2.5 px-3 font-medium text-slate-700 whitespace-nowrap">
-                      <div className="flex items-center gap-1.5">
-                        <span className="text-[9px] font-bold text-red-600 bg-red-50 border border-red-200 px-1 py-0.2 rounded">
+                    {/* File Name */}
+                    <td className="py-2.5 px-3 font-medium text-slate-700 truncate">
+                      <div className="flex items-center gap-1.5 truncate">
+                        <span className="text-[9px] font-bold text-red-600 bg-red-50 border border-red-200 px-1 py-0.2 rounded shrink-0">
                           PDF
                         </span>
-                        <span className="truncate max-w-[100px] sm:max-w-none">{r.file}</span>
+                        <span className="truncate">{r.file}</span>
                       </div>
                     </td>
+
+                    {/* Termination Rights with Interactive Target */}
                     <td className="py-2.5 px-3 text-slate-600 leading-snug">
-                      <div className="flex items-center justify-between gap-1.5">
+                      <div className="flex items-center justify-between gap-1">
                         <span className="truncate">{r.termination}</span>
 
-                        {/* Interactive Click Target on Row 3 (matching image) */}
                         {isTargetRow && (
-                          <div className="relative inline-flex items-center justify-center shrink-0">
-                            {/* Blue inspect icon */}
-                            <motion.button
+                          <div className="relative inline-flex items-center justify-center shrink-0 ml-1">
+                            {/* Blue inspect button */}
+                            <button
                               type="button"
-                              whileHover={{ scale: 1.15 }}
-                              whileTap={{ scale: 0.9 }}
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                handleRowClick(i);
-                              }}
-                              className="size-4 rounded-full bg-blue-100 hover:bg-blue-200 text-blue-700 flex items-center justify-center shadow-xs transition-colors cursor-pointer"
-                              title="Click to view clause details"
+                              className={cn(
+                                "size-4 rounded-full flex items-center justify-center transition-all shadow-xs",
+                                isSelected
+                                  ? "bg-blue-600 text-white"
+                                  : "bg-blue-100 text-blue-700 hover:bg-blue-200"
+                              )}
+                              title="Click to inspect clause details"
                             >
                               <Search className="size-2.5 stroke-[2.5]" />
-                            </motion.button>
+                            </button>
 
-                            {/* Click Ripple Wave Animation */}
-                            {rippleActive && (
+                            {/* Expanding click ripple effect */}
+                            {isClicking && (
                               <motion.span
-                                initial={{ scale: 0.8, opacity: 1 }}
-                                animate={{ scale: 2.4, opacity: 0 }}
-                                transition={{ duration: 0.45, ease: "easeOut" }}
+                                initial={{ scale: 0.6, opacity: 1 }}
+                                animate={{ scale: 2.6, opacity: 0 }}
+                                transition={{ duration: 0.4, ease: "easeOut" }}
                                 className="absolute size-4 rounded-full border-2 border-blue-500 pointer-events-none"
                               />
                             )}
 
-                            {/* Animated Demonstration Mouse Pointer */}
-                            {!hasClicked && (
+                            {/* Automatic Animated Mouse Pointer Glide & Click */}
+                            {cursorPhase !== "done" && (
                               <motion.div
-                                initial={{ opacity: 0, x: 50, y: 35 }}
+                                initial={{ opacity: 0, x: 75, y: 50, scale: 1 }}
                                 animate={{
                                   opacity: [0, 1, 1, 1, 0],
-                                  x: [50, 0, 0, 0, 0],
-                                  y: [35, 0, 0, 0, 0],
-                                  scale: [1, 1, 0.85, 1, 1],
+                                  x: [75, 0, 0, 0, 0],
+                                  y: [50, 0, 0, 0, 0],
+                                  scale: [1, 1, 0.82, 1, 1],
                                 }}
                                 transition={{
-                                  duration: 1.4,
-                                  times: [0, 0.45, 0.7, 0.85, 1],
+                                  duration: 1.35,
+                                  times: [0, 0.55, 0.75, 0.9, 1],
                                   ease: "easeInOut",
                                 }}
-                                className="absolute -bottom-1 -right-1 z-30 pointer-events-none text-slate-900 drop-shadow-md"
+                                className="absolute -bottom-1 -right-1 z-30 pointer-events-none drop-shadow-lg"
                               >
                                 <svg
                                   className="size-5 fill-slate-900 text-white"
@@ -279,7 +292,9 @@ function MnAPreview() {
                         )}
                       </div>
                     </td>
-                    <td className="py-2.5 px-3 text-slate-600 leading-snug">
+
+                    {/* Lease Term */}
+                    <td className="py-2.5 px-3 text-slate-600 leading-snug truncate">
                       <span className="truncate block">{r.term}</span>
                     </td>
                   </tr>
@@ -290,13 +305,13 @@ function MnAPreview() {
         </div>
       </motion.div>
 
-      {/* Floating File Details Card (Opens on mouse click as requested) */}
+      {/* Floating File Details Card (Opens automatically after the mouse click) */}
       <AnimatePresence>
         {isDetailsOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.96 }}
+            initial={{ opacity: 0, y: 22, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 16, scale: 0.96 }}
+            exit={{ opacity: 0, y: 16, scale: 0.95 }}
             transition={{ type: "spring", stiffness: 420, damping: 28 }}
             className="mt-3 sm:mt-0 sm:absolute sm:bottom-4 sm:right-4 sm:max-w-md w-full bg-white rounded-xl border border-slate-200 shadow-2xl p-4 text-left text-xs z-20"
           >
@@ -322,7 +337,7 @@ function MnAPreview() {
                 Termination Rights
               </h4>
               <p className="mt-1 text-slate-600 text-[11px] leading-relaxed">
-                Either party may terminate after the lock-in on six months&apos; written notice (Clause 7.1). The Lessor may also terminate if rent stays unpaid for 60 days (Clause 7.2).
+                {activeRow.detailsSummary}
               </p>
 
               <div className="mt-2.5 text-[11px] text-slate-800">
@@ -330,7 +345,7 @@ function MnAPreview() {
                   Mutual right after the lock-in
                 </span>
                 <p className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 leading-relaxed font-sans shadow-xs">
-                  Once the lock-in period of 36 months from 1 January 2023 has run, <strong className="font-semibold text-slate-900">either party may terminate the Lease</strong> by giving the other <strong className="font-semibold text-slate-900">six months&apos; prior written notice</strong>, without assigning any reason.{" "}
+                  {activeRow.detailsQuote}{" "}
                   <span className="inline-block text-[9px] font-bold bg-blue-100 text-blue-700 px-1 rounded">1</span>
                 </p>
               </div>
@@ -338,24 +353,6 @@ function MnAPreview() {
           </motion.div>
         )}
       </AnimatePresence>
-
-      {/* Re-open helper hint if user closed the card */}
-      {!isDetailsOpen && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="mt-3 self-end"
-        >
-          <button
-            type="button"
-            onClick={() => setIsDetailsOpen(true)}
-            className="px-3 py-1.5 rounded-lg bg-white/90 hover:bg-white text-slate-800 text-[11px] font-semibold border border-slate-200/80 shadow-sm flex items-center gap-1.5 cursor-pointer transition-all"
-          >
-            <Search className="size-3 text-blue-600" />
-            <span>Click row to open File Details</span>
-          </button>
-        </motion.div>
-      )}
     </div>
   );
 }
@@ -493,7 +490,7 @@ function InHousePreview() {
    ───────────────────────────────────────────────────────────── */
 function LitigationPreview() {
   return (
-    <div className="relative w-full min-h-[490px] rounded-2xl bg-[#B8D3E5] p-3 sm:p-5 lg:p-6 select-none shadow-sm flex flex-col justify-center">
+    <div className="relative w-full min-h-[500px] rounded-2xl bg-[#B8D3E5] p-3 sm:p-5 lg:p-6 select-none shadow-sm flex flex-col justify-center">
       <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
         {/* Left: Court Judgment Document Viewer */}
         <motion.div
@@ -609,7 +606,7 @@ function LitigationPreview() {
    ───────────────────────────────────────────────────────────── */
 function RealEstatePreview() {
   return (
-    <div className="relative w-full min-h-[490px] rounded-2xl bg-[#B8D3E5] p-3 sm:p-5 lg:p-6 select-none shadow-sm flex flex-col justify-center">
+    <div className="relative w-full min-h-[500px] rounded-2xl bg-[#B8D3E5] p-3 sm:p-5 lg:p-6 select-none shadow-sm flex flex-col justify-center">
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
