@@ -1047,11 +1047,6 @@ function HearingUpdatesDashboard() {
           >
             <path d="M5.5 3.21V20.8c0 .45.54.67.85.35l4.86-4.86a.5.5 0 0 1 .35-.15h6.87a.5.5 0 0 0 .35-.85L6.35 2.85a.5.5 0 0 0-.85.36z" />
           </svg>
-
-          {/* Golden click badge */}
-          <div className="absolute -bottom-5 left-3 px-1.5 py-0.5 rounded bg-[#17324D] text-[#FAF8F5] text-[9px] font-mono whitespace-nowrap shadow-md border border-amber-300/40">
-            {isClicking ? "Opening Hearing Dossier..." : "Inspecting Cause List..."}
-          </div>
         </motion.div>
       )}
 
@@ -1634,17 +1629,6 @@ function DocumentOcrDashboard() {
           >
             <path d="M5.5 3.21V20.8c0 .45.54.67.85.35l4.86-4.86a.5.5 0 0 1 .35-.15h6.87a.5.5 0 0 0 .35-.85L6.35 2.85a.5.5 0 0 0-.85.36z" />
           </svg>
-
-          {/* Golden click badge */}
-          <div className="absolute -bottom-5 left-3 px-1.5 py-0.5 rounded bg-[#17324D] text-[#FAF8F5] text-[9px] font-mono whitespace-nowrap shadow-md border border-amber-300/40">
-            {isClicking
-              ? viewMode === "upload"
-                ? "Translating Kannada Deed..."
-                : "Resetting Workspace..."
-              : viewMode === "upload"
-              ? "Selecting Translate..."
-              : "Reviewing Dual Translation..."}
-          </div>
         </motion.div>
       )}
     </div>
@@ -1664,7 +1648,6 @@ function LegalIntelligenceDashboard() {
   const [isClicking, setIsClicking] = useState(false);
   const [cursorVisible, setCursorVisible] = useState(true);
   const [isPaused, setIsPaused] = useState(false);
-  const [cursorActionLabel, setCursorActionLabel] = useState("Entering CNR Number...");
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
@@ -1802,7 +1785,6 @@ function LegalIntelligenceDashboard() {
 
       // 1. Cursor glides to the Search Bar input
       schedule(() => {
-        setCursorActionLabel("Clicking Search Bar...");
         const pos = getCoords(searchInputRef.current);
         if (pos) setCursorCoords(pos);
       }, 500);
@@ -1814,7 +1796,6 @@ function LegalIntelligenceDashboard() {
 
       schedule(() => {
         setIsClicking(false);
-        setCursorActionLabel(`Typing ${targetCase.courtBadge}...`);
       }, 1350);
 
       // 3. Typewriter animation for the CNR
@@ -1829,7 +1810,6 @@ function LegalIntelligenceDashboard() {
 
       // 4. Cursor glides to the Search button
       schedule(() => {
-        setCursorActionLabel("Searching eCourts CIS...");
         const pos = getCoords(searchBtnRef.current);
         if (pos) setCursorCoords(pos);
       }, 2750);
@@ -1851,7 +1831,6 @@ function LegalIntelligenceDashboard() {
 
       // 6. Glide cursor to "View Certified Copy" button on the loaded case card
       schedule(() => {
-        setCursorActionLabel("Inspecting Operative Order...");
         const pos = getCoords(viewOrderBtnRef.current);
         if (pos) setCursorCoords(pos);
       }, 4800);
@@ -1867,7 +1846,6 @@ function LegalIntelligenceDashboard() {
         // Position cursor at close button in modal header
         setTimeout(() => {
           if (!isMounted || isPaused) return;
-          setCursorActionLabel("Reviewing Certified Copy...");
           const pos = getCoords(closeModalBtnRef.current);
           if (pos) setCursorCoords(pos);
         }, 350);
@@ -1875,7 +1853,6 @@ function LegalIntelligenceDashboard() {
 
       // 8. User reads the certified order (~3.2 seconds), then cursor clicks close
       schedule(() => {
-        setCursorActionLabel("Closing Order Preview...");
         const pos = getCoords(closeModalBtnRef.current);
         if (pos) setCursorCoords(pos);
       }, 8900);
@@ -2341,11 +2318,6 @@ function LegalIntelligenceDashboard() {
               className="absolute -top-1 -left-1 size-5 rounded-full bg-amber-400/50 border border-amber-300 pointer-events-none"
             />
           )}
-
-          {/* Golden click badge */}
-          <div className="absolute -bottom-5 left-3 px-1.5 py-0.5 rounded bg-[#17324D] text-[#FAF8F5] text-[9px] font-mono whitespace-nowrap shadow-md border border-amber-300/40">
-            {isClicking ? "Executing Action..." : cursorActionLabel}
-          </div>
         </motion.div>
       )}
     </div>
