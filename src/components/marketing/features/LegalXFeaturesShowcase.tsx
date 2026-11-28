@@ -1776,14 +1776,7 @@ function LegalIntelligenceDashboard() {
     };
   };
 
-  // Automated Virtual Mouse Cursor Story Sequence:
-  // 1. Move to search input
-  // 2. Click search input & type CNR number
-  // 3. Move to Search button & click Search
-  // 4. Case information loads below search bar
-  // 5. Move to "View Certified Copy" button & click -> open modal
-  // 6. Read order -> click close button in modal
-  // 7. Move back to search input -> clear and type next CNR -> repeat
+  // Automated Virtual Mouse Cursor Story Sequence: Continuous infinite rotation
   useEffect(() => {
     if (isPaused) return;
 
@@ -1797,158 +1790,120 @@ function LegalIntelligenceDashboard() {
       timeouts.push(id);
     };
 
-    // Step 1: Cursor appears and glides to Search Input bar
-    schedule(() => {
+    const runCaseCycle = (idx: number) => {
+      if (!isMounted || isPaused) return;
+
+      const targetCase = sampleCases[idx];
+      setActiveCaseIndex(idx);
+      setSearchStatus("empty");
+      setSearchQuery("");
+      setIsOrderModalOpen(false);
       setCursorVisible(true);
-      setCursorActionLabel("Clicking Search Bar...");
-      const pos = getCoords(searchInputRef.current);
-      if (pos) setCursorCoords(pos);
-    }, 1000);
 
-    // Step 2: Click into Search bar
-    schedule(() => {
-      setIsClicking(true);
-    }, 1800);
+      // 1. Cursor glides to the Search Bar input
+      schedule(() => {
+        setCursorActionLabel("Clicking Search Bar...");
+        const pos = getCoords(searchInputRef.current);
+        if (pos) setCursorCoords(pos);
+      }, 500);
 
-    schedule(() => {
-      setIsClicking(false);
-      setCursorActionLabel("Typing CNR Number...");
-    }, 2100);
+      // 2. Click into the Search input
+      schedule(() => {
+        setIsClicking(true);
+      }, 1100);
 
-    // Step 3: Realistic typewriter effect into search input
-    const targetCnr1 = "KAR-HC-2026-0042";
-    schedule(() => setSearchQuery("KAR-"), 2400);
-    schedule(() => setSearchQuery("KAR-HC-"), 2700);
-    schedule(() => setSearchQuery("KAR-HC-2026-"), 3000);
-    schedule(() => {
-      setSearchQuery(targetCnr1);
-      setActiveCaseIndex(0);
-    }, 3300);
+      schedule(() => {
+        setIsClicking(false);
+        setCursorActionLabel(`Typing ${targetCase.courtBadge}...`);
+      }, 1350);
 
-    // Step 4: Glide to Search button
-    schedule(() => {
-      setCursorActionLabel("Searching eCourts CIS...");
-      const pos = getCoords(searchBtnRef.current);
-      if (pos) setCursorCoords(pos);
-    }, 3800);
+      // 3. Typewriter animation for the CNR
+      const cnr = targetCase.cnr;
+      const part1 = cnr.slice(0, 4);
+      const part2 = cnr.slice(0, 7);
+      const part3 = cnr.slice(0, 12);
+      schedule(() => setSearchQuery(part1), 1600);
+      schedule(() => setSearchQuery(part2), 1850);
+      schedule(() => setSearchQuery(part3), 2100);
+      schedule(() => setSearchQuery(cnr), 2350);
 
-    // Step 5: Click Search button
-    schedule(() => {
-      setIsClicking(true);
-      setSearchStatus("searching");
-    }, 4600);
+      // 4. Cursor glides to the Search button
+      schedule(() => {
+        setCursorActionLabel("Searching eCourts CIS...");
+        const pos = getCoords(searchBtnRef.current);
+        if (pos) setCursorCoords(pos);
+      }, 2750);
 
-    schedule(() => {
-      setIsClicking(false);
-      // Reveal case information below search bar
-      setTimeout(() => {
-        if (!isMounted) return;
-        setSearchStatus("loaded");
-      }, 650);
-    }, 4900);
+      // 5. Click the Search button
+      schedule(() => {
+        setIsClicking(true);
+        setSearchStatus("searching");
+      }, 3350);
 
-    // Step 6: Glide to "View Certified Copy" button on the loaded card
-    schedule(() => {
-      setCursorActionLabel("Inspecting Operative Order...");
-      const pos = getCoords(viewOrderBtnRef.current);
-      if (pos) setCursorCoords(pos);
-    }, 6400);
+      schedule(() => {
+        setIsClicking(false);
+        // Reveal case information
+        setTimeout(() => {
+          if (!isMounted || isPaused) return;
+          setSearchStatus("loaded");
+        }, 600);
+      }, 3600);
 
-    // Step 7: Click "View Certified Copy" -> opens order modal
-    schedule(() => {
-      setIsClicking(true);
-      setIsOrderModalOpen(true);
-    }, 7200);
+      // 6. Glide cursor to "View Certified Copy" button on the loaded case card
+      schedule(() => {
+        setCursorActionLabel("Inspecting Operative Order...");
+        const pos = getCoords(viewOrderBtnRef.current);
+        if (pos) setCursorCoords(pos);
+      }, 4800);
 
-    schedule(() => {
-      setIsClicking(false);
-      // Wait for modal transition then position cursor near close button
-      setTimeout(() => {
-        if (!isMounted) return;
-        setCursorActionLabel("Reviewing Certified Copy...");
+      // 7. Click "View Certified Copy" button -> opens modal
+      schedule(() => {
+        setIsClicking(true);
+        setIsOrderModalOpen(true);
+      }, 5500);
+
+      schedule(() => {
+        setIsClicking(false);
+        // Position cursor at close button in modal header
+        setTimeout(() => {
+          if (!isMounted || isPaused) return;
+          setCursorActionLabel("Reviewing Certified Copy...");
+          const pos = getCoords(closeModalBtnRef.current);
+          if (pos) setCursorCoords(pos);
+        }, 350);
+      }, 5750);
+
+      // 8. User reads the certified order (~3.2 seconds), then cursor clicks close
+      schedule(() => {
+        setCursorActionLabel("Closing Order Preview...");
         const pos = getCoords(closeModalBtnRef.current);
         if (pos) setCursorCoords(pos);
-      }, 400);
-    }, 7500);
+      }, 8900);
 
-    // Step 8: Read modal order (~3.2s) -> glide to close button
-    schedule(() => {
-      setCursorActionLabel("Closing Order Preview...");
-      const pos = getCoords(closeModalBtnRef.current);
-      if (pos) setCursorCoords(pos);
-    }, 10800);
-
-    schedule(() => {
-      setIsClicking(true);
-      setIsOrderModalOpen(false);
-    }, 11600);
-
-    schedule(() => {
-      setIsClicking(false);
-    }, 11900);
-
-    // Step 9: Glide back to Search Input to enter next CNR
-    schedule(() => {
-      setCursorActionLabel("Entering New CNR...");
-      const pos = getCoords(searchInputRef.current);
-      if (pos) setCursorCoords(pos);
-    }, 12800);
-
-    schedule(() => {
-      setIsClicking(true);
-      setSearchQuery("");
-      setSearchStatus("empty");
-    }, 13600);
-
-    schedule(() => {
-      setIsClicking(false);
-      setCursorActionLabel("Typing Delhi HC CNR...");
-    }, 13900);
-
-    // Step 10: Type second CNR (Delhi HC)
-    const targetCnr2 = "DL-HC-2026-0891";
-    schedule(() => setSearchQuery("DL-"), 14200);
-    schedule(() => setSearchQuery("DL-HC-"), 14500);
-    schedule(() => {
-      setSearchQuery(targetCnr2);
-      setActiveCaseIndex(1);
-    }, 14800);
-
-    // Step 11: Glide to Search button
-    schedule(() => {
-      setCursorActionLabel("Searching Delhi High Court...");
-      const pos = getCoords(searchBtnRef.current);
-      if (pos) setCursorCoords(pos);
-    }, 15400);
-
-    // Step 12: Click Search button
-    schedule(() => {
-      setIsClicking(true);
-      setSearchStatus("searching");
-    }, 16200);
-
-    schedule(() => {
-      setIsClicking(false);
-      setTimeout(() => {
-        if (!isMounted) return;
-        setSearchStatus("loaded");
-      }, 650);
-    }, 16500);
-
-    // Step 13: Loop reset
-    const loopId = setInterval(() => {
-      if (isMounted && !isPaused) {
-        setSearchStatus("empty");
-        setSearchQuery("");
-        setActiveCaseIndex(0);
+      schedule(() => {
+        setIsClicking(true);
         setIsOrderModalOpen(false);
-      }
-    }, 20500);
+      }, 9500);
+
+      schedule(() => {
+        setIsClicking(false);
+        // 9. Move immediately to next case in infinite continuous cycle (0 -> 1 -> 2 -> 0 ...)
+        const nextIdx = (idx + 1) % sampleCases.length;
+        schedule(() => {
+          runCaseCycle(nextIdx);
+        }, 700);
+      }, 9750);
+    };
+
+    // Initial trigger: starts with Case 0 (Karnataka High Court)
+    const initTimer = setTimeout(() => {
+      runCaseCycle(0);
+    }, 400);
+    timeouts.push(initTimer);
 
     return () => {
       isMounted = false;
       timeouts.forEach(clearTimeout);
-      clearInterval(loopId);
     };
   }, [isPaused]);
 
