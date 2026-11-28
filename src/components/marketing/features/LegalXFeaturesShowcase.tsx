@@ -71,6 +71,8 @@ function CaseManagementDashboard() {
     filings: string;
     milestones: string;
     proceduralNote: string;
+    recentOrder: string;
+    nextAction: string;
   }
 
   const cases: CaseRecord[] = [
@@ -90,6 +92,8 @@ function CaseManagementDashboard() {
       milestones: "3 of 5 Milestones Complete",
       proceduralNote:
         "Ad-interim stay on bank guarantee invocation granted till next listing date. Counter-affidavit and objection compilation synchronized under certified CNR record.",
+      recentOrder: "Interim Stay Order transcript uploaded by High Court Registry (Certified Copy bound)",
+      nextAction: "File consolidated convenience compilation with Section 9 stay precedents by 4:00 PM",
     },
     {
       id: "C-102",
@@ -107,6 +111,8 @@ function CaseManagementDashboard() {
       milestones: "2 of 4 Milestones Complete",
       proceduralNote:
         "Section 24 technical expert cross-examination underway. Pleadings, Section 31 dispute ledger, and 8 evidentiary exhibits bound in chamber workspace.",
+      recentOrder: "Procedural Order #12: Technical cross-examination timetable confirmed for 28 Nov",
+      nextAction: "Brief Senior Advocate on engineering defect ledger and prepare witness cross notes",
     },
     {
       id: "C-103",
@@ -124,6 +130,8 @@ function CaseManagementDashboard() {
       milestones: "4 of 5 Milestones Complete",
       proceduralNote:
         "Commercial Division pleadings closed. Joint schedule of documents and statement of admission/denial finalized for pre-trial case management.",
+      recentOrder: "Order 11 discovery inspection report taken on record; trial timeline scheduled",
+      nextAction: "Submit joint list of admitted documents to Court Master before pre-trial hearing",
     },
     {
       id: "C-104",
@@ -141,6 +149,8 @@ function CaseManagementDashboard() {
       milestones: "1 of 4 Milestones Complete",
       proceduralNote:
         "Notice returnable on 05 Dec 2026. Pre-existing operational dispute documentation and reconciliation certificates annexed for corporate debtor defence.",
+      recentOrder: "Notice directed to operational creditor; corporate debtor granted 2 weeks to reply",
+      nextAction: "File sworn reply affidavit proving pre-existing dispute under Section 8(2)(a)",
     },
     {
       id: "C-105",
@@ -158,6 +168,46 @@ function CaseManagementDashboard() {
       milestones: "4 of 5 Milestones Complete",
       proceduralNote:
         "Special Leave Petition tagged with lead constitutional question. Convenience compilation with Supreme Court Cases (SCC) citations bound for oral advocacy.",
+      recentOrder: "Notice issued on stay application; record of proceedings tagged with lead appeal",
+      nextAction: "Bind 3 sets of indexed precedent books with SCC headnotes for Chief Justice bench",
+    },
+    {
+      id: "C-106",
+      client: "Hindustan Unilever Ltd.",
+      caseNum: "FA 244/2026",
+      court: "Bombay High Court",
+      advocate: "Adv. Meenakshi Sundaram",
+      status: "Admitted",
+      priority: "Normal",
+      priorityColor: "bg-blue-50 text-blue-700 border-blue-200",
+      stage: "Paper Book Preparation",
+      counsel: "Commercial Appellate Division",
+      nextDate: "12 Dec 2026 · Hall 6",
+      filings: "16 Documents Filed",
+      milestones: "3 of 5 Milestones Complete",
+      proceduralNote:
+        "First appeal admitted against single bench commercial order. Compilation of lower court documentary exhibits underway for paper book binding.",
+      recentOrder: "Appellate bench directed compilation of certified trial court evidence papers",
+      nextAction: "Inspect registry paper book proofs and verify certified copies of exhibit ledger",
+    },
+    {
+      id: "C-107",
+      client: "Larsen & Toubro EPC",
+      caseNum: "OMP (COMM) 189/2026",
+      court: "Delhi High Court",
+      advocate: "Adv. Ananya Roy",
+      status: "Active Litigation",
+      priority: "High",
+      priorityColor: "bg-amber-50 text-amber-700 border-amber-200",
+      stage: "Section 34 Challenge",
+      counsel: "Infrastructure Arbitration Lead",
+      nextDate: "16 Dec 2026 · Hall 8",
+      filings: "28 Documents Filed",
+      milestones: "2 of 4 Milestones Complete",
+      proceduralNote:
+        "Petition challenging arbitral award on grounds of patent illegality. Complete arbitral record and tribunal transcripts indexed under High Court filing.",
+      recentOrder: "Notice issued to respondent; statutory deposit of arbitral sum verified",
+      nextAction: "Draft concise list of dates with cross-references to arbitrator record pages",
     },
   ];
 
@@ -173,8 +223,7 @@ function CaseManagementDashboard() {
         y: Math.round(rowRect.top - containerRect.top + rowRect.height / 2),
       };
     }
-    // Reliable geometric fallback
-    return { x: 190, y: 155 + index * 44 };
+    return { x: 190, y: 155 + index * 36 };
   };
 
   // Helper function to calculate exact pixel center of the close button
@@ -189,11 +238,10 @@ function CaseManagementDashboard() {
         y: Math.round(btnRect.top - containerRect.top + btnRect.height / 2),
       };
     }
-    // Fallback: top-right X button position
     if (containerEl) {
-      return { x: containerEl.clientWidth - 30, y: 78 };
+      return { x: containerEl.clientWidth - 28, y: 72 };
     }
-    return { x: 480, y: 78 };
+    return { x: 480, y: 72 };
   };
 
   // Continuous animation cycle: Glides directly onto row, clicks to open dossier,
@@ -243,14 +291,14 @@ function CaseManagementDashboard() {
                 setSelectedCaseId(null);
                 setHighlightedRowIndex(null);
 
-                // 7. Move to next row in sequence (0 -> 1 -> 2 -> 3 -> 4 -> 0)
+                // 7. Move to next row in sequence (0 -> 1 -> ... -> length - 1 -> 0)
                 const nextRow = (rowIndex + 1) % cases.length;
                 moveTimer = setTimeout(() => {
                   runStep(nextRow);
                 }, 400);
               }, 250);
             }, 650);
-          }, 3200); // 3.2s reading time
+          }, 3400); // 3.4s reading time
         }, 280);
       }, 700);
     };
@@ -387,6 +435,15 @@ function CaseManagementDashboard() {
             </tbody>
           </table>
         </div>
+
+        {/* Table Bottom Status Footer */}
+        <div className="border-t border-slate-100 px-3.5 py-1.5 bg-slate-50/60 shrink-0 flex items-center justify-between text-[10px] text-slate-500">
+          <span className="flex items-center gap-1.5">
+            <span className="size-1.5 rounded-full bg-emerald-500" />
+            Showing {cases.length} active litigation records
+          </span>
+          <span className="text-[#B48652] font-mono text-[9.5px]">Live Judicial Docket Sync</span>
+        </div>
       </div>
 
       {/* Floating Animated Virtual Mouse Pointer */}
@@ -427,22 +484,26 @@ function CaseManagementDashboard() {
         </motion.div>
       )}
 
-      {/* Interactive Detail Modal Drawer */}
+      {/* Interactive Detail Modal Drawer with NO empty white space */}
       <AnimatePresence>
         {activeCase && (
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 20 }}
+            exit={{ opacity: 0, y: 16 }}
             transition={{ type: "spring", stiffness: 400, damping: 28 }}
-            className="absolute inset-x-3 bottom-3 top-16 bg-white rounded-xl border border-slate-200/95 shadow-2xl p-4 text-left z-40 flex flex-col justify-between"
+            className="absolute inset-x-3 bottom-3 top-14 bg-white rounded-xl border border-slate-200/95 shadow-2xl p-3.5 text-left z-40 flex flex-col justify-between overflow-hidden"
           >
+            {/* Dossier Header */}
             <div>
               <div className="flex items-center justify-between pb-2 border-b border-slate-100">
                 <div className="flex items-center gap-2">
                   <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
                   <span className="text-xs font-bold text-[#17324D] uppercase tracking-wider font-mono">
                     Case Dossier · {activeCase.caseNum}
+                  </span>
+                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200/80 font-mono">
+                    Privileged
                   </span>
                 </div>
                 <button
@@ -451,55 +512,86 @@ function CaseManagementDashboard() {
                     setSelectedCaseId(null);
                     setHighlightedRowIndex(null);
                   }}
-                  className="size-6 rounded-md flex items-center justify-center hover:bg-slate-100 text-slate-500 hover:text-slate-900 transition-colors cursor-pointer border border-slate-200/60"
+                  className="size-6 rounded-md flex items-center justify-center hover:bg-slate-100 text-slate-500 hover:text-slate-900 transition-colors cursor-pointer border border-slate-200/70"
                   title="Close dossier"
                 >
                   <X className="size-3.5" />
                 </button>
               </div>
 
-              <div className="pt-3 space-y-3">
-                <div>
-                  <h4 className="font-serif text-base font-normal text-slate-900">{activeCase.client}</h4>
-                  <p className="text-[11px] text-slate-500 font-mono mt-0.5">
-                    Forum: {activeCase.court} · Case ID: {activeCase.id}
+              {/* Title & Forum */}
+              <div className="pt-2">
+                <h4 className="font-serif text-base font-normal text-slate-900 leading-tight">
+                  {activeCase.client}
+                </h4>
+                <p className="text-[10.5px] text-slate-500 font-mono mt-0.5">
+                  Forum: {activeCase.court} · Case ID: {activeCase.id}
+                </p>
+              </div>
+
+              {/* 4 Information Parameter Cards */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs pt-2.5">
+                <div className="p-2 rounded-lg bg-slate-50 border border-slate-200/80">
+                  <span className="text-[8.5px] uppercase font-bold text-slate-400 block">Lead Advocate</span>
+                  <span className="font-semibold text-slate-800 text-[10.5px] block truncate">{activeCase.advocate}</span>
+                </div>
+                <div className="p-2 rounded-lg bg-slate-50 border border-slate-200/80">
+                  <span className="text-[8.5px] uppercase font-bold text-slate-400 block">Current Stage</span>
+                  <span className="font-semibold text-blue-700 text-[10.5px] block truncate">{activeCase.stage}</span>
+                </div>
+                <div className="p-2 rounded-lg bg-slate-50 border border-slate-200/80">
+                  <span className="text-[8.5px] uppercase font-bold text-slate-400 block">Next Court Date</span>
+                  <span className="font-semibold text-slate-800 text-[10.5px] block truncate">{activeCase.nextDate}</span>
+                </div>
+                <div className="p-2 rounded-lg bg-slate-50 border border-slate-200/80">
+                  <span className="text-[8.5px] uppercase font-bold text-slate-400 block">Filings Bound</span>
+                  <span className="font-semibold text-emerald-700 text-[10.5px] block truncate">{activeCase.filings}</span>
+                </div>
+              </div>
+
+              {/* Procedural Milestone Note */}
+              <div className="p-2.5 mt-2 rounded-lg bg-[#FAF8F5] border border-amber-200/70 text-[10.5px] text-slate-700 leading-relaxed">
+                <strong className="text-slate-900 block mb-0.5 text-[10px] uppercase font-semibold text-[#B48652]">
+                  Procedural Milestone Note:
+                </strong>
+                {activeCase.proceduralNote}
+              </div>
+
+              {/* Two New Sections Filling the White Space: Recent Orders & Next Actions */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 text-[10.5px]">
+                <div className="p-2.5 rounded-lg bg-slate-50/80 border border-slate-200/80 space-y-1">
+                  <div className="flex items-center justify-between text-[9px] uppercase font-bold text-slate-500">
+                    <span>Recent Judicial Order</span>
+                    <span className="text-emerald-700 font-semibold">Verified</span>
+                  </div>
+                  <p className="text-slate-700 leading-snug text-[10px]">
+                    {activeCase.recentOrder}
                   </p>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-                  <div className="p-2 rounded bg-slate-50 border border-slate-200/80">
-                    <span className="text-[9px] uppercase font-bold text-slate-400 block">Lead Advocate</span>
-                    <span className="font-semibold text-slate-800 text-[11px]">{activeCase.advocate}</span>
+                <div className="p-2.5 rounded-lg bg-blue-50/50 border border-blue-200/70 space-y-1">
+                  <div className="flex items-center justify-between text-[9px] uppercase font-bold text-blue-900">
+                    <span>Assigned Action Item</span>
+                    <span className="text-blue-700 font-semibold">Urgent</span>
                   </div>
-                  <div className="p-2 rounded bg-slate-50 border border-slate-200/80">
-                    <span className="text-[9px] uppercase font-bold text-slate-400 block">Current Stage</span>
-                    <span className="font-semibold text-blue-700 text-[11px]">{activeCase.stage}</span>
-                  </div>
-                  <div className="p-2 rounded bg-slate-50 border border-slate-200/80">
-                    <span className="text-[9px] uppercase font-bold text-slate-400 block">Next Court Date</span>
-                    <span className="font-semibold text-slate-800 text-[11px]">{activeCase.nextDate}</span>
-                  </div>
-                  <div className="p-2 rounded bg-slate-50 border border-slate-200/80">
-                    <span className="text-[9px] uppercase font-bold text-slate-400 block">Filings Bound</span>
-                    <span className="font-semibold text-emerald-700 text-[11px]">{activeCase.filings}</span>
-                  </div>
-                </div>
-
-                <div className="p-2.5 rounded-lg bg-[#FAF8F5] border border-amber-200/70 text-[11px] text-slate-700 leading-relaxed">
-                  <strong className="text-slate-900 block mb-0.5">Procedural Milestone Note:</strong>
-                  {activeCase.proceduralNote}
+                  <p className="text-slate-700 leading-snug text-[10px]">
+                    {activeCase.nextAction}
+                  </p>
                 </div>
               </div>
             </div>
 
-            <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
-              <span className="text-[11px] text-slate-500 font-mono">Case Stage: {activeCase.milestones}</span>
+            {/* Dossier Footer with Stage Progress */}
+            <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs shrink-0">
+              <div className="flex items-center gap-2">
+                <span className="text-[11px] text-slate-600 font-mono">Case Stage: {activeCase.milestones}</span>
+              </div>
               <button
                 onClick={() => {
                   setSelectedCaseId(null);
                   setHighlightedRowIndex(null);
                 }}
-                className="px-3 py-1 rounded-md bg-[#17324D] text-white text-xs font-semibold hover:bg-[#102438] cursor-pointer"
+                className="px-3.5 py-1.5 rounded-md bg-[#17324D] hover:bg-[#102438] text-white text-xs font-semibold cursor-pointer shadow-2xs transition-colors"
               >
                 Back to Case List
               </button>
