@@ -1,0 +1,1537 @@
+"use client";
+
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  Briefcase,
+  Calendar,
+  FileText,
+  Radio,
+  Shield,
+  MessageSquare,
+  Search,
+  Check,
+  ChevronRight,
+  Clock,
+  ExternalLink,
+  Users,
+  Download,
+  Eye,
+  AlertCircle,
+  FileCheck,
+  Send,
+  Paperclip,
+  CheckCheck,
+  X,
+  Sparkles,
+  ArrowRight,
+  Filter,
+  Layers,
+  Lock,
+} from "lucide-react";
+import { cn } from "@/utils/cn";
+
+const framerEase = [0.22, 1, 0.36, 1] as const;
+
+/* ─────────────────────────────────────────────────────────────
+   SHARED CONTAINER FOR THE RIGHT-SIDE INTERACTIVE DASHBOARD
+   Soft blue-grey frame matching the reference image & solutions cards
+   ───────────────────────────────────────────────────────────── */
+const DASHBOARD_CONTAINER =
+  "relative w-full h-[520px] sm:h-[550px] lg:h-[580px] rounded-2xl bg-[#B8D3E5] p-3 sm:p-4.5 select-none shadow-sm overflow-hidden flex items-center justify-center";
+
+/* ═════════════════════════════════════════════════════════════
+   DASHBOARD 01: CLIENT & CASE MANAGEMENT
+   ═════════════════════════════════════════════════════════════ */
+function CaseManagementDashboard() {
+  const [selectedCaseId, setSelectedCaseId] = useState<string | null>(null);
+
+  const cases = [
+    {
+      id: "C-101",
+      client: "Aarav Infrastructure Ltd.",
+      caseNum: "WP(C) 1042/2026",
+      court: "Karnataka High Court",
+      advocate: "Adv. Priya Sharma",
+      status: "Active Litigation",
+      priority: "Critical",
+      priorityColor: "bg-rose-50 text-rose-700 border-rose-200",
+      stage: "Admission & Stay Hearing",
+      counsel: "Senior Counsel Briefed",
+      nextDate: "30 Oct 2026 · Hall 4",
+      filings: "14 Documents Filed",
+    },
+    {
+      id: "C-102",
+      client: "Tata Power Corporation",
+      caseNum: "Arb. Pet. 88/2026",
+      court: "Arbitral Tribunal",
+      advocate: "Adv. Rajeshwar Sharma",
+      status: "Evidence Stage",
+      priority: "High",
+      priorityColor: "bg-amber-50 text-amber-700 border-amber-200",
+      stage: "Witness Cross-Examination",
+      counsel: "Adv. Rajeshwar Sharma (Lead)",
+      nextDate: "28 Nov 2026 · Tribunal A",
+      filings: "08 Exhibits Indexed",
+    },
+    {
+      id: "C-103",
+      client: "Reliance Retail Enterprises",
+      caseNum: "CS(COMM) 512/2026",
+      court: "Delhi High Court",
+      advocate: "Adv. Vikramaditya Roy",
+      status: "Pleadings Complete",
+      priority: "Normal",
+      priorityColor: "bg-blue-50 text-blue-700 border-blue-200",
+      stage: "Case Management Hearing",
+      counsel: "Commercial Division Lead",
+      nextDate: "02 Dec 2026 · Hall 3",
+      filings: "22 Documents Filed",
+    },
+    {
+      id: "C-104",
+      client: "Monarch Aviation Services",
+      caseNum: "Comp. App. 94/2026",
+      court: "NCLT Principal Bench",
+      advocate: "Adv. Kabir Sen",
+      status: "Notice Issued",
+      priority: "High",
+      priorityColor: "bg-amber-50 text-amber-700 border-amber-200",
+      stage: "Section 9 Reply Window",
+      counsel: "Adv. Kabir Sen (Lead)",
+      nextDate: "05 Dec 2026 · Bench 2",
+      filings: "06 Documents Filed",
+    },
+    {
+      id: "C-105",
+      client: "Godrej Commercial Assets",
+      caseNum: "SLP(C) 18492/2026",
+      court: "Supreme Court of India",
+      advocate: "Sr. Adv. Rajeshwar Sharma",
+      status: "Admitted",
+      priority: "Critical",
+      priorityColor: "bg-rose-50 text-rose-700 border-rose-200",
+      stage: "Final Disposal Arguments",
+      counsel: "CJI Court Compilation Bound",
+      nextDate: "08 Dec 2026 · Court 1",
+      filings: "18 Documents Filed",
+    },
+  ];
+
+  const activeCase = cases.find((c) => c.id === selectedCaseId);
+
+  return (
+    <div className="relative w-full h-full rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left flex flex-col justify-between">
+      {/* Top Header */}
+      <div className="border-b border-slate-100 px-3.5 py-2.5 bg-white shrink-0 flex items-center justify-between">
+        <div className="flex items-center gap-1.5 text-slate-500 font-medium text-xs">
+          <Briefcase className="size-3.5 text-[#B48652]" />
+          <span className="text-[#17324D] font-bold">Client &amp; Case Management Workspace</span>
+          <ChevronRight className="size-3 text-slate-400" />
+          <span className="text-slate-400 text-[11px]">Matter Records</span>
+        </div>
+        <span className="text-[10px] text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded font-mono font-medium">
+          Live Directory
+        </span>
+      </div>
+
+      {/* 4 Metrics Strip */}
+      <div className="grid grid-cols-4 gap-2 p-3 bg-slate-50/70 border-b border-slate-100 text-left">
+        {[
+          { label: "Total Clients", val: "142", sub: "+8 this month" },
+          { label: "Active Cases", val: "86", sub: "Court linked" },
+          { label: "Pending Cases", val: "24", sub: "Registry scrutiny" },
+          { label: "Closed Cases", val: "32", sub: "Archived" },
+        ].map((m, i) => (
+          <div key={i} className="p-2 rounded-lg bg-white border border-slate-200 shadow-2xs">
+            <span className="text-[9.5px] uppercase font-bold text-slate-400 block">{m.label}</span>
+            <div className="flex items-baseline gap-1 mt-0.5">
+              <span className="text-base sm:text-lg font-serif font-bold text-[#17324D]">{m.val}</span>
+              <span className="text-[9px] text-slate-500 hidden sm:inline">{m.sub}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Case Table */}
+      <div className="flex-1 flex flex-col overflow-hidden">
+        <div className="px-3.5 py-1.5 bg-slate-50 border-b border-slate-100 text-[9.5px] text-slate-500 font-semibold flex items-center justify-between">
+          <span>RECENT CASE RECORDS ({cases.length})</span>
+          <span className="text-[#B48652]">Click any row for detailed case panel</span>
+        </div>
+        <div className="flex-1 overflow-y-auto">
+          <table className="w-full text-left text-[10.5px]">
+            <thead>
+              <tr className="border-b border-slate-100 bg-slate-50/50 text-[9px] font-semibold text-slate-400 uppercase tracking-wider h-6">
+                <th className="py-1 px-3">CLIENT &amp; CASE NO.</th>
+                <th className="py-1 px-3">COURT FORUM</th>
+                <th className="py-1 px-3">ASSIGNED ADVOCATE</th>
+                <th className="py-1 px-3">STATUS</th>
+                <th className="py-1 px-3 text-right">PRIORITY</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {cases.map((c) => (
+                <tr
+                  key={c.id}
+                  onClick={() => setSelectedCaseId(c.id)}
+                  className="hover:bg-amber-50/70 transition-colors cursor-pointer select-none group"
+                >
+                  <td className="py-2 px-3">
+                    <span className="font-semibold text-slate-900 block group-hover:text-[#17324D] leading-tight">
+                      {c.client}
+                    </span>
+                    <span className="text-[9px] text-slate-500 font-mono">{c.caseNum}</span>
+                  </td>
+                  <td className="py-2 px-3 text-slate-600 text-[10px]">{c.court}</td>
+                  <td className="py-2 px-3 text-slate-700 font-medium text-[10px]">{c.advocate}</td>
+                  <td className="py-2 px-3">
+                    <span className="text-[9.5px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-medium">
+                      {c.status}
+                    </span>
+                  </td>
+                  <td className="py-2 px-3 text-right">
+                    <span className={cn("text-[9px] font-bold px-1.5 py-0.5 rounded border uppercase", c.priorityColor)}>
+                      {c.priority}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* Interactive Detail Modal Drawer */}
+      <AnimatePresence>
+        {activeCase && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 20 }}
+            transition={{ type: "spring", stiffness: 400, damping: 28 }}
+            className="absolute inset-x-3 bottom-3 top-16 bg-white rounded-xl border border-slate-200/95 shadow-2xl p-4 text-left z-30 flex flex-col justify-between"
+          >
+            <div>
+              <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+                <div className="flex items-center gap-2">
+                  <span className="size-2 rounded-full bg-emerald-500" />
+                  <span className="text-xs font-bold text-[#17324D] uppercase tracking-wider font-mono">
+                    Case Dossier · {activeCase.caseNum}
+                  </span>
+                </div>
+                <button
+                  onClick={() => setSelectedCaseId(null)}
+                  className="size-5 rounded flex items-center justify-center hover:bg-slate-100 text-slate-400 hover:text-slate-800 transition-colors cursor-pointer"
+                >
+                  <X className="size-3.5" />
+                </button>
+              </div>
+
+              <div className="pt-3 space-y-3">
+                <div>
+                  <h4 className="font-serif text-base font-normal text-slate-900">{activeCase.client}</h4>
+                  <p className="text-[11px] text-slate-500 font-mono mt-0.5">
+                    Forum: {activeCase.court} · Case ID: {activeCase.id}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                  <div className="p-2 rounded bg-slate-50 border border-slate-200/80">
+                    <span className="text-[9px] uppercase font-bold text-slate-400 block">Lead Advocate</span>
+                    <span className="font-semibold text-slate-800 text-[11px]">{activeCase.advocate}</span>
+                  </div>
+                  <div className="p-2 rounded bg-slate-50 border border-slate-200/80">
+                    <span className="text-[9px] uppercase font-bold text-slate-400 block">Current Stage</span>
+                    <span className="font-semibold text-blue-700 text-[11px]">{activeCase.stage}</span>
+                  </div>
+                  <div className="p-2 rounded bg-slate-50 border border-slate-200/80">
+                    <span className="text-[9px] uppercase font-bold text-slate-400 block">Next Court Date</span>
+                    <span className="font-semibold text-slate-800 text-[11px]">{activeCase.nextDate}</span>
+                  </div>
+                  <div className="p-2 rounded bg-slate-50 border border-slate-200/80">
+                    <span className="text-[9px] uppercase font-bold text-slate-400 block">Filings Bound</span>
+                    <span className="font-semibold text-emerald-700 text-[11px]">{activeCase.filings}</span>
+                  </div>
+                </div>
+
+                <div className="p-2.5 rounded-lg bg-[#FAF8F5] border border-amber-200/70 text-[11px] text-slate-700 leading-relaxed">
+                  <strong>Procedural Milestone Note:</strong> All client records, matter taxonomy tags, and advocate assignments synchronized across firm chambers. Primary dispute timeline bound to verified CNR credentials.
+                </div>
+              </div>
+            </div>
+
+            <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
+              <span className="text-[11px] text-slate-500 font-mono">Case Stage: 3 of 5 Milestones Complete</span>
+              <button
+                onClick={() => setSelectedCaseId(null)}
+                className="px-3 py-1 rounded-md bg-[#17324D] text-white text-xs font-semibold hover:bg-[#102438] cursor-pointer"
+              >
+                Back to Case List
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+/* ═════════════════════════════════════════════════════════════
+   DASHBOARD 02: HEARING UPDATES
+   ═════════════════════════════════════════════════════════════ */
+function HearingUpdatesDashboard() {
+  const [selectedHearingId, setSelectedHearingId] = useState<string | null>(null);
+
+  const hearings = [
+    {
+      id: "H-01",
+      caseNum: "WP(C) 1042/2026",
+      parties: "Aarav Infra v. State",
+      court: "Karnataka High Court",
+      hall: "Court Hall 4 · Justice Deshmukh",
+      time: "Today · 10:30 AM",
+      advocate: "Adv. Priya Sharma",
+      status: "Listed #12",
+      statusColor: "bg-emerald-50 text-emerald-800 border-emerald-200",
+      previousNotes: "Respondent granted 2 weeks to file counter-affidavit. Ad-interim stay extended.",
+      nextAction: "Senior Counsel oral arguments on interim injunction confirmation.",
+    },
+    {
+      id: "H-02",
+      caseNum: "CS(COMM) 512/2026",
+      parties: "Reliance Retail v. UOI",
+      court: "Delhi High Court",
+      hall: "Court Hall 3 · Commercial Bench",
+      time: "Today · 02:15 PM",
+      advocate: "Adv. Vikramaditya Roy",
+      status: "Item #14 Called",
+      statusColor: "bg-amber-50 text-amber-800 border-amber-200",
+      previousNotes: "Notice of motion issued. Opposing counsel served advance copy of rejoinder.",
+      nextAction: "Oral submission on patent infringement threshold and irreparable injury.",
+    },
+    {
+      id: "H-03",
+      caseNum: "Arb. Pet. 88/2026",
+      parties: "Tata Power v. EPC Ltd.",
+      court: "Arbitral Tribunal",
+      hall: "Tribunal Chamber Hall A",
+      time: "Tomorrow · 04:00 PM",
+      advocate: "Adv. Rajeshwar Sharma",
+      status: "Arguments Ready",
+      statusColor: "bg-blue-50 text-blue-800 border-blue-200",
+      previousNotes: "Sole Arbitrator directed technical cross-examination on engineering claims.",
+      nextAction: "Deposition of claimant expert witness CW-1 and marking of exhibits.",
+    },
+    {
+      id: "H-04",
+      caseNum: "SLP(C) 18492/2026",
+      parties: "Horizon Infra v. State",
+      court: "Supreme Court of India",
+      hall: "Court Hall 1 · CJI Bench",
+      time: "02 Dec 2026 · 11:00 AM",
+      advocate: "Sr. Adv. Rajeshwar Sharma",
+      status: "Advance List",
+      statusColor: "bg-purple-50 text-purple-800 border-purple-200",
+      previousNotes: "Caveat entered by State respondent. Digital case compendium submitted.",
+      nextAction: "Mention for interim relief before constitutional division bench.",
+    },
+  ];
+
+  const activeHearing = hearings.find((h) => h.id === selectedHearingId);
+
+  return (
+    <div className="relative w-full h-full rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left flex flex-col justify-between">
+      {/* Top Header */}
+      <div className="border-b border-slate-100 px-3.5 py-2.5 bg-white shrink-0 flex items-center justify-between">
+        <div className="flex items-center gap-1.5 text-slate-500 font-medium text-xs">
+          <Calendar className="size-3.5 text-[#B48652]" />
+          <span className="text-[#17324D] font-bold">Judicial Hearing Schedule &amp; Cause Lists</span>
+          <ChevronRight className="size-3 text-slate-400" />
+          <span className="text-slate-400 text-[11px]">Court Appearances</span>
+        </div>
+        <span className="text-[10px] text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded font-mono font-medium">
+          Daily Board Synced
+        </span>
+      </div>
+
+      {/* 4 Metric Cards */}
+      <div className="grid grid-cols-4 gap-2 p-3 bg-slate-50/70 border-b border-slate-100 text-left">
+        {[
+          { label: "Upcoming Hearings", val: "18", sub: "Next 14 days" },
+          { label: "Hearings Today", val: "04", sub: "In 3 courts" },
+          { label: "Completed", val: "42", sub: "Orders drafted" },
+          { label: "Rescheduled", val: "03", sub: "Pass-over logged" },
+        ].map((m, i) => (
+          <div key={i} className="p-2 rounded-lg bg-white border border-slate-200 shadow-2xs">
+            <span className="text-[9.5px] uppercase font-bold text-slate-400 block">{m.label}</span>
+            <div className="flex items-baseline gap-1 mt-0.5">
+              <span className="text-base sm:text-lg font-serif font-bold text-[#17324D]">{m.val}</span>
+              <span className="text-[9px] text-slate-500 hidden sm:inline">{m.sub}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Date Strip & Hearing Table */}
+      <div className="flex-1 flex flex-col overflow-hidden">
+        <div className="px-3.5 py-1.5 bg-slate-50 border-b border-slate-100 text-[9.5px] text-slate-500 font-semibold flex items-center justify-between">
+          <span>COURT CAUSE LIST SCHEDULE</span>
+          <span className="text-[#B48652]">Click hearing for previous proceedings &amp; order notes</span>
+        </div>
+        <div className="flex-1 overflow-y-auto">
+          <table className="w-full text-left text-[10.5px]">
+            <thead>
+              <tr className="border-b border-slate-100 bg-slate-50/50 text-[9px] font-semibold text-slate-400 uppercase tracking-wider h-6">
+                <th className="py-1 px-3">CASE &amp; COURT HALL</th>
+                <th className="py-1 px-3">DATE &amp; TIME</th>
+                <th className="py-1 px-3">ASSIGNED ADVOCATE</th>
+                <th className="py-1 px-3 text-right">HEARING STATUS</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {hearings.map((h) => (
+                <tr
+                  key={h.id}
+                  onClick={() => setSelectedHearingId(h.id)}
+                  className="hover:bg-amber-50/70 transition-colors cursor-pointer select-none group"
+                >
+                  <td className="py-2.5 px-3">
+                    <span className="font-semibold text-slate-900 block group-hover:text-[#17324D] leading-tight">
+                      {h.caseNum} · {h.parties}
+                    </span>
+                    <span className="text-[9.5px] text-slate-500 font-mono">{h.hall}</span>
+                  </td>
+                  <td className="py-2.5 px-3">
+                    <span className="font-semibold text-slate-800 text-[10px] block">{h.time}</span>
+                    <span className="text-[9px] text-slate-400 font-mono">{h.court}</span>
+                  </td>
+                  <td className="py-2.5 px-3 text-slate-700 font-medium text-[10px]">{h.advocate}</td>
+                  <td className="py-2.5 px-3 text-right">
+                    <span className={cn("text-[9px] font-bold px-2 py-0.5 rounded border uppercase font-mono", h.statusColor)}>
+                      {h.status}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* Interactive Detail Modal Drawer */}
+      <AnimatePresence>
+        {activeHearing && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 20 }}
+            transition={{ type: "spring", stiffness: 400, damping: 28 }}
+            className="absolute inset-x-3 bottom-3 top-16 bg-white rounded-xl border border-slate-200/95 shadow-2xl p-4 text-left z-30 flex flex-col justify-between"
+          >
+            <div>
+              <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+                <div className="flex items-center gap-2">
+                  <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <span className="text-xs font-bold text-[#17324D] uppercase tracking-wider font-mono">
+                    Hearing Details · {activeHearing.caseNum}
+                  </span>
+                </div>
+                <button
+                  onClick={() => setSelectedHearingId(null)}
+                  className="size-5 rounded flex items-center justify-center hover:bg-slate-100 text-slate-400 hover:text-slate-800 transition-colors cursor-pointer"
+                >
+                  <X className="size-3.5" />
+                </button>
+              </div>
+
+              <div className="pt-3 space-y-3">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h4 className="font-serif text-base font-normal text-slate-900">{activeHearing.parties}</h4>
+                    <p className="text-[11px] text-slate-500 font-mono mt-0.5">{activeHearing.hall}</p>
+                  </div>
+                  <span className={cn("text-[10px] font-bold px-2 py-0.5 rounded border uppercase font-mono", activeHearing.statusColor)}>
+                    {activeHearing.status}
+                  </span>
+                </div>
+
+                <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-xs space-y-1">
+                  <strong className="text-slate-800 block text-[10.5px]">Previous Proceeding History:</strong>
+                  <p className="text-slate-600 text-[11px] leading-relaxed">{activeHearing.previousNotes}</p>
+                </div>
+
+                <div className="p-2.5 rounded-lg bg-[#FAF8F5] border border-amber-200 text-xs space-y-1">
+                  <strong className="text-amber-900 block text-[10.5px]">Arguing Counsel Action Plan:</strong>
+                  <p className="text-slate-700 text-[11px] leading-relaxed">{activeHearing.nextAction}</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
+              <span className="text-[11px] text-slate-500 font-mono">Advocate Lead: {activeHearing.advocate}</span>
+              <button
+                onClick={() => setSelectedHearingId(null)}
+                className="px-3 py-1 rounded-md bg-[#17324D] text-white text-xs font-semibold hover:bg-[#102438] cursor-pointer"
+              >
+                Close Hearing Dossier
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+/* ═════════════════════════════════════════════════════════════
+   DASHBOARD 03: DOCUMENT OCR & MANAGEMENT
+   ═════════════════════════════════════════════════════════════ */
+function DocumentOcrDashboard() {
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedDocId, setSelectedDocId] = useState<string | null>("DOC-1");
+
+  const documents = [
+    {
+      id: "DOC-1",
+      name: "High Court Ad-Interim Stay Order.pdf",
+      caseNum: "WP(C) 1042/2026",
+      type: "Certified Order",
+      date: "24 Nov 2026",
+      status: "100% Extracted",
+      confidence: "99.4%",
+      pages: "12 Pages",
+      size: "2.4 MB",
+      statute: "Section 9 & 11 Arbitration Act 1996",
+      precedent: "Associate Builders v. DDA (2015) 3 SCC 49",
+      snippet:
+        "1. Issue notice to respondents. Operative order: 'Ad-interim injunction granted restraining invocation of Bank Guarantee No. BG-8902 till next date of hearing.'",
+    },
+    {
+      id: "DOC-2",
+      name: "Writ Petition Main Grounds Index.pdf",
+      caseNum: "WP(C) 1042/2026",
+      type: "Pleadings",
+      date: "21 Nov 2026",
+      status: "100% Extracted",
+      confidence: "98.8%",
+      pages: "38 Pages",
+      size: "6.1 MB",
+      statute: "Articles 226 & 14 Constitution of India",
+      precedent: "Tata Cellular v. UOI (1994) 6 SCC 651",
+      snippet:
+        "2. The impugned termination of contract by the state instrumentality is arbitrary, discriminatory and violative of wednesbury unreasonableness doctrine.",
+    },
+    {
+      id: "DOC-3",
+      name: "Section 34 Arbitral Award Challenge.pdf",
+      caseNum: "Arb. Pet. 88/2026",
+      type: "Arbitration",
+      date: "18 Nov 2026",
+      status: "100% Extracted",
+      confidence: "99.1%",
+      pages: "64 Pages",
+      size: "8.9 MB",
+      statute: "Section 34(2)(b)(ii) Public Policy Bar",
+      precedent: "Ssangyong Engineering v. NHAI (2019) 15 SCC 131",
+      snippet:
+        "3. Arbitral tribunal committed patent illegality on the face of award by rewriting commercial terms of clause 14. Limitation: 90 days expires 02 Dec 2026.",
+    },
+    {
+      id: "DOC-4",
+      name: "Certified Vakalatnama & Bar Stamps.pdf",
+      caseNum: "CS(COMM) 512/2026",
+      type: "Filing Document",
+      date: "12 Nov 2026",
+      status: "100% Extracted",
+      confidence: "99.6%",
+      pages: "02 Pages",
+      size: "840 KB",
+      statute: "Advocates Welfare Fund Act 2001",
+      precedent: "Delhi High Court Original Side Rules 2018",
+      snippet:
+        "4. I hereby appoint Adv. Priya Sharma and Adv. Vikramaditya Roy to plead, argue and execute all matters in the designated Commercial Court Division.",
+    },
+  ];
+
+  const filteredDocs = documents.filter(
+    (d) =>
+      d.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      d.caseNum.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      d.type.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
+  const activeDoc = documents.find((d) => d.id === selectedDocId) || documents[0];
+
+  return (
+    <div className="relative w-full h-full rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left flex flex-col justify-between">
+      {/* Top Header */}
+      <div className="border-b border-slate-100 px-3.5 py-2.5 bg-white shrink-0 flex items-center justify-between">
+        <div className="flex items-center gap-1.5 text-slate-500 font-medium text-xs">
+          <FileText className="size-3.5 text-[#B48652]" />
+          <span className="text-[#17324D] font-bold">Document OCR &amp; Precedent Intelligence</span>
+          <ChevronRight className="size-3 text-slate-400" />
+          <span className="text-slate-400 text-[11px]">Bilingual OCR Normalization</span>
+        </div>
+        <span className="text-[10px] text-blue-800 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded font-mono font-medium">
+          OCR Engine 99.4%
+        </span>
+      </div>
+
+      {/* 4 Metric Cards */}
+      <div className="grid grid-cols-4 gap-2 p-3 bg-slate-50/70 border-b border-slate-100 text-left">
+        {[
+          { label: "Total Documents", val: "1,280", sub: "Indexed" },
+          { label: "Successfully Processed", val: "1,244", sub: "Searchable" },
+          { label: "Processing", val: "04", sub: "In queue" },
+          { label: "Failed Extraction", val: "00", sub: "Zero errors" },
+        ].map((m, i) => (
+          <div key={i} className="p-2 rounded-lg bg-white border border-slate-200 shadow-2xs">
+            <span className="text-[9.5px] uppercase font-bold text-slate-400 block truncate">{m.label}</span>
+            <div className="flex items-baseline gap-1 mt-0.5">
+              <span className="text-base sm:text-lg font-serif font-bold text-[#17324D]">{m.val}</span>
+              <span className="text-[9px] text-slate-500 hidden sm:inline">{m.sub}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Search Input Bar */}
+      <div className="px-3.5 py-2 border-b border-slate-100 bg-white flex items-center gap-2">
+        <div className="flex-1 relative flex items-center">
+          <Search className="size-3.5 text-slate-400 absolute left-2.5" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search OCR extracted text, statutes, orders..."
+            className="w-full pl-8 pr-3 py-1 rounded-md bg-[#FAF8F5] border border-slate-200 text-xs text-slate-800 focus:outline-none focus:border-[#17324D]"
+          />
+        </div>
+        <span className="text-[10px] text-slate-500 font-mono shrink-0">
+          {filteredDocs.length} of {documents.length} Files
+        </span>
+      </div>
+
+      {/* Two Pane: Document List on Left, Extracted OCR Preview on Right */}
+      <div className="flex-1 grid grid-cols-1 sm:grid-cols-12 overflow-hidden">
+        {/* Document List (5 cols) */}
+        <div className="sm:col-span-6 border-r border-slate-100 overflow-y-auto divide-y divide-slate-100">
+          {filteredDocs.map((doc) => {
+            const isSelected = doc.id === activeDoc.id;
+            return (
+              <div
+                key={doc.id}
+                onClick={() => setSelectedDocId(doc.id)}
+                className={cn(
+                  "p-2.5 transition-colors cursor-pointer text-left select-none",
+                  isSelected ? "bg-amber-50/80 border-l-2 border-[#B48652]" : "hover:bg-slate-50"
+                )}
+              >
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-semibold text-slate-900 truncate pr-2 block">{doc.name}</span>
+                  <span className="text-[9px] font-mono font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.2 rounded border border-emerald-200 shrink-0">
+                    {doc.confidence}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between text-[9.5px] text-slate-500 mt-1 font-mono">
+                  <span>{doc.caseNum}</span>
+                  <span>{doc.type}</span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* OCR Preview Pane (6 cols) */}
+        <div className="sm:col-span-6 p-3 bg-slate-50/50 flex flex-col justify-between overflow-y-auto text-left">
+          <div className="space-y-2 text-xs">
+            <div className="flex items-center justify-between pb-1.5 border-b border-slate-200">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#17324D]">
+                OCR Intelligence Preview
+              </span>
+              <span className="text-[9px] font-mono text-slate-500">{activeDoc.pages} · {activeDoc.size}</span>
+            </div>
+
+            <div className="space-y-1">
+              <span className="text-[9.5px] uppercase font-bold text-slate-400 block">Extracted Legal Entities:</span>
+              <div className="p-2 rounded bg-white border border-slate-200 space-y-1 text-[10.5px]">
+                <div className="flex justify-between">
+                  <span className="text-slate-500 font-mono text-[9.5px]">Statute Provision:</span>
+                  <strong className="text-slate-800">{activeDoc.statute}</strong>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-slate-500 font-mono text-[9.5px]">Cited SCC Precedent:</span>
+                  <strong className="text-blue-800">{activeDoc.precedent}</strong>
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-1">
+              <span className="text-[9.5px] uppercase font-bold text-slate-400 block">Extracted OCR Paragraph Text:</span>
+              <div className="p-2.5 rounded bg-white border border-slate-200 text-[10.5px] font-mono text-slate-700 leading-relaxed max-h-24 overflow-y-auto">
+                {activeDoc.snippet}
+              </div>
+            </div>
+          </div>
+
+          <div className="pt-2 border-t border-slate-200 flex items-center justify-between text-[10px] text-slate-500">
+            <span className="font-mono text-emerald-700 font-bold">✓ Full-text Searchable</span>
+            <span className="text-slate-400">Section 63 BNSS Compliant</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ═════════════════════════════════════════════════════════════
+   DASHBOARD 04: LEGAL INTELLIGENCE & ECOURTS
+   ═════════════════════════════════════════════════════════════ */
+function LegalIntelligenceDashboard() {
+  const [selectedCnrIndex, setSelectedCnrIndex] = useState(0);
+
+  const sampleCases = [
+    {
+      cnr: "KAR-HC-2026-0042",
+      court: "High Court of Karnataka",
+      bench: "Commercial Division · Hall 4 · Justice Deshmukh",
+      caseNum: "WP(C) 1042/2026",
+      petitioner: "Aarav Infrastructure Ltd.",
+      respondent: "State of Karnataka & Anr.",
+      stage: "Admission & Interim Injunction",
+      lastDate: "14 October 2026",
+      nextDate: "30 October 2026",
+      causeListItem: "Item #12 on Supplementary Board",
+      latestOrder:
+        "Ad-interim stay on bank guarantee invocation granted till next listing date. Respondent directed to file statement of objections within 2 weeks.",
+    },
+    {
+      cnr: "DL-HC-2026-0891",
+      court: "High Court of Delhi",
+      bench: "Commercial Court Hall 09 · Justice V. K. Rao",
+      caseNum: "CS(COMM) 512/2026",
+      petitioner: "Reliance Retail Enterprises",
+      respondent: "Union of India & Anr.",
+      stage: "Final Arguments",
+      lastDate: "18 November 2026",
+      nextDate: "02 December 2026",
+      causeListItem: "Item #14 Called — Hearing in Progress",
+      latestOrder:
+        "Rejoinder accepted on record. Oral arguments commenced by Senior Counsel on public policy grounds under Section 34. List continues at 2:15 PM.",
+    },
+    {
+      cnr: "MH-HC-2026-0412",
+      court: "High Court of Bombay",
+      bench: "Original Side · Hall 12 · Justice M. G. Phadke",
+      caseNum: "Arb. Pet. 88/2026",
+      petitioner: "Tata Power Corporation",
+      respondent: "EPC Infrastructure Ltd.",
+      stage: "Evidence Deposition",
+      lastDate: "04 November 2026",
+      nextDate: "28 November 2026",
+      causeListItem: "Item #22 Pass-Over till Afternoon Session",
+      latestOrder:
+        "Commissioner report on technical cross-examination taken on file. Direction issued to exchange witness affidavits 48 hours prior to hearing.",
+    },
+  ];
+
+  const currentCase = sampleCases[selectedCnrIndex];
+
+  return (
+    <div className="relative w-full h-full rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left flex flex-col justify-between">
+      {/* Top Header */}
+      <div className="border-b border-slate-100 px-3.5 py-2.5 bg-white shrink-0 flex items-center justify-between">
+        <div className="flex items-center gap-1.5 text-slate-500 font-medium text-xs">
+          <Radio className="size-3.5 text-emerald-600 animate-pulse" />
+          <span className="text-[#17324D] font-bold">National eCourts &amp; Judicial Data Grid Intelligence</span>
+          <ChevronRight className="size-3 text-slate-400" />
+          <span className="text-slate-400 text-[11px]">CNR Lookup</span>
+        </div>
+        {/* Prominent Simulated Preview Notice required by constraint */}
+        <span className="text-[9.5px] text-amber-900 bg-amber-50 border border-amber-300 px-2 py-0.5 rounded font-mono font-medium">
+          Simulated Preview Data · CIS 3.2 Model
+        </span>
+      </div>
+
+      {/* CNR Quick-Search Bar */}
+      <div className="p-3 bg-slate-50 border-b border-slate-100 space-y-2">
+        <div className="flex items-center gap-2">
+          <div className="flex-1 relative flex items-center">
+            <Search className="size-3.5 text-slate-400 absolute left-2.5" />
+            <input
+              type="text"
+              readOnly
+              value={currentCase.cnr}
+              className="w-full pl-8 pr-3 py-1.5 rounded-md bg-white border border-slate-200 font-mono text-xs font-bold text-[#17324D]"
+            />
+          </div>
+          <span className="text-[10px] text-emerald-800 bg-emerald-100 font-bold px-2 py-1.5 rounded font-mono">
+            CNR Validated
+          </span>
+        </div>
+
+        {/* Quick Sample CNR Buttons */}
+        <div className="flex items-center gap-1.5 text-[10px]">
+          <span className="text-slate-400 uppercase font-bold text-[9px] shrink-0">Sample CNRs:</span>
+          {sampleCases.map((sc, i) => (
+            <button
+              key={sc.cnr}
+              onClick={() => setSelectedCnrIndex(i)}
+              className={cn(
+                "px-2 py-0.5 rounded font-mono transition-colors cursor-pointer",
+                selectedCnrIndex === i
+                  ? "bg-[#17324D] text-white font-bold"
+                  : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-100"
+              )}
+            >
+              {sc.cnr}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Main Case Intelligence Grid */}
+      <div className="p-4 flex-1 overflow-y-auto space-y-3 text-left">
+        {/* Court & Bench */}
+        <div className="p-2.5 rounded-lg bg-[#FAF8F5] border border-slate-200">
+          <div className="flex items-center justify-between text-xs">
+            <span className="font-bold text-[#17324D] text-[12px]">{currentCase.court}</span>
+            <span className="text-[10px] text-blue-700 font-mono font-bold">{currentCase.caseNum}</span>
+          </div>
+          <p className="text-[10.5px] text-slate-600 mt-0.5">{currentCase.bench}</p>
+        </div>
+
+        {/* Parties & Stage */}
+        <div className="grid grid-cols-2 gap-2 text-xs">
+          <div className="p-2.5 rounded-lg bg-white border border-slate-200">
+            <span className="text-[9.5px] uppercase font-bold text-slate-400 block">Parties to Suit</span>
+            <p className="font-semibold text-slate-800 text-[11px] mt-0.5 leading-snug">
+              {currentCase.petitioner} <br />
+              <span className="text-slate-400 text-[10px] font-normal">vs.</span> {currentCase.respondent}
+            </p>
+          </div>
+          <div className="p-2.5 rounded-lg bg-white border border-slate-200">
+            <span className="text-[9.5px] uppercase font-bold text-slate-400 block">Procedural Stage</span>
+            <p className="font-semibold text-blue-700 text-[11px] mt-0.5 leading-snug">{currentCase.stage}</p>
+            <span className="text-[9.5px] text-emerald-700 font-mono block mt-1">
+              Cause List: {currentCase.causeListItem}
+            </span>
+          </div>
+        </div>
+
+        {/* Last vs Next Hearing Dates */}
+        <div className="grid grid-cols-2 gap-2 text-xs">
+          <div className="p-2 rounded bg-slate-50 border border-slate-200">
+            <span className="text-[9px] uppercase font-bold text-slate-400 block">Last Hearing Date</span>
+            <span className="font-semibold text-slate-700 text-[11px] font-mono">{currentCase.lastDate}</span>
+          </div>
+          <div className="p-2 rounded bg-emerald-50 border border-emerald-200">
+            <span className="text-[9px] uppercase font-bold text-emerald-800 block">Next Hearing Date</span>
+            <span className="font-bold text-emerald-900 text-[11px] font-mono">{currentCase.nextDate}</span>
+          </div>
+        </div>
+
+        {/* Latest Order Information */}
+        <div className="p-2.5 rounded-lg bg-white border border-slate-200 text-xs space-y-1">
+          <div className="flex items-center justify-between">
+            <strong className="text-slate-800 text-[10.5px]">Latest Court Order Summary:</strong>
+            <span className="text-[9px] text-slate-400 font-mono">Verified Operative Order</span>
+          </div>
+          <p className="text-slate-600 text-[11px] leading-relaxed font-sans">{currentCase.latestOrder}</p>
+        </div>
+      </div>
+
+      {/* Footer Pill */}
+      <div className="p-2.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[10.5px] text-slate-500">
+        <span className="font-mono">Cause lists verified daily at 08:30 AM</span>
+        <span className="text-emerald-700 font-bold font-mono">100% Automated Crawler Sync</span>
+      </div>
+    </div>
+  );
+}
+
+/* ═════════════════════════════════════════════════════════════
+   DASHBOARD 05: ROLE-BASED ACCESS CONTROL
+   ═════════════════════════════════════════════════════════════ */
+function RoleAccessDashboard() {
+  const [selectedRole, setSelectedRole] = useState<
+    "Super Admin" | "Admin" | "Advocate" | "Associate Advocate" | "Legal Staff" | "Client"
+  >("Super Admin");
+
+  const rolesConfig: Record<
+    string,
+    {
+      badge: string;
+      description: string;
+      permissions: { name: string; allowed: boolean; note: string }[];
+    }
+  > = {
+    "Super Admin": {
+      badge: "Full Firm Governance",
+      description: "Managing partner with complete authority across billings, users, and audit logs.",
+      permissions: [
+        { name: "Case & Matter Records", allowed: true, note: "Full master edit & archival rights" },
+        { name: "Partner Billing & Fee Ledgers", allowed: true, note: "Complete partner realization visibility" },
+        { name: "Draft Pleading Sign-Off", allowed: true, note: "Lock & release registry filing token" },
+        { name: "Immutable Audit Trail", allowed: true, note: "Inspect all user logins & file access logs" },
+      ],
+    },
+    Admin: {
+      badge: "Chamber Operations Lead",
+      description: "Senior chamber manager overseeing matter allocation, court listings, and filings.",
+      permissions: [
+        { name: "Case & Matter Records", allowed: true, note: "Full matter record & filing access" },
+        { name: "Partner Billing & Fee Ledgers", allowed: false, note: "Strictly hidden behind partner wall" },
+        { name: "Draft Pleading Sign-Off", allowed: true, note: "Prepare filings for partner digital signature" },
+        { name: "Immutable Audit Trail", allowed: true, note: "Inspect chamber document edits" },
+      ],
+    },
+    Advocate: {
+      badge: "Lead Arguing Counsel",
+      description: "Senior advocate or partner running courtroom oral arguments and briefing books.",
+      permissions: [
+        { name: "Case & Matter Records", allowed: true, note: "Full case workspace & research dossiers" },
+        { name: "Partner Billing & Fee Ledgers", allowed: true, note: "Personal advocacy fee entitlement visible" },
+        { name: "Draft Pleading Sign-Off", allowed: true, note: "Direct court filing sign-off permission" },
+        { name: "Immutable Audit Trail", allowed: false, note: "Restricted to assigned matter logs" },
+      ],
+    },
+    "Associate Advocate": {
+      badge: "Drafting & Research Team",
+      description: "Junior advocate or researcher handling case summaries, citations, and draft petitions.",
+      permissions: [
+        { name: "Case & Matter Records", allowed: true, note: "Assigned matters only · Research access" },
+        { name: "Partner Billing & Fee Ledgers", allowed: false, note: "Completely masked and isolated" },
+        { name: "Draft Pleading Sign-Off", allowed: false, note: "Drafts submitted for partner review" },
+        { name: "Immutable Audit Trail", allowed: false, note: "No firm-wide audit access" },
+      ],
+    },
+    "Legal Staff": {
+      badge: "Registry & Clerk Desk",
+      description: "Court clerk and administrative staff managing registry diary filings and stamps.",
+      permissions: [
+        { name: "Case & Matter Records", allowed: true, note: "Diary number, court fee & filing uploads" },
+        { name: "Partner Billing & Fee Ledgers", allowed: false, note: "Completely masked" },
+        { name: "Draft Pleading Sign-Off", allowed: false, note: "Registry physical/electronic filing upload" },
+        { name: "Immutable Audit Trail", allowed: false, note: "No audit permissions" },
+      ],
+    },
+    Client: {
+      badge: "Litigant / Corporate GC",
+      description: "Authenticated corporate client with read-only visibility into their active files.",
+      permissions: [
+        { name: "Case & Matter Records", allowed: true, note: "Only authorized matters · Ethical wall active" },
+        { name: "Partner Billing & Fee Ledgers", allowed: false, note: "Only approved invoices visible" },
+        { name: "Draft Pleading Sign-Off", allowed: false, note: "Unfiled drafts strictly hidden" },
+        { name: "Immutable Audit Trail", allowed: false, note: "No internal audit visibility" },
+      ],
+    },
+  };
+
+  const users = [
+    { name: "Rajeshwar Sharma", role: "Super Admin", matters: "All 86 Matters", level: "Full Master Access", status: "Active" },
+    { name: "Priya Sharma", role: "Advocate", matters: "12 Matters", level: "Counsel Access", status: "Active" },
+    { name: "Kunal Verma", role: "Associate Advocate", matters: "6 Matters", level: "Drafting Only", status: "Active" },
+    { name: "Ramesh Clerk", role: "Legal Staff", matters: "Registry Desk", level: "Clerk Diary", status: "Active" },
+  ];
+
+  const currentRoleConfig = rolesConfig[selectedRole];
+
+  return (
+    <div className="relative w-full h-full rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left flex flex-col justify-between">
+      {/* Top Header */}
+      <div className="border-b border-slate-100 px-3.5 py-2.5 bg-white shrink-0 flex items-center justify-between">
+        <div className="flex items-center gap-1.5 text-slate-500 font-medium text-xs">
+          <Shield className="size-3.5 text-blue-600" />
+          <span className="text-[#17324D] font-bold">Role-Based Access Control &amp; Ethical Walls</span>
+          <ChevronRight className="size-3 text-slate-400" />
+          <span className="text-slate-400 text-[11px]">Permission Matrix</span>
+        </div>
+        <span className="text-[10px] text-blue-800 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded font-mono font-medium">
+          6 Roles Configured
+        </span>
+      </div>
+
+      {/* 4 Metrics Strip */}
+      <div className="grid grid-cols-4 gap-2 p-3 bg-slate-50/70 border-b border-slate-100 text-left">
+        {[
+          { label: "Total Users", val: "34", sub: "Firm roster" },
+          { label: "Active Users", val: "32", sub: "Session valid" },
+          { label: "Roles Configured", val: "06", sub: "RBAC active" },
+          { label: "Restricted Matters", val: "05", sub: "Ethical wall" },
+        ].map((m, i) => (
+          <div key={i} className="p-2 rounded-lg bg-white border border-slate-200 shadow-2xs">
+            <span className="text-[9.5px] uppercase font-bold text-slate-400 block truncate">{m.label}</span>
+            <div className="flex items-baseline gap-1 mt-0.5">
+              <span className="text-base sm:text-lg font-serif font-bold text-[#17324D]">{m.val}</span>
+              <span className="text-[9px] text-slate-500 hidden sm:inline">{m.sub}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Interactive Role Switcher Tabs */}
+      <div className="px-3 py-1.5 bg-slate-50 border-b border-slate-100 flex items-center gap-1.5 overflow-x-auto text-[10px]">
+        <span className="text-slate-400 uppercase font-bold text-[9px] shrink-0">Preview Role:</span>
+        {(
+          ["Super Admin", "Admin", "Advocate", "Associate Advocate", "Legal Staff", "Client"] as const
+        ).map((r) => (
+          <button
+            key={r}
+            onClick={() => setSelectedRole(r)}
+            className={cn(
+              "px-2.5 py-1 rounded-md font-medium whitespace-nowrap transition-colors cursor-pointer",
+              selectedRole === r
+                ? "bg-[#17324D] text-white font-bold shadow-2xs"
+                : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-100"
+            )}
+          >
+            {r}
+          </button>
+        ))}
+      </div>
+
+      {/* Main Permissions Inspection Grid */}
+      <div className="p-3.5 flex-1 overflow-y-auto space-y-2.5 text-left text-xs">
+        <div className="p-2.5 rounded-lg bg-[#FAF8F5] border border-slate-200 flex items-center justify-between">
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="font-bold text-[#17324D] text-[12px]">{selectedRole}</span>
+              <span className="text-[9.5px] px-2 py-0.2 rounded bg-blue-100 text-blue-800 font-medium">
+                {currentRoleConfig.badge}
+              </span>
+            </div>
+            <p className="text-[10.5px] text-slate-600 mt-0.5">{currentRoleConfig.description}</p>
+          </div>
+          <span className="text-[9px] font-mono text-slate-400 hidden sm:inline">Simulation Preview Only</span>
+        </div>
+
+        {/* 4 Permissions Matrix Rows */}
+        <div className="space-y-1.5">
+          {currentRoleConfig.permissions.map((p, i) => (
+            <div
+              key={i}
+              className="p-2 rounded-lg bg-white border border-slate-200 flex items-center justify-between text-[11px]"
+            >
+              <div className="flex items-center gap-2">
+                {p.allowed ? (
+                  <Check className="size-3.5 text-emerald-600 shrink-0" />
+                ) : (
+                  <X className="size-3.5 text-rose-500 shrink-0" />
+                )}
+                <span className="font-semibold text-slate-800">{p.name}</span>
+              </div>
+              <span className="text-[10px] text-slate-500 font-mono">{p.note}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* User Management Footer Bar */}
+      <div className="p-2.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[10.5px] text-slate-500">
+        <span className="font-mono">User roster: 34 active chamber accounts</span>
+        <span className="text-emerald-700 font-bold font-mono">100% Granular Privilege Control</span>
+      </div>
+    </div>
+  );
+}
+
+/* ═════════════════════════════════════════════════════════════
+   DASHBOARD 06: COMMUNICATION
+   WhatsApp-inspired professional legal messaging interface
+   ═════════════════════════════════════════════════════════════ */
+function CommunicationDashboard() {
+  const [activeChannelId, setActiveChannelId] = useState("CH-1");
+  const [messages, setMessages] = useState([
+    {
+      id: 1,
+      channelId: "CH-1",
+      sender: "Adv. Priya Sharma (Senior Counsel)",
+      text: "Good morning team, the advance cause list for Karnataka HC is released. We are listed as Item #12 before Court Hall 4.",
+      time: "10:15 AM",
+      isSelf: false,
+      read: true,
+      hasAttachment: false,
+    },
+    {
+      id: 2,
+      channelId: "CH-1",
+      sender: "Adv. Priya Sharma",
+      text: "Attachment: Karnataka High Court Daily Cause List 30-Oct.pdf (1.8 MB)",
+      time: "10:16 AM",
+      isSelf: false,
+      read: true,
+      hasAttachment: true,
+    },
+    {
+      id: 3,
+      channelId: "CH-1",
+      sender: "You (Associate Lead)",
+      text: "Received Adv. Priya. I have indexed the oral argument compilation and bookmarked the Associate Builders precedent citations.",
+      time: "10:22 AM",
+      isSelf: true,
+      read: true,
+      hasAttachment: false,
+    },
+    {
+      id: 4,
+      channelId: "CH-1",
+      sender: "Adv. Priya Sharma",
+      text: "Excellent. Please share the certified true copy of the stay order with the corporate client on their portal.",
+      time: "10:25 AM",
+      isSelf: false,
+      read: true,
+      hasAttachment: false,
+    },
+  ]);
+
+  const [inputMsg, setInputMsg] = useState("");
+
+  const channels = [
+    {
+      id: "CH-1",
+      name: "Aarav v. State Litigation Team",
+      unread: 0,
+      lastMsg: "Shared stay order with corporate client",
+      time: "10:25 AM",
+      type: "Group · 4 members",
+      matter: "KAR-HC-2026-0042",
+    },
+    {
+      id: "CH-2",
+      name: "Adv. Rajeshwar Sharma (Managing Partner)",
+      unread: 1,
+      lastMsg: "Review Section 37 appeal limitation draft",
+      time: "09:40 AM",
+      type: "Direct Counsel",
+      matter: "Arb. Pet. 88/2026",
+    },
+    {
+      id: "CH-3",
+      name: "Aarav Infra Corporate GC Desk",
+      unread: 0,
+      lastMsg: "Certified court order dispatch confirmed",
+      time: "Yesterday",
+      type: "Client Portal Chat",
+      matter: "Corporate Litigant",
+    },
+    {
+      id: "CH-4",
+      name: "Chamber Registry Clerk Desk",
+      unread: 0,
+      lastMsg: "Court fee e-challan receipt uploaded",
+      time: "Yesterday",
+      type: "Registry Clerk",
+      matter: "Patiala House",
+    },
+  ];
+
+  const handleSendMessage = () => {
+    if (!inputMsg.trim()) return;
+    const newMsg = {
+      id: Date.now(),
+      channelId: activeChannelId,
+      sender: "You (Associate Lead)",
+      text: inputMsg,
+      time: "Just now",
+      isSelf: true,
+      read: true,
+      hasAttachment: false,
+    };
+    setMessages([...messages, newMsg]);
+    setInputMsg("");
+  };
+
+  const currentChannel = channels.find((c) => c.id === activeChannelId) || channels[0];
+  const channelMessages = messages.filter((m) => m.channelId === activeChannelId);
+
+  return (
+    <div className="relative w-full h-full rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left flex flex-col justify-between">
+      {/* Top Header */}
+      <div className="border-b border-slate-100 px-3.5 py-2.5 bg-white shrink-0 flex items-center justify-between">
+        <div className="flex items-center gap-1.5 text-slate-500 font-medium text-xs">
+          <MessageSquare className="size-3.5 text-emerald-600" />
+          <span className="text-[#17324D] font-bold">Case-Linked Legal Messaging &amp; Document Sharing</span>
+          <ChevronRight className="size-3 text-slate-400" />
+          <span className="text-slate-400 text-[11px] font-mono">Privilege Protected</span>
+        </div>
+        <span className="text-[10px] text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded font-mono font-medium flex items-center gap-1">
+          <span className="size-1.5 rounded-full bg-emerald-500" />
+          Secure Chamber Chat
+        </span>
+      </div>
+
+      {/* Two-Pane WhatsApp Style: Channel List on Left, Active Chat on Right */}
+      <div className="flex-1 grid grid-cols-1 sm:grid-cols-12 overflow-hidden">
+        {/* Channel Sidebar (4.5 cols) */}
+        <div className="sm:col-span-4 border-r border-slate-100 overflow-y-auto divide-y divide-slate-100 bg-slate-50/40">
+          <div className="p-2 text-[9px] font-bold uppercase text-slate-400 tracking-wider">
+            Case Conversations ({channels.length})
+          </div>
+          {channels.map((ch) => {
+            const isSelected = ch.id === activeChannelId;
+            return (
+              <div
+                key={ch.id}
+                onClick={() => setActiveChannelId(ch.id)}
+                className={cn(
+                  "p-2.5 transition-colors cursor-pointer text-left select-none",
+                  isSelected ? "bg-white border-l-2 border-[#17324D] shadow-2xs" : "hover:bg-slate-100/60"
+                )}
+              >
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-semibold text-slate-900 truncate pr-1 block leading-tight">{ch.name}</span>
+                  <span className="text-[9px] font-mono text-slate-400 shrink-0">{ch.time}</span>
+                </div>
+                <p className="text-[10px] text-slate-500 truncate mt-0.5">{ch.lastMsg}</p>
+                <span className="text-[8.5px] font-mono text-slate-400 block mt-1">{ch.type}</span>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Chat Message Window (7.5 cols) */}
+        <div className="sm:col-span-8 flex flex-col justify-between bg-white text-left overflow-hidden">
+          {/* Active Chat Header */}
+          <div className="px-3.5 py-2 border-b border-slate-100 bg-[#FAF8F5] flex items-center justify-between shrink-0">
+            <div>
+              <span className="font-bold text-slate-900 text-xs block leading-tight">{currentChannel.name}</span>
+              <span className="text-[9.5px] text-slate-500 font-mono">Bound to CNR: {currentChannel.matter}</span>
+            </div>
+            <span className="text-[9.5px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded font-mono font-medium">
+              E2E Encrypted
+            </span>
+          </div>
+
+          {/* Messages Flow */}
+          <div className="p-3 flex-1 overflow-y-auto space-y-2.5 bg-slate-50/30">
+            {channelMessages.map((msg) => (
+              <div
+                key={msg.id}
+                className={cn("flex flex-col max-w-[85%] text-xs", msg.isSelf ? "ml-auto items-end" : "mr-auto items-start")}
+              >
+                {!msg.isSelf && (
+                  <span className="text-[9.5px] font-semibold text-slate-500 mb-0.5 pl-1">{msg.sender}</span>
+                )}
+                <div
+                  className={cn(
+                    "p-2.5 rounded-xl shadow-2xs leading-relaxed text-[11px]",
+                    msg.isSelf
+                      ? "bg-[#17324D] text-white rounded-br-xs"
+                      : "bg-white text-slate-800 border border-slate-200/80 rounded-bl-xs"
+                  )}
+                >
+                  {msg.hasAttachment ? (
+                    <div className="flex items-center gap-2 p-1 bg-black/10 rounded">
+                      <FileText className="size-4 shrink-0 text-[#B48652]" />
+                      <span className="font-mono text-[10px] underline">{msg.text}</span>
+                    </div>
+                  ) : (
+                    <span>{msg.text}</span>
+                  )}
+                  <div
+                    className={cn(
+                      "flex items-center justify-end gap-1 text-[8.5px] mt-1 font-mono",
+                      msg.isSelf ? "text-white/70" : "text-slate-400"
+                    )}
+                  >
+                    <span>{msg.time}</span>
+                    {msg.isSelf && <CheckCheck className="size-3 text-cyan-300" />}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Quick Response Pills & Input Bar */}
+          <div className="p-2.5 border-t border-slate-100 bg-white space-y-2 shrink-0">
+            <div className="flex items-center gap-1.5 overflow-x-auto text-[9.5px]">
+              <span className="text-slate-400 uppercase font-bold text-[8.5px] shrink-0">Quick Reply:</span>
+              {[
+                "Received and verified",
+                "Filing completed with Registry",
+                "Shared with corporate client",
+              ].map((qr, i) => (
+                <button
+                  key={i}
+                  onClick={() => setInputMsg(qr)}
+                  className="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 whitespace-nowrap cursor-pointer transition-colors"
+                >
+                  {qr}
+                </button>
+              ))}
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                className="size-7 rounded-md flex items-center justify-center text-slate-400 hover:bg-slate-100 transition-colors cursor-pointer"
+                title="Attach Document"
+              >
+                <Paperclip className="size-3.5" />
+              </button>
+              <input
+                type="text"
+                value={inputMsg}
+                onChange={(e) => setInputMsg(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && handleSendMessage()}
+                placeholder="Type confidential case message or dispatch note..."
+                className="flex-1 px-3 py-1.5 rounded-lg bg-[#FAF8F5] border border-slate-200 text-xs text-slate-800 focus:outline-none focus:border-[#17324D]"
+              />
+              <button
+                type="button"
+                onClick={handleSendMessage}
+                className="size-7 rounded-md bg-[#17324D] hover:bg-[#102438] text-white flex items-center justify-center transition-all cursor-pointer shadow-2xs"
+                title="Send Message"
+              >
+                <Send className="size-3 text-[#B48652]" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ═════════════════════════════════════════════════════════════
+   MAIN COMPONENT: LegalXFeaturesShowcase
+   Two-column responsive showcase covering all 6 features
+   ═════════════════════════════════════════════════════════════ */
+export interface FeatureItem {
+  id: string;
+  categoryLabel: string;
+  navLabel: string;
+  headline: string;
+  description: string;
+  highlights: string[];
+  dashboardComponent: React.ComponentType;
+}
+
+const FEATURES: FeatureItem[] = [
+  {
+    id: "feature-01",
+    categoryLabel: "FEATURE 01 / CLIENT & CASE MANAGEMENT",
+    navLabel: "Client & Case Management",
+    headline: "Manage every client and case in one workspace.",
+    description:
+      "Centralize client information, matter records, case creation, advocate assignments, case stages and priorities in one organized workspace.",
+    highlights: [
+      "Client registration and profile management.",
+      "Case creation and matter tracking.",
+      "Advocate assignment and case ownership.",
+      "Case status, priority and milestone tracking.",
+    ],
+    dashboardComponent: CaseManagementDashboard,
+  },
+  {
+    id: "feature-02",
+    categoryLabel: "FEATURE 02 / HEARING UPDATES",
+    navLabel: "Hearing Updates",
+    headline: "Never miss a hearing or critical court date.",
+    description:
+      "Track hearing schedules, previous proceedings, upcoming court dates, hearing outcomes and important procedural updates.",
+    highlights: [
+      "Upcoming hearing calendar.",
+      "Previous hearing history.",
+      "Next hearing date tracking.",
+      "Hearing reminders and court order updates.",
+    ],
+    dashboardComponent: HearingUpdatesDashboard,
+  },
+  {
+    id: "feature-03",
+    categoryLabel: "FEATURE 03 / DOCUMENT OCR & MANAGEMENT",
+    navLabel: "Document OCR & Management",
+    headline: "Turn legal documents into searchable information.",
+    description:
+      "Upload legal documents, extract their contents using OCR, organize records and make important case information searchable.",
+    highlights: [
+      "PDF and image document uploads.",
+      "OCR text extraction.",
+      "Document classification and indexing.",
+      "Searchable document records and extraction status.",
+    ],
+    dashboardComponent: DocumentOcrDashboard,
+  },
+  {
+    id: "feature-04",
+    categoryLabel: "FEATURE 04 / LEGAL INTELLIGENCE & ECOURTS",
+    navLabel: "Legal Intelligence & eCourts",
+    headline: "Stay informed with live court intelligence.",
+    description:
+      "Access case-related legal intelligence, court updates and eCourts information through a centralized interface.",
+    highlights: [
+      "CNR-based case search.",
+      "Live case status and proceedings.",
+      "Court orders and judgments.",
+      "Cause lists and hearing updates.",
+    ],
+    dashboardComponent: LegalIntelligenceDashboard,
+  },
+  {
+    id: "feature-05",
+    categoryLabel: "FEATURE 05 / ROLE-BASED ACCESS CONTROL",
+    navLabel: "Role-Based Access Control",
+    headline: "The right information for the right person.",
+    description:
+      "Control access to sensitive legal information through role-based permissions, matter-level restrictions and secure user management.",
+    highlights: [
+      "Role-based permissions.",
+      "Advocate and staff access management.",
+      "Restricted matter confidentiality.",
+      "Secure document and case access.",
+    ],
+    dashboardComponent: RoleAccessDashboard,
+  },
+  {
+    id: "feature-06",
+    categoryLabel: "FEATURE 06 / COMMUNICATION",
+    navLabel: "Communication",
+    headline: "Keep every legal conversation connected.",
+    description:
+      "Connect advocates, associates, staff and clients through centralized case-linked communication and secure document sharing.",
+    highlights: [
+      "Real-time messaging.",
+      "Single and group conversations.",
+      "Message read receipts.",
+      "PDF, image and document sharing.",
+    ],
+    dashboardComponent: CommunicationDashboard,
+  },
+];
+
+export function LegalXFeaturesShowcase() {
+  const [activeFeatureId, setActiveFeatureId] = useState<string>("feature-01");
+
+  const activeFeature =
+    FEATURES.find((f) => f.id === activeFeatureId) || FEATURES[0];
+  const DashboardComponent = activeFeature.dashboardComponent;
+
+  return (
+    <section id="features-showcase" className="py-20 lg:py-24 bg-white border-b border-[#D8DDD9] font-sans">
+      <div className="max-w-[1360px] mx-auto px-6 sm:px-10">
+        {/* Section Eyebrow & Title */}
+        <div className="text-center max-w-3xl mx-auto space-y-3 mb-10 sm:mb-12">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-50 border border-[#D8DDD9] text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652]">
+            <Sparkles className="size-3 text-[#B48652]" />
+            <span>Interactive Platform Showcase</span>
+          </div>
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#111820] tracking-tight">
+            The Complete Operating System for Legal Practice
+          </h2>
+          <p className="text-sm sm:text-base text-[#657078] leading-relaxed">
+            Click through the six core LegalX capabilities below to explore functional, interactive dashboard previews built on authentic legal workflows.
+          </p>
+        </div>
+
+        {/* ── Top Six Feature Navigation Tabs ── */}
+        <div className="relative mb-12 sm:mb-16">
+          <div className="relative w-full border-t border-[#D8DDD9]">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
+              {FEATURES.map((feature) => {
+                const isActive = feature.id === activeFeatureId;
+                return (
+                  <button
+                    key={feature.id}
+                    type="button"
+                    onClick={() => setActiveFeatureId(feature.id)}
+                    className="group relative pt-4 pb-3.5 text-center focus:outline-none cursor-pointer"
+                  >
+                    {isActive && (
+                      <motion.div
+                        layoutId="legalx-feature-indicator"
+                        className="absolute -top-[1.5px] inset-x-0 h-[2px] bg-[#17324D] z-10 flex items-center justify-center"
+                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      >
+                        <span className="relative flex size-2.5 items-center justify-center">
+                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#B48652] opacity-40" />
+                          <span className="relative inline-flex size-1.5 rounded-full bg-[#17324D]" />
+                        </span>
+                      </motion.div>
+                    )}
+                    <span
+                      className={cn(
+                        "text-xs sm:text-[12.5px] tracking-wide transition-colors duration-200 block px-2 uppercase font-semibold leading-tight",
+                        isActive
+                          ? "text-[#111820] font-bold"
+                          : "text-[#657078] group-hover:text-[#111820]"
+                      )}
+                    >
+                      {feature.navLabel}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* ── Two-Column Layout (Left: ~45% Info, Right: ~55% Dashboard) ── */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeFeature.id}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -16 }}
+            transition={{ duration: 0.35, ease: framerEase }}
+            className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
+          >
+            {/* Left Column (Approx 45% / 5 cols) */}
+            <div className="lg:col-span-5 space-y-6 text-left">
+              <div className="space-y-3">
+                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652] block">
+                  {activeFeature.categoryLabel}
+                </span>
+
+                <h3 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-normal leading-[1.12] tracking-tight text-[#111820]">
+                  {activeFeature.headline}
+                </h3>
+
+                <p className="text-base sm:text-[15.5px] text-[#657078] leading-relaxed font-normal">
+                  {activeFeature.description}
+                </p>
+              </div>
+
+              {/* Four Feature Highlights with Warm Gold Bullet Accents */}
+              <div className="space-y-3 pt-2">
+                {activeFeature.highlights.map((highlight, idx) => (
+                  <div key={idx} className="flex items-start gap-3 text-xs sm:text-[13.5px] text-slate-800">
+                    <span className="size-2 rounded-full bg-[#B48652] shrink-0 mt-1.5" />
+                    <span className="leading-snug">{highlight}</span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Action Buttons */}
+              <div className="pt-4 flex flex-wrap items-center gap-3">
+                <a
+                  href="/login?mode=signup"
+                  className="inline-flex items-center gap-2 bg-[#17324D] hover:bg-[#102438] text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-lg shadow-2xs transition-all cursor-pointer"
+                >
+                  <span>Start Free Trial</span>
+                  <ArrowRight className="size-3.5 text-[#B48652]" />
+                </a>
+                <a
+                  href="/company#contact"
+                  className="inline-flex items-center gap-2 border border-[#D8DDD9] hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-lg transition-all cursor-pointer"
+                >
+                  <span>Book Demo Walkthrough</span>
+                </a>
+              </div>
+            </div>
+
+            {/* Right Column (Approx 55% / 7 cols) Inside Soft Blue-Grey Frame */}
+            <div className="lg:col-span-7">
+              <div className={DASHBOARD_CONTAINER}>
+                <DashboardComponent />
+              </div>
+            </div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </section>
+  );
+}
