@@ -19,8 +19,21 @@ export default function PlatformPage() {
 
       <main className="flex-1">
         {/* 1. Platform Hero */}
-        <section className="py-16 sm:py-20 lg:py-24 border-b border-[#D8DDD9] bg-white">
-          <Container>
+        <section className="relative overflow-hidden py-16 sm:py-20 lg:py-24 border-b border-[#D8DDD9]">
+          {/* User-provided legal workspace background with laptop and scale of justice */}
+          <div className="absolute inset-0 z-0 pointer-events-none select-none">
+            <img
+              src="/images/hero/hero_laptop_scale_bg.jpg"
+              alt="Legal workspace background with scales of justice and laptop"
+              className="w-full h-full object-cover object-[center_35%]"
+            />
+            {/* Elegant luminous gradient scrim to maintain perfect typography contrast */}
+            <div className="absolute inset-0 bg-white/75 backdrop-blur-[0.5px]" />
+            <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/85 via-55% to-white/55" />
+            <div className="absolute inset-0 bg-gradient-to-b from-white/40 via-transparent to-white/70" />
+          </div>
+
+          <Container className="relative z-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               <motion.div
                 initial={{ opacity: 0, y: 24 }}

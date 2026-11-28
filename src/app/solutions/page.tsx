@@ -8,12 +8,6 @@ import { MarketingHeader } from "@/components/marketing/layout/MarketingHeader";
 import { MarketingFooter } from "@/components/marketing/layout/MarketingFooter";
 import { PreFooterCTA } from "@/components/marketing/layout/PreFooterCTA";
 import { Container } from "@/components/marketing/common/Container";
-import {
-  PartnerRoleCard,
-  AdvocateRoleCard,
-  AssociateRoleCard,
-  ClientRoleCard,
-} from "@/components/marketing/solutions/RoleCards";
 import { cn } from "@/utils/cn";
 
 const framerEase = [0.22, 1, 0.36, 1] as const;
@@ -25,6 +19,10 @@ interface RoleTab {
   title: string;
   description: string;
   points: string[];
+  imageSrc: string;
+  imageAlt: string;
+  captionTitle: string;
+  captionLocation: string;
 }
 
 const ROLES: RoleTab[] = [
@@ -42,6 +40,10 @@ const ROLES: RoleTab[] = [
       "Matter risk alerts and high-stakes case monitoring",
       "Multi-role user and security permission administration",
     ],
+    imageSrc: "/images/solutions/role_partner.jpg",
+    imageAlt: "Supreme Court of India, New Delhi with advocates in black gowns walking in the court complex",
+    captionTitle: "Supreme Court of India · New Delhi",
+    captionLocation: "Apex Chamber Governance & National Bench Practice",
   },
   {
     id: "advocate",
@@ -56,6 +58,10 @@ const ROLES: RoleTab[] = [
       "Integrated legal research notes and indexed case law",
       "Direct team chat and verified client communication updates",
     ],
+    imageSrc: "/images/solutions/role_advocate.jpg",
+    imageAlt: "Indian Advocate in Black Coat with High Court Case Petition File",
+    captionTitle: "Senior Advocate Chamber · High Court Practice",
+    captionLocation: "Courtroom Advocacy & Oral Argument Dossiers",
   },
   {
     id: "associate",
@@ -70,6 +76,10 @@ const ROLES: RoleTab[] = [
       "Precedent indexing and supervisor review workflows",
       "Clear procedural deadlines preventing registry rejections",
     ],
+    imageSrc: "/images/solutions/role_associate.jpg",
+    imageAlt: "Legal Associates Reviewing Indian Pleadings and Agreements at Chamber Desk",
+    captionTitle: "Chamber Drafting & Case Research Desk",
+    captionLocation: "Statutory Limitation, Precedent Research & Evidence Indexing",
   },
   {
     id: "client",
@@ -84,6 +94,10 @@ const ROLES: RoleTab[] = [
       "Secure download of approved pleadings and interim court orders",
       "Direct privileged communication without WhatsApp leakage",
     ],
+    imageSrc: "/images/solutions/role_client.jpg",
+    imageAlt: "Lawyer and Corporate Litigant Consultation in Legal Chamber with Scales of Justice",
+    captionTitle: "Corporate Litigant Advisory Consultation",
+    captionLocation: "Real-Time Hearing Dates & Privileged Case Communications",
   },
 ];
 
@@ -217,12 +231,34 @@ export default function SolutionsPage() {
                   </div>
                 </div>
 
-                {/* Right Column: Real Content Role Mockup Card */}
+                {/* Right Column: Authentic Indian Legal Photography (Topic-Linked & Non-AI) */}
                 <div className="lg:col-span-7">
-                  {activeRole.id === "partner" && <PartnerRoleCard />}
-                  {activeRole.id === "advocate" && <AdvocateRoleCard />}
-                  {activeRole.id === "associate" && <AssociateRoleCard />}
-                  {activeRole.id === "client" && <ClientRoleCard />}
+                  <div className="group relative rounded-2xl overflow-hidden border border-[#D8DDD9] bg-white shadow-xl">
+                    <div className="relative aspect-[16/11] sm:aspect-[16/10] w-full overflow-hidden bg-slate-100">
+                      <img
+                        src={activeRole.imageSrc}
+                        alt={activeRole.imageAlt}
+                        className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                      />
+                      {/* Editorial scrim for caption clarity */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#111820]/85 via-transparent to-black/10" />
+
+                      {/* Editorial Topic & Indian Context Overlay */}
+                      <div className="absolute bottom-0 inset-x-0 p-4 sm:p-5 text-white flex items-center justify-between">
+                        <div>
+                          <p className="font-serif text-base sm:text-lg font-medium text-white drop-shadow-sm">
+                            {activeRole.captionTitle}
+                          </p>
+                          <p className="text-[11px] sm:text-xs text-white/80 font-mono mt-0.5 drop-shadow-xs">
+                            {activeRole.captionLocation}
+                          </p>
+                        </div>
+                        <span className="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-[10px] font-mono text-white/90">
+                          Authentic Indian Legal Practice
+                        </span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </motion.div>
             </AnimatePresence>
