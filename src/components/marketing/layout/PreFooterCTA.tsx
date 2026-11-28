@@ -12,6 +12,18 @@ export interface PreFooterCTAProps {
 export function PreFooterCTA({ badge }: PreFooterCTAProps = {}) {
   return (
     <section className="relative overflow-hidden bg-[#17324D] text-white py-20 lg:py-24 px-4 sm:px-6 lg:px-8 border-b border-[#D8DDD9] font-sans">
+      {/* Background Photographic Banner Layer */}
+      <div className="absolute inset-0 z-0">
+        <img
+          src="/images/banner_bg.jpg"
+          alt="Collaborative workspace banner"
+          className="w-full h-full object-cover object-center select-none"
+        />
+        {/* Navy tinted overlay preserving full copy contrast and brand elegance */}
+        <div className="absolute inset-0 bg-[#17324D]/88" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#102438]/95 via-[#17324D]/80 to-[#102438]/90" />
+      </div>
+
       {/* Ambient background lighting */}
       <div
         className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-[#49657B]/30 blur-[120px] rounded-full select-none"
