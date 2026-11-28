@@ -245,7 +245,7 @@ function CaseManagementDashboard() {
   };
 
   // Continuous animation cycle: Glides directly onto row, clicks to open dossier,
-  // gives reading time, then glides directly to Close (X) button, clicks to close, and repeats for next row!
+  // THEN HIDES cursor while viewing, then REAPPEARS at Close (X) button, clicks to close, and repeats for next row!
   useEffect(() => {
     if (isPaused) return;
 
@@ -266,22 +266,32 @@ function CaseManagementDashboard() {
       const targetCoords = getRowCoordinates(rowIndex);
       setCursorCoords(targetCoords);
 
-      // 2. Once cursor arrives at row (700ms), click the row!
+      // 2. Once cursor arrives at row (650ms), click the row!
       clickTimer = setTimeout(() => {
         setIsClicking(true);
         setHighlightedRowIndex(rowIndex);
 
-        // 3. Open dossier with exact data of that clicked row
+        // 3. Open dossier with exact data of that clicked row, AND IMMEDIATELY HIDE CURSOR!
         openTimer = setTimeout(() => {
           setIsClicking(false);
           setSelectedCaseId(cases[rowIndex].id);
+          setCursorVisible(false); // <--- HIDE MOUSE CURSOR WHILE MODAL IS OPEN!
 
-          // 4. Leave dossier open so viewer reads it, then move cursor to Close (X) button!
+          // 4. Leave dossier open so viewer reads with zero cursor obstruction!
+          // After 3.2s reading time, cursor REAPPEARS to close the tab!
           moveToCloseTimer = setTimeout(() => {
             const closeCoords = getCloseBtnCoordinates();
-            setCursorCoords(closeCoords);
 
-            // 5. Once cursor arrives at Close button (650ms), click it!
+            // Place cursor slightly offset and make visible
+            setCursorCoords({ x: closeCoords.x + 35, y: closeCoords.y + 35 });
+            setCursorVisible(true); // <--- MOUSE REAPPEARS TO CLOSE THE TAB!
+
+            // Smooth glide directly onto the X button
+            setTimeout(() => {
+              setCursorCoords(closeCoords);
+            }, 30);
+
+            // 5. Once cursor arrives at Close (X) button (550ms), click it!
             clickCloseTimer = setTimeout(() => {
               setIsClicking(true);
 
@@ -297,10 +307,10 @@ function CaseManagementDashboard() {
                   runStep(nextRow);
                 }, 400);
               }, 250);
-            }, 650);
-          }, 3400); // 3.4s reading time
-        }, 280);
-      }, 700);
+            }, 550);
+          }, 3200); // 3.2s reading time with hidden cursor
+        }, 260);
+      }, 650);
     };
 
     // Initial run starting at Row 0
@@ -557,7 +567,7 @@ function CaseManagementDashboard() {
                 {activeCase.proceduralNote}
               </div>
 
-              {/* Two New Sections Filling the White Space: Recent Orders & Next Actions */}
+              {/* Two Detail Boxes: Recent Orders & Next Actions */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 text-[10.5px]">
                 <div className="p-2.5 rounded-lg bg-slate-50/80 border border-slate-200/80 space-y-1">
                   <div className="flex items-center justify-between text-[9px] uppercase font-bold text-slate-500">
@@ -579,10 +589,21 @@ function CaseManagementDashboard() {
                   </p>
                 </div>
               </div>
+
+              {/* Matter Taxonomy & Privilege Strip (Completely eliminates any white space) */}
+              <div className="p-2 mt-2 rounded-lg bg-slate-50/90 border border-slate-200/80 flex items-center justify-between text-[10px] text-slate-600">
+                <div className="flex items-center gap-1.5 truncate">
+                  <span className="font-semibold text-slate-800">Matter Taxonomy:</span>
+                  <span className="text-slate-500 font-mono truncate">Commercial &gt; Infrastructure &gt; Section 9 Injunction</span>
+                </div>
+                <span className="shrink-0 font-medium text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/70 text-[9px] font-mono">
+                  Ethical Wall Active
+                </span>
+              </div>
             </div>
 
             {/* Dossier Footer with Stage Progress */}
-            <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs shrink-0">
+            <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs shrink-0 mt-1">
               <div className="flex items-center gap-2">
                 <span className="text-[11px] text-slate-600 font-mono">Case Stage: {activeCase.milestones}</span>
               </div>
