@@ -1669,7 +1669,6 @@ function LegalIntelligenceDashboard() {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const searchBtnRef = useRef<HTMLButtonElement | null>(null);
-  const sampleCnrRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const viewOrderBtnRef = useRef<HTMLButtonElement | null>(null);
   const closeModalBtnRef = useRef<HTMLButtonElement | null>(null);
 
@@ -2000,7 +1999,7 @@ function LegalIntelligenceDashboard() {
       </div>
 
       {/* CNR Search Bar prominently positioned at the top */}
-      <div className="p-2.5 sm:p-3 bg-slate-50 border-b border-slate-100 shrink-0 space-y-1.5">
+      <div className="p-2.5 sm:p-3 bg-slate-50 border-b border-slate-100 shrink-0">
         <div className="flex items-center gap-2">
           <div className="flex-1 relative flex items-center">
             <Search className="size-3.5 text-slate-400 absolute left-2.5" />
@@ -2028,35 +2027,6 @@ function LegalIntelligenceDashboard() {
             <span>Search</span>
           </button>
         </div>
-
-        {/* Quick Sample CNR Chips */}
-        <div className="flex items-center gap-1.5 text-[9.5px]">
-          <span className="text-slate-400 uppercase font-bold text-[8.5px] shrink-0">Sample CNRs:</span>
-          {sampleCases.map((sc, i) => (
-            <button
-              key={sc.cnr}
-              ref={(el) => {
-                sampleCnrRefs.current[i] = el;
-              }}
-              onClick={(e) => {
-                e.stopPropagation();
-                handleUserInteraction();
-                setSearchQuery(sc.cnr);
-                setActiveCaseIndex(i);
-                setSearchStatus("searching");
-                setTimeout(() => setSearchStatus("loaded"), 400);
-              }}
-              className={cn(
-                "px-2 py-0.5 rounded font-mono text-[9px] transition-all cursor-pointer whitespace-nowrap",
-                searchQuery === sc.cnr && searchStatus === "loaded"
-                  ? "bg-[#17324D] text-white font-bold"
-                  : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-100"
-              )}
-            >
-              {sc.cnr}
-            </button>
-          ))}
-        </div>
       </div>
 
       {/* Main Area: Displays Information once CNR is entered and searched */}
@@ -2079,7 +2049,7 @@ function LegalIntelligenceDashboard() {
                 Enter CNR Number in Search Bar
               </h4>
               <p className="text-[10.5px] text-slate-500 leading-relaxed font-sans">
-                Type any 16-digit CNR number above or click a sample CNR to query real-time case proceedings, cause list listings, and certified orders.
+                Type any 16-digit CNR number above and click Search to query real-time case proceedings, cause list listings, and certified orders.
               </p>
             </div>
             <div className="flex items-center gap-2 text-[9px] text-slate-500 font-mono pt-1">
