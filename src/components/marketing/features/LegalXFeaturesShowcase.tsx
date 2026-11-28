@@ -28,6 +28,10 @@ import {
   Filter,
   Layers,
   Lock,
+  Upload,
+  Maximize2,
+  HelpCircle,
+  RefreshCw,
 } from "lucide-react";
 import { cn } from "@/utils/cn";
 
@@ -1183,208 +1187,154 @@ function HearingUpdatesDashboard() {
 
 /* ═════════════════════════════════════════════════════════════
    DASHBOARD 03: DOCUMENT OCR & MANAGEMENT
+   Upload handwritten/scanned paper document (Kannada) ->
+   Click translate -> Side-by-side Dual View (Original on Left, Translated on Right)
    ═════════════════════════════════════════════════════════════ */
 function DocumentOcrDashboard() {
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedDocId, setSelectedDocId] = useState<string>("DOC-1");
-  const [targetedDocIndex, setTargetedDocIndex] = useState<number>(0);
-  const [highlightedDocIndex, setHighlightedDocIndex] = useState<number | null>(0);
+  const [viewMode, setViewMode] = useState<"upload" | "processing" | "result">("upload");
   const [isClicking, setIsClicking] = useState<boolean>(false);
   const [cursorVisible, setCursorVisible] = useState<boolean>(true);
   const [isPaused, setIsPaused] = useState<boolean>(false);
-  const [cursorCoords, setCursorCoords] = useState<{ x: number; y: number }>({ x: 120, y: 195 });
+  const [cursorCoords, setCursorCoords] = useState<{ x: number; y: number }>({ x: 260, y: 280 });
 
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const docRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const translateBtnRef = useRef<HTMLButtonElement | null>(null);
+  const resetBtnRef = useRef<HTMLButtonElement | null>(null);
 
-  interface DocumentRecord {
-    id: string;
-    name: string;
-    caseNum: string;
-    type: string;
-    date: string;
-    status: string;
-    confidence: string;
-    pages: string;
-    size: string;
-    statute: string;
-    precedent: string;
-    snippet: string;
-    entities: string;
-  }
-
-  const documents: DocumentRecord[] = [
-    {
-      id: "DOC-1",
-      name: "High Court Ad-Interim Stay Order.pdf",
-      caseNum: "MP(C) 1042/2026",
-      type: "Certified Order",
-      date: "28 Oct 2026",
-      status: "100% Processed",
-      confidence: "99.8%",
-      pages: "08 Pages",
-      size: "1.8 MB",
-      statute: "Section 9 Arbitration Act 1996",
-      precedent: "Associate Builders v. DDA (2015) 3 SCC 49",
-      snippet:
-        "1. Issue notice to respondents. Operative order: Ad-interim stay granted restraining encashment of Bank Guarantee No. BG-8902 till next date of hearing. Registry to transmit certified order.",
-      entities: "Bank Guarantee #BG-8902 · Karnataka High Court · Commercial Bench",
-    },
-    {
-      id: "DOC-2",
-      name: "Section 34 Arbitral Award Challenge.pdf",
-      caseNum: "Arb. Pet. 88/2026",
-      type: "Arbitration Plaint",
-      date: "20 Nov 2026",
-      status: "100% Processed",
-      confidence: "99.4%",
-      pages: "42 Pages",
-      size: "6.2 MB",
-      statute: "Section 34(2)(b)(ii) Public Policy Bar",
-      precedent: "Ssangyong Engineering v. NHAI (2019) 15 SCC 131",
-      snippet:
-        "2. Arbitral tribunal committed patent illegality on the face of award by rewriting commercial terms of clause 14 contrary to express agreement. Limitation: 90 days statutory appeal window expires 28 Nov 2026.",
-      entities: "Clause 14 Price Escalation · Sole Arbitrator Record · Exhibits CW-1 to CW-8",
-    },
-    {
-      id: "DOC-3",
-      name: "Commercial Division Plaint & Exhibits.pdf",
-      caseNum: "CS(COMM) 512/2026",
-      type: "Commercial Plaint",
-      date: "12 Nov 2026",
-      status: "100% Processed",
-      confidence: "99.2%",
-      pages: "64 Pages",
-      size: "8.4 MB",
-      statute: "Commercial Courts Act 2015 S. 12A",
-      precedent: "Patil Automation v. Rakheja (2022) 10 SCC 1",
-      snippet:
-        "3. Mandatory pre-institution mediation exhausted under Section 12A. Urgent interim relief sought under Order 39 Rules 1 & 2 CPC against deceptive brand packaging similarity.",
-      entities: "Trade Dress Mark #89102 · Delhi High Court · Non-Starter Mediation Report",
-    },
-    {
-      id: "DOC-4",
-      name: "Section 8 Demand Notice Reply.pdf",
-      caseNum: "CP(IB) 119/2026",
-      type: "Insolvency Affidavit",
-      date: "08 Nov 2026",
-      status: "100% Processed",
-      confidence: "98.9%",
-      pages: "18 Pages",
-      size: "3.1 MB",
-      statute: "Insolvency & Bankruptcy Code S. 8(2)(a)",
-      precedent: "Mobilox Innovations v. Kirusa (2018) 1 SCC 353",
-      snippet:
-        "4. Pre-existing operational dispute documented prior to demand notice. Bank reconciliation statements and ledger correspondence demonstrate bona fide dispute under Section 8(2)(a).",
-      entities: "NeSL Certificate #8892 · Operational Debt Ledger · Section 8 Notice Reply",
-    },
-    {
-      id: "DOC-5",
-      name: "Supreme Court Convenience Compilation.pdf",
-      caseNum: "SLP(C) 18421/2026",
-      type: "Paper Book Precedent",
-      date: "02 Nov 2026",
-      status: "100% Processed",
-      confidence: "99.7%",
-      pages: "86 Pages",
-      size: "12.0 MB",
-      statute: "Article 136 Constitution of India",
-      precedent: "Indore Dev. Authority v. Manoharlal (2020) 8 SCC 129",
-      snippet:
-        "5. Substantial question of general public importance raised regarding statutory deemed lapse of land acquisition under Section 24(2) of Right to Fair Compensation Act 2013.",
-      entities: "SCC Headnotes Bound · CJI Constitution Bench · Section 24(2) RFCTLARR",
-    },
-  ];
-
-  const filteredDocs = documents.filter(
-    (d) =>
-      d.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      d.caseNum.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      d.type.toLowerCase().includes(searchQuery.toLowerCase())
-  );
-
-  const activeDoc = documents.find((d) => d.id === selectedDocId) || documents[0];
-
-  // Helper to calculate pixel coordinate of document item in the left pane
-  const getDocCoordinates = (index: number) => {
-    const docEl = docRefs.current[index];
+  // Helper to get coordinates of the Translate button
+  const getTranslateBtnCoords = () => {
+    const btnEl = translateBtnRef.current;
     const containerEl = containerRef.current;
-    if (docEl && containerEl) {
-      const docRect = docEl.getBoundingClientRect();
+    if (btnEl && containerEl) {
+      const btnRect = btnEl.getBoundingClientRect();
       const containerRect = containerEl.getBoundingClientRect();
       return {
-        x: Math.round(docRect.left - containerRect.left + docRect.width * 0.45),
-        y: Math.round(docRect.top - containerRect.top + docRect.height / 2),
+        x: Math.round(btnRect.left - containerRect.left + btnRect.width / 2),
+        y: Math.round(btnRect.top - containerRect.top + btnRect.height / 2),
       };
     }
-    return { x: 140, y: 195 + index * 48 };
+    return { x: 260, y: 350 };
   };
 
-  // Continuous animation cycle: Glides directly onto document row, clicks to inspect,
-  // updates preview pane with extracted OCR data, rests for reading, and moves to next document!
+  // Helper to get coordinates of the Reset / Translate Another button
+  const getResetBtnCoords = () => {
+    const btnEl = resetBtnRef.current;
+    const containerEl = containerRef.current;
+    if (btnEl && containerEl) {
+      const btnRect = btnEl.getBoundingClientRect();
+      const containerRect = containerEl.getBoundingClientRect();
+      return {
+        x: Math.round(btnRect.left - containerRect.left + btnRect.width / 2),
+        y: Math.round(btnRect.top - containerRect.top + btnRect.height / 2),
+      };
+    }
+    return { x: 440, y: 460 };
+  };
+
+  // Continuous animation cycle:
+  // Starts on Upload view -> Glides directly to "Translate & Extract" -> Clicks (ripple) ->
+  // Brief neural scanning state -> Reveals Side-by-Side Dual View (Kannada Original Left, English Translated Right) ->
+  // Rests for 4.8s reading time -> Glides to "Translate Another Document" -> Clicks -> Returns to Upload!
   useEffect(() => {
     if (isPaused) return;
 
-    let moveTimer: NodeJS.Timeout;
-    let clickTimer: NodeJS.Timeout;
-    let waitTimer: NodeJS.Timeout;
+    let timer1: NodeJS.Timeout;
+    let timer2: NodeJS.Timeout;
+    let timer3: NodeJS.Timeout;
+    let timer4: NodeJS.Timeout;
+    let timer5: NodeJS.Timeout;
+    let timer6: NodeJS.Timeout;
 
-    const runStep = (docIndex: number) => {
-      setTargetedDocIndex(docIndex);
+    const runCycle = () => {
+      // 1. Start in Upload view
+      setViewMode("upload");
       setCursorVisible(true);
+      setCursorCoords({ x: 260, y: 220 });
 
-      const targetCoords = getDocCoordinates(docIndex);
-      setCursorCoords(targetCoords);
+      // 2. Glide cursor to the "Translate & Extract with Legal OCR" button
+      timer1 = setTimeout(() => {
+        const btnCoords = getTranslateBtnCoords();
+        setCursorCoords(btnCoords);
 
-      // 1. Once cursor arrives at document row (650ms), click it!
-      clickTimer = setTimeout(() => {
-        setIsClicking(true);
-        setHighlightedDocIndex(docIndex);
+        // 3. Click the Translate button!
+        timer2 = setTimeout(() => {
+          setIsClicking(true);
 
-        // 2. Select document to update OCR intelligence preview pane
-        setTimeout(() => {
-          setIsClicking(false);
-          setSelectedDocId(documents[docIndex].id);
+          // 4. Trigger scanning / processing
+          timer3 = setTimeout(() => {
+            setIsClicking(false);
+            setViewMode("processing");
 
-          // 3. Keep selected and visible for 2.8s reading time
-          waitTimer = setTimeout(() => {
-            // 4. Advance to next document in sequence (0 -> 1 -> ... -> length - 1 -> 0)
-            const nextIndex = (docIndex + 1) % documents.length;
-            moveTimer = setTimeout(() => {
-              runStep(nextIndex);
-            }, 300);
-          }, 2800);
-        }, 220);
-      }, 650);
+            // 5. Reveal Side-by-Side Dual View (Kannada Original on Left, Certified Translation on Right)
+            timer4 = setTimeout(() => {
+              setViewMode("result");
+              setCursorCoords({ x: 380, y: 250 });
+
+              // 6. Viewer reads both original and translated text for 4.8 seconds
+              // Then cursor glides to "Translate Another Document" button
+              timer5 = setTimeout(() => {
+                const resetCoords = getResetBtnCoords();
+                setCursorCoords(resetCoords);
+
+                // 7. Click Reset button to return to upload screen
+                timer6 = setTimeout(() => {
+                  setIsClicking(true);
+                  setTimeout(() => {
+                    setIsClicking(false);
+                    runCycle();
+                  }, 250);
+                }, 550);
+              }, 4800);
+            }, 750);
+          }, 250);
+        }, 650);
+      }, 550);
     };
 
-    // Initial run starting at Document 0
     const initialDelay = setTimeout(() => {
-      runStep(0);
+      runCycle();
     }, 450);
 
     return () => {
       clearTimeout(initialDelay);
-      clearTimeout(moveTimer);
-      clearTimeout(clickTimer);
-      clearTimeout(waitTimer);
+      clearTimeout(timer1);
+      clearTimeout(timer2);
+      clearTimeout(timer3);
+      clearTimeout(timer4);
+      clearTimeout(timer5);
+      clearTimeout(timer6);
     };
-  }, [isPaused, documents.length]);
+  }, [isPaused]);
 
-  const handleManualDocClick = (docItem: DocumentRecord, index: number) => {
+  const handleManualTranslate = () => {
     setIsPaused(true);
-    setTargetedDocIndex(index);
-    setHighlightedDocIndex(index);
     setIsClicking(true);
     setTimeout(() => {
       setIsClicking(false);
-      setSelectedDocId(docItem.id);
-    }, 150);
+      setViewMode("processing");
+      setTimeout(() => {
+        setViewMode("result");
+      }, 650);
+    }, 200);
 
-    // Auto-resume cycle after 8s of inactivity
+    // Auto-resume after 10s of inactivity
     setTimeout(() => {
       setIsPaused(false);
-    }, 8000);
+    }, 10000);
+  };
+
+  const handleManualReset = () => {
+    setIsPaused(true);
+    setIsClicking(true);
+    setTimeout(() => {
+      setIsClicking(false);
+      setViewMode("upload");
+    }, 200);
+
+    // Auto-resume after 10s of inactivity
+    setTimeout(() => {
+      setIsPaused(false);
+    }, 10000);
   };
 
   return (
@@ -1396,9 +1346,9 @@ function DocumentOcrDashboard() {
       <div className="border-b border-slate-100 px-3.5 py-2.5 bg-white shrink-0 flex items-center justify-between">
         <div className="flex items-center gap-1.5 text-slate-500 font-medium text-xs">
           <FileText className="size-3.5 text-[#B48652]" />
-          <span className="text-[#17324D] font-bold">Document OCR &amp; Precedent Intelligence</span>
+          <span className="text-[#17324D] font-bold">Document OCR &amp; Vernacular Translation Workspace</span>
           <ChevronRight className="size-3 text-slate-400" />
-          <span className="text-slate-400 text-[11px]">Bilingual OCR Normalization</span>
+          <span className="text-slate-400 text-[11px]">Bilingual Kannada (ಕನ್ನಡ) → English (EN)</span>
         </div>
         <span className="text-[10px] text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded font-mono font-medium">
           OCR Engine 99.8% Synced
@@ -1408,10 +1358,10 @@ function DocumentOcrDashboard() {
       {/* 4 Metric Cards */}
       <div className="grid grid-cols-4 gap-2 p-2.5 bg-slate-50/70 border-b border-slate-100 text-left shrink-0">
         {[
-          { label: "Total Documents", val: "1,280", sub: "Indexed" },
-          { label: "Successfully Processed", val: "1,244", sub: "Searchable" },
-          { label: "Processing", val: "04", sub: "In queue" },
-          { label: "Failed Extraction", val: "00", sub: "Zero errors" },
+          { label: "Total Processed", val: "1,280", sub: "Indexed" },
+          { label: "Vernacular Accuracy", val: "99.8%", sub: "Verified" },
+          { label: "Kannada Dialects", val: "14 Mapped", sub: "State-wide" },
+          { label: "Court Certified", val: "100%", sub: "BNSS Compliant" },
         ].map((m, i) => (
           <div key={i} className="p-2 rounded-lg bg-white border border-slate-200 shadow-2xs">
             <span className="text-[9px] uppercase font-bold text-slate-400 block truncate">{m.label}</span>
@@ -1423,124 +1373,232 @@ function DocumentOcrDashboard() {
         ))}
       </div>
 
-      {/* Search Input Bar */}
-      <div className="px-3.5 py-1.5 border-b border-slate-100 bg-white flex items-center gap-2 shrink-0">
-        <div className="flex-1 relative flex items-center">
-          <Search className="size-3.5 text-slate-400 absolute left-2.5" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search OCR extracted text, statutes, orders..."
-            className="w-full pl-8 pr-3 py-1 rounded-md bg-[#FAF8F5] border border-slate-200 text-xs text-slate-800 focus:outline-none focus:border-[#17324D]"
-          />
-        </div>
-        <span className="text-[9.5px] text-slate-500 font-mono shrink-0 whitespace-nowrap">
-          {filteredDocs.length} of {documents.length} Files
-        </span>
-      </div>
+      {/* Main Interactive Stage: Upload View vs Processing vs Side-by-Side Dual View */}
+      <div className="flex-1 overflow-hidden relative p-3 flex flex-col justify-between">
+        {viewMode === "upload" && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.98 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.98 }}
+            transition={{ duration: 0.3 }}
+            className="h-full border-2 border-dashed border-[#B48652]/40 rounded-xl bg-[#FAF9F5]/70 p-4 sm:p-5 flex flex-col items-center justify-between text-center select-none"
+          >
+            <div className="space-y-1">
+              <div className="size-10 rounded-full bg-amber-50 border border-amber-200 flex items-center justify-center mx-auto text-[#B48652]">
+                <Upload className="size-5" />
+              </div>
+              <h4 className="font-serif text-sm sm:text-base font-bold text-slate-900 pt-1">
+                Upload Handwritten or Scanned Legal Record
+              </h4>
+              <p className="text-[11px] text-slate-500 max-w-sm mx-auto">
+                Supports scanned paper deeds, land mahazar records, handwritten depositions, and vernacular Kannada court exhibits.
+              </p>
+            </div>
 
-      {/* Two Pane Layout: Document List on Left (5 cols), Extracted OCR Preview on Right (7 cols) - ZERO SCROLLBAR */}
-      <div className="flex-1 grid grid-cols-1 sm:grid-cols-12 overflow-hidden relative">
-        {/* Document List (5 cols) */}
-        <div className="sm:col-span-5 border-r border-slate-100 overflow-hidden divide-y divide-slate-100 bg-white flex flex-col justify-between">
-          {filteredDocs.map((doc, index) => {
-            const isSelected = highlightedDocIndex === index;
-            return (
-              <div
-                key={doc.id}
-                ref={(el) => {
-                  docRefs.current[index] = el;
-                }}
-                onClick={() => handleManualDocClick(doc, index)}
-                className={cn(
-                  "p-2 sm:p-2.5 transition-colors cursor-pointer text-left select-none",
-                  isSelected
-                    ? "bg-amber-100/90 border-l-2 border-[#B48652] shadow-2xs"
-                    : "hover:bg-slate-50"
-                )}
+            {/* Uploaded File Card (Sample Kannada Document) */}
+            <div className="w-full max-w-md p-3 rounded-lg bg-white border border-slate-200 shadow-2xs flex items-center justify-between gap-3 text-left">
+              <div className="flex items-center gap-2.5 truncate">
+                <div className="size-8 rounded bg-amber-100/70 border border-amber-200 flex items-center justify-center text-amber-800 shrink-0">
+                  <FileText className="size-4" />
+                </div>
+                <div className="truncate">
+                  <span className="font-semibold text-xs text-slate-900 block truncate">
+                    Karnataka_Land_Revenue_Mahajar_1984.jpg
+                  </span>
+                  <span className="text-[9.5px] text-slate-500 font-mono block truncate">
+                    1984 Spot Inspection Mahazar · Kannada Script (ಕನ್ನಡ) · 2.4 MB
+                  </span>
+                </div>
+              </div>
+              <span className="text-[9px] font-mono px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 shrink-0 font-medium whitespace-nowrap">
+                Kannada Detected
+              </span>
+            </div>
+
+            {/* Translate Call to Action Button */}
+            <div className="pt-2">
+              <button
+                ref={translateBtnRef}
+                onClick={handleManualTranslate}
+                className="px-5 py-2.5 rounded-lg bg-[#17324D] hover:bg-[#102438] text-white text-xs font-semibold cursor-pointer shadow-md transition-all flex items-center gap-2 group"
               >
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-semibold text-slate-900 truncate pr-1 block leading-tight">
-                    {doc.name}
-                  </span>
-                  <span className="text-[8.5px] font-mono font-bold text-emerald-800 bg-emerald-50 px-1.5 py-0.2 rounded border border-emerald-200 shrink-0 whitespace-nowrap inline-block">
-                    {doc.confidence}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between text-[9px] text-slate-500 mt-1 font-mono">
-                  <span className="truncate">{doc.caseNum}</span>
-                  <span className="truncate whitespace-nowrap text-slate-600 font-sans">{doc.type}</span>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+                <Sparkles className="size-3.5 text-[#B48652]" />
+                <span>Translate &amp; Extract with Legal OCR (ಕನ್ನಡ → English)</span>
+                <ArrowRight className="size-3.5 text-slate-300 group-hover:translate-x-0.5 transition-transform" />
+              </button>
+              <span className="text-[9.5px] text-slate-400 font-mono block mt-1.5">
+                Press to generate certified English legal translation
+              </span>
+            </div>
+          </motion.div>
+        )}
 
-        {/* OCR Preview Pane (7 cols) with Live Updated Content */}
-        <div className="sm:col-span-7 p-3 bg-slate-50/50 flex flex-col justify-between overflow-hidden text-left">
-          <div className="space-y-2 text-xs">
-            {/* Preview Header */}
-            <div className="flex items-center justify-between pb-1.5 border-b border-slate-200">
-              <div className="flex items-center gap-1.5">
+        {viewMode === "processing" && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="h-full rounded-xl bg-white border border-slate-200 p-6 flex flex-col items-center justify-center space-y-3 text-center"
+          >
+            <div className="relative size-12 rounded-full bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-700">
+              <RefreshCw className="size-6 animate-spin text-[#B48652]" />
+            </div>
+            <div className="space-y-1">
+              <h5 className="font-serif text-sm font-bold text-slate-900">
+                Neural Vernacular OCR Scanning in Progress...
+              </h5>
+              <p className="text-[11px] text-slate-500 font-mono">
+                Segmenting handwritten Kannada characters · Extracting boundary coordinates · Generating certified English transcript
+              </p>
+            </div>
+            <div className="w-56 h-1.5 bg-slate-100 rounded-full overflow-hidden mt-2">
+              <motion.div
+                initial={{ width: "10%" }}
+                animate={{ width: "95%" }}
+                transition={{ duration: 0.65, ease: "easeInOut" }}
+                className="h-full bg-[#17324D] rounded-full"
+              />
+            </div>
+          </motion.div>
+        )}
+
+        {viewMode === "result" && (
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+            className="h-full flex flex-col justify-between overflow-hidden space-y-2"
+          >
+            {/* Top Sub-Bar with Actions */}
+            <div className="flex items-center justify-between pb-1.5 border-b border-slate-100 text-xs shrink-0">
+              <div className="flex items-center gap-2">
                 <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#17324D] font-mono">
-                  OCR Intelligence · {activeDoc.id}
+                <span className="font-bold text-[#17324D] font-mono text-[11px]">
+                  Bilingual Pair: Karnataka_Land_Revenue_Mahajar_1984
                 </span>
               </div>
-              <span className="text-[9px] font-mono text-slate-500 whitespace-nowrap">
-                {activeDoc.pages} · {activeDoc.size}
-              </span>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  className="px-2 py-0.5 rounded bg-[#17324D] text-white text-[9px] font-semibold flex items-center gap-1 shadow-2xs"
+                >
+                  <Download className="size-2.5" /> Word File
+                </button>
+                <button
+                  type="button"
+                  className="px-2 py-0.5 rounded border border-slate-200 text-slate-700 text-[9px] font-medium hover:bg-slate-50"
+                >
+                  Certified PDF
+                </button>
+                <button
+                  ref={resetBtnRef}
+                  onClick={handleManualReset}
+                  className="px-2 py-0.5 rounded bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-[9px] font-bold flex items-center gap-1 cursor-pointer transition-colors"
+                >
+                  <RefreshCw className="size-2.5" /> Translate Another (ಹೊಸದು)
+                </button>
+              </div>
             </div>
 
-            {/* Extracted Legal Entities Box */}
-            <div className="space-y-1">
-              <span className="text-[9px] uppercase font-bold text-slate-400 block tracking-wider">
-                Extracted Legal Entities:
-              </span>
-              <div className="p-2 rounded bg-white border border-slate-200 space-y-1 text-[10px]">
-                <div className="flex justify-between items-baseline gap-2">
-                  <span className="text-slate-500 font-mono text-[9px] shrink-0">Statute Provision:</span>
-                  <strong className="text-slate-800 truncate text-right font-medium">{activeDoc.statute}</strong>
+            {/* Side-by-Side Dual View: Left = Original Kannada Scanned Paper, Right = Certified Translation */}
+            <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-200 flex-1 overflow-hidden gap-2.5">
+              {/* Left Column: Original Scanned Paper in Kannada (ಕನ್ನಡ ಮೂಲ ದಾಖಲೆ) */}
+              <div className="space-y-1 flex flex-col justify-between overflow-hidden pr-0 md:pr-1">
+                <div className="flex items-center justify-between text-[9px] font-semibold text-slate-500 pb-0.5">
+                  <span className="flex items-center gap-1 text-slate-700 font-bold">
+                    <span className="size-1.5 rounded-full bg-amber-500" />
+                    Original Scanned Paper (ಕನ್ನಡ ಮೂಲ ದಾಖಲೆ)
+                  </span>
+                  <span className="font-mono text-[8.5px] px-1.5 py-0.2 rounded bg-amber-50 text-amber-900 border border-amber-200">
+                    1984 Revenue Deed
+                  </span>
                 </div>
-                <div className="flex justify-between items-baseline gap-2">
-                  <span className="text-slate-500 font-mono text-[9px] shrink-0">Cited SCC Precedent:</span>
-                  <strong className="text-blue-800 truncate text-right font-medium">{activeDoc.precedent}</strong>
+
+                <div className="p-2 sm:p-2.5 rounded-lg bg-[#FAF6EF] border border-[#E8DEC8] font-serif text-[9px] text-stone-800 space-y-1 shadow-inner flex-1 flex flex-col justify-between overflow-hidden">
+                  <div>
+                    <div className="text-center font-bold border-b border-[#E8DEC8] pb-0.5 text-[9px] text-stone-900 tracking-wide font-sans">
+                      ಕರ್ನಾಟಕ ಸರ್ಕಾರ · ಕಂದಾಯ ಇಲಾಖೆ (ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ)
+                    </div>
+                    <div className="text-center font-bold text-[8.5px] text-amber-950 pt-0.5">
+                      ಸ್ಥಳ ಮಹಜರು ಪತ್ರ: ಸರ್ವೇ ನಂ. 104/2 ರ ಜಮೀನು
+                    </div>
+                    <div className="text-[8px] text-stone-700 space-y-0.5 pt-1 font-sans">
+                      <div><strong>ಪೂರ್ವಕ್ಕೆ :</strong> ರಾಮಪ್ಪ ಬಿನ್ ಮಲ್ಲಪ್ಪ ಅವರ ಜಮೀನು (ಸರ್ವೇ ನಂ. 104/1)</div>
+                      <div><strong>ಪಶ್ಚಿಮಕ್ಕೆ :</strong> ಮುಖ್ಯ ಕಂದಾಯ ರಸ್ತೆ (ಪಕ್ಕಾ ಡಾಂಬರು ರಸ್ತೆ)</div>
+                      <div><strong>ಉತ್ತರಕ್ಕೆ :</strong> ಸಾರ್ವಜನಿಕ ಹಳ್ಳ ಮತ್ತು ನೀರಾವರಿ ಕಾಲುವೆ</div>
+                      <div><strong>ದಕ್ಷಿಣಕ್ಕೆ :</strong> ಮುನಿಯಪ್ಪ ಅವರ ಪಾಲಿನ ಕೃಷಿ ಜಮೀನು</div>
+                    </div>
+                    <p className="text-[8px] leading-relaxed italic text-stone-800 pt-1 border-t border-[#E8DEC8] mt-1">
+                      ...ದಿನಾಂಕ 14-03-1984 ರಂದು ತಹಶೀಲ್ದಾರ್ ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ ಅವರ ಆದೇಶದಂತೆ ಸರ್ವೇ ನಂ. 104/2 ರ 2 ಎಕರೆ 14 ಗುಂಟೆ ಜಮೀನಿನ ಸ್ಥಳ ಪರಿಶೀಲನೆ ನಡೆಸಲಾಯಿತು. ಸದರಿ ಸ್ವತ್ತು ಅರ್ಜಿದಾರರ ಶಾಂತಿಯುತ ಸ್ವಾಧೀನಾನುಭವದಲ್ಲಿದ್ದು, ಯಾವುದೇ ವಿವಾದ ಇರುವುದಿಲ್ಲವೆಂದು ಪಂಚರ ಸಮ್ಮುಖದಲ್ಲಿ ಈ ಮಹಜರನ್ನು ಬರೆದುಕೊಡಲಾಗಿದೆ...
+                    </p>
+                  </div>
+                  <div className="flex items-center justify-between text-[7.5px] text-stone-500 pt-0.5 border-t border-[#E8DEC8] font-mono">
+                    <span>ಮುದ್ರೆ: ತಾಲೂಕು ದಂಡಾಧಿಕಾರಿ ಕಛೇರಿ</span>
+                    <span>ಗ್ರಾಮ ಲೆಕ್ಕಿಗರ ಸಹಿ (ರುಜು)</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Column: Certified English Translation */}
+              <div className="space-y-1 flex flex-col justify-between overflow-hidden pl-0 md:pl-1">
+                <div className="flex items-center justify-between text-[9px] font-semibold text-slate-500 pb-0.5">
+                  <span className="flex items-center gap-1 text-slate-700 font-bold">
+                    <span className="size-1.5 rounded-full bg-emerald-500" />
+                    Certified English Legal Translation
+                  </span>
+                  <span className="font-mono text-[8.5px] font-bold text-emerald-800 bg-emerald-50 px-1.5 py-0.2 rounded border border-emerald-200">
+                    99.8% Certified Match
+                  </span>
+                </div>
+
+                <div className="p-2 sm:p-2.5 rounded-lg bg-white border border-slate-200 text-[9px] text-slate-700 space-y-1 font-sans flex-1 flex flex-col justify-between shadow-2xs overflow-hidden">
+                  <div>
+                    {/* Boundaries Table in English */}
+                    <div className="border border-slate-200 rounded overflow-hidden text-[8px]">
+                      <table className="w-full divide-y divide-slate-100">
+                        <tbody className="divide-y divide-slate-100">
+                          <tr>
+                            <td className="px-1.5 py-0.5 font-semibold text-slate-500 bg-slate-50 w-1/3">In the East</td>
+                            <td className="px-1.5 py-0.5 text-slate-800">Land of Ramappa s/o Mallappa (Sy No. 104/1)</td>
+                          </tr>
+                          <tr>
+                            <td className="px-1.5 py-0.5 font-semibold text-slate-500 bg-slate-50">In the West</td>
+                            <td className="px-1.5 py-0.5 text-slate-800">Main Revenue Road (Asphalt Metal Road)</td>
+                          </tr>
+                          <tr>
+                            <td className="px-1.5 py-0.5 font-semibold text-slate-500 bg-slate-50">In the North</td>
+                            <td className="px-1.5 py-0.5 text-slate-800">Public Stream &amp; Irrigation Canal (Halla)</td>
+                          </tr>
+                          <tr>
+                            <td className="px-1.5 py-0.5 font-semibold text-slate-500 bg-slate-50">In the South</td>
+                            <td className="px-1.5 py-0.5 text-slate-800">Agricultural Land Portion of Muniyappa</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    {/* Certified English Excerpt */}
+                    <p className="text-[8px] leading-relaxed text-slate-700 pt-1">
+                      <strong>Official Deposition:</strong> On 14-03-1984, pursuant to orders of Tahsildar Bengaluru Rural, spot inspection was conducted for Survey No. 104/2 admeasuring 2 Acres 14 Guntas. The subject property is in continuous, peaceful, and lawful possession of the petitioner without any dispute, executed before panchas.
+                    </p>
+                  </div>
+
+                  {/* Extracted Entities Strip */}
+                  <div className="text-[7.5px] text-slate-600 pt-0.5 border-t border-slate-100 font-mono flex items-center justify-between">
+                    <span className="truncate">Statute: S. 133 Karnataka Land Revenue Act</span>
+                    <span className="text-emerald-700 font-semibold shrink-0">Section 63 BNSS Certified</span>
+                  </div>
                 </div>
               </div>
             </div>
 
-            {/* Extracted OCR Paragraph Text with Legal Highlighter Effect */}
-            <div className="space-y-1">
-              <div className="flex items-center justify-between">
-                <span className="text-[9px] uppercase font-bold text-slate-400 block tracking-wider">
-                  Extracted OCR Transcript:
-                </span>
-                <span className="text-[8.5px] font-mono text-emerald-700 bg-emerald-50 px-1.5 py-0.2 rounded border border-emerald-200">
-                  {activeDoc.confidence} Confidence
-                </span>
-              </div>
-              <div className="p-2.5 rounded bg-white border border-amber-200/90 text-[10.5px] font-mono text-slate-800 leading-relaxed shadow-2xs">
-                {activeDoc.snippet}
-              </div>
+            {/* Bottom Footer Status */}
+            <div className="pt-1.5 border-t border-slate-100 flex items-center justify-between text-[9px] text-slate-500 shrink-0">
+              <span className="font-mono text-emerald-800 font-medium">✓ Certified Bilingual Translation Ready</span>
+              <span className="text-slate-400 font-mono text-[8.5px]">Digital Signature Bound</span>
             </div>
-
-            {/* Extracted Entities Tag Strip */}
-            <div className="p-1.5 rounded bg-slate-100/80 border border-slate-200/70 text-[9.5px] text-slate-600 flex items-center justify-between">
-              <span className="font-semibold text-slate-700 truncate pr-1">Entities:</span>
-              <span className="text-slate-500 font-mono truncate text-[9px]">{activeDoc.entities}</span>
-            </div>
-          </div>
-
-          {/* Bottom Compliance & Search Status Strip */}
-          <div className="pt-2 border-t border-slate-200 flex items-center justify-between text-[10px] text-slate-500 shrink-0">
-            <span className="font-mono text-emerald-700 font-bold flex items-center gap-1">
-              <span className="size-1.5 rounded-full bg-emerald-500" />
-              Full-Text Indexed
-            </span>
-            <span className="text-slate-400 text-[9px] font-mono">Section 63 BNSS Compliant</span>
-          </div>
-        </div>
+          </motion.div>
+        )}
       </div>
 
       {/* Floating Animated Virtual Mouse Pointer */}
@@ -1579,7 +1637,13 @@ function DocumentOcrDashboard() {
 
           {/* Golden click badge */}
           <div className="absolute -bottom-5 left-3 px-1.5 py-0.5 rounded bg-[#17324D] text-[#FAF8F5] text-[9px] font-mono whitespace-nowrap shadow-md border border-amber-300/40">
-            {isClicking ? "Extracting Entities..." : "Inspecting OCR Record..."}
+            {isClicking
+              ? viewMode === "upload"
+                ? "Translating Kannada Deed..."
+                : "Resetting Workspace..."
+              : viewMode === "upload"
+              ? "Selecting Translate..."
+              : "Reviewing Dual Translation..."}
           </div>
         </motion.div>
       )}
