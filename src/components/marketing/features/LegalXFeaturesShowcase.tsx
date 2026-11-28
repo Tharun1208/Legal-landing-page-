@@ -629,66 +629,299 @@ function CaseManagementDashboard() {
    ═════════════════════════════════════════════════════════════ */
 function HearingUpdatesDashboard() {
   const [selectedHearingId, setSelectedHearingId] = useState<string | null>(null);
+  const [targetedRowIndex, setTargetedRowIndex] = useState<number>(0);
+  const [highlightedRowIndex, setHighlightedRowIndex] = useState<number | null>(null);
+  const [isClicking, setIsClicking] = useState<boolean>(false);
+  const [cursorVisible, setCursorVisible] = useState<boolean>(true);
+  const [isPaused, setIsPaused] = useState<boolean>(false);
+  const [cursorCoords, setCursorCoords] = useState<{ x: number; y: number }>({ x: 190, y: 155 });
 
-  const hearings = [
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const rowRefs = useRef<(HTMLTableRowElement | null)[]>([]);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+
+  interface HearingRecord {
+    id: string;
+    caseNum: string;
+    parties: string;
+    court: string;
+    hall: string;
+    time: string;
+    advocate: string;
+    status: string;
+    statusColor: string;
+    previousNotes: string;
+    nextAction: string;
+    benchOrder: string;
+    limitation: string;
+    causeListItem: string;
+    counselLead: string;
+  }
+
+  const hearings: HearingRecord[] = [
     {
       id: "H-01",
       caseNum: "WP(C) 1042/2026",
-      parties: "Aarav Infra v. State",
+      parties: "Aarav Infra Projects v. State of Karnataka",
       court: "Karnataka High Court",
       hall: "Court Hall 4 · Justice Deshmukh",
       time: "Today · 10:30 AM",
       advocate: "Adv. Priya Sharma",
       status: "Listed #12",
       statusColor: "bg-emerald-50 text-emerald-800 border-emerald-200",
-      previousNotes: "Respondent granted 2 weeks to file counter-affidavit. Ad-interim stay extended.",
-      nextAction: "Senior Counsel oral arguments on interim injunction confirmation.",
+      previousNotes:
+        "Respondent granted 2 weeks to file counter-affidavit. Ad-interim stay extended on encashment of performance bank guarantee.",
+      nextAction:
+        "Senior Counsel oral arguments on confirmation of interim injunction and tender rejoinder notes.",
+      benchOrder:
+        "Ad-interim stay on invocation of bank guarantee confirmed until next adjourned date; formal counter accepted on record.",
+      limitation: "Rejoinder to be filed within 10 calendar days under High Court Writ Rules 1997.",
+      causeListItem: "Daily Board Item #12 · Urgent Admission & Stay List",
+      counselLead: "Adv. Priya Sharma (Lead) & Adv. Kabir Sen",
     },
     {
       id: "H-02",
       caseNum: "CS(COMM) 512/2026",
-      parties: "Reliance Retail v. UOI",
+      parties: "Reliance Retail Ltd. v. Union of India & Ors.",
       court: "Delhi High Court",
-      hall: "Court Hall 3 · Commercial Bench",
+      hall: "Court Hall 3 · Commercial Division",
       time: "Today · 02:15 PM",
       advocate: "Adv. Vikramaditya Roy",
       status: "Item #14 Called",
       statusColor: "bg-amber-50 text-amber-800 border-amber-200",
-      previousNotes: "Notice of motion issued. Opposing counsel served advance copy of rejoinder.",
-      nextAction: "Oral submission on patent infringement threshold and irreparable injury.",
+      previousNotes:
+        "Notice of motion issued. Opposing counsel served advance copy of technical rejoinder on patent infringement.",
+      nextAction:
+        "Oral submission on irreparable injury threshold and prayer for appointment of local commissioner.",
+      benchOrder:
+        "Registry directed to list application under Order 39 Rule 1 & 2 CPC for physical arguments at 02:15 PM.",
+      limitation: "Interim application reply period expires in 7 days under Commercial Courts Act 2015.",
+      causeListItem: "Daily Board Item #14 · Commercial Division Part-Heard Matters",
+      counselLead: "Adv. Vikramaditya Roy & Sr. Adv. Associate",
     },
     {
       id: "H-03",
       caseNum: "Arb. Pet. 88/2026",
-      parties: "Tata Power v. EPC Ltd.",
+      parties: "Tata Power SED v. EPC Infra Ltd.",
       court: "Arbitral Tribunal",
       hall: "Tribunal Chamber Hall A",
       time: "Tomorrow · 04:00 PM",
       advocate: "Adv. Rajeshwar Sharma",
       status: "Arguments Ready",
       statusColor: "bg-blue-50 text-blue-800 border-blue-200",
-      previousNotes: "Sole Arbitrator directed technical cross-examination on engineering claims.",
-      nextAction: "Deposition of claimant expert witness CW-1 and marking of exhibits.",
+      previousNotes:
+        "Sole Arbitrator completed marking of documentary exhibits. Directions issued for expert deposition.",
+      nextAction:
+        "Cross-examination of claimant witness CW-1 on engineering claim valuation ledger.",
+      benchOrder:
+        "Affidavit of evidence of CW-1 taken on record; respondent granted permission for cross-examination in 2 sittings.",
+      limitation: "Tribunal mandate extended by 6 months under Section 29A(4) Arbitration Act.",
+      causeListItem: "Private Arbitral Chamber · Hearing Session 4 of 6",
+      counselLead: "Adv. Rajeshwar Sharma & Adv. Ananya Roy",
     },
     {
       id: "H-04",
       caseNum: "SLP(C) 18492/2026",
-      parties: "Horizon Infra v. State",
+      parties: "Horizon Infrastructure v. State & Anr.",
       court: "Supreme Court of India",
-      hall: "Court Hall 1 · CJI Bench",
+      hall: "Court Hall 1 · Hon'ble Chief Justice",
       time: "02 Dec 2026 · 11:00 AM",
       advocate: "Sr. Adv. Rajeshwar Sharma",
       status: "Advance List",
       statusColor: "bg-purple-50 text-purple-800 border-purple-200",
-      previousNotes: "Caveat entered by State respondent. Digital case compendium submitted.",
-      nextAction: "Mention for interim relief before constitutional division bench.",
+      previousNotes:
+        "Caveat lodged by State respondent entered. Convenience compendium with SCC citations placed before bench.",
+      nextAction:
+        "Mention for urgent listing before constitutional bench regarding land acquisition relief.",
+      benchOrder:
+        "Special Leave Petition tagged with lead batch matter; liberty granted to mention before bench.",
+      limitation: "Counter-affidavit in 4 weeks pursuant to Supreme Court Rules 2013.",
+      causeListItem: "Supreme Court Advance Cause List · Item #28",
+      counselLead: "Sr. Adv. Rajeshwar Sharma (AOR: Adv. P. V. Raman)",
+    },
+    {
+      id: "H-05",
+      caseNum: "CP (IB) 320/2026",
+      parties: "State Bank of India v. Apex Metals Ltd.",
+      court: "NCLT Principal Bench",
+      hall: "Court Hall 2 · Hon'ble Member (J)",
+      time: "04 Dec 2026 · 11:30 AM",
+      advocate: "Adv. Kabir Sen",
+      status: "Section 7 Hearing",
+      statusColor: "bg-rose-50 text-rose-800 border-rose-200",
+      previousNotes:
+        "Section 7 application under IBC admitted for scrutiny. Financial debt default records authenticated by NeSL.",
+      nextAction:
+        "Final arguments on admission of CIRP and appointment of Interim Resolution Professional (IRP).",
+      benchOrder:
+        "Corporate debtor granted final indulgence of 5 days to place debt restructuring proof on record.",
+      limitation: "Statutory 14-day IBC Section 7 timeline under scrutiny.",
+      causeListItem: "NCLT Principal Bench Cause List · Priority Item #06",
+      counselLead: "Adv. Kabir Sen & Insolvency Professional Team",
+    },
+    {
+      id: "H-06",
+      caseNum: "FAO(OS) 144/2026",
+      parties: "Godrej Consumer v. Paramount FMCG",
+      court: "Delhi High Court",
+      hall: "Court Hall 7 · Division Bench",
+      time: "07 Dec 2026 · 03:00 PM",
+      advocate: "Adv. Ananya Roy",
+      status: "Regular List",
+      statusColor: "bg-slate-100 text-slate-800 border-slate-300",
+      previousNotes:
+        "Division bench issued notice on trademark appeal against single judge injunction order.",
+      nextAction:
+        "Respond to stay modification plea and submit trademark comparison charts with market samples.",
+      benchOrder:
+        "Status quo order on trade dress maintained pending final disposal of first appeal.",
+      limitation: "Rejoinder submissions due in 14 days under Original Side Appellate Rules.",
+      causeListItem: "Division Bench II Cause List · Regular Hearing Item #19",
+      counselLead: "Adv. Ananya Roy & Adv. Vikramaditya Roy",
     },
   ];
+
+  // Helper function to calculate exact pixel center of a hearing row relative to container
+  const getRowCoordinates = (index: number) => {
+    const rowEl = rowRefs.current[index];
+    const containerEl = containerRef.current;
+    if (rowEl && containerEl) {
+      const rowRect = rowEl.getBoundingClientRect();
+      const containerRect = containerEl.getBoundingClientRect();
+      return {
+        x: Math.round(rowRect.left - containerRect.left + rowRect.width * 0.32),
+        y: Math.round(rowRect.top - containerRect.top + rowRect.height / 2),
+      };
+    }
+    return { x: 190, y: 155 + index * 36 };
+  };
+
+  // Helper function to calculate exact pixel center of the close button
+  const getCloseBtnCoordinates = () => {
+    const btnEl = closeBtnRef.current;
+    const containerEl = containerRef.current;
+    if (btnEl && containerEl) {
+      const btnRect = btnEl.getBoundingClientRect();
+      const containerRect = containerEl.getBoundingClientRect();
+      return {
+        x: Math.round(btnRect.left - containerRect.left + btnRect.width / 2),
+        y: Math.round(btnRect.top - containerRect.top + btnRect.height / 2),
+      };
+    }
+    if (containerEl) {
+      return { x: containerEl.clientWidth - 28, y: 72 };
+    }
+    return { x: 480, y: 72 };
+  };
+
+  // Continuous animation cycle: Glides directly onto row, clicks to open dossier,
+  // THEN HIDES cursor while viewing, then REAPPEARS at Close (X) button, clicks to close, and repeats for next row!
+  useEffect(() => {
+    if (isPaused) return;
+
+    let moveTimer: NodeJS.Timeout;
+    let clickTimer: NodeJS.Timeout;
+    let openTimer: NodeJS.Timeout;
+    let moveToCloseTimer: NodeJS.Timeout;
+    let clickCloseTimer: NodeJS.Timeout;
+    let closeDrawerTimer: NodeJS.Timeout;
+
+    const runStep = (rowIndex: number) => {
+      // 1. Move cursor directly to center of the target row
+      setTargetedRowIndex(rowIndex);
+      setSelectedHearingId(null);
+      setHighlightedRowIndex(null);
+      setCursorVisible(true);
+
+      const targetCoords = getRowCoordinates(rowIndex);
+      setCursorCoords(targetCoords);
+
+      // 2. Once cursor arrives at row (650ms), click the row!
+      clickTimer = setTimeout(() => {
+        setIsClicking(true);
+        setHighlightedRowIndex(rowIndex);
+
+        // 3. Open dossier with exact data of that clicked row, AND IMMEDIATELY HIDE CURSOR!
+        openTimer = setTimeout(() => {
+          setIsClicking(false);
+          setSelectedHearingId(hearings[rowIndex].id);
+          setCursorVisible(false); // <--- HIDE MOUSE CURSOR WHILE MODAL IS OPEN!
+
+          // 4. Leave dossier open so viewer reads with zero cursor obstruction!
+          // After 3.2s reading time, cursor REAPPEARS to close the tab!
+          moveToCloseTimer = setTimeout(() => {
+            const closeCoords = getCloseBtnCoordinates();
+
+            // Place cursor slightly offset and make visible
+            setCursorCoords({ x: closeCoords.x + 35, y: closeCoords.y + 35 });
+            setCursorVisible(true); // <--- MOUSE REAPPEARS TO CLOSE THE TAB!
+
+            // Smooth glide directly onto the X button
+            setTimeout(() => {
+              setCursorCoords(closeCoords);
+            }, 30);
+
+            // 5. Once cursor arrives at Close (X) button (550ms), click it!
+            clickCloseTimer = setTimeout(() => {
+              setIsClicking(true);
+
+              // 6. Close the dossier drawer!
+              closeDrawerTimer = setTimeout(() => {
+                setIsClicking(false);
+                setSelectedHearingId(null);
+                setHighlightedRowIndex(null);
+
+                // 7. Move to next row in sequence (0 -> 1 -> ... -> length - 1 -> 0)
+                const nextRow = (rowIndex + 1) % hearings.length;
+                moveTimer = setTimeout(() => {
+                  runStep(nextRow);
+                }, 400);
+              }, 250);
+            }, 550);
+          }, 3200); // 3.2s reading time with hidden cursor
+        }, 260);
+      }, 650);
+    };
+
+    // Initial run starting at Row 0
+    const initialDelay = setTimeout(() => {
+      runStep(0);
+    }, 450);
+
+    return () => {
+      clearTimeout(initialDelay);
+      clearTimeout(moveTimer);
+      clearTimeout(clickTimer);
+      clearTimeout(openTimer);
+      clearTimeout(moveToCloseTimer);
+      clearTimeout(clickCloseTimer);
+      clearTimeout(closeDrawerTimer);
+    };
+  }, [isPaused, hearings.length]);
+
+  const handleManualRowClick = (hearingItem: HearingRecord, index: number) => {
+    setIsPaused(true);
+    setTargetedRowIndex(index);
+    setHighlightedRowIndex(index);
+    setIsClicking(true);
+    setTimeout(() => {
+      setIsClicking(false);
+      setSelectedHearingId(hearingItem.id);
+    }, 150);
+
+    // Auto-resume cycle after 8s of inactivity
+    setTimeout(() => {
+      setIsPaused(false);
+    }, 8000);
+  };
 
   const activeHearing = hearings.find((h) => h.id === selectedHearingId);
 
   return (
-    <div className="relative w-full h-full rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left flex flex-col justify-between">
+    <div
+      ref={containerRef}
+      className="relative w-full h-full rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left flex flex-col justify-between"
+    >
       {/* Top Header */}
       <div className="border-b border-slate-100 px-3.5 py-2.5 bg-white shrink-0 flex items-center justify-between">
         <div className="flex items-center gap-1.5 text-slate-500 font-medium text-xs">
@@ -703,7 +936,7 @@ function HearingUpdatesDashboard() {
       </div>
 
       {/* 4 Metric Cards */}
-      <div className="grid grid-cols-4 gap-2 p-3 bg-slate-50/70 border-b border-slate-100 text-left">
+      <div className="grid grid-cols-4 gap-2 p-3 bg-slate-50/70 border-b border-slate-100 text-left shrink-0">
         {[
           { label: "Upcoming Hearings", val: "18", sub: "Next 14 days" },
           { label: "Hearings Today", val: "04", sub: "In 3 courts" },
@@ -721,105 +954,254 @@ function HearingUpdatesDashboard() {
       </div>
 
       {/* Date Strip & Hearing Table */}
-      <div className="flex-1 flex flex-col overflow-hidden">
-        <div className="px-3.5 py-1.5 bg-slate-50 border-b border-slate-100 text-[9.5px] text-slate-500 font-semibold flex items-center justify-between">
-          <span>COURT CAUSE LIST SCHEDULE</span>
-          <span className="text-[#B48652]">Click hearing for previous proceedings &amp; order notes</span>
+      <div className="flex-1 flex flex-col overflow-hidden relative">
+        <div className="px-3.5 py-1.5 bg-slate-50 border-b border-slate-100 text-[9.5px] text-slate-500 font-semibold flex items-center justify-between shrink-0">
+          <span>COURT CAUSE LIST SCHEDULE ({hearings.length})</span>
+          <span className="text-[#B48652] flex items-center gap-1 font-mono">
+            <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            Auto-previewing all {hearings.length} court hearings
+          </span>
         </div>
-        <div className="flex-1 overflow-y-auto">
+
+        <div className="flex-1 overflow-y-auto relative">
           <table className="w-full text-left text-[10.5px]">
             <thead>
               <tr className="border-b border-slate-100 bg-slate-50/50 text-[9px] font-semibold text-slate-400 uppercase tracking-wider h-6">
-                <th className="py-1 px-3">CASE &amp; COURT HALL</th>
+                <th className="py-1 px-3">CASE &amp; COURT BENCH</th>
                 <th className="py-1 px-3">DATE &amp; TIME</th>
                 <th className="py-1 px-3">ASSIGNED ADVOCATE</th>
                 <th className="py-1 px-3 text-right">HEARING STATUS</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
-              {hearings.map((h) => (
-                <tr
-                  key={h.id}
-                  onClick={() => setSelectedHearingId(h.id)}
-                  className="hover:bg-amber-50/70 transition-colors cursor-pointer select-none group"
-                >
-                  <td className="py-2.5 px-3">
-                    <span className="font-semibold text-slate-900 block group-hover:text-[#17324D] leading-tight">
-                      {h.caseNum} · {h.parties}
-                    </span>
-                    <span className="text-[9.5px] text-slate-500 font-mono">{h.hall}</span>
-                  </td>
-                  <td className="py-2.5 px-3">
-                    <span className="font-semibold text-slate-800 text-[10px] block">{h.time}</span>
-                    <span className="text-[9px] text-slate-400 font-mono">{h.court}</span>
-                  </td>
-                  <td className="py-2.5 px-3 text-slate-700 font-medium text-[10px]">{h.advocate}</td>
-                  <td className="py-2.5 px-3 text-right">
-                    <span className={cn("text-[9px] font-bold px-2 py-0.5 rounded border uppercase font-mono", h.statusColor)}>
-                      {h.status}
-                    </span>
-                  </td>
-                </tr>
-              ))}
+            <tbody className="divide-y divide-slate-100 relative">
+              {hearings.map((h, index) => {
+                const isSelected = highlightedRowIndex === index;
+                return (
+                  <tr
+                    key={h.id}
+                    ref={(el) => {
+                      rowRefs.current[index] = el;
+                    }}
+                    onClick={() => handleManualRowClick(h, index)}
+                    className={cn(
+                      "transition-colors duration-250 cursor-pointer select-none group",
+                      isSelected
+                        ? "bg-amber-100/90 font-medium shadow-xs"
+                        : "hover:bg-amber-50/70"
+                    )}
+                  >
+                    <td className="py-2 px-3">
+                      <span className="font-semibold text-slate-900 block group-hover:text-[#17324D] leading-tight">
+                        {h.caseNum} · {h.parties}
+                      </span>
+                      <span className="text-[9px] text-slate-500 font-mono">{h.hall}</span>
+                    </td>
+                    <td className="py-2 px-3">
+                      <span className="font-semibold text-slate-800 text-[10px] block">{h.time}</span>
+                      <span className="text-[9px] text-slate-400 font-mono">{h.court}</span>
+                    </td>
+                    <td className="py-2 px-3 text-slate-700 font-medium text-[10px]">{h.advocate}</td>
+                    <td className="py-2 px-3 text-right">
+                      <span className={cn("text-[9px] font-bold px-2 py-0.5 rounded border uppercase font-mono", h.statusColor)}>
+                        {h.status}
+                      </span>
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
+
+        {/* Table Bottom Status Footer */}
+        <div className="border-t border-slate-100 px-3.5 py-1.5 bg-slate-50/60 shrink-0 flex items-center justify-between text-[10px] text-slate-500">
+          <span className="flex items-center gap-1.5">
+            <span className="size-1.5 rounded-full bg-emerald-500" />
+            Showing {hearings.length} court appearances scheduled
+          </span>
+          <span className="text-[#B48652] font-mono text-[9.5px]">Daily Cause List Live Synced</span>
+        </div>
       </div>
 
-      {/* Interactive Detail Modal Drawer */}
+      {/* Floating Animated Virtual Mouse Pointer */}
+      {cursorVisible && (
+        <motion.div
+          animate={{
+            x: cursorCoords.x,
+            y: cursorCoords.y,
+          }}
+          transition={{
+            duration: 0.65,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          className="absolute top-0 left-0 pointer-events-none z-50 drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)]"
+          style={{ transform: "translate(-2px, -2px)" }}
+        >
+          {isClicking && (
+            <motion.span
+              initial={{ scale: 0.2, opacity: 1 }}
+              animate={{ scale: 2.6, opacity: 0 }}
+              transition={{ duration: 0.35 }}
+              className="absolute -top-1 -left-1 size-5 rounded-full bg-amber-400"
+            />
+          )}
+
+          {/* SVG Mouse Cursor */}
+          <svg
+            className="w-5 h-5 text-slate-900 filter drop-shadow"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            stroke="white"
+            strokeWidth="1.5"
+          >
+            <path d="M5.5 3.21V20.8c0 .45.54.67.85.35l4.86-4.86a.5.5 0 0 1 .35-.15h6.87a.5.5 0 0 0 .35-.85L6.35 2.85a.5.5 0 0 0-.85.36z" />
+          </svg>
+
+          {/* Golden click badge */}
+          <div className="absolute -bottom-5 left-3 px-1.5 py-0.5 rounded bg-[#17324D] text-[#FAF8F5] text-[9px] font-mono whitespace-nowrap shadow-md border border-amber-300/40">
+            {isClicking ? "Opening Hearing Dossier..." : "Inspecting Cause List..."}
+          </div>
+        </motion.div>
+      )}
+
+      {/* Interactive Detail Modal Drawer with Zero White Space & Rich Legal Hearing Data */}
       <AnimatePresence>
         {activeHearing && (
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 20 }}
-            transition={{ type: "spring", stiffness: 400, damping: 28 }}
-            className="absolute inset-x-3 bottom-3 top-16 bg-white rounded-xl border border-slate-200/95 shadow-2xl p-4 text-left z-30 flex flex-col justify-between"
+            exit={{ opacity: 0, y: 16 }}
+            transition={{ type: "spring", stiffness: 420, damping: 30 }}
+            className="absolute inset-x-2.5 sm:inset-x-3 bottom-2.5 sm:bottom-3 top-14 sm:top-16 bg-white rounded-xl border border-slate-200/95 shadow-2xl p-3 sm:p-4 text-left z-30 flex flex-col justify-between overflow-y-auto"
           >
-            <div>
+            <div className="space-y-2">
+              {/* Header */}
               <div className="flex items-center justify-between pb-2 border-b border-slate-100">
                 <div className="flex items-center gap-2">
                   <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
-                  <span className="text-xs font-bold text-[#17324D] uppercase tracking-wider font-mono">
-                    Hearing Details · {activeHearing.caseNum}
+                  <span className="text-[11px] font-bold text-[#17324D] uppercase tracking-wider font-mono">
+                    Judicial Hearing Dossier · {activeHearing.caseNum}
                   </span>
                 </div>
-                <button
-                  onClick={() => setSelectedHearingId(null)}
-                  className="size-5 rounded flex items-center justify-center hover:bg-slate-100 text-slate-400 hover:text-slate-800 transition-colors cursor-pointer"
-                >
-                  <X className="size-3.5" />
-                </button>
+                <div className="flex items-center gap-2">
+                  <span className="text-[9.5px] font-mono px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">
+                    Privileged Cause List
+                  </span>
+                  <button
+                    ref={closeBtnRef}
+                    onClick={() => {
+                      setSelectedHearingId(null);
+                      setHighlightedRowIndex(null);
+                    }}
+                    className="size-6 rounded flex items-center justify-center hover:bg-slate-100 text-slate-500 hover:text-slate-900 transition-colors cursor-pointer border border-slate-200/60"
+                    aria-label="Close dossier"
+                  >
+                    <X className="size-3.5" />
+                  </button>
+                </div>
               </div>
 
-              <div className="pt-3 space-y-3">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <h4 className="font-serif text-base font-normal text-slate-900">{activeHearing.parties}</h4>
-                    <p className="text-[11px] text-slate-500 font-mono mt-0.5">{activeHearing.hall}</p>
+              {/* Title & Court Venue */}
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <h4 className="font-serif text-sm sm:text-base font-normal text-slate-900 leading-snug">
+                    {activeHearing.parties}
+                  </h4>
+                  <p className="text-[11px] text-slate-500 font-mono mt-0.5">
+                    {activeHearing.court} · {activeHearing.hall}
+                  </p>
+                </div>
+                <span className={cn("text-[9.5px] font-bold px-2 py-0.5 rounded border uppercase font-mono shrink-0", activeHearing.statusColor)}>
+                  {activeHearing.status}
+                </span>
+              </div>
+
+              {/* 4 Metric Chips */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 pt-1">
+                <div className="p-2 rounded-lg bg-slate-50 border border-slate-200/80">
+                  <span className="text-[8.5px] uppercase font-bold text-slate-400 block">Assigned Counsel</span>
+                  <span className="font-semibold text-slate-800 text-[10.5px] block truncate">{activeHearing.advocate}</span>
+                </div>
+                <div className="p-2 rounded-lg bg-slate-50 border border-slate-200/80">
+                  <span className="text-[8.5px] uppercase font-bold text-slate-400 block">Court Time</span>
+                  <span className="font-semibold text-blue-700 text-[10.5px] block truncate">{activeHearing.time}</span>
+                </div>
+                <div className="p-2 rounded-lg bg-slate-50 border border-slate-200/80">
+                  <span className="text-[8.5px] uppercase font-bold text-slate-400 block">Cause List Item</span>
+                  <span className="font-semibold text-slate-800 text-[10.5px] block truncate">{activeHearing.status}</span>
+                </div>
+                <div className="p-2 rounded-lg bg-slate-50 border border-slate-200/80">
+                  <span className="text-[8.5px] uppercase font-bold text-slate-400 block">Board Sync</span>
+                  <span className="font-semibold text-emerald-700 text-[10.5px] block truncate">eCourts Live</span>
+                </div>
+              </div>
+
+              {/* Previous Proceeding History Box */}
+              <div className="p-2.5 rounded-lg bg-slate-50/90 border border-slate-200/90 text-[10.5px] space-y-1">
+                <strong className="text-slate-800 block text-[10px] uppercase font-semibold text-slate-500">
+                  Previous Proceeding History:
+                </strong>
+                <p className="text-slate-700 text-[10.5px] leading-relaxed">
+                  {activeHearing.previousNotes}
+                </p>
+              </div>
+
+              {/* Arguing Counsel Action Plan Box */}
+              <div className="p-2.5 rounded-lg bg-[#FAF8F5] border border-amber-200/80 text-[10.5px] space-y-1">
+                <strong className="text-amber-900 block text-[10px] uppercase font-semibold text-[#B48652]">
+                  Arguing Counsel Action Plan:
+                </strong>
+                <p className="text-slate-700 text-[10.5px] leading-relaxed">
+                  {activeHearing.nextAction}
+                </p>
+              </div>
+
+              {/* Two Detail Boxes: Recent Bench Order & Statutory Limitation */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10.5px]">
+                <div className="p-2 rounded-lg bg-slate-50/80 border border-slate-200/80 space-y-0.5">
+                  <div className="flex items-center justify-between text-[9px] uppercase font-bold text-slate-500">
+                    <span>Recent Bench Order Transcript</span>
+                    <span className="text-emerald-700 font-semibold">Verified</span>
                   </div>
-                  <span className={cn("text-[10px] font-bold px-2 py-0.5 rounded border uppercase font-mono", activeHearing.statusColor)}>
-                    {activeHearing.status}
-                  </span>
+                  <p className="text-slate-700 leading-snug text-[10px]">
+                    {activeHearing.benchOrder}
+                  </p>
                 </div>
 
-                <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-xs space-y-1">
-                  <strong className="text-slate-800 block text-[10.5px]">Previous Proceeding History:</strong>
-                  <p className="text-slate-600 text-[11px] leading-relaxed">{activeHearing.previousNotes}</p>
+                <div className="p-2 rounded-lg bg-blue-50/50 border border-blue-200/70 space-y-0.5">
+                  <div className="flex items-center justify-between text-[9px] uppercase font-bold text-blue-900">
+                    <span>Statutory Limitation &amp; Step</span>
+                    <span className="text-blue-700 font-semibold">Mandatory</span>
+                  </div>
+                  <p className="text-slate-700 leading-snug text-[10px]">
+                    {activeHearing.limitation}
+                  </p>
                 </div>
+              </div>
 
-                <div className="p-2.5 rounded-lg bg-[#FAF8F5] border border-amber-200 text-xs space-y-1">
-                  <strong className="text-amber-900 block text-[10.5px]">Arguing Counsel Action Plan:</strong>
-                  <p className="text-slate-700 text-[11px] leading-relaxed">{activeHearing.nextAction}</p>
+              {/* Daily Board Status Strip */}
+              <div className="p-2 rounded-lg bg-slate-50/90 border border-slate-200/80 flex items-center justify-between text-[10px] text-slate-600">
+                <div className="flex items-center gap-1.5 truncate">
+                  <span className="font-semibold text-slate-800">Daily Board Status:</span>
+                  <span className="text-slate-500 font-mono truncate">{activeHearing.causeListItem}</span>
                 </div>
+                <span className="shrink-0 font-medium text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/70 text-[9px] font-mono">
+                  Cause List Synced
+                </span>
               </div>
             </div>
 
-            <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
-              <span className="text-[11px] text-slate-500 font-mono">Advocate Lead: {activeHearing.advocate}</span>
+            {/* Footer */}
+            <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs shrink-0 mt-2">
+              <span className="text-[11px] text-slate-600 font-mono">
+                Advocate Lead: {activeHearing.counselLead}
+              </span>
               <button
-                onClick={() => setSelectedHearingId(null)}
-                className="px-3 py-1 rounded-md bg-[#17324D] text-white text-xs font-semibold hover:bg-[#102438] cursor-pointer"
+                onClick={() => {
+                  setSelectedHearingId(null);
+                  setHighlightedRowIndex(null);
+                }}
+                className="px-3.5 py-1.5 rounded-md bg-[#17324D] hover:bg-[#102438] text-white text-xs font-semibold cursor-pointer shadow-2xs transition-colors"
               >
                 Close Hearing Dossier
               </button>
@@ -1782,39 +2164,73 @@ export function LegalXFeaturesShowcase() {
 
             <div className="max-w-[1360px] mx-auto px-6 sm:px-10">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
-                {/* Content Column (Approx 45% / 5 cols) - Alternates side on desktop */}
-                <div
+                {/* Content Column (Approx 45% / 5 cols) - Alternates side on desktop with scroll-triggered text animations */}
+                <motion.div
+                  initial={{ opacity: 0, y: 32 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 0.75, ease: framerEase }}
                   className={cn(
                     "lg:col-span-5 space-y-6 text-left order-1",
                     isEven ? "lg:order-1" : "lg:order-2"
                   )}
                 >
                   <div className="space-y-3">
-                    <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652] block">
+                    <motion.span
+                      initial={{ opacity: 0, y: 12 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.5, delay: 0.1, ease: framerEase }}
+                      className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652] block"
+                    >
                       {feature.categoryLabel}
-                    </span>
+                    </motion.span>
 
-                    <h2 className="font-serif text-3xl sm:text-4xl lg:text-[40px] font-normal leading-[1.12] tracking-tight text-[#111820]">
+                    <motion.h2
+                      initial={{ opacity: 0, y: 16 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.6, delay: 0.18, ease: framerEase }}
+                      className="font-serif text-3xl sm:text-4xl lg:text-[40px] font-normal leading-[1.12] tracking-tight text-[#111820]"
+                    >
                       {feature.headline}
-                    </h2>
+                    </motion.h2>
 
-                    <p className="text-base sm:text-[15.5px] text-[#657078] leading-relaxed font-normal">
+                    <motion.p
+                      initial={{ opacity: 0, y: 14 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.6, delay: 0.26, ease: framerEase }}
+                      className="text-base sm:text-[15.5px] text-[#657078] leading-relaxed font-normal"
+                    >
                       {feature.description}
-                    </p>
+                    </motion.p>
                   </div>
 
                   {/* Four Feature Highlights with Warm Gold Bullet Accents */}
-                  <div className="space-y-3 pt-2">
+                  <motion.div
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6, delay: 0.32, ease: framerEase }}
+                    className="space-y-3 pt-2"
+                  >
                     {feature.highlights.map((highlight, idx) => (
                       <div key={idx} className="flex items-start gap-3 text-xs sm:text-[13.5px] text-slate-800">
                         <span className="size-2 rounded-full bg-[#B48652] shrink-0 mt-1.5" />
                         <span className="leading-snug">{highlight}</span>
                       </div>
                     ))}
-                  </div>
+                  </motion.div>
 
                   {/* Action Buttons */}
-                  <div className="pt-3 flex flex-wrap items-center gap-3">
+                  <motion.div
+                    initial={{ opacity: 0, y: 14 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5, delay: 0.38, ease: framerEase }}
+                    className="pt-3 flex flex-wrap items-center gap-3"
+                  >
                     <a
                       href="/login?mode=signup"
                       className="inline-flex items-center gap-2 bg-[#17324D] hover:bg-[#102438] text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-lg shadow-2xs transition-all cursor-pointer"
@@ -1828,11 +2244,15 @@ export function LegalXFeaturesShowcase() {
                     >
                       <span>Book Demo Walkthrough</span>
                     </a>
-                  </div>
-                </div>
+                  </motion.div>
+                </motion.div>
 
                 {/* Dashboard Card Column (Approx 55% / 7 cols) - Alternates side on desktop */}
-                <div
+                <motion.div
+                  initial={{ opacity: 0, y: 36, scale: 0.985 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 0.8, delay: 0.16, ease: framerEase }}
                   className={cn(
                     "lg:col-span-7 relative group order-2",
                     isEven ? "lg:order-2" : "lg:order-1"
@@ -1845,7 +2265,7 @@ export function LegalXFeaturesShowcase() {
                   <div className={DASHBOARD_CONTAINER}>
                     <DashboardComponent />
                   </div>
-                </div>
+                </motion.div>
               </div>
             </div>
           </section>
