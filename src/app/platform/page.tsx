@@ -19,18 +19,17 @@ export default function PlatformPage() {
 
       <main className="flex-1">
         {/* 1. Platform Hero */}
-        <section className="relative overflow-hidden py-16 sm:py-20 lg:py-24 border-b border-[#D8DDD9]">
-          {/* User-provided legal workspace background with laptop and scale of justice */}
+        <section className="relative overflow-hidden py-18 sm:py-24 lg:py-28 border-b border-[#D8DDD9]">
+          {/* User-provided legal workspace background with laptop and scale of justice (No white background wash) */}
           <div className="absolute inset-0 z-0 pointer-events-none select-none">
             <img
               src="/images/hero/hero_laptop_scale_bg.jpg"
               alt="Legal workspace background with scales of justice and laptop"
               className="w-full h-full object-cover object-[center_35%]"
             />
-            {/* Elegant luminous gradient scrim to maintain perfect typography contrast */}
-            <div className="absolute inset-0 bg-white/75 backdrop-blur-[0.5px]" />
-            <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/85 via-55% to-white/55" />
-            <div className="absolute inset-0 bg-gradient-to-b from-white/40 via-transparent to-white/70" />
+            {/* Directional scrim focused only on left text column for razor-sharp legibility while keeping the photograph vivid and rich */}
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0F1E2E]/92 via-[#0F1E2E]/65 via-50% to-[#0F1E2E]/15" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0F1E2E]/75 via-transparent to-black/25" />
           </div>
 
           <Container className="relative z-10">
@@ -41,27 +40,27 @@ export default function PlatformPage() {
                 transition={{ duration: 0.8, ease: framerEase }}
                 className="lg:col-span-7 space-y-6"
               >
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-50 border border-[#D8DDD9] text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652]">
-                  <Sparkles className="size-3 text-[#B48652]" />
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-semibold uppercase tracking-[0.16em] text-[#D8A76B] shadow-xs">
+                  <Sparkles className="size-3 text-[#D8A76B]" />
                   <span>Platform / The Connected Legal Operating System</span>
                 </div>
-                <h1 className="font-serif text-3xl sm:text-5xl lg:text-[54px] font-normal leading-[1.08] tracking-tight text-[#111820]">
+                <h1 className="font-serif text-3xl sm:text-5xl lg:text-[54px] font-normal leading-[1.08] tracking-tight text-white drop-shadow-sm">
                   Everything your firm needs to move matters forward.
                 </h1>
-                <p className="text-base sm:text-lg text-[#657078] leading-relaxed max-w-xl">
+                <p className="text-base sm:text-lg text-white/85 leading-relaxed max-w-xl drop-shadow-xs">
                   LegalX connects the work around every matter—from client intake and dispute taxonomy to live court hearing intelligence and privileged case messaging.
                 </p>
                 <div className="flex flex-wrap items-center gap-3 pt-2">
                   <a
                     href="#features-showcase"
-                    className="inline-flex items-center gap-2 bg-[#17324D] text-white px-6 py-3.5 rounded-lg text-sm font-semibold hover:bg-[#10263B] transition-colors shadow-sm cursor-pointer"
+                    className="inline-flex items-center gap-2 bg-[#B48652] text-white px-6 py-3.5 rounded-lg text-sm font-semibold hover:bg-[#9E7343] transition-colors shadow-md cursor-pointer"
                   >
                     <span>Explore 6 Live Feature Demos</span>
-                    <ArrowRight className="size-4 text-[#B48652]" />
+                    <ArrowRight className="size-4 text-white" />
                   </a>
                   <Link
                     href="/company#contact"
-                    className="inline-flex items-center gap-2 border border-[#D8DDD9] text-[#111820] px-6 py-3.5 rounded-lg text-sm font-medium hover:bg-[#E8EFF3] transition-colors"
+                    className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/30 text-white px-6 py-3.5 rounded-lg text-sm font-medium hover:bg-white/20 transition-colors"
                   >
                     Book a demo
                   </Link>
@@ -75,7 +74,7 @@ export default function PlatformPage() {
                 transition={{ duration: 0.8, delay: 0.15, ease: framerEase }}
                 className="lg:col-span-5"
               >
-                <div className="border border-[#D8DDD9] rounded-2xl overflow-hidden bg-white shadow-xl">
+                <div className="border border-white/30 rounded-2xl overflow-hidden bg-white/95 backdrop-blur-md shadow-2xl">
                   <div className="bg-[#17324D] p-4 text-white flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
                       <Scale className="size-4 text-[#B48652]" />
@@ -85,7 +84,7 @@ export default function PlatformPage() {
                       Live Pulse
                     </span>
                   </div>
-                  <div className="p-5 space-y-4 bg-[#FAF8F5]">
+                  <div className="p-5 space-y-4 bg-white/70">
                     <div className="grid grid-cols-2 gap-3 text-xs">
                       <div className="bg-white border border-[#D8DDD9] p-3.5 rounded-xl shadow-2xs">
                         <span className="text-[10px] uppercase font-bold text-slate-400 block">Hearings Today</span>
