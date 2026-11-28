@@ -2915,6 +2915,52 @@ function CommunicationDashboard() {
     setInputMsg("");
   };
 
+  const handleIncomingReply = (replySender: string, replyText: string, targetChId: string) => {
+    const replyMsg: ChatMessageItem = {
+      id: Date.now() + 100,
+      sender: replySender,
+      text: replyText,
+      time: "Just now",
+      isSelf: false,
+    };
+
+    setChannelMessages((prev) => {
+      const existing = prev[targetChId] || [];
+      return {
+        ...prev,
+        [targetChId]: [...existing, replyMsg].slice(-4),
+      };
+    });
+  };
+
+  const handleUserSendMessage = (manualText?: string) => {
+    const text = (manualText ?? inputMsg).trim();
+    if (!text) return;
+    const chId = activeChannelRef.current;
+    handleSendMessage(text, chId);
+
+    // Realistic automated incoming reply after 1.2s when user types or clicks
+    const replyData =
+      chId === "CH-1"
+        ? {
+            sender: "Adv. Priya Sharma (Senior Counsel)",
+            text: "Approved. Please file before the Principal Bench registry by 2 PM.",
+          }
+        : chId === "CH-2"
+        ? {
+            sender: "Adv. Rajeshwar Sharma (Managing Partner)",
+            text: "Noted. Ensure Section 148A caveat notice is served on opposing counsel today.",
+          }
+        : {
+            sender: "Vikramaditya Roy (Corporate GC)",
+            text: "Received, thanks. Briefing management board on the interim relief status.",
+          };
+
+    setTimeout(() => {
+      handleIncomingReply(replyData.sender, replyData.text, chId);
+    }, 1200);
+  };
+
   // Helper to compute element relative coordinates inside container
   const getCoords = (el: HTMLElement | null) => {
     if (!el || !containerRef.current) return null;
@@ -3006,12 +3052,33 @@ function CommunicationDashboard() {
         setIsClicking(false);
       }, 4550);
 
-      // 8. Viewer sees message delivered with double checkmarks (~2.2s)
+      // 8. Incoming reply arrives from opposing counsel / senior partner / corporate client
+      const replyData =
+        channelIdx === 0
+          ? {
+              sender: "Adv. Priya Sharma (Senior Counsel)",
+              text: "Approved. Please file before the Principal Bench registry by 2 PM.",
+            }
+          : channelIdx === 1
+          ? {
+              sender: "Adv. Rajeshwar Sharma (Managing Partner)",
+              text: "Noted. Ensure Section 148A caveat notice is served on opposing counsel today.",
+            }
+          : {
+              sender: "Vikramaditya Roy (Corporate GC)",
+              text: "Received, thanks. Briefing management board on the interim relief status.",
+            };
+
+      schedule(() => {
+        handleIncomingReply(replyData.sender, replyData.text, targetChannel.id);
+      }, 5700);
+
+      // 9. Viewer reads both sent message and incoming reply (~2.8s)
       // Then advance to next channel in continuous infinite loop (0 -> 1 -> 2 -> 0...)
       schedule(() => {
         const nextIdx = (channelIdx + 1) % channels.length;
         runChatCycle(nextIdx);
-      }, 6600);
+      }, 8500);
     };
 
     // Initial trigger starting at Channel 0
@@ -3087,7 +3154,12 @@ function CommunicationDashboard() {
                     </span>
                     <span className="text-[8.5px] font-mono text-slate-400 shrink-0">{ch.time}</span>
                   </div>
-                  <p className="text-[9.5px] text-slate-500 truncate mt-0.5">{ch.lastMsg}</p>
+                  <p className="text-[9.5px] text-slate-500 truncate mt-0.5">
+                    {(() => {
+                      const msgs = channelMessages[ch.id];
+                      return msgs && msgs.length > 0 ? msgs[msgs.length - 1].text : ch.lastMsg;
+                    })()}
+                  </p>
                   <span className="text-[8px] font-mono text-emerald-800 block mt-0.5">{ch.matter}</span>
                 </div>
               );
@@ -3168,7 +3240,7 @@ function CommunicationDashboard() {
                   onClick={(e) => {
                     e.stopPropagation();
                     handleUserInteraction();
-                    setInputMsg(qr);
+                    handleUserSendMessage(qr);
                   }}
                   className="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 whitespace-nowrap cursor-pointer transition-colors text-[8.5px]"
                 >
@@ -3191,7 +3263,7 @@ function CommunicationDashboard() {
                 value={inputMsg}
                 onChange={(e) => setInputMsg(e.target.value)}
                 onKeyDown={(e) => {
-                  if (e.key === "Enter") handleSendMessage();
+                  if (e.key === "Enter") handleUserSendMessage();
                 }}
                 placeholder="Type confidential case message or dispatch note..."
                 className="flex-1 px-2.5 py-1.5 rounded-lg bg-[#FAF8F5] border border-slate-200 text-[11px] text-slate-800 focus:outline-none focus:border-[#17324D]"
@@ -3202,7 +3274,7 @@ function CommunicationDashboard() {
                 onClick={(e) => {
                   e.stopPropagation();
                   handleUserInteraction();
-                  handleSendMessage();
+                  handleUserSendMessage();
                 }}
                 className="size-7 rounded-md bg-[#17324D] hover:bg-[#102438] text-white flex items-center justify-center transition-all cursor-pointer shadow-2xs"
                 title="Send Message"
