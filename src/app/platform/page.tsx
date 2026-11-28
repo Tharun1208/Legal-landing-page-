@@ -8,6 +8,7 @@ import { MarketingFooter } from "@/components/marketing/layout/MarketingFooter";
 import { PreFooterCTA } from "@/components/marketing/layout/PreFooterCTA";
 import { Container } from "@/components/marketing/common/Container";
 import { MattersCaseDemoCard } from "@/components/marketing/platform/MattersCaseDemoCard";
+import { LegalXFeaturesShowcase } from "@/components/marketing/features/LegalXFeaturesShowcase";
 
 const framerEase = [0.22, 1, 0.36, 1] as const;
 
@@ -98,7 +99,10 @@ export default function PlatformPage() {
           </Container>
         </section>
 
-        {/* 2. One Matter, Many Workflows */}
+        {/* 2. LegalX Interactive Features Showcase (All 6 Features in 2-Column Dashboard Layout) */}
+        <LegalXFeaturesShowcase />
+
+        {/* 3. One Matter, Many Workflows */}
         <section className="py-20 border-b border-[#D8DDD9] bg-[#F6F5F0]">
           <Container>
             <motion.div
