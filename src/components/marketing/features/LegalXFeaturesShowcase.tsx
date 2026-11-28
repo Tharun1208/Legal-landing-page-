@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Briefcase,
@@ -1406,12 +1406,48 @@ const FEATURES: FeatureItem[] = [
 export function LegalXFeaturesShowcase() {
   const [activeFeatureId, setActiveFeatureId] = useState<string>("feature-01");
 
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const handleHash = () => {
+        const hash = window.location.hash.replace("#", "").toLowerCase();
+        if (!hash) return;
+        if (["feature-01", "matters", "cases", "clients", "client-case-management"].includes(hash)) {
+          setActiveFeatureId("feature-01");
+        } else if (["feature-02", "hearings", "dates", "hearing-updates"].includes(hash)) {
+          setActiveFeatureId("feature-02");
+        } else if (["feature-03", "documents", "ocr", "document-ocr"].includes(hash)) {
+          setActiveFeatureId("feature-03");
+        } else if (["feature-04", "ecourts", "intelligence", "legal-intelligence"].includes(hash)) {
+          setActiveFeatureId("feature-04");
+        } else if (["feature-05", "roles", "rbac", "permissions", "operations", "firm-operations"].includes(hash)) {
+          setActiveFeatureId("feature-05");
+        } else if (["feature-06", "communication", "messages", "chat"].includes(hash)) {
+          setActiveFeatureId("feature-06");
+        }
+      };
+
+      handleHash();
+      window.addEventListener("hashchange", handleHash);
+      return () => window.removeEventListener("hashchange", handleHash);
+    }
+  }, []);
+
   const activeFeature =
     FEATURES.find((f) => f.id === activeFeatureId) || FEATURES[0];
   const DashboardComponent = activeFeature.dashboardComponent;
 
   return (
-    <section id="features-showcase" className="py-20 lg:py-24 bg-white border-b border-[#D8DDD9] font-sans">
+    <section id="features-showcase" className="relative py-20 lg:py-24 bg-white border-b border-[#D8DDD9] font-sans scroll-mt-20">
+      {/* Invisible anchor targets so links like /platform#hearings jump here */}
+      <span id="matters" className="absolute -top-24" />
+      <span id="clients" className="absolute -top-24" />
+      <span id="hearings" className="absolute -top-24" />
+      <span id="documents" className="absolute -top-24" />
+      <span id="ecourts" className="absolute -top-24" />
+      <span id="operations" className="absolute -top-24" />
+      <span id="permissions" className="absolute -top-24" />
+      <span id="communication" className="absolute -top-24" />
+
       <div className="max-w-[1360px] mx-auto px-6 sm:px-10">
         {/* Section Eyebrow & Title */}
         <div className="text-center max-w-3xl mx-auto space-y-3 mb-10 sm:mb-12">
@@ -1524,7 +1560,11 @@ export function LegalXFeaturesShowcase() {
             </div>
 
             {/* Right Column (Approx 55% / 7 cols) Inside Soft Blue-Grey Frame */}
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-7 relative group">
+              <div className="absolute -top-3 right-4 z-20 flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#17324D] text-[#FAF8F5] text-[11px] font-medium shadow-md border border-white/20 select-none pointer-events-none">
+                <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                <span>Live Interactive Demo · Click to Test</span>
+              </div>
               <div className={DASHBOARD_CONTAINER}>
                 <DashboardComponent />
               </div>
