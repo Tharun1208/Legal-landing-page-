@@ -2326,135 +2326,238 @@ function LegalIntelligenceDashboard() {
 
 /* ═════════════════════════════════════════════════════════════
    DASHBOARD 05: ROLE-BASED ACCESS CONTROL
+   Granular Chamber Permissions, Ethical Walls & Continuous Virtual Cursor Loop
    ═════════════════════════════════════════════════════════════ */
+type ChamberRoleKey = "Super Admin" | "Advocate" | "Associate Advocate" | "Legal Staff" | "Client";
+
 function RoleAccessDashboard() {
-  const [selectedRole, setSelectedRole] = useState<
-    "Super Admin" | "Admin" | "Advocate" | "Associate Advocate" | "Legal Staff" | "Client"
-  >("Super Admin");
+  const [selectedRole, setSelectedRole] = useState<ChamberRoleKey>("Super Admin");
+  const [cursorCoords, setCursorCoords] = useState<{ x: number; y: number }>({ x: 120, y: 135 });
+  const [isClicking, setIsClicking] = useState(false);
+  const [cursorVisible, setCursorVisible] = useState(true);
+  const [isPaused, setIsPaused] = useState(false);
+
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const roleTabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const rolesConfig: Record<
-    string,
+    ChamberRoleKey,
     {
       badge: string;
+      counselName: string;
       description: string;
-      permissions: { name: string; allowed: boolean; note: string }[];
+      mattersScope: string;
+      permissions: { name: string; allowed: boolean; note: string; tag: string }[];
     }
   > = {
     "Super Admin": {
       badge: "Full Firm Governance",
-      description: "Managing partner with complete authority across billings, users, and audit logs.",
+      counselName: "Adv. Rajeshwar Sharma (Managing Partner)",
+      description: "Managing partner with complete authority across billings, users, and forensics audit logs.",
+      mattersScope: "All 86 Chamber Matters",
       permissions: [
-        { name: "Case & Matter Records", allowed: true, note: "Full master edit & archival rights" },
-        { name: "Partner Billing & Fee Ledgers", allowed: true, note: "Complete partner realization visibility" },
-        { name: "Draft Pleading Sign-Off", allowed: true, note: "Lock & release registry filing token" },
-        { name: "Immutable Audit Trail", allowed: true, note: "Inspect all user logins & file access logs" },
-      ],
-    },
-    Admin: {
-      badge: "Chamber Operations Lead",
-      description: "Senior chamber manager overseeing matter allocation, court listings, and filings.",
-      permissions: [
-        { name: "Case & Matter Records", allowed: true, note: "Full matter record & filing access" },
-        { name: "Partner Billing & Fee Ledgers", allowed: false, note: "Strictly hidden behind partner wall" },
-        { name: "Draft Pleading Sign-Off", allowed: true, note: "Prepare filings for partner digital signature" },
-        { name: "Immutable Audit Trail", allowed: true, note: "Inspect chamber document edits" },
+        { name: "Case & Matter Records", allowed: true, note: "Full master edit & archival rights", tag: "Full Access" },
+        { name: "Partner Billing & Fee Ledgers", allowed: true, note: "Complete partner realization visibility", tag: "Unrestricted" },
+        { name: "Draft Pleading Sign-Off", allowed: true, note: "Lock & release registry filing token", tag: "Digital Sign-Off" },
+        { name: "Immutable Audit Trail", allowed: true, note: "Inspect user logins & evidence access logs", tag: "Forensics Audit" },
       ],
     },
     Advocate: {
       badge: "Lead Arguing Counsel",
-      description: "Senior advocate or partner running courtroom oral arguments and briefing books.",
+      counselName: "Adv. Priya Sharma (Senior Associate)",
+      description: "Senior advocate or partner running courtroom oral arguments, cause lists, and client matters.",
+      mattersScope: "12 Assigned Matters",
       permissions: [
-        { name: "Case & Matter Records", allowed: true, note: "Full case workspace & research dossiers" },
-        { name: "Partner Billing & Fee Ledgers", allowed: true, note: "Personal advocacy fee entitlement visible" },
-        { name: "Draft Pleading Sign-Off", allowed: true, note: "Direct court filing sign-off permission" },
-        { name: "Immutable Audit Trail", allowed: false, note: "Restricted to assigned matter logs" },
+        { name: "Case & Matter Records", allowed: true, note: "Assigned case dossiers & precedent books", tag: "Full Counsel" },
+        { name: "Partner Billing & Fee Ledgers", allowed: true, note: "Personal advocacy fee entitlement visible", tag: "Fee Visible" },
+        { name: "Draft Pleading Sign-Off", allowed: true, note: "Direct court filing sign-off permission", tag: "Sign-Off Allowed" },
+        { name: "Immutable Audit Trail", allowed: false, note: "Restricted to personal matter logs", tag: "Restricted" },
       ],
     },
     "Associate Advocate": {
       badge: "Drafting & Research Team",
-      description: "Junior advocate or researcher handling case summaries, citations, and draft petitions.",
+      counselName: "Kunal Verma (Junior Associate)",
+      description: "Junior advocate handling case research, citations, and draft petitions under supervision.",
+      mattersScope: "6 Research Matters",
       permissions: [
-        { name: "Case & Matter Records", allowed: true, note: "Assigned matters only · Research access" },
-        { name: "Partner Billing & Fee Ledgers", allowed: false, note: "Completely masked and isolated" },
-        { name: "Draft Pleading Sign-Off", allowed: false, note: "Drafts submitted for partner review" },
-        { name: "Immutable Audit Trail", allowed: false, note: "No firm-wide audit access" },
+        { name: "Case & Matter Records", allowed: true, note: "Assigned research matters & citation briefs", tag: "Research Only" },
+        { name: "Partner Billing & Fee Ledgers", allowed: false, note: "Completely masked behind ethical wall", tag: "Ethical Wall" },
+        { name: "Draft Pleading Sign-Off", allowed: false, note: "Drafts submitted for partner review", tag: "Review Required" },
+        { name: "Immutable Audit Trail", allowed: false, note: "No firm-wide audit logs permission", tag: "Masked" },
       ],
     },
     "Legal Staff": {
       badge: "Registry & Clerk Desk",
-      description: "Court clerk and administrative staff managing registry diary filings and stamps.",
+      counselName: "Ramesh Clerk (Registry Desk Lead)",
+      description: "Court clerk and chamber staff managing filing uploads, diary numbers, and court fee stamps.",
+      mattersScope: "Registry Filing Desk",
       permissions: [
-        { name: "Case & Matter Records", allowed: true, note: "Diary number, court fee & filing uploads" },
-        { name: "Partner Billing & Fee Ledgers", allowed: false, note: "Completely masked" },
-        { name: "Draft Pleading Sign-Off", allowed: false, note: "Registry physical/electronic filing upload" },
-        { name: "Immutable Audit Trail", allowed: false, note: "No audit permissions" },
+        { name: "Case & Matter Records", allowed: true, note: "Diary number, court fee & filing uploads", tag: "Filing Upload" },
+        { name: "Partner Billing & Fee Ledgers", allowed: false, note: "Strictly isolated and masked", tag: "Masked" },
+        { name: "Draft Pleading Sign-Off", allowed: false, note: "Physical & electronic filing submission", tag: "No Sign-Off" },
+        { name: "Immutable Audit Trail", allowed: false, note: "No audit inspection access", tag: "No Access" },
       ],
     },
     Client: {
       badge: "Litigant / Corporate GC",
-      description: "Authenticated corporate client with read-only visibility into their active files.",
+      counselName: "Vikramaditya Roy (General Counsel)",
+      description: "Authenticated corporate litigant with secure, real-time visibility into their active litigation.",
+      mattersScope: "Authorized Client File Only",
       permissions: [
-        { name: "Case & Matter Records", allowed: true, note: "Only authorized matters · Ethical wall active" },
-        { name: "Partner Billing & Fee Ledgers", allowed: false, note: "Only approved invoices visible" },
-        { name: "Draft Pleading Sign-Off", allowed: false, note: "Unfiled drafts strictly hidden" },
-        { name: "Immutable Audit Trail", allowed: false, note: "No internal audit visibility" },
+        { name: "Case & Matter Records", allowed: true, note: "Authorized matters only · Ethical wall active", tag: "Client Portal" },
+        { name: "Partner Billing & Fee Ledgers", allowed: false, note: "Only approved invoices visible", tag: "Invoices Only" },
+        { name: "Draft Pleading Sign-Off", allowed: false, note: "Unfiled draft petitions strictly hidden", tag: "Hidden Drafts" },
+        { name: "Immutable Audit Trail", allowed: false, note: "Chamber internal logs concealed", tag: "Concealed" },
       ],
     },
   };
 
-  const users = [
-    { name: "Rajeshwar Sharma", role: "Super Admin", matters: "All 86 Matters", level: "Full Master Access", status: "Active" },
-    { name: "Priya Sharma", role: "Advocate", matters: "12 Matters", level: "Counsel Access", status: "Active" },
-    { name: "Kunal Verma", role: "Associate Advocate", matters: "6 Matters", level: "Drafting Only", status: "Active" },
-    { name: "Ramesh Clerk", role: "Legal Staff", matters: "Registry Desk", level: "Clerk Diary", status: "Active" },
+  const roleOrder: ChamberRoleKey[] = [
+    "Super Admin",
+    "Advocate",
+    "Associate Advocate",
+    "Legal Staff",
+    "Client",
   ];
 
   const currentRoleConfig = rolesConfig[selectedRole];
 
+  // Helper to compute element relative coordinates inside container
+  const getCoords = (el: HTMLElement | null) => {
+    if (!el || !containerRef.current) return null;
+    const cRect = containerRef.current.getBoundingClientRect();
+    const eRect = el.getBoundingClientRect();
+    return {
+      x: eRect.left - cRect.left + eRect.width / 2,
+      y: eRect.top - cRect.top + eRect.height / 2,
+    };
+  };
+
+  // Continuous infinite automated virtual mouse cursor loop
+  useEffect(() => {
+    if (isPaused) return;
+
+    let isMounted = true;
+    const timeouts: NodeJS.Timeout[] = [];
+
+    const schedule = (fn: () => void, ms: number) => {
+      const id = setTimeout(() => {
+        if (isMounted && !isPaused) fn();
+      }, ms);
+      timeouts.push(id);
+    };
+
+    const runRoleCycle = (roleIdx: number) => {
+      if (!isMounted || isPaused) return;
+
+      const targetRole = roleOrder[roleIdx];
+      const targetBtn = roleTabRefs.current[roleIdx];
+
+      // 1. Cursor glides smoothly to the target role button
+      schedule(() => {
+        setCursorVisible(true);
+        const pos = getCoords(targetBtn);
+        if (pos) setCursorCoords(pos);
+      }, 550);
+
+      // 2. Click the role button
+      schedule(() => {
+        setIsClicking(true);
+        setSelectedRole(targetRole);
+      }, 1250);
+
+      schedule(() => {
+        setIsClicking(false);
+      }, 1500);
+
+      // 3. User reads permissions matrix for this role (~3.4s)
+      // Then glide to next role in continuous infinite loop (0 -> 1 -> 2 -> 3 -> 4 -> 0...)
+      schedule(() => {
+        const nextRoleIdx = (roleIdx + 1) % roleOrder.length;
+        runRoleCycle(nextRoleIdx);
+      }, 4800);
+    };
+
+    // Initial trigger starting at Super Admin
+    const initTimer = setTimeout(() => {
+      runRoleCycle(0);
+    }, 400);
+    timeouts.push(initTimer);
+
+    return () => {
+      isMounted = false;
+      timeouts.forEach(clearTimeout);
+    };
+  }, [isPaused]);
+
+  // Handle manual user clicks - pauses cursor animation for 10s
+  const handleUserInteraction = () => {
+    setIsPaused(true);
+    setCursorVisible(false);
+    const resumeTimer = setTimeout(() => {
+      setIsPaused(false);
+      setCursorVisible(true);
+    }, 10000);
+    return () => clearTimeout(resumeTimer);
+  };
+
   return (
-    <div className="relative w-full h-full rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left flex flex-col justify-between">
+    <div
+      ref={containerRef}
+      onClick={handleUserInteraction}
+      className="relative w-full h-full rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left flex flex-col justify-between"
+    >
       {/* Top Header */}
       <div className="border-b border-slate-100 px-3.5 py-2.5 bg-white shrink-0 flex items-center justify-between">
         <div className="flex items-center gap-1.5 text-slate-500 font-medium text-xs">
           <Shield className="size-3.5 text-blue-600" />
-          <span className="text-[#17324D] font-bold">Role-Based Access Control &amp; Ethical Walls</span>
+          <span className="text-[#17324D] font-bold text-[11.5px] sm:text-xs">
+            Role-Based Access Control &amp; Ethical Walls
+          </span>
           <ChevronRight className="size-3 text-slate-400" />
-          <span className="text-slate-400 text-[11px]">Permission Matrix</span>
+          <span className="text-slate-400 text-[10.5px]">Permission Matrix</span>
         </div>
-        <span className="text-[10px] text-blue-800 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded font-mono font-medium">
-          6 Roles Configured
+        <span className="text-[9.5px] text-blue-800 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded font-mono font-medium whitespace-nowrap">
+          5 Chamber Roles Configured
         </span>
       </div>
 
-      {/* 4 Metrics Strip */}
-      <div className="grid grid-cols-4 gap-2 p-3 bg-slate-50/70 border-b border-slate-100 text-left">
+      {/* 4 Metrics Strip - Compact without vertical overflow */}
+      <div className="grid grid-cols-4 gap-2 p-2 sm:p-2.5 bg-slate-50/70 border-b border-slate-100 text-left shrink-0">
         {[
           { label: "Total Users", val: "34", sub: "Firm roster" },
           { label: "Active Users", val: "32", sub: "Session valid" },
-          { label: "Roles Configured", val: "06", sub: "RBAC active" },
-          { label: "Restricted Matters", val: "05", sub: "Ethical wall" },
+          { label: "Roles Active", val: "05", sub: "RBAC policies" },
+          { label: "Ethical Walls", val: "05", sub: "Active barriers" },
         ].map((m, i) => (
-          <div key={i} className="p-2 rounded-lg bg-white border border-slate-200 shadow-2xs">
-            <span className="text-[9.5px] uppercase font-bold text-slate-400 block truncate">{m.label}</span>
+          <div key={i} className="p-1.5 sm:p-2 rounded-lg bg-white border border-slate-200 shadow-2xs">
+            <span className="text-[8.5px] sm:text-[9px] uppercase font-bold text-slate-400 block truncate">
+              {m.label}
+            </span>
             <div className="flex items-baseline gap-1 mt-0.5">
-              <span className="text-base sm:text-lg font-serif font-bold text-[#17324D]">{m.val}</span>
-              <span className="text-[9px] text-slate-500 hidden sm:inline">{m.sub}</span>
+              <span className="text-sm sm:text-base font-serif font-bold text-[#17324D]">{m.val}</span>
+              <span className="text-[8px] text-slate-500 hidden sm:inline">{m.sub}</span>
             </div>
           </div>
         ))}
       </div>
 
       {/* Interactive Role Switcher Tabs */}
-      <div className="px-3 py-1.5 bg-slate-50 border-b border-slate-100 flex items-center gap-1.5 overflow-x-auto text-[10px]">
-        <span className="text-slate-400 uppercase font-bold text-[9px] shrink-0">Preview Role:</span>
-        {(
-          ["Super Admin", "Admin", "Advocate", "Associate Advocate", "Legal Staff", "Client"] as const
-        ).map((r) => (
+      <div className="px-3 py-1.5 bg-slate-50 border-b border-slate-100 flex items-center gap-1.5 overflow-x-auto no-scrollbar [scrollbar-width:none] [&::-webkit-scrollbar]:hidden shrink-0">
+        <span className="text-slate-400 uppercase font-bold text-[8.5px] shrink-0">Roles:</span>
+        {roleOrder.map((r, i) => (
           <button
             key={r}
-            onClick={() => setSelectedRole(r)}
+            ref={(el) => {
+              roleTabRefs.current[i] = el;
+            }}
+            onClick={(e) => {
+              e.stopPropagation();
+              handleUserInteraction();
+              setSelectedRole(r);
+            }}
             className={cn(
-              "px-2.5 py-1 rounded-md font-medium whitespace-nowrap transition-colors cursor-pointer",
+              "px-2 sm:px-2.5 py-1 rounded-md font-medium text-[9.5px] sm:text-[10px] whitespace-nowrap transition-all cursor-pointer",
               selectedRole === r
                 ? "bg-[#17324D] text-white font-bold shadow-2xs"
                 : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-100"
@@ -2465,47 +2568,130 @@ function RoleAccessDashboard() {
         ))}
       </div>
 
-      {/* Main Permissions Inspection Grid */}
-      <div className="p-3.5 flex-1 overflow-y-auto no-scrollbar [scrollbar-width:none] [&::-webkit-scrollbar]:hidden space-y-2.5 text-left text-xs">
-        <div className="p-2.5 rounded-lg bg-[#FAF8F5] border border-slate-200 flex items-center justify-between">
-          <div>
+      {/* Main Permissions Inspection Area - Fully overflow-hidden to eliminate scrollbars */}
+      <div className="p-3 sm:p-3.5 flex-1 flex flex-col justify-between overflow-hidden text-left space-y-2">
+        {/* Selected Role Profile Card */}
+        <div className="p-2 sm:p-2.5 rounded-lg bg-[#FAF8F5] border border-amber-900/10 shrink-0">
+          <div className="flex items-center justify-between text-xs">
             <div className="flex items-center gap-2">
-              <span className="font-bold text-[#17324D] text-[12px]">{selectedRole}</span>
-              <span className="text-[9.5px] px-2 py-0.2 rounded bg-blue-100 text-blue-800 font-medium">
+              <span className="font-bold text-[#17324D] text-[12px] sm:text-[13px]">{selectedRole}</span>
+              <span className="text-[8.5px] sm:text-[9px] px-2 py-0.2 rounded bg-blue-100 text-blue-900 font-medium border border-blue-200 whitespace-nowrap">
                 {currentRoleConfig.badge}
               </span>
             </div>
-            <p className="text-[10.5px] text-slate-600 mt-0.5">{currentRoleConfig.description}</p>
+            <span className="text-[9px] font-mono text-emerald-800 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded font-medium whitespace-nowrap">
+              {currentRoleConfig.mattersScope}
+            </span>
           </div>
-          <span className="text-[9px] font-mono text-slate-400 hidden sm:inline">Simulation Preview Only</span>
+          <p className="text-[10px] sm:text-[10.5px] text-slate-600 mt-1 leading-snug">
+            {currentRoleConfig.description}
+          </p>
+          <div className="mt-1 pt-1 border-t border-slate-200/70 flex items-center justify-between text-[9px] text-slate-500">
+            <span className="font-medium text-slate-700 truncate">User: {currentRoleConfig.counselName}</span>
+            <span className="font-mono text-slate-400 shrink-0">RBAC Policy V3.4</span>
+          </div>
         </div>
 
-        {/* 4 Permissions Matrix Rows */}
-        <div className="space-y-1.5">
+        {/* 4 Permissions Matrix Rows with Smooth Visual Transformation */}
+        <div className="space-y-1.5 shrink-0">
           {currentRoleConfig.permissions.map((p, i) => (
             <div
               key={i}
-              className="p-2 rounded-lg bg-white border border-slate-200 flex items-center justify-between text-[11px]"
+              className={cn(
+                "p-2 rounded-lg border flex items-center justify-between text-[10.5px] sm:text-[11px] transition-all",
+                p.allowed
+                  ? "bg-white border-slate-200 shadow-2xs"
+                  : "bg-rose-50/40 border-rose-200/80"
+              )}
             >
               <div className="flex items-center gap-2">
                 {p.allowed ? (
-                  <Check className="size-3.5 text-emerald-600 shrink-0" />
+                  <div className="size-4 rounded-full bg-emerald-100 flex items-center justify-center shrink-0">
+                    <Check className="size-2.5 text-emerald-700 stroke-[3]" />
+                  </div>
                 ) : (
-                  <X className="size-3.5 text-rose-500 shrink-0" />
+                  <div className="size-4 rounded-full bg-rose-100 flex items-center justify-center shrink-0">
+                    <X className="size-2.5 text-rose-600 stroke-[3]" />
+                  </div>
                 )}
-                <span className="font-semibold text-slate-800">{p.name}</span>
+                <span className={cn("font-semibold", p.allowed ? "text-slate-800" : "text-slate-700")}>
+                  {p.name}
+                </span>
               </div>
-              <span className="text-[10px] text-slate-500 font-mono">{p.note}</span>
+
+              <div className="flex items-center gap-2">
+                <span className="text-[9px] sm:text-[9.5px] text-slate-500 font-mono hidden sm:inline">
+                  {p.note}
+                </span>
+                <span
+                  className={cn(
+                    "px-1.5 py-0.2 rounded text-[8.5px] font-mono font-bold whitespace-nowrap border",
+                    p.allowed
+                      ? "bg-emerald-50 text-emerald-800 border-emerald-200"
+                      : "bg-rose-100/80 text-rose-800 border-rose-300"
+                  )}
+                >
+                  {p.tag}
+                </span>
+              </div>
             </div>
           ))}
         </div>
       </div>
 
       {/* User Management Footer Bar */}
-      <div className="p-2.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[10.5px] text-slate-500">
-        <span className="font-mono">User roster: 34 active chamber accounts</span>
+      <div className="px-3 py-1.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[9.5px] text-slate-500 shrink-0">
+        <span className="font-mono text-slate-600">Chamber roster: 34 active accounts</span>
         <span className="text-emerald-700 font-bold font-mono">100% Granular Privilege Control</span>
       </div>
+
+      {/* Floating Animated Virtual Mouse Pointer (Clean - No floating badge) */}
+      {cursorVisible && (
+        <motion.div
+          className="pointer-events-none absolute z-50 text-slate-900"
+          animate={{
+            x: cursorCoords.x,
+            y: cursorCoords.y,
+          }}
+          transition={{
+            type: "spring",
+            damping: 28,
+            stiffness: 200,
+            mass: 0.45,
+          }}
+          style={{
+            transform: "translate(-3px, -2px)",
+          }}
+        >
+          {/* Mouse pointer cursor SVG */}
+          <svg
+            className="w-5 h-5 drop-shadow-[0_3px_5px_rgba(0,0,0,0.35)]"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path
+              d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"
+              fill="#111820"
+              stroke="#FFFFFF"
+              strokeWidth="1.5"
+            />
+          </svg>
+
+          {/* Click Ripple Effect */}
+          {isClicking && (
+            <motion.div
+              initial={{ scale: 0.4, opacity: 0.9 }}
+              animate={{ scale: 2.2, opacity: 0 }}
+              transition={{ duration: 0.4, ease: "easeOut" }}
+              className="absolute -top-1 -left-1 size-5 rounded-full bg-amber-400/50 border border-amber-300 pointer-events-none"
+            />
+          )}
+        </motion.div>
+      )}
     </div>
   );
 }
