@@ -2481,14 +2481,14 @@ function RoleAccessDashboard() {
       const targetBtn = roleTabRefs.current[roleIdx];
 
       // Select which module toggle to demonstrate for this role:
-      // Senior Advocate -> ecourtsAccess (flips OFF -> ON -> OFF)
-      // Junior Advocate -> communication (flips OFF -> ON -> OFF)
+      // Senior Advocate -> communication (flips OFF -> ON -> OFF)
+      // Junior Advocate -> documentation (flips OFF -> ON -> OFF)
       // Intern -> caseCreation (flips OFF -> ON -> OFF)
       const targetToggleId =
         targetRole === "Senior Advocate"
-          ? "ecourtsAccess"
-          : targetRole === "Junior Advocate"
           ? "communication"
+          : targetRole === "Junior Advocate"
+          ? "documentation"
           : "caseCreation";
 
       // 1. Cursor glides smoothly to the target role tab
@@ -2782,70 +2782,55 @@ function RoleAccessDashboard() {
 
 /* ═════════════════════════════════════════════════════════════
    DASHBOARD 06: COMMUNICATION
-   WhatsApp-inspired professional legal messaging interface
+   Case-Linked Legal Messaging, E2E Encrypted Channels & Virtual Cursor Loop
    ═════════════════════════════════════════════════════════════ */
+interface ChatMessageItem {
+  id: number;
+  sender: string;
+  text: string;
+  time: string;
+  isSelf: boolean;
+  hasAttachment?: boolean;
+}
+
+interface ChatChannelItem {
+  id: string;
+  name: string;
+  unread: number;
+  lastMsg: string;
+  time: string;
+  type: string;
+  matter: string;
+}
+
 function CommunicationDashboard() {
-  const [activeChannelId, setActiveChannelId] = useState("CH-1");
-  const [messages, setMessages] = useState([
-    {
-      id: 1,
-      channelId: "CH-1",
-      sender: "Adv. Priya Sharma (Senior Counsel)",
-      text: "Good morning team, the advance cause list for Karnataka HC is released. We are listed as Item #12 before Court Hall 4.",
-      time: "10:15 AM",
-      isSelf: false,
-      read: true,
-      hasAttachment: false,
-    },
-    {
-      id: 2,
-      channelId: "CH-1",
-      sender: "Adv. Priya Sharma",
-      text: "Attachment: Karnataka High Court Daily Cause List 30-Oct.pdf (1.8 MB)",
-      time: "10:16 AM",
-      isSelf: false,
-      read: true,
-      hasAttachment: true,
-    },
-    {
-      id: 3,
-      channelId: "CH-1",
-      sender: "You (Associate Lead)",
-      text: "Received Adv. Priya. I have indexed the oral argument compilation and bookmarked the Associate Builders precedent citations.",
-      time: "10:22 AM",
-      isSelf: true,
-      read: true,
-      hasAttachment: false,
-    },
-    {
-      id: 4,
-      channelId: "CH-1",
-      sender: "Adv. Priya Sharma",
-      text: "Excellent. Please share the certified true copy of the stay order with the corporate client on their portal.",
-      time: "10:25 AM",
-      isSelf: false,
-      read: true,
-      hasAttachment: false,
-    },
-  ]);
+  const [activeChannelId, setActiveChannelId] = useState<string>("CH-1");
+  const [inputMsg, setInputMsg] = useState<string>("");
+  const [cursorCoords, setCursorCoords] = useState<{ x: number; y: number }>({ x: 120, y: 110 });
+  const [isClicking, setIsClicking] = useState<boolean>(false);
+  const [cursorVisible, setCursorVisible] = useState<boolean>(true);
+  const [isPaused, setIsPaused] = useState<boolean>(false);
 
-  const [inputMsg, setInputMsg] = useState("");
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const channelRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const inputRef = useRef<HTMLInputElement | null>(null);
+  const sendBtnRef = useRef<HTMLButtonElement | null>(null);
 
-  const channels = [
+  const channels: ChatChannelItem[] = [
     {
       id: "CH-1",
       name: "Aarav v. State Litigation Team",
       unread: 0,
-      lastMsg: "Shared stay order with corporate client",
+      lastMsg: "Draft stay compliance petition ready",
       time: "10:25 AM",
       type: "Group · 4 members",
       matter: "KAR-HC-2026-0042",
     },
     {
       id: "CH-2",
-      name: "Adv. Rajeshwar Sharma (Managing Partner)",
+      name: "Adv. Rajeshwar Sharma (Partner)",
       unread: 1,
-      lastMsg: "Review Section 37 appeal limitation draft",
+      lastMsg: "Caveat petition filed before Commercial Bench",
       time: "09:40 AM",
       type: "Direct Counsel",
       matter: "Arb. Pet. 88/2026",
@@ -2854,133 +2839,347 @@ function CommunicationDashboard() {
       id: "CH-3",
       name: "Aarav Infra Corporate GC Desk",
       unread: 0,
-      lastMsg: "Certified court order dispatch confirmed",
+      lastMsg: "Hearing status updated on client dashboard",
       time: "Yesterday",
       type: "Client Portal Chat",
       matter: "Corporate Litigant",
     },
-    {
-      id: "CH-4",
-      name: "Chamber Registry Clerk Desk",
-      unread: 0,
-      lastMsg: "Court fee e-challan receipt uploaded",
-      time: "Yesterday",
-      type: "Registry Clerk",
-      matter: "Patiala House",
-    },
   ];
 
-  const handleSendMessage = () => {
-    if (!inputMsg.trim()) return;
-    const newMsg = {
+  const [channelMessages, setChannelMessages] = useState<Record<string, ChatMessageItem[]>>({
+    "CH-1": [
+      {
+        id: 1,
+        sender: "Adv. Priya Sharma (Senior Counsel)",
+        text: "Good morning team, the advance cause list for Karnataka HC is released. We are listed as Item #12 before Court Hall 4.",
+        time: "10:15 AM",
+        isSelf: false,
+      },
+      {
+        id: 2,
+        sender: "Adv. Priya Sharma",
+        text: "Karnataka_High_Court_Stay_Order_1042.pdf (1.8 MB)",
+        time: "10:16 AM",
+        isSelf: false,
+        hasAttachment: true,
+      },
+      {
+        id: 3,
+        sender: "You (Associate Lead)",
+        text: "Received Adv. Priya. Convenience compilation bound for pre-trial appearance.",
+        time: "10:22 AM",
+        isSelf: true,
+      },
+    ],
+    "CH-2": [
+      {
+        id: 101,
+        sender: "Adv. Rajeshwar Sharma (Managing Partner)",
+        text: "Please verify Section 34 arbitration challenge appeal limitation window before today's listing.",
+        time: "09:40 AM",
+        isSelf: false,
+      },
+      {
+        id: 102,
+        sender: "You (Associate Lead)",
+        text: "Statutory 90-day limitation window verified; statement of admission/denial finalized.",
+        time: "09:45 AM",
+        isSelf: true,
+      },
+    ],
+    "CH-3": [
+      {
+        id: 201,
+        sender: "Vikramaditya Roy (Corporate GC)",
+        text: "Has the commercial bench registry dispatched the certified ad-interim stay order copy?",
+        time: "Yesterday",
+        isSelf: false,
+      },
+      {
+        id: 202,
+        sender: "You (Associate Lead)",
+        text: "Yes, certified copy dispatched to corporate portal with Section 65B digital signature.",
+        time: "Yesterday",
+        isSelf: true,
+      },
+    ],
+  });
+
+  const currentChannel = channels.find((c) => c.id === activeChannelId) || channels[0];
+  const activeMessages = channelMessages[activeChannelId] || [];
+
+  const activeChannelRef = useRef(activeChannelId);
+  useEffect(() => {
+    activeChannelRef.current = activeChannelId;
+  }, [activeChannelId]);
+
+  const handleSendMessage = (textToSend?: string, channelIdOverride?: string) => {
+    const text = (textToSend ?? inputMsg).trim();
+    if (!text) return;
+
+    const targetChId = channelIdOverride || activeChannelRef.current;
+
+    const newMsg: ChatMessageItem = {
       id: Date.now(),
-      channelId: activeChannelId,
       sender: "You (Associate Lead)",
-      text: inputMsg,
+      text,
       time: "Just now",
       isSelf: true,
-      read: true,
-      hasAttachment: false,
     };
-    setMessages([...messages, newMsg]);
+
+    setChannelMessages((prev) => {
+      const existing = prev[targetChId] || [];
+      // Retain latest 4 messages so chat stays cleanly framed without scrollbars
+      return {
+        ...prev,
+        [targetChId]: [...existing, newMsg].slice(-4),
+      };
+    });
     setInputMsg("");
   };
 
-  const currentChannel = channels.find((c) => c.id === activeChannelId) || channels[0];
-  const channelMessages = messages.filter((m) => m.channelId === activeChannelId);
+  // Helper to compute element relative coordinates inside container
+  const getCoords = (el: HTMLElement | null) => {
+    if (!el || !containerRef.current) return null;
+    const cRect = containerRef.current.getBoundingClientRect();
+    const eRect = el.getBoundingClientRect();
+    return {
+      x: Math.round(eRect.left - cRect.left + eRect.width / 2),
+      y: Math.round(eRect.top - cRect.top + eRect.height / 2),
+    };
+  };
+
+  // Automated Virtual Mouse Cursor Story Sequence: Continuous infinite rotation
+  useEffect(() => {
+    if (isPaused) return;
+
+    let isMounted = true;
+    const timeouts: NodeJS.Timeout[] = [];
+
+    const schedule = (fn: () => void, ms: number) => {
+      const id = setTimeout(() => {
+        if (isMounted && !isPaused) fn();
+      }, ms);
+      timeouts.push(id);
+    };
+
+    const runChatCycle = (channelIdx: number) => {
+      if (!isMounted || isPaused) return;
+
+      const targetChannel = channels[channelIdx];
+      const targetChannelEl = channelRefs.current[channelIdx];
+
+      // 1. Cursor glides smoothly to target channel in left sidebar
+      schedule(() => {
+        setCursorVisible(true);
+        const pos = getCoords(targetChannelEl);
+        if (pos) setCursorCoords(pos);
+      }, 350);
+
+      // 2. Click the channel to switch active conversation
+      schedule(() => {
+        setIsClicking(true);
+        setActiveChannelId(targetChannel.id);
+      }, 950);
+
+      schedule(() => {
+        setIsClicking(false);
+      }, 1150);
+
+      // 3. Glide cursor down to the chat message input bar
+      schedule(() => {
+        const pos = getCoords(inputRef.current);
+        if (pos) setCursorCoords(pos);
+      }, 1750);
+
+      // 4. Click into the input bar
+      schedule(() => {
+        setIsClicking(true);
+      }, 2350);
+
+      schedule(() => {
+        setIsClicking(false);
+      }, 2550);
+
+      // 5. Typewriter typing of confidential legal message
+      const textToType =
+        channelIdx === 0
+          ? "Draft stay compliance petition ready for partner sign-off."
+          : channelIdx === 1
+          ? "Filed caveat petition before Commercial Bench."
+          : "Hearing status updated on corporate client dashboard.";
+
+      schedule(() => setInputMsg(textToType.slice(0, 14)), 2750);
+      schedule(() => setInputMsg(textToType.slice(0, 28)), 3050);
+      schedule(() => setInputMsg(textToType), 3350);
+
+      // 6. Glide cursor to the Send button
+      schedule(() => {
+        const pos = getCoords(sendBtnRef.current);
+        if (pos) setCursorCoords(pos);
+      }, 3800);
+
+      // 7. Click the Send button
+      schedule(() => {
+        setIsClicking(true);
+        handleSendMessage(textToType, targetChannel.id);
+      }, 4350);
+
+      schedule(() => {
+        setIsClicking(false);
+      }, 4550);
+
+      // 8. Viewer sees message delivered with double checkmarks (~2.2s)
+      // Then advance to next channel in continuous infinite loop (0 -> 1 -> 2 -> 0...)
+      schedule(() => {
+        const nextIdx = (channelIdx + 1) % channels.length;
+        runChatCycle(nextIdx);
+      }, 6600);
+    };
+
+    // Initial trigger starting at Channel 0
+    const initTimer = setTimeout(() => {
+      runChatCycle(0);
+    }, 400);
+    timeouts.push(initTimer);
+
+    return () => {
+      isMounted = false;
+      timeouts.forEach(clearTimeout);
+    };
+  }, [isPaused]);
+
+  // Handle manual user clicks - pauses cursor animation for 10s
+  const handleUserInteraction = () => {
+    setIsPaused(true);
+    setCursorVisible(false);
+    const resumeTimer = setTimeout(() => {
+      setIsPaused(false);
+      setCursorVisible(true);
+    }, 10000);
+    return () => clearTimeout(resumeTimer);
+  };
 
   return (
-    <div className="relative w-full h-full rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left flex flex-col justify-between">
+    <div
+      ref={containerRef}
+      onClick={handleUserInteraction}
+      className="relative w-full h-full rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left flex flex-col justify-between"
+    >
       {/* Top Header */}
-      <div className="border-b border-slate-100 px-3.5 py-2.5 bg-white shrink-0 flex items-center justify-between">
+      <div className="border-b border-slate-100 px-3.5 py-2 bg-white shrink-0 flex items-center justify-between">
         <div className="flex items-center gap-1.5 text-slate-500 font-medium text-xs">
           <MessageSquare className="size-3.5 text-emerald-600" />
-          <span className="text-[#17324D] font-bold">Case-Linked Legal Messaging &amp; Document Sharing</span>
+          <span className="text-[#17324D] font-bold text-[11.5px] sm:text-xs">
+            Case-Linked Legal Messaging &amp; Document Sharing
+          </span>
           <ChevronRight className="size-3 text-slate-400" />
-          <span className="text-slate-400 text-[11px] font-mono">Privilege Protected</span>
+          <span className="text-slate-400 text-[10.5px] font-mono">Privilege Protected</span>
         </div>
-        <span className="text-[10px] text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded font-mono font-medium flex items-center gap-1">
-          <span className="size-1.5 rounded-full bg-emerald-500" />
-          Secure Chamber Chat
+        <span className="text-[9px] text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded font-mono font-medium flex items-center gap-1">
+          <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
+          E2E Encrypted Chat
         </span>
       </div>
 
       {/* Two-Pane WhatsApp Style: Channel List on Left, Active Chat on Right */}
       <div className="flex-1 grid grid-cols-1 sm:grid-cols-12 overflow-hidden">
         {/* Channel Sidebar (4.5 cols) */}
-        <div className="sm:col-span-4 border-r border-slate-100 overflow-y-auto no-scrollbar [scrollbar-width:none] [&::-webkit-scrollbar]:hidden divide-y divide-slate-100 bg-slate-50/40">
-          <div className="p-2 text-[9px] font-bold uppercase text-slate-400 tracking-wider">
-            Case Conversations ({channels.length})
+        <div className="sm:col-span-4 border-r border-slate-100 overflow-hidden divide-y divide-slate-100 bg-slate-50/40 flex flex-col justify-between">
+          <div className="p-2 text-[9px] font-bold uppercase text-slate-400 tracking-wider bg-slate-50 border-b border-slate-100">
+            Case Channels ({channels.length})
           </div>
-          {channels.map((ch) => {
-            const isSelected = ch.id === activeChannelId;
-            return (
-              <div
-                key={ch.id}
-                onClick={() => setActiveChannelId(ch.id)}
-                className={cn(
-                  "p-2.5 transition-colors cursor-pointer text-left select-none",
-                  isSelected ? "bg-white border-l-2 border-[#17324D] shadow-2xs" : "hover:bg-slate-100/60"
-                )}
-              >
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-semibold text-slate-900 truncate pr-1 block leading-tight">{ch.name}</span>
-                  <span className="text-[9px] font-mono text-slate-400 shrink-0">{ch.time}</span>
+          <div className="flex-1 overflow-hidden space-y-0.5 p-1">
+            {channels.map((ch, i) => {
+              const isSelected = ch.id === activeChannelId;
+              return (
+                <div
+                  key={ch.id}
+                  ref={(el) => {
+                    channelRefs.current[i] = el;
+                  }}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleUserInteraction();
+                    setActiveChannelId(ch.id);
+                  }}
+                  className={cn(
+                    "p-2 rounded-lg transition-all cursor-pointer text-left select-none",
+                    isSelected
+                      ? "bg-white border border-slate-200 shadow-2xs border-l-2 border-l-[#17324D]"
+                      : "hover:bg-slate-100/70"
+                  )}
+                >
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-semibold text-slate-900 truncate pr-1 block leading-tight text-[10.5px]">
+                      {ch.name}
+                    </span>
+                    <span className="text-[8.5px] font-mono text-slate-400 shrink-0">{ch.time}</span>
+                  </div>
+                  <p className="text-[9.5px] text-slate-500 truncate mt-0.5">{ch.lastMsg}</p>
+                  <span className="text-[8px] font-mono text-emerald-800 block mt-0.5">{ch.matter}</span>
                 </div>
-                <p className="text-[10px] text-slate-500 truncate mt-0.5">{ch.lastMsg}</p>
-                <span className="text-[8.5px] font-mono text-slate-400 block mt-1">{ch.type}</span>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
+
+          <div className="p-1.5 border-t border-slate-100 bg-slate-50 text-[8.5px] text-slate-400 font-mono text-center">
+            Ethical Wall Protected Channels
+          </div>
         </div>
 
-        {/* Chat Message Window (7.5 cols) */}
+        {/* Chat Message Window (8 cols) */}
         <div className="sm:col-span-8 flex flex-col justify-between bg-white text-left overflow-hidden">
           {/* Active Chat Header */}
-          <div className="px-3.5 py-2 border-b border-slate-100 bg-[#FAF8F5] flex items-center justify-between shrink-0">
+          <div className="px-3.5 py-1.5 border-b border-slate-100 bg-[#FAF8F5] flex items-center justify-between shrink-0">
             <div>
-              <span className="font-bold text-slate-900 text-xs block leading-tight">{currentChannel.name}</span>
-              <span className="text-[9.5px] text-slate-500 font-mono">Bound to CNR: {currentChannel.matter}</span>
+              <span className="font-bold text-slate-900 text-xs block leading-tight">
+                {currentChannel.name}
+              </span>
+              <span className="text-[9px] text-slate-500 font-mono">Bound to Matter: {currentChannel.matter}</span>
             </div>
-            <span className="text-[9.5px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded font-mono font-medium">
-              E2E Encrypted
+            <span className="text-[8.5px] text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded font-mono font-medium">
+              Verified Legal Privilege
             </span>
           </div>
 
-          {/* Messages Flow */}
-          <div className="p-3 flex-1 overflow-y-auto no-scrollbar [scrollbar-width:none] [&::-webkit-scrollbar]:hidden space-y-2.5 bg-slate-50/30">
-            {channelMessages.map((msg) => (
+          {/* Messages Flow - overflow-hidden to eliminate any scrollbars */}
+          <div className="p-2.5 flex-1 overflow-hidden space-y-2 bg-slate-50/30 flex flex-col justify-end">
+            {activeMessages.map((msg) => (
               <div
                 key={msg.id}
-                className={cn("flex flex-col max-w-[85%] text-xs", msg.isSelf ? "ml-auto items-end" : "mr-auto items-start")}
+                className={cn(
+                  "flex flex-col max-w-[88%] text-xs",
+                  msg.isSelf ? "ml-auto items-end" : "mr-auto items-start"
+                )}
               >
                 {!msg.isSelf && (
-                  <span className="text-[9.5px] font-semibold text-slate-500 mb-0.5 pl-1">{msg.sender}</span>
+                  <span className="text-[9px] font-semibold text-slate-500 mb-0.5 pl-1">{msg.sender}</span>
                 )}
                 <div
                   className={cn(
-                    "p-2.5 rounded-xl shadow-2xs leading-relaxed text-[11px]",
+                    "p-2 rounded-xl shadow-2xs leading-relaxed text-[10px] sm:text-[10.5px]",
                     msg.isSelf
                       ? "bg-[#17324D] text-white rounded-br-xs"
                       : "bg-white text-slate-800 border border-slate-200/80 rounded-bl-xs"
                   )}
                 >
                   {msg.hasAttachment ? (
-                    <div className="flex items-center gap-2 p-1 bg-black/10 rounded">
-                      <FileText className="size-4 shrink-0 text-[#B48652]" />
-                      <span className="font-mono text-[10px] underline">{msg.text}</span>
+                    <div className="flex items-center gap-1.5 p-1 bg-black/10 rounded">
+                      <FileText className="size-3.5 shrink-0 text-amber-300" />
+                      <span className="font-mono text-[9.5px] underline truncate">{msg.text}</span>
                     </div>
                   ) : (
                     <span>{msg.text}</span>
                   )}
                   <div
                     className={cn(
-                      "flex items-center justify-end gap-1 text-[8.5px] mt-1 font-mono",
+                      "flex items-center justify-end gap-1 text-[8px] mt-0.5 font-mono",
                       msg.isSelf ? "text-white/70" : "text-slate-400"
                     )}
                   >
                     <span>{msg.time}</span>
-                    {msg.isSelf && <CheckCheck className="size-3 text-cyan-300" />}
+                    {msg.isSelf && <CheckCheck className="size-2.5 text-cyan-300" />}
                   </div>
                 </div>
               </div>
@@ -2988,25 +3187,29 @@ function CommunicationDashboard() {
           </div>
 
           {/* Quick Response Pills & Input Bar */}
-          <div className="p-2.5 border-t border-slate-100 bg-white space-y-2 shrink-0">
-            <div className="flex items-center gap-1.5 overflow-x-auto text-[9.5px]">
-              <span className="text-slate-400 uppercase font-bold text-[8.5px] shrink-0">Quick Reply:</span>
+          <div className="p-2 border-t border-slate-100 bg-white space-y-1.5 shrink-0">
+            <div className="flex items-center gap-1 text-[9px]">
+              <span className="text-slate-400 uppercase font-bold text-[8px] shrink-0">Quick Reply:</span>
               {[
-                "Received and verified",
+                "Received and indexed",
                 "Filing completed with Registry",
                 "Shared with corporate client",
               ].map((qr, i) => (
                 <button
                   key={i}
-                  onClick={() => setInputMsg(qr)}
-                  className="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 whitespace-nowrap cursor-pointer transition-colors"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleUserInteraction();
+                    setInputMsg(qr);
+                  }}
+                  className="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 whitespace-nowrap cursor-pointer transition-colors text-[8.5px]"
                 >
                   {qr}
                 </button>
               ))}
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 className="size-7 rounded-md flex items-center justify-center text-slate-400 hover:bg-slate-100 transition-colors cursor-pointer"
@@ -3015,16 +3218,24 @@ function CommunicationDashboard() {
                 <Paperclip className="size-3.5" />
               </button>
               <input
+                ref={inputRef}
                 type="text"
                 value={inputMsg}
                 onChange={(e) => setInputMsg(e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && handleSendMessage()}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") handleSendMessage();
+                }}
                 placeholder="Type confidential case message or dispatch note..."
-                className="flex-1 px-3 py-1.5 rounded-lg bg-[#FAF8F5] border border-slate-200 text-xs text-slate-800 focus:outline-none focus:border-[#17324D]"
+                className="flex-1 px-2.5 py-1.5 rounded-lg bg-[#FAF8F5] border border-slate-200 text-[11px] text-slate-800 focus:outline-none focus:border-[#17324D]"
               />
               <button
+                ref={sendBtnRef}
                 type="button"
-                onClick={handleSendMessage}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleUserInteraction();
+                  handleSendMessage();
+                }}
                 className="size-7 rounded-md bg-[#17324D] hover:bg-[#102438] text-white flex items-center justify-center transition-all cursor-pointer shadow-2xs"
                 title="Send Message"
               >
@@ -3034,9 +3245,59 @@ function CommunicationDashboard() {
           </div>
         </div>
       </div>
+
+      {/* Floating Animated Virtual Mouse Pointer (Clean - No floating badge) */}
+      {cursorVisible && (
+        <motion.div
+          className="pointer-events-none absolute z-50 text-slate-900"
+          animate={{
+            x: cursorCoords.x,
+            y: cursorCoords.y,
+          }}
+          transition={{
+            type: "spring",
+            damping: 28,
+            stiffness: 200,
+            mass: 0.45,
+          }}
+          style={{
+            transform: "translate(-3px, -2px)",
+          }}
+        >
+          {/* Mouse pointer cursor SVG */}
+          <svg
+            className="w-5 h-5 drop-shadow-[0_3px_5px_rgba(0,0,0,0.35)]"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path
+              d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"
+              fill="#111820"
+              stroke="#FFFFFF"
+              strokeWidth="1.5"
+            />
+          </svg>
+
+          {/* Click Ripple Effect */}
+          {isClicking && (
+            <motion.div
+              initial={{ scale: 0.4, opacity: 0.9 }}
+              animate={{ scale: 2.2, opacity: 0 }}
+              transition={{ duration: 0.4, ease: "easeOut" }}
+              className="absolute -top-1 -left-1 size-5 rounded-full bg-amber-400/50 border border-amber-300 pointer-events-none"
+            />
+          )}
+        </motion.div>
+      )}
     </div>
   );
 }
+
+/* ═════════════════════════════════════════════════════════════
 
 /* ═════════════════════════════════════════════════════════════
    MAIN COMPONENT: LegalXFeaturesShowcase
