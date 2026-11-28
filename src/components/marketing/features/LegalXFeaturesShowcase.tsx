@@ -386,15 +386,15 @@ function CaseManagementDashboard() {
           </span>
         </div>
 
-        <div className="flex-1 overflow-y-auto relative">
-          <table className="w-full text-left text-[10.5px]">
+        <div className="flex-1 overflow-hidden relative">
+          <table className="w-full table-fixed text-left text-[10px]">
             <thead>
               <tr className="border-b border-slate-100 bg-slate-50/50 text-[9px] font-semibold text-slate-400 uppercase tracking-wider h-6">
-                <th className="py-1 px-3">CLIENT &amp; CASE NO.</th>
-                <th className="py-1 px-3">COURT FORUM</th>
-                <th className="py-1 px-3">ASSIGNED ADVOCATE</th>
-                <th className="py-1 px-3">STATUS</th>
-                <th className="py-1 px-3 text-right">PRIORITY</th>
+                <th className="py-1 px-3 w-[34%]">CLIENT &amp; CASE NO.</th>
+                <th className="py-1 px-2.5 w-[22%]">COURT FORUM</th>
+                <th className="py-1 px-2.5 w-[22%]">ASSIGNED ADVOCATE</th>
+                <th className="py-1 px-2 w-[11%]">STATUS</th>
+                <th className="py-1 px-3 w-[11%] text-right">PRIORITY</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 relative">
@@ -414,21 +414,21 @@ function CaseManagementDashboard() {
                         : "hover:bg-amber-50/70"
                     )}
                   >
-                    <td className="py-2 px-3">
-                      <span className="font-semibold text-slate-900 block group-hover:text-[#17324D] leading-tight">
+                    <td className="py-1.5 px-3">
+                      <span className="font-semibold text-slate-900 block group-hover:text-[#17324D] leading-tight truncate">
                         {c.client}
                       </span>
-                      <span className="text-[9px] text-slate-500 font-mono">{c.caseNum}</span>
+                      <span className="text-[9px] text-slate-500 font-mono block truncate">{c.caseNum}</span>
                     </td>
-                    <td className="py-2 px-3 text-slate-600 text-[10px]">{c.court}</td>
-                    <td className="py-2 px-3 text-slate-700 font-medium text-[10px]">{c.advocate}</td>
-                    <td className="py-2 px-3">
-                      <span className="text-[9.5px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-medium">
+                    <td className="py-1.5 px-2.5 text-slate-600 text-[9.5px] truncate whitespace-nowrap">{c.court}</td>
+                    <td className="py-1.5 px-2.5 text-slate-700 font-medium text-[9.5px] truncate whitespace-nowrap">{c.advocate}</td>
+                    <td className="py-1.5 px-2">
+                      <span className="text-[9px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-medium whitespace-nowrap inline-block">
                         {c.status}
                       </span>
                     </td>
-                    <td className="py-2 px-3 text-right">
-                      <span className={cn("text-[9px] font-bold px-1.5 py-0.5 rounded border uppercase", c.priorityColor)}>
+                    <td className="py-1.5 px-3 text-right">
+                      <span className={cn("text-[9px] font-bold px-1.5 py-0.5 rounded border uppercase whitespace-nowrap inline-block", c.priorityColor)}>
                         {c.priority}
                       </span>
                     </td>
@@ -966,14 +966,14 @@ function HearingUpdatesDashboard() {
           </span>
         </div>
 
-        <div className="flex-1 overflow-y-auto relative">
-          <table className="w-full text-left text-[10.5px]">
+        <div className="flex-1 overflow-hidden relative">
+          <table className="w-full table-fixed text-left text-[10px]">
             <thead>
               <tr className="border-b border-slate-100 bg-slate-50/50 text-[9px] font-semibold text-slate-400 uppercase tracking-wider h-6">
-                <th className="py-1 px-3">CASE &amp; COURT BENCH</th>
-                <th className="py-1 px-3">DATE &amp; TIME</th>
-                <th className="py-1 px-3">ASSIGNED ADVOCATE</th>
-                <th className="py-1 px-3 text-right">HEARING STATUS</th>
+                <th className="py-1 px-3 w-[36%]">CASE &amp; COURT BENCH</th>
+                <th className="py-1 px-2.5 w-[23%]">DATE &amp; TIME</th>
+                <th className="py-1 px-2.5 w-[21%]">ASSIGNED ADVOCATE</th>
+                <th className="py-1 px-3 w-[20%] text-right">HEARING STATUS</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 relative">
@@ -993,21 +993,21 @@ function HearingUpdatesDashboard() {
                         : "hover:bg-amber-50/70"
                     )}
                   >
-                    <td className="py-2 px-3">
-                      <span className="font-semibold text-slate-900 block group-hover:text-[#17324D] leading-tight">
+                    <td className="py-1.5 px-3">
+                      <span className="font-semibold text-slate-900 block group-hover:text-[#17324D] leading-tight truncate">
                         {h.parties}
                       </span>
-                      <span className="text-[9px] text-slate-500 font-mono">
+                      <span className="text-[9px] text-slate-500 font-mono block truncate">
                         {h.caseNum} · {h.hall}
                       </span>
                     </td>
-                    <td className="py-2 px-3">
-                      <span className="font-semibold text-slate-800 text-[10px] block">{h.time}</span>
-                      <span className="text-[9px] text-slate-400 font-mono">{h.court}</span>
+                    <td className="py-1.5 px-2.5 whitespace-nowrap">
+                      <span className="font-semibold text-slate-800 text-[9.5px] block truncate whitespace-nowrap">{h.time}</span>
+                      <span className="text-[9px] text-slate-400 font-mono block truncate whitespace-nowrap">{h.court}</span>
                     </td>
-                    <td className="py-2 px-3 text-slate-700 font-medium text-[10px]">{h.advocate}</td>
-                    <td className="py-2 px-3 text-right">
-                      <span className={cn("text-[9px] font-bold px-2 py-0.5 rounded border uppercase font-mono", h.statusColor)}>
+                    <td className="py-1.5 px-2.5 text-slate-700 font-medium text-[9.5px] truncate whitespace-nowrap">{h.advocate}</td>
+                    <td className="py-1.5 px-3 text-right whitespace-nowrap">
+                      <span className={cn("text-[8.5px] font-bold px-2 py-0.5 rounded border uppercase font-mono whitespace-nowrap inline-block", h.statusColor)}>
                         {h.status}
                       </span>
                     </td>
@@ -1077,7 +1077,7 @@ function HearingUpdatesDashboard() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 16 }}
             transition={{ type: "spring", stiffness: 420, damping: 30 }}
-            className="absolute inset-x-2.5 sm:inset-x-3 bottom-2.5 sm:bottom-3 top-14 sm:top-16 bg-white rounded-xl border border-slate-200/95 shadow-2xl p-3 sm:p-4 text-left z-30 flex flex-col justify-between overflow-y-auto"
+            className="absolute inset-x-3 bottom-3 top-14 bg-white rounded-xl border border-slate-200/95 shadow-2xl p-3.5 text-left z-40 flex flex-col justify-between overflow-hidden"
           >
             <div>
               {/* Header */}
@@ -1349,7 +1349,7 @@ function DocumentOcrDashboard() {
       {/* Two Pane: Document List on Left, Extracted OCR Preview on Right */}
       <div className="flex-1 grid grid-cols-1 sm:grid-cols-12 overflow-hidden">
         {/* Document List (5 cols) */}
-        <div className="sm:col-span-6 border-r border-slate-100 overflow-y-auto divide-y divide-slate-100">
+        <div className="sm:col-span-6 border-r border-slate-100 overflow-y-auto no-scrollbar [scrollbar-width:none] [&::-webkit-scrollbar]:hidden divide-y divide-slate-100">
           {filteredDocs.map((doc) => {
             const isSelected = doc.id === activeDoc.id;
             return (
@@ -1377,7 +1377,7 @@ function DocumentOcrDashboard() {
         </div>
 
         {/* OCR Preview Pane (6 cols) */}
-        <div className="sm:col-span-6 p-3 bg-slate-50/50 flex flex-col justify-between overflow-y-auto text-left">
+        <div className="sm:col-span-6 p-3 bg-slate-50/50 flex flex-col justify-between overflow-y-auto no-scrollbar [scrollbar-width:none] [&::-webkit-scrollbar]:hidden text-left">
           <div className="space-y-2 text-xs">
             <div className="flex items-center justify-between pb-1.5 border-b border-slate-200">
               <span className="text-[10px] font-bold uppercase tracking-wider text-[#17324D]">
@@ -1402,7 +1402,7 @@ function DocumentOcrDashboard() {
 
             <div className="space-y-1">
               <span className="text-[9.5px] uppercase font-bold text-slate-400 block">Extracted OCR Paragraph Text:</span>
-              <div className="p-2.5 rounded bg-white border border-slate-200 text-[10.5px] font-mono text-slate-700 leading-relaxed max-h-24 overflow-y-auto">
+              <div className="p-2.5 rounded bg-white border border-slate-200 text-[10.5px] font-mono text-slate-700 leading-relaxed max-h-24 overflow-y-auto no-scrollbar [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {activeDoc.snippet}
               </div>
             </div>
@@ -1525,7 +1525,7 @@ function LegalIntelligenceDashboard() {
       </div>
 
       {/* Main Case Intelligence Grid */}
-      <div className="p-4 flex-1 overflow-y-auto space-y-3 text-left">
+      <div className="p-4 flex-1 overflow-y-auto no-scrollbar [scrollbar-width:none] [&::-webkit-scrollbar]:hidden space-y-3 text-left">
         {/* Court & Bench */}
         <div className="p-2.5 rounded-lg bg-[#FAF8F5] border border-slate-200">
           <div className="flex items-center justify-between text-xs">
@@ -1726,7 +1726,7 @@ function RoleAccessDashboard() {
       </div>
 
       {/* Main Permissions Inspection Grid */}
-      <div className="p-3.5 flex-1 overflow-y-auto space-y-2.5 text-left text-xs">
+      <div className="p-3.5 flex-1 overflow-y-auto no-scrollbar [scrollbar-width:none] [&::-webkit-scrollbar]:hidden space-y-2.5 text-left text-xs">
         <div className="p-2.5 rounded-lg bg-[#FAF8F5] border border-slate-200 flex items-center justify-between">
           <div>
             <div className="flex items-center gap-2">
@@ -1898,7 +1898,7 @@ function CommunicationDashboard() {
       {/* Two-Pane WhatsApp Style: Channel List on Left, Active Chat on Right */}
       <div className="flex-1 grid grid-cols-1 sm:grid-cols-12 overflow-hidden">
         {/* Channel Sidebar (4.5 cols) */}
-        <div className="sm:col-span-4 border-r border-slate-100 overflow-y-auto divide-y divide-slate-100 bg-slate-50/40">
+        <div className="sm:col-span-4 border-r border-slate-100 overflow-y-auto no-scrollbar [scrollbar-width:none] [&::-webkit-scrollbar]:hidden divide-y divide-slate-100 bg-slate-50/40">
           <div className="p-2 text-[9px] font-bold uppercase text-slate-400 tracking-wider">
             Case Conversations ({channels.length})
           </div>
@@ -1938,7 +1938,7 @@ function CommunicationDashboard() {
           </div>
 
           {/* Messages Flow */}
-          <div className="p-3 flex-1 overflow-y-auto space-y-2.5 bg-slate-50/30">
+          <div className="p-3 flex-1 overflow-y-auto no-scrollbar [scrollbar-width:none] [&::-webkit-scrollbar]:hidden space-y-2.5 bg-slate-50/30">
             {channelMessages.map((msg) => (
               <div
                 key={msg.id}
@@ -2262,10 +2262,6 @@ export function LegalXFeaturesShowcase() {
                     isEven ? "lg:order-2" : "lg:order-1"
                   )}
                 >
-                  <div className="absolute -top-3 right-4 z-20 flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#17324D] text-[#FAF8F5] text-[11px] font-medium shadow-md border border-white/20 select-none pointer-events-none">
-                    <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    <span>Live Interactive Demo · Click to Test</span>
-                  </div>
                   <div className={DASHBOARD_CONTAINER}>
                     <DashboardComponent />
                   </div>
