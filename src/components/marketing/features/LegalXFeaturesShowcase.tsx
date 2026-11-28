@@ -3226,29 +3226,8 @@ function CommunicationDashboard() {
             ))}
           </div>
 
-          {/* Quick Response Pills & Input Bar */}
-          <div className="p-2 border-t border-slate-100 bg-white space-y-1.5 shrink-0">
-            <div className="flex items-center gap-1 text-[9px]">
-              <span className="text-slate-400 uppercase font-bold text-[8px] shrink-0">Quick Reply:</span>
-              {[
-                "Received and indexed",
-                "Filing completed with Registry",
-                "Shared with corporate client",
-              ].map((qr, i) => (
-                <button
-                  key={i}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handleUserInteraction();
-                    handleUserSendMessage(qr);
-                  }}
-                  className="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 whitespace-nowrap cursor-pointer transition-colors text-[8.5px]"
-                >
-                  {qr}
-                </button>
-              ))}
-            </div>
-
+          {/* Message Input Bar */}
+          <div className="p-2.5 border-t border-slate-100 bg-white shrink-0">
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
