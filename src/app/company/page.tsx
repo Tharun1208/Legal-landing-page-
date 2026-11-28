@@ -9,29 +9,54 @@ import { MarketingFooter } from "@/components/marketing/layout/MarketingFooter";
 import { PreFooterCTA } from "@/components/marketing/layout/PreFooterCTA";
 import { Container } from "@/components/marketing/common/Container";
 import { IllustrationRouter } from "@/components/prestigeui/illustration-router";
+import { ArticleCard } from "@/components/prestigeui/article-card";
 
 const framerEase = [0.22, 1, 0.36, 1] as const;
 
 const PRINCIPLES = [
   {
+    href: "/platform",
+    category: "Architecture",
+    readingTime: "4 min read",
     title: "Built around the matter",
-    desc: "The matter stays at the centre so the surrounding work does not become scattered across message threads, inboxes, and paper diaries.",
-    proof: "Single connected matter timeline",
+    excerpt: "The matter stays at the centre so the surrounding work does not become scattered across message threads, inboxes, and paper diaries.",
+    image: { src: "/images/landing/practices/courtroom.webp", alt: "Courtroom chamber" },
+    author: { name: "Adv. Rajeshwar Rao", avatar: "/images/landing/partners/avatar1.webp" },
+    date: "Core Principle 01",
+    dateTime: "2026-11-01",
   },
   {
+    href: "/platform",
+    category: "Operations",
+    readingTime: "3 min read",
     title: "Clarity over noise",
-    desc: "Important court decisions, statutory deadlines, and next actions remain visible at a glance without clutter or distraction.",
-    proof: "Priority docket and deadline alerts",
+    excerpt: "Important court decisions, statutory deadlines, and next actions remain visible at a glance without clutter or distraction.",
+    image: { src: "/images/landing/practices/conference.webp", alt: "Law conference discussion" },
+    author: { name: "Senior Counsel Venkatramani", avatar: "/images/landing/partners/avatar2.webp" },
+    date: "Core Principle 02",
+    dateTime: "2026-11-05",
   },
   {
+    href: "/platform",
+    category: "Governance",
+    readingTime: "5 min read",
     title: "Professional control",
-    desc: "Strict multi-role permissions, confidential matter isolation, and client view limits are fundamentally built into the architecture.",
-    proof: "Granular access control and audit trail",
+    excerpt: "Strict multi-role permissions, confidential matter isolation, and client view limits are fundamentally built into the architecture.",
+    image: { src: "/images/landing/practices/practice_corporate.webp", alt: "Corporate legal counsel" },
+    author: { name: "Adv. Anand Singhania", avatar: "/images/landing/partners/avatar3.webp" },
+    date: "Core Principle 03",
+    dateTime: "2026-11-10",
   },
   {
+    href: "/platform",
+    category: "Court Sync",
+    readingTime: "6 min read",
     title: "Built for real court work",
-    desc: "Every workflow reflects how Indian litigation chambers and corporate practices actually operate—including CNR tracking and cause lists.",
-    proof: "eCourts and daily cause list synchronization",
+    excerpt: "Every workflow reflects how Indian litigation chambers and corporate practices actually operate—including CNR tracking and cause lists.",
+    image: { src: "/images/landing/practices/practice_trials.webp", alt: "Trial advocacy workspace" },
+    author: { name: "Adv. Meera Deshmukh", avatar: "/images/landing/partners/avatar4.webp" },
+    date: "Core Principle 04",
+    dateTime: "2026-11-15",
   },
 ];
 
@@ -145,7 +170,7 @@ export default function CompanyPage() {
               </h2>
             </motion.div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
               {PRINCIPLES.map((p, idx) => (
                 <motion.div
                   key={p.title}
@@ -153,15 +178,9 @@ export default function CompanyPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ margin: "-40px" }}
                   transition={{ duration: 0.7, delay: idx * 0.1, ease: framerEase }}
-                  className="p-6 border border-[#111820]/12 rounded-md bg-[#F6F5F0] space-y-3 hover:border-[#111820]/30 transition-colors"
+                  className="h-full"
                 >
-                  <h3 className="font-serif text-xl font-medium text-[#111820]">
-                    {p.title}
-                  </h3>
-                  <p className="text-xs text-[#111820]/70 leading-relaxed">{p.desc}</p>
-                  <div className="pt-2 text-[11px] font-semibold text-[#B48652] border-t border-[#D8DDD9]/60">
-                    Proof: {p.proof}
-                  </div>
+                  <ArticleCard {...p} />
                 </motion.div>
               ))}
             </div>
