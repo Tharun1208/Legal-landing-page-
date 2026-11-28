@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Briefcase,
@@ -50,6 +50,11 @@ function CaseManagementDashboard() {
   const [isClicking, setIsClicking] = useState<boolean>(false);
   const [cursorVisible, setCursorVisible] = useState<boolean>(true);
   const [isPaused, setIsPaused] = useState<boolean>(false);
+  const [cursorCoords, setCursorCoords] = useState<{ x: number; y: number }>({ x: 190, y: 155 });
+
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const rowRefs = useRef<(HTMLTableRowElement | null)[]>([]);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
 
   interface CaseRecord {
     id: string;
@@ -156,71 +161,113 @@ function CaseManagementDashboard() {
     },
   ];
 
-  // Self-playing virtual mouse cycle that goes through ALL rows one after another
+  // Helper function to calculate exact pixel center of a row relative to the container
+  const getRowCoordinates = (index: number) => {
+    const rowEl = rowRefs.current[index];
+    const containerEl = containerRef.current;
+    if (rowEl && containerEl) {
+      const rowRect = rowEl.getBoundingClientRect();
+      const containerRect = containerEl.getBoundingClientRect();
+      return {
+        x: Math.round(rowRect.left - containerRect.left + rowRect.width * 0.32),
+        y: Math.round(rowRect.top - containerRect.top + rowRect.height / 2),
+      };
+    }
+    // Reliable geometric fallback
+    return { x: 190, y: 155 + index * 44 };
+  };
+
+  // Helper function to calculate exact pixel center of the close button
+  const getCloseBtnCoordinates = () => {
+    const btnEl = closeBtnRef.current;
+    const containerEl = containerRef.current;
+    if (btnEl && containerEl) {
+      const btnRect = btnEl.getBoundingClientRect();
+      const containerRect = containerEl.getBoundingClientRect();
+      return {
+        x: Math.round(btnRect.left - containerRect.left + btnRect.width / 2),
+        y: Math.round(btnRect.top - containerRect.top + btnRect.height / 2),
+      };
+    }
+    // Fallback: top-right X button position
+    if (containerEl) {
+      return { x: containerEl.clientWidth - 30, y: 78 };
+    }
+    return { x: 480, y: 78 };
+  };
+
+  // Continuous animation cycle: Glides directly onto row, clicks to open dossier,
+  // gives reading time, then glides directly to Close (X) button, clicks to close, and repeats for next row!
   useEffect(() => {
     if (isPaused) return;
 
+    let moveTimer: NodeJS.Timeout;
     let clickTimer: NodeJS.Timeout;
     let openTimer: NodeJS.Timeout;
-    let closeTimer: NodeJS.Timeout;
+    let moveToCloseTimer: NodeJS.Timeout;
+    let clickCloseTimer: NodeJS.Timeout;
+    let closeDrawerTimer: NodeJS.Timeout;
 
-    const runCycle = () => {
-      setCursorVisible(true);
-      setIsClicking(false);
-      setHighlightedRowIndex(null);
+    const runStep = (rowIndex: number) => {
+      // 1. Move cursor directly to the center of the target row
+      setTargetedRowIndex(rowIndex);
       setSelectedCaseId(null);
+      setHighlightedRowIndex(null);
+      setCursorVisible(true);
 
-      setTargetedRowIndex((prev) => {
-        const nextIndex = (prev + 1) % cases.length;
+      const targetCoords = getRowCoordinates(rowIndex);
+      setCursorCoords(targetCoords);
 
-        // 1. Move cursor to target row, then simulate click
-        clickTimer = setTimeout(() => {
-          setIsClicking(true);
-          setHighlightedRowIndex(nextIndex);
+      // 2. Once cursor arrives at row (700ms), click the row!
+      clickTimer = setTimeout(() => {
+        setIsClicking(true);
+        setHighlightedRowIndex(rowIndex);
 
-          // 2. Open dossier drawer with exact data of that clicked row
-          openTimer = setTimeout(() => {
-            setIsClicking(false);
-            setCursorVisible(false);
-            setSelectedCaseId(cases[nextIndex].id);
-          }, 320);
-        }, 800);
+        // 3. Open dossier with exact data of that clicked row
+        openTimer = setTimeout(() => {
+          setIsClicking(false);
+          setSelectedCaseId(cases[rowIndex].id);
 
-        return nextIndex;
-      });
+          // 4. Leave dossier open so viewer reads it, then move cursor to Close (X) button!
+          moveToCloseTimer = setTimeout(() => {
+            const closeCoords = getCloseBtnCoordinates();
+            setCursorCoords(closeCoords);
 
-      // 3. Keep information open for 3.5s so user reads it, then close and move to next
-      closeTimer = setTimeout(() => {
-        setSelectedCaseId(null);
-        setHighlightedRowIndex(null);
-        setCursorVisible(true);
-      }, 4300);
+            // 5. Once cursor arrives at Close button (650ms), click it!
+            clickCloseTimer = setTimeout(() => {
+              setIsClicking(true);
+
+              // 6. Close the dossier drawer!
+              closeDrawerTimer = setTimeout(() => {
+                setIsClicking(false);
+                setSelectedCaseId(null);
+                setHighlightedRowIndex(null);
+
+                // 7. Move to next row in sequence (0 -> 1 -> 2 -> 3 -> 4 -> 0)
+                const nextRow = (rowIndex + 1) % cases.length;
+                moveTimer = setTimeout(() => {
+                  runStep(nextRow);
+                }, 400);
+              }, 250);
+            }, 650);
+          }, 3200); // 3.2s reading time
+        }, 280);
+      }, 700);
     };
 
-    // Initial glide on mount for Row 0
-    clickTimer = setTimeout(() => {
-      setIsClicking(true);
-      setHighlightedRowIndex(0);
-      openTimer = setTimeout(() => {
-        setIsClicking(false);
-        setCursorVisible(false);
-        setSelectedCaseId(cases[0].id);
-      }, 320);
-    }, 800);
-
-    closeTimer = setTimeout(() => {
-      setSelectedCaseId(null);
-      setHighlightedRowIndex(null);
-      setCursorVisible(true);
-    }, 4300);
-
-    const interval = setInterval(runCycle, 5200);
+    // Initial run starting at Row 0
+    const initialDelay = setTimeout(() => {
+      runStep(0);
+    }, 400);
 
     return () => {
-      clearInterval(interval);
+      clearTimeout(initialDelay);
+      clearTimeout(moveTimer);
       clearTimeout(clickTimer);
       clearTimeout(openTimer);
-      clearTimeout(closeTimer);
+      clearTimeout(moveToCloseTimer);
+      clearTimeout(clickCloseTimer);
+      clearTimeout(closeDrawerTimer);
     };
   }, [isPaused, cases.length]);
 
@@ -229,13 +276,12 @@ function CaseManagementDashboard() {
     setTargetedRowIndex(index);
     setHighlightedRowIndex(index);
     setIsClicking(true);
-    setCursorVisible(false);
     setTimeout(() => {
       setIsClicking(false);
       setSelectedCaseId(caseItem.id);
     }, 150);
 
-    // Auto-resume after 8s of user inactivity
+    // Auto-resume cycle after 8s of inactivity
     setTimeout(() => {
       setIsPaused(false);
     }, 8000);
@@ -244,7 +290,10 @@ function CaseManagementDashboard() {
   const activeCase = cases.find((c) => c.id === selectedCaseId);
 
   return (
-    <div className="relative w-full h-full rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left flex flex-col justify-between">
+    <div
+      ref={containerRef}
+      className="relative w-full h-full rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left flex flex-col justify-between"
+    >
       {/* Top Header */}
       <div className="border-b border-slate-100 px-3.5 py-2.5 bg-white shrink-0 flex items-center justify-between">
         <div className="flex items-center gap-1.5 text-slate-500 font-medium text-xs">
@@ -303,6 +352,9 @@ function CaseManagementDashboard() {
                 return (
                   <tr
                     key={c.id}
+                    ref={(el) => {
+                      rowRefs.current[index] = el;
+                    }}
                     onClick={() => handleManualRowClick(c, index)}
                     className={cn(
                       "transition-colors duration-250 cursor-pointer select-none group",
@@ -334,45 +386,46 @@ function CaseManagementDashboard() {
               })}
             </tbody>
           </table>
-
-          {/* Floating Animated Virtual Mouse Pointer */}
-          {cursorVisible && (
-            <motion.div
-              animate={{
-                top: 26 + targetedRowIndex * 39,
-                left: "38%",
-              }}
-              transition={{
-                duration: 0.65,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="absolute pointer-events-none z-30 drop-shadow-[0_2px_5px_rgba(0,0,0,0.35)]"
-            >
-              {isClicking && (
-                <motion.span
-                  initial={{ scale: 0.2, opacity: 1 }}
-                  animate={{ scale: 2.5, opacity: 0 }}
-                  transition={{ duration: 0.35 }}
-                  className="absolute -top-1 -left-1 size-5 rounded-full bg-amber-400"
-                />
-              )}
-              <motion.div
-                animate={{ scale: isClicking ? 0.82 : 1 }}
-                transition={{ duration: 0.12 }}
-              >
-                <svg
-                  className="size-5 fill-slate-900 text-white"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                >
-                  <path d="M3 3l7 18 3-7 7-3L3 3z" />
-                </svg>
-              </motion.div>
-            </motion.div>
-          )}
         </div>
       </div>
+
+      {/* Floating Animated Virtual Mouse Pointer */}
+      {cursorVisible && (
+        <motion.div
+          animate={{
+            x: cursorCoords.x,
+            y: cursorCoords.y,
+          }}
+          transition={{
+            duration: 0.65,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          className="absolute top-0 left-0 pointer-events-none z-50 drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)]"
+          style={{ transform: "translate(-2px, -2px)" }}
+        >
+          {isClicking && (
+            <motion.span
+              initial={{ scale: 0.2, opacity: 1 }}
+              animate={{ scale: 2.6, opacity: 0 }}
+              transition={{ duration: 0.35 }}
+              className="absolute -top-1 -left-1 size-5 rounded-full bg-amber-400"
+            />
+          )}
+          <motion.div
+            animate={{ scale: isClicking ? 0.8 : 1 }}
+            transition={{ duration: 0.12 }}
+          >
+            <svg
+              className="size-5 fill-slate-900 text-white"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth="1.5"
+            >
+              <path d="M3 3l7 18 3-7 7-3L3 3z" />
+            </svg>
+          </motion.div>
+        </motion.div>
+      )}
 
       {/* Interactive Detail Modal Drawer */}
       <AnimatePresence>
@@ -393,11 +446,12 @@ function CaseManagementDashboard() {
                   </span>
                 </div>
                 <button
+                  ref={closeBtnRef}
                   onClick={() => {
                     setSelectedCaseId(null);
                     setHighlightedRowIndex(null);
                   }}
-                  className="size-5 rounded flex items-center justify-center hover:bg-slate-100 text-slate-400 hover:text-slate-800 transition-colors cursor-pointer"
+                  className="size-6 rounded-md flex items-center justify-center hover:bg-slate-100 text-slate-500 hover:text-slate-900 transition-colors cursor-pointer border border-slate-200/60"
                   title="Close dossier"
                 >
                   <X className="size-3.5" />
