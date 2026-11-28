@@ -3,43 +3,54 @@
 import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 
 const framerEase = [0.22, 1, 0.36, 1] as const;
 
-const INSIGHT_CARDS = [
+const HOME_INSIGHTS = [
   {
-    id: "card-1",
+    id: "insight-1",
     tag: "Workflow",
     readTime: "4 min read",
-    title: "Design the matter around the next action.",
+    date: "November 2026",
+    title: "Set up your firm workspace in under ten minutes.",
     summary:
-      "How Indian law firms eliminate lost context across partner, associate, and clerk transitions.",
-    image: "/images/landing/insights/insight_employment.webp",
+      "A step-by-step walkthrough on establishing matter taxonomies, partner assignments, and chamber billing rates.",
+    image: "/images/landing/practices/practice_corporate.webp",
+    sticker: "bl",
+    color1: "bg-[#F97316]",
   },
   {
-    id: "card-2",
+    id: "insight-2",
     tag: "eCourts",
-    readTime: "5 min read",
-    title: "What a live court update should tell your team.",
+    readTime: "6 min read",
+    date: "November 2026",
+    title: "Stay ahead of court dates with automated CNR binding.",
     summary:
-      "The essential difference between manual cause-list checking and automated CNR event alerts.",
-    image: "/images/platform/hearings-preview.jpg",
+      "How Indian litigation chambers eliminate missed hearings by syncing High Court and District Court cause lists directly.",
+    image: "/images/landing/practices/courtroom.webp",
+    sticker: "tl-tr",
+    color1: "bg-[#FB923C]",
+    color2: "bg-[#10B981]",
   },
   {
-    id: "card-3",
-    tag: "Client experience",
-    readTime: "4 min read",
-    title: "Give clients visibility without giving them the whole system.",
+    id: "insight-3",
+    tag: "Client Portal",
+    readTime: "5 min read",
+    date: "October 2026",
+    title: "Give clients the right view without leaking internal drafts.",
     summary:
-      "Maintaining attorney-client privilege while giving clients transparent hearing and filing updates.",
-    image: "/images/landing/for-in-house-portal.jpg",
+      "Best practices for client portal access control, privilege boundaries, and self-service status visibility.",
+    image: "/images/photography/client-consultation.webp",
+    sticker: "tl-br",
+    color1: "bg-[#F43F5E]",
+    color2: "bg-[#8B5CF6]",
   },
 ];
 
 export function InsightsSection() {
   return (
-    <section id="insights" className="py-20 lg:py-24 bg-[#F6F5F0] border-b border-[#D8DDD9] font-sans">
+    <section id="insights" className="py-20 lg:py-24 bg-[#FCFCFD] border-b border-[#D8DDD9] font-sans">
       <div className="max-w-[1360px] mx-auto px-6 sm:px-10">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-14">
@@ -50,14 +61,15 @@ export function InsightsSection() {
             transition={{ duration: 0.8, ease: framerEase }}
             className="max-w-[620px] space-y-3"
           >
-            <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652]">
-              From the desk
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-xs font-semibold uppercase tracking-wider text-[#17324D]">
+              <Sparkles className="size-3 text-[#B48652]" />
+              <span>Our Blog &amp; Insight</span>
             </div>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-[#111820]">
-              Practical guidance for the work between hearings.
+              Legal News &amp; Resources
             </h2>
-            <p className="text-sm sm:text-base text-[#657078] leading-relaxed">
-              Short reads about matters, eCourts, client communication, documents, and running a better firm.
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
+              Practical guides and intelligence for organizing matters, deadlines, documents, clients, and chamber workflows.
             </p>
           </motion.div>
 
@@ -65,56 +77,90 @@ export function InsightsSection() {
             href="/resources"
             className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#111820] hover:text-[#B48652] transition-colors self-start md:self-end pb-1 border-b border-[#111820] group"
           >
-            <span>View all resources</span>
+            <span>View all resources &amp; guides</span>
             <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
           </Link>
         </div>
 
-        {/* 3 Resource / Insight Cards with Standardized rounded-lg Radius */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          {INSIGHT_CARDS.map((item, idx) => (
-            <motion.div
+        {/* 3 Modern Blog Cards with Reference Decorative Shapes */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {HOME_INSIGHTS.map((item, idx) => (
+            <motion.article
               key={item.id}
               initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ margin: "-60px" }}
               transition={{ delay: 0.1 * idx, duration: 0.75, ease: framerEase }}
-              className="bg-white border border-[#D8DDD9] rounded-lg overflow-hidden shadow-sm hover:border-[#17324D] hover:shadow-md transition-all duration-300 flex flex-col group"
+              className="flex flex-col group cursor-pointer"
             >
-              {/* Featured Image */}
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-stone-100 border-b border-[#D8DDD9]">
+              {/* Featured Image with Decorative Sticker Shape */}
+              <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-slate-100 shadow-xs group-hover:shadow-md transition-shadow duration-300">
                 <img
                   src={item.image}
                   alt={item.title}
-                  className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                  className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 select-none"
                 />
+
+                {/* Decorative Stickers */}
+                {item.sticker === "bl" && (
+                  <div
+                    className={`absolute -bottom-2 -left-2 size-12 rounded-tr-3xl rounded-br-md ${item.color1} opacity-90 shadow-xs pointer-events-none`}
+                  />
+                )}
+                {item.sticker === "tl-tr" && (
+                  <>
+                    <div
+                      className={`absolute -top-2 -left-2 size-12 rounded-br-3xl ${item.color1} opacity-90 shadow-xs pointer-events-none`}
+                    />
+                    {item.color2 && (
+                      <div
+                        className={`absolute -top-2 -right-2 size-12 rounded-bl-3xl ${item.color2} opacity-90 shadow-xs pointer-events-none`}
+                      />
+                    )}
+                  </>
+                )}
+                {item.sticker === "tl-br" && (
+                  <>
+                    <div
+                      className={`absolute -top-2 -left-2 size-12 rounded-br-3xl ${item.color1} opacity-90 shadow-xs pointer-events-none`}
+                    />
+                    {item.color2 && (
+                      <div
+                        className={`absolute -bottom-2 -right-2 size-12 rounded-tl-3xl ${item.color2} opacity-90 shadow-xs pointer-events-none`}
+                      />
+                    )}
+                  </>
+                )}
               </div>
 
-              {/* Card Content */}
-              <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-4">
-                <div className="space-y-2.5">
-                  <div className="text-[11px] font-semibold text-[#B48652] uppercase tracking-wider">
-                    {item.tag} · {item.readTime}
+              {/* Card Body */}
+              <div className="pt-4 sm:pt-5 flex-1 flex flex-col justify-between space-y-3">
+                <div className="space-y-1.5">
+                  <div className="text-xs font-bold text-slate-900 group-hover:text-[#17324D] transition-colors">
+                    {item.tag}
                   </div>
-                  <h3 className="font-serif text-xl sm:text-2xl font-normal leading-snug text-[#111820] group-hover:text-[#17324D] transition-colors">
+                  <div className="text-[11.5px] text-slate-500 font-normal">
+                    {item.date} · {item.readTime}
+                  </div>
+                  <h3 className="text-lg sm:text-[19px] font-bold text-slate-900 leading-snug group-hover:text-[#17324D] transition-colors pt-1">
                     {item.title}
                   </h3>
-                  <p className="text-xs text-[#657078] leading-relaxed">
+                  <p className="text-xs sm:text-[13px] text-slate-600 line-clamp-2 leading-relaxed pt-0.5">
                     {item.summary}
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-[#D8DDD9]">
+                <div className="pt-2">
                   <Link
                     href="/resources"
-                    className="text-xs font-semibold text-[#111820] group-hover:text-[#B48652] transition-colors inline-flex items-center gap-1.5"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#17324D] group-hover:text-[#B48652] transition-colors"
                   >
-                    <span>Read article</span>
-                    <span className="transition-transform group-hover:translate-x-1">→</span>
+                    <span>Read guide</span>
+                    <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
                   </Link>
                 </div>
               </div>
-            </motion.div>
+            </motion.article>
           ))}
         </div>
       </div>
