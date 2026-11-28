@@ -8,8 +8,6 @@ import {
   ChevronRight,
   Sparkles,
   ShieldCheck,
-  Building2,
-  Scale,
   Award,
 } from "lucide-react";
 import { cn } from "@/utils/cn";
@@ -26,7 +24,6 @@ export interface TestimonialFilmItem {
   imageSrc: string;
   imageAlt: string;
   metricBadge: string;
-  practiceCategory: string;
   tagline: string;
 }
 
@@ -42,7 +39,6 @@ export const INDIAN_LEGAL_FILM_TESTIMONIALS: TestimonialFilmItem[] = [
     imageSrc: "/images/solutions/role_advocate.jpg",
     imageAlt: "Indian Senior Advocate holding petition brief file in legal chamber",
     metricBadge: "320+ HC & SC Listings Tracked Daily",
-    practiceCategory: "Senior Courtroom Advocacy",
     tagline: "High Court & Apex Bench Practice",
   },
   {
@@ -53,10 +49,9 @@ export const INDIAN_LEGAL_FILM_TESTIMONIALS: TestimonialFilmItem[] = [
     designation: "Managing Partner",
     firm: "Venkatramani Legal Chambers",
     courtLocation: "Bengaluru · Karnataka High Court Bench",
-    imageSrc: "/images/solutions/role_partner.jpg",
-    imageAlt: "Supreme Court of India complex with advocates in gowns walking",
+    imageSrc: "/images/solutions/lawyers_client.jpg",
+    imageAlt: "Indian Managing Partner and legal counsel in chamber advisory session",
     metricBadge: "Zero Missed Limitation Filings in 18 Months",
-    practiceCategory: "Chamber Governance & Operations",
     tagline: "Commercial Litigation & Arbitration",
   },
   {
@@ -68,9 +63,8 @@ export const INDIAN_LEGAL_FILM_TESTIMONIALS: TestimonialFilmItem[] = [
     firm: "Singhania Infrastructure & Realty Group",
     courtLocation: "Mumbai · Bombay High Court & NCLT",
     imageSrc: "/images/solutions/role_client.jpg",
-    imageAlt: "Indian corporate client and advocate consultation across chamber desk with balance scales",
+    imageAlt: "Indian corporate client and advocate consultation across chamber desk",
     metricBadge: "₹180+ Cr Commercial Disputes Under Tracking",
-    practiceCategory: "Corporate Litigant Portal",
     tagline: "NCLT & Commercial Division",
   },
   {
@@ -84,7 +78,6 @@ export const INDIAN_LEGAL_FILM_TESTIMONIALS: TestimonialFilmItem[] = [
     imageSrc: "/images/solutions/role_associate.jpg",
     imageAlt: "Legal associates reviewing Indian court files and pleadings at law desk",
     metricBadge: "14,000+ Scanned Pleading Pages Searchable",
-    practiceCategory: "Appellate & Research Desk",
     tagline: "Statutory Limitation & Evidence Indexing",
   },
 ];
@@ -172,50 +165,9 @@ export function TestimonialsFilm({
           </p>
         </motion.div>
 
-        {/* Cinematic Film-Strip Main Stage */}
+        {/* Cinematic Main Stage (Top Header Rail completely removed as requested) */}
         <div className="relative rounded-2xl border border-[#D8DDD9] bg-white shadow-xl overflow-hidden">
-          {/* Film Perforated Header Rail */}
-          <div className="bg-[#17324D] px-6 py-3 border-b border-[#10263B] text-white flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <span className="flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-white/90">
-                <Scale className="size-3.5 text-[#B48652]" />
-                <span>LegalX Case Film Reel</span>
-              </span>
-              <span className="hidden sm:inline-block text-[11px] font-mono px-2 py-0.5 rounded bg-white/10 text-white/80">
-                Film {String(activeIndex + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
-              </span>
-            </div>
-
-            {/* Film Thumb Reel Tabs */}
-            <div className="flex items-center gap-1.5">
-              {items.map((item, idx) => {
-                const isActive = idx === activeIndex;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => {
-                      setIsPaused(true);
-                      setActiveIndex(idx);
-                    }}
-                    className={cn(
-                      "px-2.5 py-1 rounded text-[11px] font-mono transition-all cursor-pointer flex items-center gap-1",
-                      isActive
-                        ? "bg-[#B48652] text-white font-semibold shadow-xs"
-                        : "text-white/60 hover:text-white hover:bg-white/10"
-                    )}
-                  >
-                    <span>0{idx + 1}</span>
-                    <span className="hidden md:inline text-[10px] opacity-90 truncate max-w-[90px]">
-                      {item.author.split(" ")[1] || item.author}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* 2-Column Cinematic Film Display */}
+          {/* 2-Column Display: Pure Human Photo on the Left, Rich Testimonial on the Right */}
           <AnimatePresence mode="wait">
             <motion.div
               key={activeItem.id}
@@ -225,44 +177,19 @@ export function TestimonialsFilm({
               transition={{ duration: 0.45, ease: framerEase }}
               className="grid grid-cols-1 lg:grid-cols-12 min-h-[460px] lg:min-h-[500px]"
             >
-              {/* Left Column: Authentic Indian Legal Photography with Filmstrip Aesthetic */}
-              <div className="lg:col-span-6 relative overflow-hidden bg-slate-900 flex flex-col justify-between min-h-[300px] sm:min-h-[380px] lg:min-h-full">
-                {/* Image */}
+              {/* Left Column: ONLY THE IMAGE, NOT ANYTHING ELSE */}
+              <div className="lg:col-span-6 relative overflow-hidden bg-slate-100 min-h-[340px] sm:min-h-[420px] lg:min-h-full">
                 <img
                   src={activeItem.imageSrc}
                   alt={activeItem.imageAlt}
-                  className="absolute inset-0 w-full h-full object-cover object-center filter saturate-[1.05] contrast-[1.02] transition-transform duration-700 ease-out hover:scale-105"
+                  className="w-full h-full object-cover object-center transition-transform duration-700 ease-out hover:scale-105"
                 />
-
-                {/* Cinematic Vignette Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#111820]/90 via-[#111820]/30 to-black/20" />
-
-                {/* Top Badge Overlay */}
-                <div className="relative z-10 p-5 sm:p-6 flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/20 text-white text-[11px] font-medium font-mono">
-                    <Building2 className="size-3 text-[#B48652]" />
-                    <span>{activeItem.courtLocation}</span>
-                  </span>
-                  <span className="px-2.5 py-0.5 rounded bg-[#B48652] text-white text-[10px] font-semibold uppercase tracking-wider shadow-xs">
-                    {activeItem.practiceCategory}
-                  </span>
-                </div>
-
-                {/* Bottom Image Overlay Tagline */}
-                <div className="relative z-10 p-5 sm:p-6 text-white space-y-1">
-                  <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#B48652]">
-                    Authentic Indian Legal Chamber
-                  </p>
-                  <p className="font-serif text-lg sm:text-xl font-medium text-white drop-shadow-sm">
-                    {activeItem.firm}
-                  </p>
-                </div>
               </div>
 
               {/* Right Column: Editorial Quote, Practitioner Bio & Verified Metric */}
               <div className="lg:col-span-6 p-7 sm:p-10 lg:p-12 flex flex-col justify-between bg-white space-y-6">
                 <div className="space-y-6">
-                  {/* Quote Icon & Tagline */}
+                  {/* Quote Icon & Practice Tag */}
                   <div className="flex items-center justify-between border-b border-[#D8DDD9] pb-4">
                     <div className="inline-flex items-center gap-2">
                       <div className="size-8 rounded-full bg-[#17324D]/5 border border-[#17324D]/10 flex items-center justify-center text-[#17324D]">
@@ -300,25 +227,28 @@ export function TestimonialsFilm({
                     <p className="text-xs text-[#657078] mt-0.5">
                       {activeItem.designation} · <strong className="text-[#111820] font-normal">{activeItem.firm}</strong>
                     </p>
+                    <p className="text-[11px] text-[#B48652] font-mono mt-0.5">
+                      {activeItem.courtLocation}
+                    </p>
                   </div>
 
-                  {/* Prev / Next Buttons */}
-                  <div className="flex items-center gap-2 shrink-0">
+                  {/* Prev / Next Buttons with White Arrow Color */}
+                  <div className="flex items-center gap-2.5 shrink-0">
                     <button
                       type="button"
                       onClick={handlePrev}
                       aria-label="Previous testimonial"
-                      className="size-10 rounded-full border border-[#D8DDD9] bg-white text-[#111820] hover:bg-[#F6F5F0] hover:border-[#17324D] transition-colors flex items-center justify-center cursor-pointer shadow-2xs"
+                      className="size-11 rounded-full bg-[#17324D] hover:bg-[#10263B] text-white transition-all flex items-center justify-center cursor-pointer shadow-md hover:scale-105 active:scale-95"
                     >
-                      <ChevronLeft className="size-4" />
+                      <ChevronLeft className="size-5 text-white" />
                     </button>
                     <button
                       type="button"
                       onClick={handleNext}
                       aria-label="Next testimonial"
-                      className="size-10 rounded-full bg-[#17324D] text-white hover:bg-[#10263B] transition-colors flex items-center justify-center cursor-pointer shadow-sm"
+                      className="size-11 rounded-full bg-[#17324D] hover:bg-[#10263B] text-white transition-all flex items-center justify-center cursor-pointer shadow-md hover:scale-105 active:scale-95"
                     >
-                      <ChevronRight className="size-4 text-[#B48652]" />
+                      <ChevronRight className="size-5 text-white" />
                     </button>
                   </div>
                 </div>

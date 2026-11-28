@@ -8,7 +8,6 @@ import { MarketingHeader } from "@/components/marketing/layout/MarketingHeader";
 import { MarketingFooter } from "@/components/marketing/layout/MarketingFooter";
 import { PreFooterCTA } from "@/components/marketing/layout/PreFooterCTA";
 import { Container } from "@/components/marketing/common/Container";
-import { PricingCardsSection } from "@/components/marketing/pricing/PricingCardsSection";
 import { TestimonialsFilm } from "@/components/prestigeui/testimonials-film";
 import { cn } from "@/utils/cn";
 
@@ -266,9 +265,6 @@ export default function SolutionsPage() {
             </AnimatePresence>
           </Container>
         </section>
-
-        {/* Pricing Cards Section (Immediately following 'Built for the way your firm works') */}
-        <PricingCardsSection bgLight={false} />
 
         {/* Testimonials Film Section (Authentic Indian legal photography & chambers) */}
         <TestimonialsFilm />
