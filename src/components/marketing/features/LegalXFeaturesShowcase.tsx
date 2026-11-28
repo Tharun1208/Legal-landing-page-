@@ -2562,7 +2562,7 @@ function RoleAccessDashboard() {
       className="relative w-full h-full rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left flex flex-col justify-between"
     >
       {/* Top Header */}
-      <div className="border-b border-slate-100 px-3.5 py-2 bg-white shrink-0 flex items-center justify-between">
+      <div className="border-b border-slate-100 px-3.5 py-2.5 bg-white shrink-0 flex items-center justify-between">
         <div className="flex items-center gap-1.5 text-slate-500 font-medium text-xs">
           <Shield className="size-3.5 text-blue-600" />
           <span className="text-[#17324D] font-bold text-[11.5px] sm:text-xs">
@@ -2571,9 +2571,6 @@ function RoleAccessDashboard() {
           <ChevronRight className="size-3 text-slate-400" />
           <span className="text-slate-400 text-[10.5px]">Page Permission Toggles</span>
         </div>
-        <span className="text-[9px] text-blue-800 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded font-mono font-medium whitespace-nowrap">
-          Granular Chamber RBAC
-        </span>
       </div>
 
       {/* 3 Interactive Role Switcher Tabs */}
@@ -2615,15 +2612,7 @@ function RoleAccessDashboard() {
         {/* Selected Role Profile Banner */}
         <div className="p-2 sm:p-2.5 rounded-lg bg-[#FAF8F5] border border-amber-900/10 shrink-0">
           <div className="flex items-center justify-between text-xs">
-            <div className="flex items-center gap-2">
-              <span className="font-bold text-[#17324D] text-[12px] sm:text-[13px]">{selectedRole}</span>
-              <span className="text-[8.5px] sm:text-[9px] px-2 py-0.2 rounded bg-blue-100 text-blue-900 font-medium border border-blue-200 whitespace-nowrap">
-                {currentRoleMeta.badge}
-              </span>
-            </div>
-            <span className="text-[8.5px] font-mono text-emerald-800 bg-emerald-50 border border-emerald-200 px-1.5 py-0.2 rounded font-medium whitespace-nowrap">
-              {currentRoleMeta.privilegeSummary}
-            </span>
+            <span className="font-bold text-[#17324D] text-[12px] sm:text-[13px]">{selectedRole}</span>
           </div>
           <p className="text-[10px] sm:text-[10.5px] text-slate-600 mt-1 leading-snug">
             {currentRoleMeta.description}
@@ -2659,21 +2648,9 @@ function RoleAccessDashboard() {
                     <ModIcon className="size-3.5" />
                   </div>
                   <div>
-                    <div className="flex items-center gap-2">
-                      <span className="font-bold text-slate-800 text-[11px] sm:text-[12px]">
-                        {mod.name}
-                      </span>
-                      <span
-                        className={cn(
-                          "text-[8px] font-mono font-bold px-1.5 py-0.2 rounded border whitespace-nowrap",
-                          isAllowed
-                            ? "bg-emerald-50 text-emerald-800 border-emerald-200"
-                            : "bg-rose-50 text-rose-700 border-rose-200"
-                        )}
-                      >
-                        {isAllowed ? "ACCESS GRANTED" : "RESTRICTED"}
-                      </span>
-                    </div>
+                    <span className="font-bold text-slate-800 text-[11px] sm:text-[12px] block">
+                      {mod.name}
+                    </span>
                     <p className="text-[9px] sm:text-[9.5px] text-slate-500 mt-0.5 leading-tight">
                       {mod.scopeNote}
                     </p>
@@ -3067,19 +3044,13 @@ function CommunicationDashboard() {
       className="relative w-full h-full rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left flex flex-col justify-between"
     >
       {/* Top Header */}
-      <div className="border-b border-slate-100 px-3.5 py-2 bg-white shrink-0 flex items-center justify-between">
+      <div className="border-b border-slate-100 px-3.5 py-2.5 bg-white shrink-0 flex items-center justify-between">
         <div className="flex items-center gap-1.5 text-slate-500 font-medium text-xs">
           <MessageSquare className="size-3.5 text-emerald-600" />
           <span className="text-[#17324D] font-bold text-[11.5px] sm:text-xs">
             Case-Linked Legal Messaging &amp; Document Sharing
           </span>
-          <ChevronRight className="size-3 text-slate-400" />
-          <span className="text-slate-400 text-[10.5px] font-mono">Privilege Protected</span>
         </div>
-        <span className="text-[9px] text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded font-mono font-medium flex items-center gap-1">
-          <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
-          E2E Encrypted Chat
-        </span>
       </div>
 
       {/* Two-Pane WhatsApp Style: Channel List on Left, Active Chat on Right */}
@@ -3131,16 +3102,13 @@ function CommunicationDashboard() {
         {/* Chat Message Window (8 cols) */}
         <div className="sm:col-span-8 flex flex-col justify-between bg-white text-left overflow-hidden">
           {/* Active Chat Header */}
-          <div className="px-3.5 py-1.5 border-b border-slate-100 bg-[#FAF8F5] flex items-center justify-between shrink-0">
+          <div className="px-3.5 py-2 border-b border-slate-100 bg-[#FAF8F5] flex items-center justify-between shrink-0">
             <div>
               <span className="font-bold text-slate-900 text-xs block leading-tight">
                 {currentChannel.name}
               </span>
-              <span className="text-[9px] text-slate-500 font-mono">Bound to Matter: {currentChannel.matter}</span>
+              <span className="text-[9px] text-slate-500 font-mono">Matter: {currentChannel.matter}</span>
             </div>
-            <span className="text-[8.5px] text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded font-mono font-medium">
-              Verified Legal Privilege
-            </span>
           </div>
 
           {/* Messages Flow - overflow-hidden to eliminate any scrollbars */}
