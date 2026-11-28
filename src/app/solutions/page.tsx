@@ -9,6 +9,7 @@ import { MarketingFooter } from "@/components/marketing/layout/MarketingFooter";
 import { PreFooterCTA } from "@/components/marketing/layout/PreFooterCTA";
 import { Container } from "@/components/marketing/common/Container";
 import { PricingCardsSection } from "@/components/marketing/pricing/PricingCardsSection";
+import { TestimonialsFilm } from "@/components/prestigeui/testimonials-film";
 import { cn } from "@/utils/cn";
 
 const framerEase = [0.22, 1, 0.36, 1] as const;
@@ -268,6 +269,9 @@ export default function SolutionsPage() {
 
         {/* Pricing Cards Section (Immediately following 'Built for the way your firm works') */}
         <PricingCardsSection bgLight={false} />
+
+        {/* Testimonials Film Section (Authentic Indian legal photography & chambers) */}
+        <TestimonialsFilm />
 
         {/* Pre-footer CTA */}
         <PreFooterCTA />
