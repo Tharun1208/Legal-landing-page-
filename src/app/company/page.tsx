@@ -8,7 +8,7 @@ import { MarketingHeader } from "@/components/marketing/layout/MarketingHeader";
 import { MarketingFooter } from "@/components/marketing/layout/MarketingFooter";
 import { PreFooterCTA } from "@/components/marketing/layout/PreFooterCTA";
 import { Container } from "@/components/marketing/common/Container";
-import { IllustrationAgent } from "@/components/prestigeui/illustration-agent";
+import { IllustrationRouter } from "@/components/prestigeui/illustration-router";
 
 const framerEase = [0.22, 1, 0.36, 1] as const;
 
@@ -91,13 +91,13 @@ export default function CompanyPage() {
         {/* 2. Why Zobay Legal Exists */}
         <section className="py-20 border-b border-[#D8DDD9] bg-[#F6F5F0]">
           <Container>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               <motion.div
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ margin: "-60px" }}
                 transition={{ duration: 0.8, ease: framerEase }}
-                className="lg:col-span-6 space-y-5"
+                className="lg:col-span-5 space-y-5"
               >
                 <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[#B48652]">
                   Our Purpose
@@ -113,15 +113,15 @@ export default function CompanyPage() {
                 </p>
               </motion.div>
 
-              {/* Visual Proof: Prestige UI IllustrationAgent (The Connected Matter Structure) */}
+              {/* Visual Proof: Prestige UI IllustrationRouter (The Connected Matter Structure) */}
               <motion.div
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ margin: "-60px" }}
                 transition={{ duration: 0.8, delay: 0.15, ease: framerEase }}
-                className="lg:col-span-6"
+                className="lg:col-span-7 flex justify-center"
               >
-                <IllustrationAgent />
+                <IllustrationRouter />
               </motion.div>
             </div>
           </Container>
