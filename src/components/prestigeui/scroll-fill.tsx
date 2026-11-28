@@ -5,9 +5,11 @@ import { motion, useScroll, useTransform, MotionValue } from "framer-motion";
 import { cn } from "@/utils/cn";
 
 export interface ScrollFillProps {
-  text: string;
+  text?: string;
+  lines?: string[];
   className?: string;
   containerClassName?: string;
+  contentContainerClassName?: string;
   ghostColor?: string;
   activeColor?: string;
 }
@@ -44,8 +46,10 @@ function Word({ children, progress, range, ghostColor, activeColor }: WordProps)
 
 export function ScrollFill({
   text,
+  lines,
   className,
   containerClassName,
+  contentContainerClassName,
   ghostColor = "text-[#CBD5E1]",
   activeColor = "text-[#0E1B38]",
 }: ScrollFillProps) {
@@ -57,37 +61,51 @@ export function ScrollFill({
     offset: ["start 0.85", "end 0.35"],
   });
 
-  const words = text.split(" ");
-  const total = words.length;
+  const parsedLines = lines && lines.length > 0 ? lines : text ? [text] : [];
+
+  let globalCount = 0;
+  const lineWords = parsedLines.map((line) => {
+    const words = line.split(" ").filter(Boolean);
+    return words.map((word) => ({
+      word,
+      globalIdx: globalCount++,
+    }));
+  });
+
+  const total = globalCount || 1;
 
   return (
     <div
       ref={containerRef}
       className={cn("py-24 sm:py-32 lg:py-40 bg-white border-b border-stone-100", containerClassName)}
     >
-      <div className="max-w-5xl mx-auto px-6 sm:px-10 lg:px-12">
+      <div className={cn("max-w-5xl mx-auto px-6 sm:px-10 lg:px-12", contentContainerClassName)}>
         <p
           className={cn(
             "font-sans text-3xl sm:text-4xl md:text-5xl lg:text-[52px] leading-[1.3] sm:leading-[1.28] lg:leading-[1.24] tracking-[-0.02em] font-normal text-left",
             className
           )}
         >
-          {words.map((word, idx) => {
-            const start = idx / total;
-            const end = Math.min(1, start + 1.25 / total);
+          {lineWords.map((lineGroup, lineIdx) => (
+            <span key={lineIdx} className={cn(parsedLines.length > 1 ? "block" : "inline")}>
+              {lineGroup.map(({ word, globalIdx }) => {
+                const start = globalIdx / total;
+                const end = Math.min(1, start + 1.25 / total);
 
-            return (
-              <Word
-                key={idx}
-                progress={scrollYProgress}
-                range={[start, end]}
-                ghostColor={ghostColor}
-                activeColor={activeColor}
-              >
-                {word}
-              </Word>
-            );
-          })}
+                return (
+                  <Word
+                    key={globalIdx}
+                    progress={scrollYProgress}
+                    range={[start, end]}
+                    ghostColor={ghostColor}
+                    activeColor={activeColor}
+                  >
+                    {word}
+                  </Word>
+                );
+              })}
+            </span>
+          ))}
         </p>
       </div>
     </div>
