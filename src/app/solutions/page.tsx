@@ -265,8 +265,6 @@ export default function SolutionsPage() {
           </Container>
         </section>
 
-        
-        
         {/* Pre-footer CTA */}
         <PreFooterCTA />
       </main>
