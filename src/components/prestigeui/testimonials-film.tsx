@@ -130,55 +130,56 @@ export function TestimonialsFilm({
   return (
     <section
       className={cn(
-        "py-20 lg:py-24 bg-[#FAF9F5] text-[#111820] border-b border-[#D8DDD9] font-sans relative overflow-hidden",
+        "py-14 sm:py-16 lg:py-20 bg-[#FAF9F5] text-[#111820] border-b border-[#D8DDD9] font-sans relative overflow-hidden",
         className
       )}
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      {/* Cinematic subtle film grain & soft gradient backdrop */}
+      {/* Subtle radial backdrop */}
       <div
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_70%_40%_at_50%_-10%,rgba(180,134,82,0.06),transparent)]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_70%_40%_at_50%_-10%,rgba(180,134,82,0.05),transparent)]"
         aria-hidden="true"
       />
 
-      <div className="max-w-[1320px] mx-auto px-6 sm:px-10">
+      {/* Tightly framed container: max-w-[1040px] for compact, elegant card sizing */}
+      <div className="max-w-[1040px] mx-auto px-6 sm:px-8">
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 22 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.8, ease: framerEase }}
-          className="max-w-3xl mx-auto text-center space-y-3.5 mb-12 sm:mb-16"
+          className="max-w-2xl mx-auto text-center space-y-3 mb-8 sm:mb-10"
         >
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#D8DDD9] text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652] shadow-xs">
             <Sparkles className="size-3 text-[#B48652]" />
             <span>{eyebrow}</span>
           </div>
 
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-[#111820] leading-[1.12]">
+          <h2 className="font-serif text-2xl sm:text-3xl lg:text-[38px] font-normal tracking-tight text-[#111820] leading-[1.15]">
             {title}
           </h2>
 
-          <p className="text-sm sm:text-base text-[#657078] max-w-2xl mx-auto leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#657078] max-w-xl mx-auto leading-relaxed">
             {description}
           </p>
         </motion.div>
 
-        {/* Cinematic Main Stage (Top Header Rail completely removed as requested) */}
-        <div className="relative rounded-2xl border border-[#D8DDD9] bg-white shadow-xl overflow-hidden">
-          {/* 2-Column Display: Pure Human Photo on the Left, Rich Testimonial on the Right */}
+        {/* Compact Card Container */}
+        <div className="relative rounded-xl border border-[#D8DDD9] bg-white shadow-lg overflow-hidden">
+          {/* 2-Column Display: Pure Human Photo (left 5 cols), Compact Content (right 7 cols) */}
           <AnimatePresence mode="wait">
             <motion.div
               key={activeItem.id}
-              initial={{ opacity: 0, x: 20 }}
+              initial={{ opacity: 0, x: 16 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -20 }}
-              transition={{ duration: 0.45, ease: framerEase }}
-              className="grid grid-cols-1 lg:grid-cols-12 min-h-[460px] lg:min-h-[500px]"
+              exit={{ opacity: 0, x: -16 }}
+              transition={{ duration: 0.4, ease: framerEase }}
+              className="grid grid-cols-1 lg:grid-cols-12 min-h-[320px] lg:min-h-[370px]"
             >
               {/* Left Column: ONLY THE IMAGE, NOT ANYTHING ELSE */}
-              <div className="lg:col-span-6 relative overflow-hidden bg-slate-100 min-h-[340px] sm:min-h-[420px] lg:min-h-full">
+              <div className="lg:col-span-5 relative overflow-hidden bg-slate-100 min-h-[240px] sm:min-h-[290px] lg:min-h-full">
                 <img
                   src={activeItem.imageSrc}
                   alt={activeItem.imageAlt}
@@ -186,42 +187,42 @@ export function TestimonialsFilm({
                 />
               </div>
 
-              {/* Right Column: Editorial Quote, Practitioner Bio & Verified Metric */}
-              <div className="lg:col-span-6 p-7 sm:p-10 lg:p-12 flex flex-col justify-between bg-white space-y-6">
-                <div className="space-y-6">
+              {/* Right Column: Editorial Quote, Practitioner Bio & Metric */}
+              <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between bg-white space-y-4">
+                <div className="space-y-4">
                   {/* Quote Icon & Practice Tag */}
-                  <div className="flex items-center justify-between border-b border-[#D8DDD9] pb-4">
+                  <div className="flex items-center justify-between border-b border-[#D8DDD9] pb-3">
                     <div className="inline-flex items-center gap-2">
-                      <div className="size-8 rounded-full bg-[#17324D]/5 border border-[#17324D]/10 flex items-center justify-center text-[#17324D]">
-                        <Quote className="size-4 text-[#B48652]" />
+                      <div className="size-7 rounded-full bg-[#17324D]/5 border border-[#17324D]/10 flex items-center justify-center text-[#17324D]">
+                        <Quote className="size-3.5 text-[#B48652]" />
                       </div>
-                      <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#17324D]">
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#17324D]">
                         Verified Chamber Review
                       </span>
                     </div>
 
-                    <div className="inline-flex items-center gap-1 text-xs text-[#B48652] font-semibold">
-                      <Award className="size-3.5" />
+                    <div className="inline-flex items-center gap-1 text-[11px] text-[#B48652] font-semibold">
+                      <Award className="size-3" />
                       <span>{activeItem.tagline}</span>
                     </div>
                   </div>
 
                   {/* The Editorial Quote */}
-                  <blockquote className="font-serif text-xl sm:text-2xl lg:text-[25px] font-normal text-[#111820] leading-[1.38] tracking-tight">
+                  <blockquote className="font-serif text-base sm:text-lg lg:text-[19px] font-normal text-[#111820] leading-[1.42] tracking-tight">
                     “{activeItem.quote}”
                   </blockquote>
 
                   {/* Impact Metric Badge */}
-                  <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#FAF9F5] border border-[#D8DDD9] text-xs font-medium text-[#17324D]">
-                    <ShieldCheck className="size-4 text-[#B48652] shrink-0" />
+                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#FAF9F5] border border-[#D8DDD9] text-xs font-medium text-[#17324D]">
+                    <ShieldCheck className="size-3.5 text-[#B48652] shrink-0" />
                     <span><strong>Measured Result:</strong> {activeItem.metricBadge}</span>
                   </div>
                 </div>
 
                 {/* Author Footer & Navigation Controls */}
-                <div className="pt-6 border-t border-[#D8DDD9] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="pt-4 border-t border-[#D8DDD9] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
-                    <h4 className="font-serif text-lg font-semibold text-[#111820]">
+                    <h4 className="font-serif text-base font-semibold text-[#111820]">
                       {activeItem.author}
                     </h4>
                     <p className="text-xs text-[#657078] mt-0.5">
@@ -233,22 +234,22 @@ export function TestimonialsFilm({
                   </div>
 
                   {/* Prev / Next Buttons with White Arrow Color */}
-                  <div className="flex items-center gap-2.5 shrink-0">
+                  <div className="flex items-center gap-2 shrink-0">
                     <button
                       type="button"
                       onClick={handlePrev}
                       aria-label="Previous testimonial"
-                      className="size-11 rounded-full bg-[#17324D] hover:bg-[#10263B] text-white transition-all flex items-center justify-center cursor-pointer shadow-md hover:scale-105 active:scale-95"
+                      className="size-9 rounded-full bg-[#17324D] hover:bg-[#10263B] text-white transition-all flex items-center justify-center cursor-pointer shadow-sm hover:scale-105 active:scale-95"
                     >
-                      <ChevronLeft className="size-5 text-white" />
+                      <ChevronLeft className="size-4 text-white" />
                     </button>
                     <button
                       type="button"
                       onClick={handleNext}
                       aria-label="Next testimonial"
-                      className="size-11 rounded-full bg-[#17324D] hover:bg-[#10263B] text-white transition-all flex items-center justify-center cursor-pointer shadow-md hover:scale-105 active:scale-95"
+                      className="size-9 rounded-full bg-[#17324D] hover:bg-[#10263B] text-white transition-all flex items-center justify-center cursor-pointer shadow-sm hover:scale-105 active:scale-95"
                     >
-                      <ChevronRight className="size-5 text-white" />
+                      <ChevronRight className="size-4 text-white" />
                     </button>
                   </div>
                 </div>
@@ -257,8 +258,8 @@ export function TestimonialsFilm({
           </AnimatePresence>
         </div>
 
-        {/* Film Strip Progress Dots */}
-        <div className="mt-6 flex items-center justify-center gap-2">
+        {/* Compact Progress Dots */}
+        <div className="mt-5 flex items-center justify-center gap-2">
           {items.map((item, idx) => (
             <button
               key={item.id}
@@ -270,7 +271,7 @@ export function TestimonialsFilm({
               className={cn(
                 "h-1.5 rounded-full transition-all duration-300 cursor-pointer",
                 idx === activeIndex
-                  ? "w-8 bg-[#17324D]"
+                  ? "w-6 bg-[#17324D]"
                   : "w-2 bg-[#D8DDD9] hover:bg-[#657078]"
               )}
               aria-label={`Go to testimonial ${idx + 1}`}
