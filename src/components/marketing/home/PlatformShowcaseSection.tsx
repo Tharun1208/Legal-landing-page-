@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, ShieldCheck, Users, Calendar, FolderGit2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export function PlatformShowcaseSection() {
   return (
@@ -62,26 +62,6 @@ export function PlatformShowcaseSection() {
                   communication, and access from one firm workspace.
                 </p>
 
-                {/* UI Proof Metrics Snippet */}
-                <div className="grid grid-cols-2 gap-2 max-w-xs pt-1 select-none">
-                  <div className="bg-white/10 backdrop-blur-sm border border-white/15 rounded-md px-2.5 py-1.5">
-                    <span className="block text-[10px] uppercase text-white/60">Active matters</span>
-                    <span className="text-xs font-semibold text-white">24 matters</span>
-                  </div>
-                  <div className="bg-white/10 backdrop-blur-sm border border-white/15 rounded-md px-2.5 py-1.5">
-                    <span className="block text-[10px] uppercase text-white/60">Critical deadlines</span>
-                    <span className="text-xs font-semibold text-amber-300">03 this week</span>
-                  </div>
-                  <div className="bg-white/10 backdrop-blur-sm border border-white/15 rounded-md px-2.5 py-1.5">
-                    <span className="block text-[10px] uppercase text-white/60">Team activity</span>
-                    <span className="text-xs font-semibold text-emerald-300">Live sync</span>
-                  </div>
-                  <div className="bg-white/10 backdrop-blur-sm border border-white/15 rounded-md px-2.5 py-1.5">
-                    <span className="block text-[10px] uppercase text-white/60">eCourts sync</span>
-                    <span className="text-xs font-semibold text-white">Updated 4m ago</span>
-                  </div>
-                </div>
-
                 <div className="pt-2">
                   <span className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap text-center transition-all duration-300 ease-out w-max px-4 h-9 text-xs rounded-md bg-transparent text-white border border-white/40 hover:border-white hover:bg-white hover:text-[#17324D] font-medium shadow-sm">
                     <span>Explore the Firm Portal</span>
@@ -131,26 +111,6 @@ export function PlatformShowcaseSection() {
                   Give clients a secure, focused place to view their matters, upcoming
                   hearings, shared files, and firm updates.
                 </p>
-
-                {/* UI Proof Metrics Snippet */}
-                <div className="grid grid-cols-2 gap-2 max-w-xs pt-1 select-none">
-                  <div className="bg-white/10 backdrop-blur-sm border border-white/15 rounded-md px-2.5 py-1.5">
-                    <span className="block text-[10px] uppercase text-white/60">My matters</span>
-                    <span className="text-xs font-semibold text-white">03 matters</span>
-                  </div>
-                  <div className="bg-white/10 backdrop-blur-sm border border-white/15 rounded-md px-2.5 py-1.5">
-                    <span className="block text-[10px] uppercase text-white/60">Next hearing</span>
-                    <span className="text-xs font-semibold text-amber-300">01 listed</span>
-                  </div>
-                  <div className="bg-white/10 backdrop-blur-sm border border-white/15 rounded-md px-2.5 py-1.5">
-                    <span className="block text-[10px] uppercase text-white/60">Shared files</span>
-                    <span className="text-xs font-semibold text-white">12 verified</span>
-                  </div>
-                  <div className="bg-white/10 backdrop-blur-sm border border-white/15 rounded-md px-2.5 py-1.5">
-                    <span className="block text-[10px] uppercase text-white/60">Latest update</span>
-                    <span className="text-xs font-semibold text-emerald-300">Today</span>
-                  </div>
-                </div>
 
                 <div className="pt-2">
                   <span className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap text-center transition-all duration-300 ease-out w-max px-4 h-9 text-xs rounded-md bg-transparent text-white border border-white/40 hover:border-white hover:bg-white hover:text-[#10263B] font-medium shadow-sm">
