@@ -90,7 +90,7 @@ export function HeroSection() {
       {/* ── Content Grid Overlay ── */}
       <div className="relative z-30 max-w-[1360px] mx-auto px-6 sm:px-10 w-full flex-1 flex flex-col justify-between">
         {/* Top Left Headline & Product Positioning (Designer Copy) */}
-        <div className="max-w-[620px] pt-4 md:pt-8 text-left">
+        <div className="max-w-[620px] pt-10 sm:pt-14 md:pt-20 lg:pt-24 text-left">
           {/* Main Headline */}
           <h1 className="font-serif text-[44px] sm:text-[60px] lg:text-[70px] font-normal leading-[1.02] tracking-[-0.035em] text-[#111820]">
             <motion.span
