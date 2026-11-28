@@ -1435,9 +1435,14 @@ export function LegalXFeaturesShowcase() {
             ))}
 
             <div className="max-w-[1360px] mx-auto px-6 sm:px-10">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                {/* Left Column (Approx 45% / 5 cols) */}
-                <div className="lg:col-span-5 space-y-6 text-left">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+                {/* Content Column (Approx 45% / 5 cols) - Alternates side on desktop */}
+                <div
+                  className={cn(
+                    "lg:col-span-5 space-y-6 text-left order-1",
+                    isEven ? "lg:order-1" : "lg:order-2"
+                  )}
+                >
                   <div className="space-y-3">
                     <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652] block">
                       {feature.categoryLabel}
@@ -1480,8 +1485,13 @@ export function LegalXFeaturesShowcase() {
                   </div>
                 </div>
 
-                {/* Right Column (Approx 55% / 7 cols) Inside Soft Blue-Grey Frame */}
-                <div className="lg:col-span-7 relative group">
+                {/* Dashboard Card Column (Approx 55% / 7 cols) - Alternates side on desktop */}
+                <div
+                  className={cn(
+                    "lg:col-span-7 relative group order-2",
+                    isEven ? "lg:order-2" : "lg:order-1"
+                  )}
+                >
                   <div className="absolute -top-3 right-4 z-20 flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#17324D] text-[#FAF8F5] text-[11px] font-medium shadow-md border border-white/20 select-none pointer-events-none">
                     <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
                     <span>Live Interactive Demo · Click to Test</span>
