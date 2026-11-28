@@ -8,6 +8,7 @@ import { MarketingHeader } from "@/components/marketing/layout/MarketingHeader";
 import { MarketingFooter } from "@/components/marketing/layout/MarketingFooter";
 import { PreFooterCTA } from "@/components/marketing/layout/PreFooterCTA";
 import { Container } from "@/components/marketing/common/Container";
+import { IllustrationAgent } from "@/components/prestigeui/illustration-agent";
 
 const framerEase = [0.22, 1, 0.36, 1] as const;
 
@@ -112,7 +113,7 @@ export default function CompanyPage() {
                 </p>
               </motion.div>
 
-              {/* Visual Proof: Matter Tree Card */}
+              {/* Visual Proof: Prestige UI IllustrationAgent (The Connected Matter Structure) */}
               <motion.div
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -120,20 +121,7 @@ export default function CompanyPage() {
                 transition={{ duration: 0.8, delay: 0.15, ease: framerEase }}
                 className="lg:col-span-6"
               >
-                <div className="border border-[#D8DDD9] rounded-md p-8 bg-white shadow-sm space-y-4">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#B48652] block">
-                    The Connected Matter Structure
-                  </span>
-                  <div className="font-mono text-xs text-[#111820] space-y-2 bg-[#F6F5F0] p-5 rounded border border-[#D8DDD9]">
-                    <div className="font-bold text-sm text-[#111820]">Matter (Aarav v. State)</div>
-                    <div className="pl-4 text-stone-600">├── Client (Aarav Infrastructure Ltd.)</div>
-                    <div className="pl-4 text-stone-600">├── Team (Lead Counsel, Associate, Clerk)</div>
-                    <div className="pl-4 text-stone-600">├── Hearings (High Court · Court Hall 4)</div>
-                    <div className="pl-4 text-stone-600">├── Deadlines (Statutory filing window)</div>
-                    <div className="pl-4 text-stone-600">├── Documents (OCR-indexed pleadings & orders)</div>
-                    <div className="pl-4 text-stone-600">└── Updates (CNR sync & Client Portal log)</div>
-                  </div>
-                </div>
+                <IllustrationAgent />
               </motion.div>
             </div>
           </Container>
