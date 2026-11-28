@@ -9,7 +9,6 @@ import { MarketingFooter } from "@/components/marketing/layout/MarketingFooter";
 import { PreFooterCTA } from "@/components/marketing/layout/PreFooterCTA";
 import { Container } from "@/components/marketing/common/Container";
 import { LegalXFeaturesShowcase } from "@/components/marketing/features/LegalXFeaturesShowcase";
-import { MattersCaseDemoCard } from "@/components/marketing/platform/MattersCaseDemoCard";
 
 const framerEase = [0.22, 1, 0.36, 1] as const;
 
@@ -117,64 +116,10 @@ export default function PlatformPage() {
           </Container>
         </section>
 
-        {/* 2. LegalX Interactive Features Showcase (All 6 Core Features with Live Functional Dashboards) */}
+        {/* 2. LegalX Interactive Features Showcase (All 6 Features Displayed One by One) */}
         <LegalXFeaturesShowcase />
 
-        {/* 3. Deep Dive: Matters & Case Management Workspace Demo */}
-        <section className="py-20 border-b border-[#D8DDD9] bg-[#F6F5F0]">
-          <Container>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-              <motion.div
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.8, ease: framerEase }}
-                className="lg:col-span-6 space-y-5"
-              >
-                <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[#B48652]">
-                  Core Foundation / Matter Workspace
-                </div>
-                <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#111820]">
-                  Work from the matter, not the inbox.
-                </h2>
-                <p className="text-[#657078] text-base leading-relaxed">
-                  Keep every case record, stage, priority, assigned advocate, procedural milestone, and action item unified in one living workspace.
-                </p>
-                <ul className="space-y-2.5 text-sm text-[#111820]/85 pt-2">
-                  {[
-                    "Matter records & hierarchical dispute tags",
-                    "Case stage, milestones & priority tracking",
-                    "Restricted matter confidentiality controls",
-                    "Next actions & case-level tasks",
-                  ].map((item) => (
-                    <li key={item} className="flex items-center gap-2.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#B48652]" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="pt-3">
-                  <span className="text-xs text-[#657078] italic">
-                    Hover and click the animated SaaS workspace on the right to inspect how each matter component links together.
-                  </span>
-                </div>
-              </motion.div>
-
-              {/* Animated Interactive SaaS Demo Card matching Solutions page */}
-              <motion.div
-                initial={{ opacity: 0, y: 28 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.85, delay: 0.1, ease: framerEase }}
-                className="lg:col-span-6"
-              >
-                <MattersCaseDemoCard />
-              </motion.div>
-            </div>
-          </Container>
-        </section>
-
-        {/* 4. Pre-footer CTA */}
+        {/* 3. Pre-footer CTA */}
         <PreFooterCTA />
       </main>
 

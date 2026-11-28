@@ -1404,174 +1404,97 @@ const FEATURES: FeatureItem[] = [
 ];
 
 export function LegalXFeaturesShowcase() {
-  const [activeFeatureId, setActiveFeatureId] = useState<string>("feature-01");
-
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const handleHash = () => {
-        const hash = window.location.hash.replace("#", "").toLowerCase();
-        if (!hash) return;
-        if (["feature-01", "matters", "cases", "clients", "client-case-management"].includes(hash)) {
-          setActiveFeatureId("feature-01");
-        } else if (["feature-02", "hearings", "dates", "hearing-updates"].includes(hash)) {
-          setActiveFeatureId("feature-02");
-        } else if (["feature-03", "documents", "ocr", "document-ocr"].includes(hash)) {
-          setActiveFeatureId("feature-03");
-        } else if (["feature-04", "ecourts", "intelligence", "legal-intelligence"].includes(hash)) {
-          setActiveFeatureId("feature-04");
-        } else if (["feature-05", "roles", "rbac", "permissions", "operations", "firm-operations"].includes(hash)) {
-          setActiveFeatureId("feature-05");
-        } else if (["feature-06", "communication", "messages", "chat"].includes(hash)) {
-          setActiveFeatureId("feature-06");
-        }
-      };
-
-      handleHash();
-      window.addEventListener("hashchange", handleHash);
-      return () => window.removeEventListener("hashchange", handleHash);
-    }
-  }, []);
-
-  const activeFeature =
-    FEATURES.find((f) => f.id === activeFeatureId) || FEATURES[0];
-  const DashboardComponent = activeFeature.dashboardComponent;
+  const featureAnchors: Record<string, string[]> = {
+    "feature-01": ["matters", "clients", "case-management"],
+    "feature-02": ["hearings", "dates", "calendar"],
+    "feature-03": ["documents", "ocr", "document-ocr"],
+    "feature-04": ["ecourts", "intelligence", "live-sync"],
+    "feature-05": ["roles", "rbac", "permissions", "operations"],
+    "feature-06": ["communication", "messages", "chat"],
+  };
 
   return (
-    <section id="features-showcase" className="relative py-20 lg:py-24 bg-white border-b border-[#D8DDD9] font-sans scroll-mt-20">
-      {/* Invisible anchor targets so links like /platform#hearings jump here */}
-      <span id="matters" className="absolute -top-24" />
-      <span id="clients" className="absolute -top-24" />
-      <span id="hearings" className="absolute -top-24" />
-      <span id="documents" className="absolute -top-24" />
-      <span id="ecourts" className="absolute -top-24" />
-      <span id="operations" className="absolute -top-24" />
-      <span id="permissions" className="absolute -top-24" />
-      <span id="communication" className="absolute -top-24" />
+    <div id="features-showcase" className="w-full">
+      {FEATURES.map((feature, index) => {
+        const DashboardComponent = feature.dashboardComponent;
+        const isEven = index % 2 === 0;
+        const anchors = featureAnchors[feature.id] || [];
 
-      <div className="max-w-[1360px] mx-auto px-6 sm:px-10">
-        {/* Section Eyebrow & Title */}
-        <div className="text-center max-w-3xl mx-auto space-y-3 mb-10 sm:mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-50 border border-[#D8DDD9] text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652]">
-            <Sparkles className="size-3 text-[#B48652]" />
-            <span>Interactive Platform Showcase</span>
-          </div>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#111820] tracking-tight">
-            The Complete Operating System for Legal Practice
-          </h2>
-          <p className="text-sm sm:text-base text-[#657078] leading-relaxed">
-            Click through the six core LegalX capabilities below to explore functional, interactive dashboard previews built on authentic legal workflows.
-          </p>
-        </div>
-
-        {/* ── Top Six Feature Navigation Tabs ── */}
-        <div className="relative mb-12 sm:mb-16">
-          <div className="relative w-full border-t border-[#D8DDD9]">
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
-              {FEATURES.map((feature) => {
-                const isActive = feature.id === activeFeatureId;
-                return (
-                  <button
-                    key={feature.id}
-                    type="button"
-                    onClick={() => setActiveFeatureId(feature.id)}
-                    className="group relative pt-4 pb-3.5 text-center focus:outline-none cursor-pointer"
-                  >
-                    {isActive && (
-                      <motion.div
-                        layoutId="legalx-feature-indicator"
-                        className="absolute -top-[1.5px] inset-x-0 h-[2px] bg-[#17324D] z-10 flex items-center justify-center"
-                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                      >
-                        <span className="relative flex size-2.5 items-center justify-center">
-                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#B48652] opacity-40" />
-                          <span className="relative inline-flex size-1.5 rounded-full bg-[#17324D]" />
-                        </span>
-                      </motion.div>
-                    )}
-                    <span
-                      className={cn(
-                        "text-xs sm:text-[12.5px] tracking-wide transition-colors duration-200 block px-2 uppercase font-semibold leading-tight",
-                        isActive
-                          ? "text-[#111820] font-bold"
-                          : "text-[#657078] group-hover:text-[#111820]"
-                      )}
-                    >
-                      {feature.navLabel}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-
-        {/* ── Two-Column Layout (Left: ~45% Info, Right: ~55% Dashboard) ── */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeFeature.id}
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16 }}
-            transition={{ duration: 0.35, ease: framerEase }}
-            className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
+        return (
+          <section
+            key={feature.id}
+            id={feature.id}
+            className={cn(
+              "relative py-16 sm:py-20 lg:py-24 border-b border-[#D8DDD9] font-sans scroll-mt-16",
+              isEven ? "bg-white" : "bg-[#F6F5F0]"
+            )}
           >
-            {/* Left Column (Approx 45% / 5 cols) */}
-            <div className="lg:col-span-5 space-y-6 text-left">
-              <div className="space-y-3">
-                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652] block">
-                  {activeFeature.categoryLabel}
-                </span>
+            {/* Anchor points for external navigation */}
+            {anchors.map((anchor) => (
+              <span key={anchor} id={anchor} className="absolute -top-20" />
+            ))}
 
-                <h3 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-normal leading-[1.12] tracking-tight text-[#111820]">
-                  {activeFeature.headline}
-                </h3>
+            <div className="max-w-[1360px] mx-auto px-6 sm:px-10">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                {/* Left Column (Approx 45% / 5 cols) */}
+                <div className="lg:col-span-5 space-y-6 text-left">
+                  <div className="space-y-3">
+                    <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652] block">
+                      {feature.categoryLabel}
+                    </span>
 
-                <p className="text-base sm:text-[15.5px] text-[#657078] leading-relaxed font-normal">
-                  {activeFeature.description}
-                </p>
-              </div>
+                    <h2 className="font-serif text-3xl sm:text-4xl lg:text-[40px] font-normal leading-[1.12] tracking-tight text-[#111820]">
+                      {feature.headline}
+                    </h2>
 
-              {/* Four Feature Highlights with Warm Gold Bullet Accents */}
-              <div className="space-y-3 pt-2">
-                {activeFeature.highlights.map((highlight, idx) => (
-                  <div key={idx} className="flex items-start gap-3 text-xs sm:text-[13.5px] text-slate-800">
-                    <span className="size-2 rounded-full bg-[#B48652] shrink-0 mt-1.5" />
-                    <span className="leading-snug">{highlight}</span>
+                    <p className="text-base sm:text-[15.5px] text-[#657078] leading-relaxed font-normal">
+                      {feature.description}
+                    </p>
                   </div>
-                ))}
-              </div>
 
-              {/* Action Buttons */}
-              <div className="pt-4 flex flex-wrap items-center gap-3">
-                <a
-                  href="/login?mode=signup"
-                  className="inline-flex items-center gap-2 bg-[#17324D] hover:bg-[#102438] text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-lg shadow-2xs transition-all cursor-pointer"
-                >
-                  <span>Start Free Trial</span>
-                  <ArrowRight className="size-3.5 text-[#B48652]" />
-                </a>
-                <a
-                  href="/company#contact"
-                  className="inline-flex items-center gap-2 border border-[#D8DDD9] hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-lg transition-all cursor-pointer"
-                >
-                  <span>Book Demo Walkthrough</span>
-                </a>
+                  {/* Four Feature Highlights with Warm Gold Bullet Accents */}
+                  <div className="space-y-3 pt-2">
+                    {feature.highlights.map((highlight, idx) => (
+                      <div key={idx} className="flex items-start gap-3 text-xs sm:text-[13.5px] text-slate-800">
+                        <span className="size-2 rounded-full bg-[#B48652] shrink-0 mt-1.5" />
+                        <span className="leading-snug">{highlight}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Action Buttons */}
+                  <div className="pt-3 flex flex-wrap items-center gap-3">
+                    <a
+                      href="/login?mode=signup"
+                      className="inline-flex items-center gap-2 bg-[#17324D] hover:bg-[#102438] text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-lg shadow-2xs transition-all cursor-pointer"
+                    >
+                      <span>Start Free Trial</span>
+                      <ArrowRight className="size-3.5 text-[#B48652]" />
+                    </a>
+                    <a
+                      href="/company#contact"
+                      className="inline-flex items-center gap-2 border border-[#D8DDD9] hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-lg transition-all cursor-pointer"
+                    >
+                      <span>Book Demo Walkthrough</span>
+                    </a>
+                  </div>
+                </div>
+
+                {/* Right Column (Approx 55% / 7 cols) Inside Soft Blue-Grey Frame */}
+                <div className="lg:col-span-7 relative group">
+                  <div className="absolute -top-3 right-4 z-20 flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#17324D] text-[#FAF8F5] text-[11px] font-medium shadow-md border border-white/20 select-none pointer-events-none">
+                    <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    <span>Live Interactive Demo · Click to Test</span>
+                  </div>
+                  <div className={DASHBOARD_CONTAINER}>
+                    <DashboardComponent />
+                  </div>
+                </div>
               </div>
             </div>
-
-            {/* Right Column (Approx 55% / 7 cols) Inside Soft Blue-Grey Frame */}
-            <div className="lg:col-span-7 relative group">
-              <div className="absolute -top-3 right-4 z-20 flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#17324D] text-[#FAF8F5] text-[11px] font-medium shadow-md border border-white/20 select-none pointer-events-none">
-                <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Live Interactive Demo · Click to Test</span>
-              </div>
-              <div className={DASHBOARD_CONTAINER}>
-                <DashboardComponent />
-              </div>
-            </div>
-          </motion.div>
-        </AnimatePresence>
-      </div>
-    </section>
+          </section>
+        );
+      })}
+    </div>
   );
 }
