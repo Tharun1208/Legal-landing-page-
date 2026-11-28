@@ -45,8 +45,30 @@ const DASHBOARD_CONTAINER =
    ═════════════════════════════════════════════════════════════ */
 function CaseManagementDashboard() {
   const [selectedCaseId, setSelectedCaseId] = useState<string | null>(null);
+  const [targetedRowIndex, setTargetedRowIndex] = useState<number>(0);
+  const [highlightedRowIndex, setHighlightedRowIndex] = useState<number | null>(null);
+  const [isClicking, setIsClicking] = useState<boolean>(false);
+  const [cursorVisible, setCursorVisible] = useState<boolean>(true);
+  const [isPaused, setIsPaused] = useState<boolean>(false);
 
-  const cases = [
+  interface CaseRecord {
+    id: string;
+    client: string;
+    caseNum: string;
+    court: string;
+    advocate: string;
+    status: string;
+    priority: string;
+    priorityColor: string;
+    stage: string;
+    counsel: string;
+    nextDate: string;
+    filings: string;
+    milestones: string;
+    proceduralNote: string;
+  }
+
+  const cases: CaseRecord[] = [
     {
       id: "C-101",
       client: "Aarav Infrastructure Ltd.",
@@ -60,6 +82,9 @@ function CaseManagementDashboard() {
       counsel: "Senior Counsel Briefed",
       nextDate: "30 Oct 2026 · Hall 4",
       filings: "14 Documents Filed",
+      milestones: "3 of 5 Milestones Complete",
+      proceduralNote:
+        "Ad-interim stay on bank guarantee invocation granted till next listing date. Counter-affidavit and objection compilation synchronized under certified CNR record.",
     },
     {
       id: "C-102",
@@ -74,6 +99,9 @@ function CaseManagementDashboard() {
       counsel: "Adv. Rajeshwar Sharma (Lead)",
       nextDate: "28 Nov 2026 · Tribunal A",
       filings: "08 Exhibits Indexed",
+      milestones: "2 of 4 Milestones Complete",
+      proceduralNote:
+        "Section 24 technical expert cross-examination underway. Pleadings, Section 31 dispute ledger, and 8 evidentiary exhibits bound in chamber workspace.",
     },
     {
       id: "C-103",
@@ -88,6 +116,9 @@ function CaseManagementDashboard() {
       counsel: "Commercial Division Lead",
       nextDate: "02 Dec 2026 · Hall 3",
       filings: "22 Documents Filed",
+      milestones: "4 of 5 Milestones Complete",
+      proceduralNote:
+        "Commercial Division pleadings closed. Joint schedule of documents and statement of admission/denial finalized for pre-trial case management.",
     },
     {
       id: "C-104",
@@ -102,6 +133,9 @@ function CaseManagementDashboard() {
       counsel: "Adv. Kabir Sen (Lead)",
       nextDate: "05 Dec 2026 · Bench 2",
       filings: "06 Documents Filed",
+      milestones: "1 of 4 Milestones Complete",
+      proceduralNote:
+        "Notice returnable on 05 Dec 2026. Pre-existing operational dispute documentation and reconciliation certificates annexed for corporate debtor defence.",
     },
     {
       id: "C-105",
@@ -116,8 +150,96 @@ function CaseManagementDashboard() {
       counsel: "CJI Court Compilation Bound",
       nextDate: "08 Dec 2026 · Court 1",
       filings: "18 Documents Filed",
+      milestones: "4 of 5 Milestones Complete",
+      proceduralNote:
+        "Special Leave Petition tagged with lead constitutional question. Convenience compilation with Supreme Court Cases (SCC) citations bound for oral advocacy.",
     },
   ];
+
+  // Self-playing virtual mouse cycle that goes through ALL rows one after another
+  useEffect(() => {
+    if (isPaused) return;
+
+    let clickTimer: NodeJS.Timeout;
+    let openTimer: NodeJS.Timeout;
+    let closeTimer: NodeJS.Timeout;
+
+    const runCycle = () => {
+      setCursorVisible(true);
+      setIsClicking(false);
+      setHighlightedRowIndex(null);
+      setSelectedCaseId(null);
+
+      setTargetedRowIndex((prev) => {
+        const nextIndex = (prev + 1) % cases.length;
+
+        // 1. Move cursor to target row, then simulate click
+        clickTimer = setTimeout(() => {
+          setIsClicking(true);
+          setHighlightedRowIndex(nextIndex);
+
+          // 2. Open dossier drawer with exact data of that clicked row
+          openTimer = setTimeout(() => {
+            setIsClicking(false);
+            setCursorVisible(false);
+            setSelectedCaseId(cases[nextIndex].id);
+          }, 320);
+        }, 800);
+
+        return nextIndex;
+      });
+
+      // 3. Keep information open for 3.5s so user reads it, then close and move to next
+      closeTimer = setTimeout(() => {
+        setSelectedCaseId(null);
+        setHighlightedRowIndex(null);
+        setCursorVisible(true);
+      }, 4300);
+    };
+
+    // Initial glide on mount for Row 0
+    clickTimer = setTimeout(() => {
+      setIsClicking(true);
+      setHighlightedRowIndex(0);
+      openTimer = setTimeout(() => {
+        setIsClicking(false);
+        setCursorVisible(false);
+        setSelectedCaseId(cases[0].id);
+      }, 320);
+    }, 800);
+
+    closeTimer = setTimeout(() => {
+      setSelectedCaseId(null);
+      setHighlightedRowIndex(null);
+      setCursorVisible(true);
+    }, 4300);
+
+    const interval = setInterval(runCycle, 5200);
+
+    return () => {
+      clearInterval(interval);
+      clearTimeout(clickTimer);
+      clearTimeout(openTimer);
+      clearTimeout(closeTimer);
+    };
+  }, [isPaused, cases.length]);
+
+  const handleManualRowClick = (caseItem: CaseRecord, index: number) => {
+    setIsPaused(true);
+    setTargetedRowIndex(index);
+    setHighlightedRowIndex(index);
+    setIsClicking(true);
+    setCursorVisible(false);
+    setTimeout(() => {
+      setIsClicking(false);
+      setSelectedCaseId(caseItem.id);
+    }, 150);
+
+    // Auto-resume after 8s of user inactivity
+    setTimeout(() => {
+      setIsPaused(false);
+    }, 8000);
+  };
 
   const activeCase = cases.find((c) => c.id === selectedCaseId);
 
@@ -137,7 +259,7 @@ function CaseManagementDashboard() {
       </div>
 
       {/* 4 Metrics Strip */}
-      <div className="grid grid-cols-4 gap-2 p-3 bg-slate-50/70 border-b border-slate-100 text-left">
+      <div className="grid grid-cols-4 gap-2 p-3 bg-slate-50/70 border-b border-slate-100 text-left shrink-0">
         {[
           { label: "Total Clients", val: "142", sub: "+8 this month" },
           { label: "Active Cases", val: "86", sub: "Court linked" },
@@ -154,13 +276,17 @@ function CaseManagementDashboard() {
         ))}
       </div>
 
-      {/* Case Table */}
-      <div className="flex-1 flex flex-col overflow-hidden">
-        <div className="px-3.5 py-1.5 bg-slate-50 border-b border-slate-100 text-[9.5px] text-slate-500 font-semibold flex items-center justify-between">
+      {/* Case Table with Interactive Mouse Cursor Animation */}
+      <div className="flex-1 flex flex-col overflow-hidden relative">
+        <div className="px-3.5 py-1.5 bg-slate-50 border-b border-slate-100 text-[9.5px] text-slate-500 font-semibold flex items-center justify-between shrink-0">
           <span>RECENT CASE RECORDS ({cases.length})</span>
-          <span className="text-[#B48652]">Click any row for detailed case panel</span>
+          <span className="text-[#B48652] flex items-center gap-1 font-mono">
+            <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            Auto-previewing all {cases.length} matters
+          </span>
         </div>
-        <div className="flex-1 overflow-y-auto">
+
+        <div className="flex-1 overflow-y-auto relative">
           <table className="w-full text-left text-[10.5px]">
             <thead>
               <tr className="border-b border-slate-100 bg-slate-50/50 text-[9px] font-semibold text-slate-400 uppercase tracking-wider h-6">
@@ -171,35 +297,80 @@ function CaseManagementDashboard() {
                 <th className="py-1 px-3 text-right">PRIORITY</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
-              {cases.map((c) => (
-                <tr
-                  key={c.id}
-                  onClick={() => setSelectedCaseId(c.id)}
-                  className="hover:bg-amber-50/70 transition-colors cursor-pointer select-none group"
-                >
-                  <td className="py-2 px-3">
-                    <span className="font-semibold text-slate-900 block group-hover:text-[#17324D] leading-tight">
-                      {c.client}
-                    </span>
-                    <span className="text-[9px] text-slate-500 font-mono">{c.caseNum}</span>
-                  </td>
-                  <td className="py-2 px-3 text-slate-600 text-[10px]">{c.court}</td>
-                  <td className="py-2 px-3 text-slate-700 font-medium text-[10px]">{c.advocate}</td>
-                  <td className="py-2 px-3">
-                    <span className="text-[9.5px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-medium">
-                      {c.status}
-                    </span>
-                  </td>
-                  <td className="py-2 px-3 text-right">
-                    <span className={cn("text-[9px] font-bold px-1.5 py-0.5 rounded border uppercase", c.priorityColor)}>
-                      {c.priority}
-                    </span>
-                  </td>
-                </tr>
-              ))}
+            <tbody className="divide-y divide-slate-100 relative">
+              {cases.map((c, index) => {
+                const isSelected = highlightedRowIndex === index;
+                return (
+                  <tr
+                    key={c.id}
+                    onClick={() => handleManualRowClick(c, index)}
+                    className={cn(
+                      "transition-colors duration-250 cursor-pointer select-none group",
+                      isSelected
+                        ? "bg-amber-100/90 font-medium shadow-xs"
+                        : "hover:bg-amber-50/70"
+                    )}
+                  >
+                    <td className="py-2 px-3">
+                      <span className="font-semibold text-slate-900 block group-hover:text-[#17324D] leading-tight">
+                        {c.client}
+                      </span>
+                      <span className="text-[9px] text-slate-500 font-mono">{c.caseNum}</span>
+                    </td>
+                    <td className="py-2 px-3 text-slate-600 text-[10px]">{c.court}</td>
+                    <td className="py-2 px-3 text-slate-700 font-medium text-[10px]">{c.advocate}</td>
+                    <td className="py-2 px-3">
+                      <span className="text-[9.5px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-medium">
+                        {c.status}
+                      </span>
+                    </td>
+                    <td className="py-2 px-3 text-right">
+                      <span className={cn("text-[9px] font-bold px-1.5 py-0.5 rounded border uppercase", c.priorityColor)}>
+                        {c.priority}
+                      </span>
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
+
+          {/* Floating Animated Virtual Mouse Pointer */}
+          {cursorVisible && (
+            <motion.div
+              animate={{
+                top: 26 + targetedRowIndex * 39,
+                left: "38%",
+              }}
+              transition={{
+                duration: 0.65,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="absolute pointer-events-none z-30 drop-shadow-[0_2px_5px_rgba(0,0,0,0.35)]"
+            >
+              {isClicking && (
+                <motion.span
+                  initial={{ scale: 0.2, opacity: 1 }}
+                  animate={{ scale: 2.5, opacity: 0 }}
+                  transition={{ duration: 0.35 }}
+                  className="absolute -top-1 -left-1 size-5 rounded-full bg-amber-400"
+                />
+              )}
+              <motion.div
+                animate={{ scale: isClicking ? 0.82 : 1 }}
+                transition={{ duration: 0.12 }}
+              >
+                <svg
+                  className="size-5 fill-slate-900 text-white"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                >
+                  <path d="M3 3l7 18 3-7 7-3L3 3z" />
+                </svg>
+              </motion.div>
+            </motion.div>
+          )}
         </div>
       </div>
 
@@ -211,19 +382,23 @@ function CaseManagementDashboard() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}
             transition={{ type: "spring", stiffness: 400, damping: 28 }}
-            className="absolute inset-x-3 bottom-3 top-16 bg-white rounded-xl border border-slate-200/95 shadow-2xl p-4 text-left z-30 flex flex-col justify-between"
+            className="absolute inset-x-3 bottom-3 top-16 bg-white rounded-xl border border-slate-200/95 shadow-2xl p-4 text-left z-40 flex flex-col justify-between"
           >
             <div>
               <div className="flex items-center justify-between pb-2 border-b border-slate-100">
                 <div className="flex items-center gap-2">
-                  <span className="size-2 rounded-full bg-emerald-500" />
+                  <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
                   <span className="text-xs font-bold text-[#17324D] uppercase tracking-wider font-mono">
                     Case Dossier · {activeCase.caseNum}
                   </span>
                 </div>
                 <button
-                  onClick={() => setSelectedCaseId(null)}
+                  onClick={() => {
+                    setSelectedCaseId(null);
+                    setHighlightedRowIndex(null);
+                  }}
                   className="size-5 rounded flex items-center justify-center hover:bg-slate-100 text-slate-400 hover:text-slate-800 transition-colors cursor-pointer"
+                  title="Close dossier"
                 >
                   <X className="size-3.5" />
                 </button>
@@ -257,15 +432,19 @@ function CaseManagementDashboard() {
                 </div>
 
                 <div className="p-2.5 rounded-lg bg-[#FAF8F5] border border-amber-200/70 text-[11px] text-slate-700 leading-relaxed">
-                  <strong>Procedural Milestone Note:</strong> All client records, matter taxonomy tags, and advocate assignments synchronized across firm chambers. Primary dispute timeline bound to verified CNR credentials.
+                  <strong className="text-slate-900 block mb-0.5">Procedural Milestone Note:</strong>
+                  {activeCase.proceduralNote}
                 </div>
               </div>
             </div>
 
             <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
-              <span className="text-[11px] text-slate-500 font-mono">Case Stage: 3 of 5 Milestones Complete</span>
+              <span className="text-[11px] text-slate-500 font-mono">Case Stage: {activeCase.milestones}</span>
               <button
-                onClick={() => setSelectedCaseId(null)}
+                onClick={() => {
+                  setSelectedCaseId(null);
+                  setHighlightedRowIndex(null);
+                }}
                 className="px-3 py-1 rounded-md bg-[#17324D] text-white text-xs font-semibold hover:bg-[#102438] cursor-pointer"
               >
                 Back to Case List
