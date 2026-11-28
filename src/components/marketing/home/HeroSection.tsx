@@ -22,70 +22,29 @@ export function HeroSection() {
   };
 
   return (
-    <section className="relative overflow-hidden bg-white min-h-[720px] lg:h-[840px] flex flex-col justify-between pt-8 pb-10 border-b border-[#D8DDD9]">
+    <section className="relative overflow-hidden bg-[#F6F5F0] min-h-[720px] lg:h-[840px] flex flex-col justify-between pt-8 pb-10 border-b border-[#D8DDD9]">
+      {/* ── Background Image & Atmospheric Legal Workspace Overlay ── */}
+      <div className="absolute inset-0 z-0">
+        <img
+          src="/images/banner_bg.jpg"
+          alt="Modern legal team collaborating in digital workspace"
+          className="w-full h-full object-cover object-[70%_center] sm:object-[78%_center] lg:object-[84%_center] select-none"
+        />
+        {/* Directional gradient overlay: ensures 100% copy legibility on the left while revealing the collaboration photography on the right */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#F6F5F0] via-[#F6F5F0]/92 sm:via-[#F6F5F0]/75 to-transparent w-full lg:w-[65%]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#F6F5F0]/70 via-transparent to-[#F6F5F0]/30" />
+      </div>
+
       {/* ── Giant Background Watermark at bottom across the screen ── */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.6, duration: 2, ease: framerEase }}
-        className="pointer-events-none select-none absolute bottom-0 left-0 right-0 w-full text-center font-serif font-normal text-[18vw] leading-[0.76] tracking-[-0.04em] text-stone-900/[0.035] uppercase z-0 whitespace-nowrap overflow-hidden pb-4"
+        className="pointer-events-none select-none absolute bottom-0 left-0 right-0 w-full text-center font-serif font-normal text-[18vw] leading-[0.76] tracking-[-0.04em] text-stone-900/[0.03] uppercase z-0 whitespace-nowrap overflow-hidden pb-4"
         aria-hidden="true"
       >
         WORKSPACE
       </motion.div>
-
-      {/* ── Exact Framer Anchor System: Statue of Justice & Rotating Seal Halo ── */}
-      <div className="pointer-events-none select-none absolute inset-0 overflow-hidden">
-        {/* Anchor point at 50% on mobile, 64% on desktop */}
-        <div className="absolute top-0 bottom-0 left-1/2 lg:left-[64%] w-px">
-          {/* Rotating Seal Halo: centered on anchor, 102px from top, 522px wide on desktop */}
-          <div className="absolute top-[80px] sm:top-[90px] lg:top-[102px] -translate-x-1/2 w-[340px] sm:w-[420px] lg:w-[522px] aspect-square z-10">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.3, duration: 1.8, ease: framerEase }}
-              className="w-full h-full"
-            >
-              <svg viewBox="0 0 400 400" aria-hidden="true" className="w-full h-full block overflow-visible">
-                <defs>
-                  <path id="seal-path" d="M200,200 m-168,0 a168,168 0 1,1 336,0 a168,168 0 1,1 -336,0" />
-                </defs>
-                <style>{`
-                  @keyframes seal-spin { to { transform: rotate(360deg); } }
-                `}</style>
-                <circle cx="200" cy="200" r="196" fill="none" stroke="rgb(180, 134, 82)" strokeWidth="1" opacity="0.38" />
-                <circle cx="200" cy="200" r="142" fill="none" stroke="rgb(180, 134, 82)" strokeWidth="1" strokeDasharray="2 6" opacity="0.45" />
-                <g style={{ transformOrigin: "200px 200px", animation: "seal-spin 90s linear infinite" }}>
-                  <text style={{ fontFamily: "var(--font-sans), sans-serif", fontWeight: 500, fontSize: "13px", letterSpacing: "0.34em", fill: "rgb(180, 134, 82)" }} opacity="0.6">
-                    <textPath href="#seal-path" textLength="1040">
-                      ZOBAY LEGAL · PRACTICE MANAGEMENT · MATTER-CENTRIC WORKSPACE · ESTABLISHED 2024 ·
-                    </textPath>
-                  </text>
-                </g>
-              </svg>
-            </motion.div>
-          </div>
-
-          {/* Contact Shadow at statue base: 194px × 16px at bottom 25px */}
-          <div className="absolute bottom-[25px] -translate-x-1/2 w-[194px] h-[16px] rounded-[50%] z-15 bg-[radial-gradient(50%_50%,rgba(48,30,12,0.32)_0%,rgba(48,30,12,0.12)_55%,rgba(48,30,12,0)_100%)]" />
-
-          {/* Statue of Justice: centered on anchor, 90% height on desktop, aspect ratio 0.5, touching bottom with 32px padding */}
-          <div className="absolute bottom-0 -translate-x-1/2 h-[76%] sm:h-[84%] lg:h-[90%] aspect-[0.5] z-20 pb-8 flex items-end justify-center">
-            <motion.div
-              initial={{ opacity: 0, y: 70, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ delay: 0.2, duration: 1.6, ease: framerEase }}
-              className="relative w-full h-full"
-            >
-              <img
-                src="/images/landing/hero/statue.webp"
-                alt="Statue of Justice silhouette"
-                className="w-full h-full object-contain object-bottom drop-shadow-[0_20px_40px_rgba(0,0,0,0.14)]"
-              />
-            </motion.div>
-          </div>
-        </div>
-      </div>
 
       {/* ── Content Grid Overlay ── */}
       <div className="relative z-30 max-w-[1360px] mx-auto px-6 sm:px-10 w-full flex-1 flex flex-col justify-between">
