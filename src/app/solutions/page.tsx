@@ -30,7 +30,7 @@ const ROLES: RoleTab[] = [
   {
     id: "partner",
     tabLabel: "MANAGING PARTNERS",
-    roleBadge: "Role 01 / Managing Partners",
+    roleBadge: "Managing Partners",
     title: "See the firm without chasing updates.",
     description:
       "Gain complete visibility across active litigation, transactional files, critical deadlines, lawyer workload balance, and client engagement health in one clear executive view.",
@@ -41,15 +41,15 @@ const ROLES: RoleTab[] = [
       "Matter risk alerts and high-stakes case monitoring",
       "Multi-role user and security permission administration",
     ],
-    imageSrc: "/images/solutions/role_partner.jpg",
-    imageAlt: "Supreme Court of India, New Delhi with advocates in black gowns walking in the court complex",
-    captionTitle: "Supreme Court of India · New Delhi",
-    captionLocation: "Apex Chamber Governance & National Bench Practice",
+    imageSrc: "/images/solutions/lawyers_client.jpg",
+    imageAlt: "Indian Law Firm Managing Partners in Chamber Strategy Meeting",
+    captionTitle: "Chamber Leadership & Partner Governance",
+    captionLocation: "Executive Caseload & High-Stakes Matter Monitoring",
   },
   {
     id: "advocate",
     tabLabel: "ADVOCATES & COUNSEL",
-    roleBadge: "Role 02 / Advocates & Lead Counsel",
+    roleBadge: "Advocates & Lead Counsel",
     title: "Keep the matter moving.",
     description:
       "Focus on courtroom advocacy, precedent strategy, and client advisory without losing hours searching through scattered attachments or message threads.",
@@ -67,7 +67,7 @@ const ROLES: RoleTab[] = [
   {
     id: "associate",
     tabLabel: "ASSOCIATES & INTERNS",
-    roleBadge: "Role 03 / Associates & Interns",
+    roleBadge: "Associates & Interns",
     title: "Know exactly what is assigned.",
     description:
       "Provide junior advocates, researchers, and interns with clear matter-scoped tasks, deadline visibility, and supervisor guidance without granting access to confidential firm billing or partner records.",
@@ -85,7 +85,7 @@ const ROLES: RoleTab[] = [
   {
     id: "client",
     tabLabel: "CLIENTS & LITIGANTS",
-    roleBadge: "Role 04 / Clients & Litigants",
+    roleBadge: "Clients & Litigants",
     title: "Give clients visibility, not complexity.",
     description:
       "Reduce anxious phone calls and repetitive status emails. Grant clients a calm, authenticated portal showing only their active matters, next hearings, and authorized documents.",
