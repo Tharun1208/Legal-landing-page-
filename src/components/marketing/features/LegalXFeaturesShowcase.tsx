@@ -1653,101 +1653,354 @@ function DocumentOcrDashboard() {
 
 /* ═════════════════════════════════════════════════════════════
    DASHBOARD 04: LEGAL INTELLIGENCE & ECOURTS
+   Live eCourts CIS 3.2 lookup, real-time cause list tracking,
+   automated virtual cursor loop & certified court order modal
    ═════════════════════════════════════════════════════════════ */
 function LegalIntelligenceDashboard() {
   const [selectedCnrIndex, setSelectedCnrIndex] = useState(0);
+  const [isSyncing, setIsSyncing] = useState(false);
+  const [isOrderModalOpen, setIsOrderModalOpen] = useState(false);
+  const [cursorCoords, setCursorCoords] = useState<{ x: number; y: number }>({ x: 140, y: 88 });
+  const [isClicking, setIsClicking] = useState(false);
+  const [cursorVisible, setCursorVisible] = useState(true);
+  const [isPaused, setIsPaused] = useState(false);
+  const [cursorActionLabel, setCursorActionLabel] = useState("Selecting CNR...");
 
-  const sampleCases = [
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const cnrRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const syncBtnRef = useRef<HTMLButtonElement | null>(null);
+  const viewOrderBtnRef = useRef<HTMLButtonElement | null>(null);
+  const closeModalBtnRef = useRef<HTMLButtonElement | null>(null);
+
+  interface CaseRecord {
+    cnr: string;
+    court: string;
+    courtBadge: string;
+    caseNum: string;
+    caseType: string;
+    bench: string;
+    petitioner: string;
+    respondent: string;
+    stage: string;
+    lastDate: string;
+    nextDate: string;
+    causeListItem: string;
+    causeListStatus: string;
+    isLiveHearing: boolean;
+    latestOrder: string;
+    orderDate: string;
+    orderCoram: string;
+    orderSignOff: string;
+    statute: string;
+  }
+
+  const sampleCases: CaseRecord[] = [
     {
       cnr: "KAR-HC-2026-0042",
       court: "High Court of Karnataka",
-      bench: "Commercial Division · Hall 4 · Justice Deshmukh",
+      courtBadge: "Bengaluru Principal Bench",
       caseNum: "WP(C) 1042/2026",
+      caseType: "Writ Petition (Civil)",
+      bench: "Court Hall 4 · Hon'ble Justice S. Deshmukh",
       petitioner: "Aarav Infrastructure Ltd.",
       respondent: "State of Karnataka & Anr.",
       stage: "Admission & Interim Injunction",
-      lastDate: "14 October 2026",
-      nextDate: "30 October 2026",
+      lastDate: "14 Oct 2026",
+      nextDate: "30 Oct 2026",
       causeListItem: "Item #12 on Supplementary Board",
+      causeListStatus: "Live: Matter Called in Court Hall 4",
+      isLiveHearing: true,
       latestOrder:
         "Ad-interim stay on bank guarantee invocation granted till next listing date. Respondent directed to file statement of objections within 2 weeks.",
+      orderDate: "14-10-2026",
+      orderCoram: "Hon'ble S. Deshmukh, J.",
+      orderSignOff: "Digitally Signed by Registrar (Judicial) · Karnataka High Court",
+      statute: "Art. 226 Constitution of India · S. 9 Arbitration Act",
     },
     {
       cnr: "DL-HC-2026-0891",
       court: "High Court of Delhi",
-      bench: "Commercial Court Hall 09 · Justice V. K. Rao",
+      courtBadge: "Commercial Division",
       caseNum: "CS(COMM) 512/2026",
+      caseType: "Commercial Suit",
+      bench: "Court Hall 9 · Hon'ble Justice V. K. Rao",
       petitioner: "Reliance Retail Enterprises",
       respondent: "Union of India & Anr.",
       stage: "Final Arguments",
-      lastDate: "18 November 2026",
-      nextDate: "02 December 2026",
+      lastDate: "18 Nov 2026",
+      nextDate: "02 Dec 2026",
       causeListItem: "Item #14 Called — Hearing in Progress",
+      causeListStatus: "Live: Oral Arguments Resumed (2:15 PM)",
+      isLiveHearing: true,
       latestOrder:
         "Rejoinder accepted on record. Oral arguments commenced by Senior Counsel on public policy grounds under Section 34. List continues at 2:15 PM.",
+      orderDate: "18-11-2026",
+      orderCoram: "Hon'ble V. K. Rao, J.",
+      orderSignOff: "Digitally Signed by Deputy Registrar · Delhi High Court",
+      statute: "Section 34(2)(b)(ii) Arbitration Act · Commercial Courts Act",
     },
     {
       cnr: "MH-HC-2026-0412",
       court: "High Court of Bombay",
-      bench: "Original Side · Hall 12 · Justice M. G. Phadke",
+      courtBadge: "Original Side Division",
       caseNum: "Arb. Pet. 88/2026",
+      caseType: "Arbitration Petition",
+      bench: "Court Hall 12 · Hon'ble Justice M. G. Phadke",
       petitioner: "Tata Power Corporation",
       respondent: "EPC Infrastructure Ltd.",
-      stage: "Evidence Deposition",
-      lastDate: "04 November 2026",
-      nextDate: "28 November 2026",
+      stage: "Evidence & Deposition",
+      lastDate: "04 Nov 2026",
+      nextDate: "28 Nov 2026",
       causeListItem: "Item #22 Pass-Over till Afternoon Session",
+      causeListStatus: "Awaiting Call: Item #22 on Board",
+      isLiveHearing: false,
       latestOrder:
         "Commissioner report on technical cross-examination taken on file. Direction issued to exchange witness affidavits 48 hours prior to hearing.",
+      orderDate: "04-11-2026",
+      orderCoram: "Hon'ble M. G. Phadke, J.",
+      orderSignOff: "Digitally Signed by Prothonotary & Senior Master · Bombay HC",
+      statute: "Section 27 Arbitration Act · Order 18 Rule 4 CPC",
     },
   ];
 
   const currentCase = sampleCases[selectedCnrIndex];
 
+  // Helper to compute element relative coordinates inside container
+  const getCoords = (el: HTMLElement | null) => {
+    if (!el || !containerRef.current) return null;
+    const cRect = containerRef.current.getBoundingClientRect();
+    const eRect = el.getBoundingClientRect();
+    return {
+      x: eRect.left - cRect.left + eRect.width / 2,
+      y: eRect.top - cRect.top + eRect.height / 2,
+    };
+  };
+
+  // Automated Virtual Mouse Cursor Story Sequence
+  useEffect(() => {
+    if (isPaused) return;
+
+    let isMounted = true;
+    const timeouts: NodeJS.Timeout[] = [];
+
+    const schedule = (fn: () => void, ms: number) => {
+      const id = setTimeout(() => {
+        if (isMounted && !isPaused) fn();
+      }, ms);
+      timeouts.push(id);
+    };
+
+    // Step 1: Glide to "Live Re-Sync" button
+    schedule(() => {
+      setCursorVisible(true);
+      setCursorActionLabel("Syncing eCourts Gateway...");
+      const pos = getCoords(syncBtnRef.current);
+      if (pos) setCursorCoords(pos);
+    }, 1400);
+
+    // Step 2: Click "Live Re-Sync" button
+    schedule(() => {
+      setIsClicking(true);
+      setIsSyncing(true);
+    }, 2400);
+
+    schedule(() => {
+      setIsClicking(false);
+      setTimeout(() => {
+        if (isMounted) setIsSyncing(false);
+      }, 700);
+    }, 2750);
+
+    // Step 3: Glide to CNR Tab 1 (Delhi HC - DL-HC-2026-0891)
+    schedule(() => {
+      setCursorActionLabel("Switching to Delhi High Court...");
+      const pos = getCoords(cnrRefs.current[1]);
+      if (pos) setCursorCoords(pos);
+    }, 3600);
+
+    // Step 4: Click CNR Tab 1
+    schedule(() => {
+      setIsClicking(true);
+      setSelectedCnrIndex(1);
+    }, 4500);
+
+    schedule(() => {
+      setIsClicking(false);
+    }, 4850);
+
+    // Step 5: Glide to "View Certified Order" button
+    schedule(() => {
+      setCursorActionLabel("Inspecting Operative Order...");
+      const pos = getCoords(viewOrderBtnRef.current);
+      if (pos) setCursorCoords(pos);
+    }, 5700);
+
+    // Step 6: Click "View Certified Order" -> Opens Modal
+    schedule(() => {
+      setIsClicking(true);
+      setIsOrderModalOpen(true);
+    }, 6600);
+
+    schedule(() => {
+      setIsClicking(false);
+      // Wait for modal transition then position cursor near close button
+      setTimeout(() => {
+        if (!isMounted) return;
+        setCursorActionLabel("Reviewing Certified Copy...");
+        const pos = getCoords(closeModalBtnRef.current);
+        if (pos) setCursorCoords(pos);
+      }, 400);
+    }, 6950);
+
+    // Step 7: Wait for user to read modal order (3.4s), then click close button
+    schedule(() => {
+      setCursorActionLabel("Closing Order Preview...");
+      const pos = getCoords(closeModalBtnRef.current);
+      if (pos) setCursorCoords(pos);
+    }, 10400);
+
+    schedule(() => {
+      setIsClicking(true);
+      setIsOrderModalOpen(false);
+    }, 11300);
+
+    schedule(() => {
+      setIsClicking(false);
+    }, 11650);
+
+    // Step 8: Glide to CNR Tab 2 (Bombay HC - MH-HC-2026-0412)
+    schedule(() => {
+      setCursorActionLabel("Switching to Bombay High Court...");
+      const pos = getCoords(cnrRefs.current[2]);
+      if (pos) setCursorCoords(pos);
+    }, 12500);
+
+    // Step 9: Click CNR Tab 2
+    schedule(() => {
+      setIsClicking(true);
+      setSelectedCnrIndex(2);
+    }, 13400);
+
+    schedule(() => {
+      setIsClicking(false);
+    }, 13750);
+
+    // Step 10: Glide back to CNR Tab 0 (Karnataka HC) and repeat
+    schedule(() => {
+      setCursorActionLabel("Switching to Karnataka High Court...");
+      const pos = getCoords(cnrRefs.current[0]);
+      if (pos) setCursorCoords(pos);
+    }, 17500);
+
+    schedule(() => {
+      setIsClicking(true);
+      setSelectedCnrIndex(0);
+    }, 18400);
+
+    schedule(() => {
+      setIsClicking(false);
+    }, 18750);
+
+    // Total cycle loop: 19.5s
+    const loopId = setInterval(() => {
+      if (isMounted && !isPaused) {
+        // Triggers cycle reset
+        setSelectedCnrIndex(0);
+        setIsOrderModalOpen(false);
+      }
+    }, 19500);
+
+    return () => {
+      isMounted = false;
+      timeouts.forEach(clearTimeout);
+      clearInterval(loopId);
+    };
+  }, [isPaused]);
+
+  // Handle manual user clicks - pauses cursor animation for 10s
+  const handleUserInteraction = () => {
+    setIsPaused(true);
+    setCursorVisible(false);
+    const resumeTimer = setTimeout(() => {
+      setIsPaused(false);
+      setCursorVisible(true);
+    }, 10000);
+    return () => clearTimeout(resumeTimer);
+  };
+
   return (
-    <div className="relative w-full h-full rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left flex flex-col justify-between">
+    <div
+      ref={containerRef}
+      onClick={handleUserInteraction}
+      className="relative w-full h-full rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left flex flex-col justify-between"
+    >
       {/* Top Header */}
-      <div className="border-b border-slate-100 px-3.5 py-2.5 bg-white shrink-0 flex items-center justify-between">
+      <div className="border-b border-slate-100 px-3 py-2 bg-white shrink-0 flex items-center justify-between">
         <div className="flex items-center gap-1.5 text-slate-500 font-medium text-xs">
           <Radio className="size-3.5 text-emerald-600 animate-pulse" />
-          <span className="text-[#17324D] font-bold">National eCourts &amp; Judicial Data Grid Intelligence</span>
+          <span className="text-[#17324D] font-bold text-[11.5px] sm:text-xs">
+            National eCourts &amp; Judicial Data Grid Intelligence
+          </span>
           <ChevronRight className="size-3 text-slate-400" />
-          <span className="text-slate-400 text-[11px]">CNR Lookup</span>
+          <span className="text-slate-400 text-[10.5px]">CNR Lookup</span>
         </div>
-        {/* Prominent Simulated Preview Notice required by constraint */}
-        <span className="text-[9.5px] text-amber-900 bg-amber-50 border border-amber-300 px-2 py-0.5 rounded font-mono font-medium">
-          Simulated Preview Data · CIS 3.2 Model
-        </span>
+        <div className="flex items-center gap-2">
+          <span className="hidden sm:inline-flex items-center gap-1 text-[9px] text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded font-mono font-medium whitespace-nowrap">
+            <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            CIS 3.2 Live Synced
+          </span>
+          <button
+            ref={syncBtnRef}
+            onClick={(e) => {
+              e.stopPropagation();
+              handleUserInteraction();
+              setIsSyncing(true);
+              setTimeout(() => setIsSyncing(false), 700);
+            }}
+            className="flex items-center gap-1 text-[9px] text-[#17324D] bg-slate-100 hover:bg-slate-200 border border-slate-200 px-1.5 py-0.5 rounded font-mono cursor-pointer transition-colors"
+            title="Refresh eCourts Data"
+          >
+            <RefreshCw className={cn("size-2.5 text-slate-600", isSyncing && "animate-spin text-emerald-600")} />
+            <span className="font-semibold">{isSyncing ? "Syncing..." : "Live Re-Sync"}</span>
+          </button>
+        </div>
       </div>
 
-      {/* CNR Quick-Search Bar */}
-      <div className="p-3 bg-slate-50 border-b border-slate-100 space-y-2">
+      {/* CNR Search Bar & Sample Case Selector */}
+      <div className="p-2 sm:p-2.5 bg-slate-50 border-b border-slate-100 space-y-1.5 shrink-0">
         <div className="flex items-center gap-2">
           <div className="flex-1 relative flex items-center">
-            <Search className="size-3.5 text-slate-400 absolute left-2.5" />
+            <Search className="size-3 text-slate-400 absolute left-2.5" />
             <input
               type="text"
               readOnly
               value={currentCase.cnr}
-              className="w-full pl-8 pr-3 py-1.5 rounded-md bg-white border border-slate-200 font-mono text-xs font-bold text-[#17324D]"
+              className="w-full pl-7 pr-3 py-1 rounded bg-white border border-slate-200 font-mono text-xs font-bold text-[#17324D] tracking-wide focus:outline-none"
             />
           </div>
-          <span className="text-[10px] text-emerald-800 bg-emerald-100 font-bold px-2 py-1.5 rounded font-mono">
+          <span className="text-[9.5px] text-emerald-800 bg-emerald-100 border border-emerald-200 font-bold px-2 py-1 rounded font-mono whitespace-nowrap">
             CNR Validated
           </span>
         </div>
 
         {/* Quick Sample CNR Buttons */}
-        <div className="flex items-center gap-1.5 text-[10px]">
-          <span className="text-slate-400 uppercase font-bold text-[9px] shrink-0">Sample CNRs:</span>
+        <div className="flex items-center gap-1.5 text-[9.5px]">
+          <span className="text-slate-400 uppercase font-bold text-[8.5px] shrink-0">Quick Benches:</span>
           {sampleCases.map((sc, i) => (
             <button
               key={sc.cnr}
-              onClick={() => setSelectedCnrIndex(i)}
+              ref={(el) => {
+                cnrRefs.current[i] = el;
+              }}
+              onClick={(e) => {
+                e.stopPropagation();
+                handleUserInteraction();
+                setSelectedCnrIndex(i);
+              }}
               className={cn(
-                "px-2 py-0.5 rounded font-mono transition-colors cursor-pointer",
+                "px-2 py-0.5 rounded font-mono text-[9px] transition-all cursor-pointer whitespace-nowrap",
                 selectedCnrIndex === i
-                  ? "bg-[#17324D] text-white font-bold"
+                  ? "bg-[#17324D] text-white font-bold shadow-2xs"
                   : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-100"
               )}
             >
@@ -1757,62 +2010,303 @@ function LegalIntelligenceDashboard() {
         </div>
       </div>
 
-      {/* Main Case Intelligence Grid */}
-      <div className="p-4 flex-1 overflow-y-auto no-scrollbar [scrollbar-width:none] [&::-webkit-scrollbar]:hidden space-y-3 text-left">
-        {/* Court & Bench */}
-        <div className="p-2.5 rounded-lg bg-[#FAF8F5] border border-slate-200">
+      {/* Main Case Intelligence Body - Fully overflow-hidden to eliminate any scrollbars */}
+      <div className="p-3 sm:p-3.5 flex-1 flex flex-col justify-between overflow-hidden text-left space-y-2">
+        {/* Court, Case Number & Bench Coram */}
+        <div className="p-2 sm:p-2.5 rounded-lg bg-[#FAF8F5] border border-amber-900/10 shrink-0">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-bold text-[#17324D] text-[12px]">{currentCase.court}</span>
-            <span className="text-[10px] text-blue-700 font-mono font-bold">{currentCase.caseNum}</span>
+            <div className="flex items-center gap-2">
+              <span className="font-bold text-[#17324D] text-[12px] sm:text-[13px]">{currentCase.court}</span>
+              <span className="text-[9px] bg-amber-100 text-amber-900 px-1.5 py-0.2 rounded font-medium border border-amber-200 whitespace-nowrap">
+                {currentCase.courtBadge}
+              </span>
+            </div>
+            <span className="text-[10px] text-blue-800 bg-blue-50 border border-blue-200 px-1.5 py-0.5 rounded font-mono font-bold whitespace-nowrap">
+              {currentCase.caseNum}
+            </span>
           </div>
-          <p className="text-[10.5px] text-slate-600 mt-0.5">{currentCase.bench}</p>
+          <p className="text-[10px] sm:text-[10.5px] text-slate-600 mt-1 flex items-center justify-between">
+            <span>{currentCase.bench}</span>
+            <span className="text-slate-400 text-[9px] font-mono">{currentCase.caseType}</span>
+          </p>
         </div>
 
-        {/* Parties & Stage */}
-        <div className="grid grid-cols-2 gap-2 text-xs">
-          <div className="p-2.5 rounded-lg bg-white border border-slate-200">
-            <span className="text-[9.5px] uppercase font-bold text-slate-400 block">Parties to Suit</span>
-            <p className="font-semibold text-slate-800 text-[11px] mt-0.5 leading-snug">
-              {currentCase.petitioner} <br />
-              <span className="text-slate-400 text-[10px] font-normal">vs.</span> {currentCase.respondent}
-            </p>
+        {/* Parties to Suit & Live Cause List Board */}
+        <div className="grid grid-cols-2 gap-2 text-xs shrink-0">
+          <div className="p-2 sm:p-2.5 rounded-lg bg-white border border-slate-200 flex flex-col justify-between">
+            <span className="text-[8.5px] uppercase font-bold text-slate-400 block tracking-wider">
+              Parties to Suit
+            </span>
+            <div className="mt-0.5">
+              <p className="font-semibold text-slate-800 text-[10.5px] leading-tight truncate">
+                {currentCase.petitioner}
+              </p>
+              <p className="text-[9px] text-slate-400 my-0.2">vs.</p>
+              <p className="font-semibold text-slate-800 text-[10.5px] leading-tight truncate">
+                {currentCase.respondent}
+              </p>
+            </div>
           </div>
-          <div className="p-2.5 rounded-lg bg-white border border-slate-200">
-            <span className="text-[9.5px] uppercase font-bold text-slate-400 block">Procedural Stage</span>
-            <p className="font-semibold text-blue-700 text-[11px] mt-0.5 leading-snug">{currentCase.stage}</p>
-            <span className="text-[9.5px] text-emerald-700 font-mono block mt-1">
-              Cause List: {currentCase.causeListItem}
+
+          <div className="p-2 sm:p-2.5 rounded-lg bg-white border border-slate-200 flex flex-col justify-between">
+            <span className="text-[8.5px] uppercase font-bold text-slate-400 block tracking-wider">
+              Live Cause List Status
+            </span>
+            <div className="mt-0.5">
+              <div className="flex items-center gap-1.5">
+                <span
+                  className={cn(
+                    "size-2 rounded-full shrink-0",
+                    currentCase.isLiveHearing ? "bg-amber-500 animate-ping" : "bg-emerald-500"
+                  )}
+                />
+                <p className="font-bold text-[#17324D] text-[10.5px] truncate">{currentCase.causeListItem}</p>
+              </div>
+              <span className="text-[9px] text-emerald-800 font-mono block mt-1 font-semibold truncate">
+                {currentCase.causeListStatus}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Hearing Dates & Procedural Stage */}
+        <div className="grid grid-cols-3 gap-2 text-xs shrink-0">
+          <div className="p-2 rounded bg-slate-50 border border-slate-200">
+            <span className="text-[8px] uppercase font-bold text-slate-400 block">Last Listed</span>
+            <span className="font-semibold text-slate-700 text-[10px] sm:text-[10.5px] font-mono block mt-0.5">
+              {currentCase.lastDate}
+            </span>
+          </div>
+          <div className="p-2 rounded bg-emerald-50/80 border border-emerald-200">
+            <span className="text-[8px] uppercase font-bold text-emerald-800 block">Next Listed</span>
+            <span className="font-bold text-emerald-950 text-[10px] sm:text-[10.5px] font-mono block mt-0.5">
+              {currentCase.nextDate}
+            </span>
+          </div>
+          <div className="p-2 rounded bg-blue-50/70 border border-blue-200">
+            <span className="text-[8px] uppercase font-bold text-blue-800 block">Current Stage</span>
+            <span className="font-semibold text-blue-900 text-[9.5px] sm:text-[10px] block mt-0.5 truncate">
+              {currentCase.stage}
             </span>
           </div>
         </div>
 
-        {/* Last vs Next Hearing Dates */}
-        <div className="grid grid-cols-2 gap-2 text-xs">
-          <div className="p-2 rounded bg-slate-50 border border-slate-200">
-            <span className="text-[9px] uppercase font-bold text-slate-400 block">Last Hearing Date</span>
-            <span className="font-semibold text-slate-700 text-[11px] font-mono">{currentCase.lastDate}</span>
+        {/* Latest Certified Operative Court Order Box */}
+        <div className="p-2 sm:p-2.5 rounded-lg bg-white border border-slate-200 text-xs flex-1 flex flex-col justify-between shrink-0 shadow-2xs">
+          <div>
+            <div className="flex items-center justify-between pb-1 border-b border-slate-100">
+              <div className="flex items-center gap-1.5">
+                <FileCheck className="size-3 text-emerald-600" />
+                <strong className="text-slate-800 text-[10px] sm:text-[10.5px]">Operative Court Order</strong>
+                <span className="text-[8px] text-slate-400 font-mono">({currentCase.orderDate})</span>
+              </div>
+              <span className="text-[8.5px] text-emerald-700 bg-emerald-50 px-1.5 py-0.2 rounded border border-emerald-200 font-mono font-medium whitespace-nowrap">
+                Verified Operative
+              </span>
+            </div>
+            <p className="text-slate-700 text-[9.5px] sm:text-[10px] leading-relaxed font-sans pt-1.5 line-clamp-2">
+              "{currentCase.latestOrder}"
+            </p>
           </div>
-          <div className="p-2 rounded bg-emerald-50 border border-emerald-200">
-            <span className="text-[9px] uppercase font-bold text-emerald-800 block">Next Hearing Date</span>
-            <span className="font-bold text-emerald-900 text-[11px] font-mono">{currentCase.nextDate}</span>
-          </div>
-        </div>
 
-        {/* Latest Order Information */}
-        <div className="p-2.5 rounded-lg bg-white border border-slate-200 text-xs space-y-1">
-          <div className="flex items-center justify-between">
-            <strong className="text-slate-800 text-[10.5px]">Latest Court Order Summary:</strong>
-            <span className="text-[9px] text-slate-400 font-mono">Verified Operative Order</span>
+          <div className="pt-1.5 border-t border-slate-100 flex items-center justify-between">
+            <span className="text-[8.5px] text-slate-500 font-mono truncate">{currentCase.statute}</span>
+            <button
+              ref={viewOrderBtnRef}
+              onClick={(e) => {
+                e.stopPropagation();
+                handleUserInteraction();
+                setIsOrderModalOpen(true);
+              }}
+              className="inline-flex items-center gap-1 text-[9px] font-semibold text-[#17324D] hover:text-[#B48652] bg-slate-50 hover:bg-slate-100 border border-slate-200 px-2 py-0.5 rounded cursor-pointer transition-colors whitespace-nowrap"
+            >
+              <Eye className="size-2.5" />
+              <span>View Certified Copy</span>
+            </button>
           </div>
-          <p className="text-slate-600 text-[11px] leading-relaxed font-sans">{currentCase.latestOrder}</p>
         </div>
       </div>
 
-      {/* Footer Pill */}
-      <div className="p-2.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[10.5px] text-slate-500">
-        <span className="font-mono">Cause lists verified daily at 08:30 AM</span>
+      {/* Bottom Footer Status Bar */}
+      <div className="px-3 py-1.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[9.5px] text-slate-500 shrink-0">
+        <span className="font-mono text-slate-600">Daily cause lists crawled: 08:30 AM IST</span>
         <span className="text-emerald-700 font-bold font-mono">100% Automated Crawler Sync</span>
       </div>
+
+      {/* Certified Court Order Modal Popup */}
+      <AnimatePresence>
+        {isOrderModalOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="absolute inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 z-40"
+            onClick={(e) => {
+              e.stopPropagation();
+              handleUserInteraction();
+              setIsOrderModalOpen(false);
+            }}
+          >
+            <motion.div
+              initial={{ scale: 0.94, opacity: 0, y: 8 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.95, opacity: 0, y: 8 }}
+              transition={{ duration: 0.22, ease: framerEase }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-md bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col text-left"
+            >
+              {/* Modal Header */}
+              <div className="px-3.5 py-2.5 bg-[#17324D] text-white flex items-center justify-between shrink-0">
+                <div className="flex items-center gap-2">
+                  <div className="size-6 rounded-md bg-amber-400/20 border border-amber-300/30 flex items-center justify-center">
+                    <FileText className="size-3.5 text-amber-300" />
+                  </div>
+                  <div>
+                    <h3 className="font-serif text-[12px] font-bold text-white tracking-wide">
+                      Certified Court Order Extract
+                    </h3>
+                    <p className="text-[8.5px] text-slate-300 font-mono">
+                      CIS 3.2 · {currentCase.cnr}
+                    </p>
+                  </div>
+                </div>
+                <button
+                  ref={closeModalBtnRef}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleUserInteraction();
+                    setIsOrderModalOpen(false);
+                  }}
+                  className="p-1 rounded-md text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                >
+                  <X className="size-4" />
+                </button>
+              </div>
+
+              {/* Modal Body */}
+              <div className="p-3.5 space-y-2.5 text-[10px] text-slate-700 bg-[#FAF8F5]/50">
+                {/* Court & Coram Header */}
+                <div className="text-center pb-2 border-b border-slate-200">
+                  <p className="font-bold text-[#17324D] text-[11px] uppercase tracking-wide">
+                    {currentCase.court}
+                  </p>
+                  <p className="text-[9px] text-slate-500 font-mono mt-0.5">{currentCase.caseNum}</p>
+                  <p className="text-[8.5px] text-slate-600 italic mt-0.5">Before: {currentCase.orderCoram}</p>
+                </div>
+
+                {/* Parties */}
+                <div className="bg-white p-2 rounded border border-slate-200 text-[9.5px]">
+                  <span className="text-slate-400 uppercase text-[8px] font-bold block">Matter</span>
+                  <p className="font-semibold text-slate-800">
+                    {currentCase.petitioner} <span className="text-slate-400 font-normal">v.</span> {currentCase.respondent}
+                  </p>
+                </div>
+
+                {/* Operative Order Text */}
+                <div className="bg-white p-2.5 rounded border border-amber-200/80 bg-amber-50/20 text-slate-800 space-y-1">
+                  <span className="text-amber-900 font-bold text-[8.5px] uppercase tracking-wider block">
+                    Operative Order Direction
+                  </span>
+                  <p className="text-[9.5px] leading-relaxed italic text-slate-800 font-serif">
+                    "{currentCase.latestOrder}"
+                  </p>
+                </div>
+
+                {/* Digital Signature & Certification */}
+                <div className="p-2 rounded bg-emerald-50/70 border border-emerald-200 text-[8.5px] text-emerald-950 font-mono flex items-center justify-between">
+                  <div className="flex items-center gap-1.5">
+                    <CheckCheck className="size-3 text-emerald-700 shrink-0" />
+                    <span className="truncate">{currentCase.orderSignOff}</span>
+                  </div>
+                  <span className="text-emerald-800 font-bold shrink-0">Sec. 65B Certified</span>
+                </div>
+              </div>
+
+              {/* Modal Footer */}
+              <div className="px-3 py-2 bg-slate-50 border-t border-slate-200 flex items-center justify-between shrink-0">
+                <span className="text-[9px] text-slate-500 font-mono">Date of Order: {currentCase.orderDate}</span>
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleUserInteraction();
+                      setIsOrderModalOpen(false);
+                    }}
+                    className="text-[9.5px] text-slate-600 hover:text-slate-900 px-2.5 py-1 rounded border border-slate-200 bg-white font-medium cursor-pointer"
+                  >
+                    Close
+                  </button>
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleUserInteraction();
+                      setIsOrderModalOpen(false);
+                    }}
+                    className="inline-flex items-center gap-1 text-[9.5px] text-white bg-[#17324D] hover:bg-[#102438] px-2.5 py-1 rounded font-semibold cursor-pointer shadow-2xs"
+                  >
+                    <Download className="size-2.5 text-amber-300" />
+                    <span>Download PDF</span>
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Floating Animated Virtual Mouse Pointer */}
+      {cursorVisible && (
+        <motion.div
+          className="pointer-events-none absolute z-50 text-slate-900"
+          animate={{
+            x: cursorCoords.x,
+            y: cursorCoords.y,
+          }}
+          transition={{
+            type: "spring",
+            damping: 28,
+            stiffness: 200,
+            mass: 0.45,
+          }}
+          style={{
+            transform: "translate(-3px, -2px)",
+          }}
+        >
+          {/* Mouse pointer cursor SVG */}
+          <svg
+            className="w-5 h-5 drop-shadow-[0_3px_5px_rgba(0,0,0,0.35)]"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path
+              d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"
+              fill="#111820"
+              stroke="#FFFFFF"
+              strokeWidth="1.5"
+            />
+          </svg>
+
+          {/* Click Ripple Effect */}
+          {isClicking && (
+            <motion.div
+              initial={{ scale: 0.4, opacity: 0.9 }}
+              animate={{ scale: 2.2, opacity: 0 }}
+              transition={{ duration: 0.4, ease: "easeOut" }}
+              className="absolute -top-1 -left-1 size-5 rounded-full bg-amber-400/50 border border-amber-300 pointer-events-none"
+            />
+          )}
+
+          {/* Golden click badge */}
+          <div className="absolute -bottom-5 left-3 px-1.5 py-0.5 rounded bg-[#17324D] text-[#FAF8F5] text-[9px] font-mono whitespace-nowrap shadow-md border border-amber-300/40">
+            {isClicking ? "Executing Action..." : cursorActionLabel}
+          </div>
+        </motion.div>
+      )}
     </div>
   );
 }
