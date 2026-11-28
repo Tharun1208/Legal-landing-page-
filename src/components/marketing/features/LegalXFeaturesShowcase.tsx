@@ -271,25 +271,18 @@ function CaseManagementDashboard() {
         setIsClicking(true);
         setHighlightedRowIndex(rowIndex);
 
-        // 3. Open dossier with exact data of that clicked row, AND IMMEDIATELY HIDE CURSOR!
+        // 3. Open dossier with exact data of that clicked row
         openTimer = setTimeout(() => {
           setIsClicking(false);
           setSelectedCaseId(cases[rowIndex].id);
-          setCursorVisible(false); // <--- HIDE MOUSE CURSOR WHILE MODAL IS OPEN!
 
-          // 4. Leave dossier open so viewer reads with zero cursor obstruction!
-          // After 3.2s reading time, cursor REAPPEARS to close the tab!
+          // 4. Leave dossier open so viewer reads with cursor naturally resting in card
+          // After 2.8s reading time, cursor smoothly glides directly to the Close (X) button
           moveToCloseTimer = setTimeout(() => {
             const closeCoords = getCloseBtnCoordinates();
 
-            // Place cursor slightly offset and make visible
-            setCursorCoords({ x: closeCoords.x + 35, y: closeCoords.y + 35 });
-            setCursorVisible(true); // <--- MOUSE REAPPEARS TO CLOSE THE TAB!
-
             // Smooth glide directly onto the X button
-            setTimeout(() => {
-              setCursorCoords(closeCoords);
-            }, 30);
+            setCursorCoords(closeCoords);
 
             // 5. Once cursor arrives at Close (X) button (550ms), click it!
             clickCloseTimer = setTimeout(() => {
@@ -308,7 +301,7 @@ function CaseManagementDashboard() {
                 }, 400);
               }, 250);
             }, 550);
-          }, 3200); // 3.2s reading time with hidden cursor
+          }, 2800);
         }, 260);
       }, 650);
     };
@@ -604,8 +597,26 @@ function CaseManagementDashboard() {
 
             {/* Dossier Footer with Stage Progress */}
             <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs shrink-0 mt-1">
-              <div className="flex items-center gap-2">
-                <span className="text-[11px] text-slate-600 font-mono">Case Stage: {activeCase.milestones}</span>
+              <div className="space-y-1">
+                <span className="text-[11px] text-slate-600 font-mono block">
+                  Case Stage: {activeCase.milestones}
+                </span>
+                <div className="w-36 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                  <div
+                    className="h-full bg-blue-600 rounded-full transition-all duration-500"
+                    style={{
+                      width: activeCase.milestones.includes("4 of 5")
+                        ? "80%"
+                        : activeCase.milestones.includes("3 of 5")
+                        ? "60%"
+                        : activeCase.milestones.includes("2 of 4")
+                        ? "50%"
+                        : activeCase.milestones.includes("1 of 4")
+                        ? "25%"
+                        : "60%",
+                    }}
+                  />
+                </div>
               </div>
               <button
                 onClick={() => {
@@ -650,134 +661,133 @@ function HearingUpdatesDashboard() {
     advocate: string;
     status: string;
     statusColor: string;
-    previousNotes: string;
-    nextAction: string;
+    stage: string;
+    filings: string;
+    milestones: string;
+    note: string;
     benchOrder: string;
-    limitation: string;
-    causeListItem: string;
-    counselLead: string;
+    nextAction: string;
   }
 
   const hearings: HearingRecord[] = [
     {
       id: "H-01",
-      caseNum: "WP(C) 1042/2026",
-      parties: "Aarav Infra Projects v. State of Karnataka",
+      caseNum: "MP(C) 1042/2026",
+      parties: "Aarav Infrastructure Ltd.",
       court: "Karnataka High Court",
-      hall: "Court Hall 4 · Justice Deshmukh",
-      time: "Today · 10:30 AM",
+      hall: "Hall 4 · Commercial Bench",
+      time: "30 Oct 2026",
       advocate: "Adv. Priya Sharma",
-      status: "Listed #12",
-      statusColor: "bg-emerald-50 text-emerald-800 border-emerald-200",
-      previousNotes:
-        "Respondent granted 2 weeks to file counter-affidavit. Ad-interim stay extended on encashment of performance bank guarantee.",
-      nextAction:
-        "Senior Counsel oral arguments on confirmation of interim injunction and tender rejoinder notes.",
-      benchOrder:
-        "Ad-interim stay on invocation of bank guarantee confirmed until next adjourned date; formal counter accepted on record.",
-      limitation: "Rejoinder to be filed within 10 calendar days under High Court Writ Rules 1997.",
-      causeListItem: "Daily Board Item #12 · Urgent Admission & Stay List",
-      counselLead: "Adv. Priya Sharma (Lead) & Adv. Kabir Sen",
+      status: "Active Litigation",
+      statusColor: "bg-blue-50 text-blue-800 border-blue-200",
+      stage: "Admission & Stay Hearing",
+      filings: "14 Documents Filed",
+      milestones: "3 of 5 Milestones Complete",
+      note: "Ad-interim stay on bank guarantee invocation granted till next listing date. Counter-affidavit and objection compilation synchronized under certified CNR record.",
+      benchOrder: "Interim Stay Order transcript uploaded by High Court Registry (Certified Copy bound)",
+      nextAction: "File consolidated convenience compilation with Section 9 stay precedents by 4:00 PM",
     },
     {
       id: "H-02",
-      caseNum: "CS(COMM) 512/2026",
-      parties: "Reliance Retail Ltd. v. Union of India & Ors.",
-      court: "Delhi High Court",
-      hall: "Court Hall 3 · Commercial Division",
-      time: "Today · 02:15 PM",
-      advocate: "Adv. Vikramaditya Roy",
-      status: "Item #14 Called",
+      caseNum: "Arb. Pet. 88/2026",
+      parties: "Tata Power Corporation",
+      court: "Arbitral Tribunal",
+      hall: "Tribunal A · Justice Rao",
+      time: "28 Nov 2026",
+      advocate: "Adv. Rajeshwar Sharma",
+      status: "Evidence Stage",
       statusColor: "bg-amber-50 text-amber-800 border-amber-200",
-      previousNotes:
-        "Notice of motion issued. Opposing counsel served advance copy of technical rejoinder on patent infringement.",
-      nextAction:
-        "Oral submission on irreparable injury threshold and prayer for appointment of local commissioner.",
-      benchOrder:
-        "Registry directed to list application under Order 39 Rule 1 & 2 CPC for physical arguments at 02:15 PM.",
-      limitation: "Interim application reply period expires in 7 days under Commercial Courts Act 2015.",
-      causeListItem: "Daily Board Item #14 · Commercial Division Part-Heard Matters",
-      counselLead: "Adv. Vikramaditya Roy & Sr. Adv. Associate",
+      stage: "Witness Cross-Examination",
+      filings: "08 Exhibits Indexed",
+      milestones: "2 of 4 Milestones Complete",
+      note: "Section 34 technical expert cross-examination underway. Pleadings, Section 31 dispute ledger, and 8 evidentiary exhibits bound in chamber workspace.",
+      benchOrder: "Procedural Order #12: Technical cross-examination timetable confirmed for 28 Nov",
+      nextAction: "Brief Senior Advocate on engineering defect ledger and prepare witness cross notes",
     },
     {
       id: "H-03",
-      caseNum: "Arb. Pet. 88/2026",
-      parties: "Tata Power SED v. EPC Infra Ltd.",
-      court: "Arbitral Tribunal",
-      hall: "Tribunal Chamber Hall A",
-      time: "Tomorrow · 04:00 PM",
-      advocate: "Adv. Rajeshwar Sharma",
-      status: "Arguments Ready",
-      statusColor: "bg-blue-50 text-blue-800 border-blue-200",
-      previousNotes:
-        "Sole Arbitrator completed marking of documentary exhibits. Directions issued for expert deposition.",
-      nextAction:
-        "Cross-examination of claimant witness CW-1 on engineering claim valuation ledger.",
-      benchOrder:
-        "Affidavit of evidence of CW-1 taken on record; respondent granted permission for cross-examination in 2 sittings.",
-      limitation: "Tribunal mandate extended by 6 months under Section 29A(4) Arbitration Act.",
-      causeListItem: "Private Arbitral Chamber · Hearing Session 4 of 6",
-      counselLead: "Adv. Rajeshwar Sharma & Adv. Ananya Roy",
+      caseNum: "CS(COMM) 512/2026",
+      parties: "Reliance Retail Enterprises",
+      court: "Delhi High Court",
+      hall: "Court Hall 3 · Commercial Division",
+      time: "02 Dec 2026",
+      advocate: "Adv. Vikramaditya Roy",
+      status: "Pleadings Complete",
+      statusColor: "bg-slate-100 text-slate-800 border-slate-300",
+      stage: "Final Arguments on Relief",
+      filings: "22 Documents Filed",
+      milestones: "4 of 5 Milestones Complete",
+      note: "Notice of motion issued and advance rejoinder served. Commercial division bench scheduled for final oral arguments on patent infringement.",
+      benchOrder: "Formal notice issued; interim protection maintained pending disposal of arguments",
+      nextAction: "Tender 3 sets of indexed precedent books with High Court commercial rulings",
     },
     {
       id: "H-04",
-      caseNum: "SLP(C) 18492/2026",
-      parties: "Horizon Infrastructure v. State & Anr.",
-      court: "Supreme Court of India",
-      hall: "Court Hall 1 · Hon'ble Chief Justice",
-      time: "02 Dec 2026 · 11:00 AM",
-      advocate: "Sr. Adv. Rajeshwar Sharma",
-      status: "Advance List",
-      statusColor: "bg-purple-50 text-purple-800 border-purple-200",
-      previousNotes:
-        "Caveat lodged by State respondent entered. Convenience compendium with SCC citations placed before bench.",
-      nextAction:
-        "Mention for urgent listing before constitutional bench regarding land acquisition relief.",
-      benchOrder:
-        "Special Leave Petition tagged with lead batch matter; liberty granted to mention before bench.",
-      limitation: "Counter-affidavit in 4 weeks pursuant to Supreme Court Rules 2013.",
-      causeListItem: "Supreme Court Advance Cause List · Item #28",
-      counselLead: "Sr. Adv. Rajeshwar Sharma (AOR: Adv. P. V. Raman)",
+      caseNum: "CP(IB) 119/2026",
+      parties: "Monarch Aviation Services",
+      court: "NCLT Principal Bench",
+      hall: "Court Hall 2 · Hon'ble Member (J)",
+      time: "05 Dec 2026",
+      advocate: "Adv. Kabir Sen",
+      status: "Notice Issued",
+      statusColor: "bg-amber-50 text-amber-800 border-amber-200",
+      stage: "Section 9 Scrutiny Window",
+      filings: "06 Documents Filed",
+      milestones: "1 of 4 Milestones Complete",
+      note: "Pre-existing operational dispute documentation and reconciliation certificates annexed for corporate debtor defence against insolvency admission.",
+      benchOrder: "Notice returnable in 10 days; corporate debtor granted time to place reply on record",
+      nextAction: "File sworn reply affidavit proving pre-existing dispute under Section 8(2)(a)",
     },
     {
       id: "H-05",
-      caseNum: "CP (IB) 320/2026",
-      parties: "State Bank of India v. Apex Metals Ltd.",
-      court: "NCLT Principal Bench",
-      hall: "Court Hall 2 · Hon'ble Member (J)",
-      time: "04 Dec 2026 · 11:30 AM",
-      advocate: "Adv. Kabir Sen",
-      status: "Section 7 Hearing",
-      statusColor: "bg-rose-50 text-rose-800 border-rose-200",
-      previousNotes:
-        "Section 7 application under IBC admitted for scrutiny. Financial debt default records authenticated by NeSL.",
-      nextAction:
-        "Final arguments on admission of CIRP and appointment of Interim Resolution Professional (IRP).",
-      benchOrder:
-        "Corporate debtor granted final indulgence of 5 days to place debt restructuring proof on record.",
-      limitation: "Statutory 14-day IBC Section 7 timeline under scrutiny.",
-      causeListItem: "NCLT Principal Bench Cause List · Priority Item #06",
-      counselLead: "Adv. Kabir Sen & Insolvency Professional Team",
+      caseNum: "SLP(C) 18421/2026",
+      parties: "Godrej Commercial Assets",
+      court: "Supreme Court of India",
+      hall: "Court Hall 1 · Hon'ble Chief Justice",
+      time: "08 Dec 2026",
+      advocate: "Sr. Adv. Rajeshwar Sharma",
+      status: "Admitted",
+      statusColor: "bg-blue-50 text-blue-800 border-blue-200",
+      stage: "Constitutional Bench Disposal",
+      filings: "18 Documents Filed",
+      milestones: "4 of 5 Milestones Complete",
+      note: "Special Leave Petition tagged with lead constitutional question. Convenience compilation with Supreme Court Cases (SCC) citations bound for oral advocacy.",
+      benchOrder: "Notice issued on stay application; record of proceedings tagged with lead appeal",
+      nextAction: "Bind 3 sets of indexed precedent books with SCC headnotes for Chief Justice bench",
     },
     {
       id: "H-06",
-      caseNum: "FAO(OS) 144/2026",
-      parties: "Godrej Consumer v. Paramount FMCG",
-      court: "Delhi High Court",
-      hall: "Court Hall 7 · Division Bench",
-      time: "07 Dec 2026 · 03:00 PM",
-      advocate: "Adv. Ananya Roy",
-      status: "Regular List",
+      caseNum: "FA 244/2026",
+      parties: "Hindustan Unilever Ltd.",
+      court: "Bombay High Court",
+      hall: "Court Hall 6 · Appellate Division",
+      time: "12 Dec 2026",
+      advocate: "Adv. Meenakshi Sundaram",
+      status: "Admitted",
       statusColor: "bg-slate-100 text-slate-800 border-slate-300",
-      previousNotes:
-        "Division bench issued notice on trademark appeal against single judge injunction order.",
-      nextAction:
-        "Respond to stay modification plea and submit trademark comparison charts with market samples.",
-      benchOrder:
-        "Status quo order on trade dress maintained pending final disposal of first appeal.",
-      limitation: "Rejoinder submissions due in 14 days under Original Side Appellate Rules.",
-      causeListItem: "Division Bench II Cause List · Regular Hearing Item #19",
-      counselLead: "Adv. Ananya Roy & Adv. Vikramaditya Roy",
+      stage: "Paper Book Examination",
+      filings: "16 Documents Filed",
+      milestones: "3 of 5 Milestones Complete",
+      note: "First appeal admitted against single bench commercial order. Compilation of lower court documentary exhibits underway for paper book binding.",
+      benchOrder: "Appellate division directed preparation of certified trial court evidence record",
+      nextAction: "Inspect registry paper book proofs and verify certified copies of exhibit ledger",
+    },
+    {
+      id: "H-07",
+      caseNum: "OMP(I) 642/2026",
+      parties: "Larsen & Toubro EPC",
+      court: "Delhi High Court",
+      hall: "Court Hall 8 · Arbitration Bench",
+      time: "16 Dec 2026",
+      advocate: "Adv. Ananya Roy",
+      status: "Active Litigation",
+      statusColor: "bg-blue-50 text-blue-800 border-blue-200",
+      stage: "Section 9 Injunction Relief",
+      filings: "28 Documents Filed",
+      milestones: "2 of 4 Milestones Complete",
+      note: "Petition challenging arbitral award on grounds of patent illegality. Complete arbitral record and tribunal transcripts indexed under High Court filing.",
+      benchOrder: "Notice issued to respondent; statutory deposit of arbitral sum verified by Registry",
+      nextAction: "Draft concise list of dates with cross-references to arbitrator record pages",
     },
   ];
 
@@ -815,7 +825,7 @@ function HearingUpdatesDashboard() {
   };
 
   // Continuous animation cycle: Glides directly onto row, clicks to open dossier,
-  // THEN HIDES cursor while viewing, then REAPPEARS at Close (X) button, clicks to close, and repeats for next row!
+  // rests on the card so viewer can read, then glides to Close (X) button, clicks to close, and repeats for next row!
   useEffect(() => {
     if (isPaused) return;
 
@@ -841,25 +851,18 @@ function HearingUpdatesDashboard() {
         setIsClicking(true);
         setHighlightedRowIndex(rowIndex);
 
-        // 3. Open dossier with exact data of that clicked row, AND IMMEDIATELY HIDE CURSOR!
+        // 3. Open dossier with exact data of that clicked row
         openTimer = setTimeout(() => {
           setIsClicking(false);
           setSelectedHearingId(hearings[rowIndex].id);
-          setCursorVisible(false); // <--- HIDE MOUSE CURSOR WHILE MODAL IS OPEN!
 
-          // 4. Leave dossier open so viewer reads with zero cursor obstruction!
-          // After 3.2s reading time, cursor REAPPEARS to close the tab!
+          // 4. Cursor rests on the dossier so viewer reads (matching video!)
+          // After 2.8s reading time, cursor smoothly glides directly to Close (X) button
           moveToCloseTimer = setTimeout(() => {
             const closeCoords = getCloseBtnCoordinates();
 
-            // Place cursor slightly offset and make visible
-            setCursorCoords({ x: closeCoords.x + 35, y: closeCoords.y + 35 });
-            setCursorVisible(true); // <--- MOUSE REAPPEARS TO CLOSE THE TAB!
-
             // Smooth glide directly onto the X button
-            setTimeout(() => {
-              setCursorCoords(closeCoords);
-            }, 30);
+            setCursorCoords(closeCoords);
 
             // 5. Once cursor arrives at Close (X) button (550ms), click it!
             clickCloseTimer = setTimeout(() => {
@@ -871,14 +874,14 @@ function HearingUpdatesDashboard() {
                 setSelectedHearingId(null);
                 setHighlightedRowIndex(null);
 
-                // 7. Move to next row in sequence (0 -> 1 -> ... -> length - 1 -> 0)
+                // 7. Move to next row in sequence (0 -> 1 -> 2 -> ... -> 6 -> 0)
                 const nextRow = (rowIndex + 1) % hearings.length;
                 moveTimer = setTimeout(() => {
                   runStep(nextRow);
                 }, 400);
               }, 250);
             }, 550);
-          }, 3200); // 3.2s reading time with hidden cursor
+          }, 2800);
         }, 260);
       }, 650);
     };
@@ -992,9 +995,11 @@ function HearingUpdatesDashboard() {
                   >
                     <td className="py-2 px-3">
                       <span className="font-semibold text-slate-900 block group-hover:text-[#17324D] leading-tight">
-                        {h.caseNum} · {h.parties}
+                        {h.parties}
                       </span>
-                      <span className="text-[9px] text-slate-500 font-mono">{h.hall}</span>
+                      <span className="text-[9px] text-slate-500 font-mono">
+                        {h.caseNum} · {h.hall}
+                      </span>
                     </td>
                     <td className="py-2 px-3">
                       <span className="font-semibold text-slate-800 text-[10px] block">{h.time}</span>
@@ -1064,7 +1069,7 @@ function HearingUpdatesDashboard() {
         </motion.div>
       )}
 
-      {/* Interactive Detail Modal Drawer with Zero White Space & Rich Legal Hearing Data */}
+      {/* Interactive Detail Modal Drawer with Zero White Space & Exact Video Aesthetic */}
       <AnimatePresence>
         {activeHearing && (
           <motion.div
@@ -1074,93 +1079,74 @@ function HearingUpdatesDashboard() {
             transition={{ type: "spring", stiffness: 420, damping: 30 }}
             className="absolute inset-x-2.5 sm:inset-x-3 bottom-2.5 sm:bottom-3 top-14 sm:top-16 bg-white rounded-xl border border-slate-200/95 shadow-2xl p-3 sm:p-4 text-left z-30 flex flex-col justify-between overflow-y-auto"
           >
-            <div className="space-y-2">
+            <div>
               {/* Header */}
               <div className="flex items-center justify-between pb-2 border-b border-slate-100">
                 <div className="flex items-center gap-2">
                   <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
-                  <span className="text-[11px] font-bold text-[#17324D] uppercase tracking-wider font-mono">
-                    Judicial Hearing Dossier · {activeHearing.caseNum}
+                  <span className="text-xs font-bold text-[#17324D] uppercase tracking-wider font-mono">
+                    Case Dossier · {activeHearing.caseNum}
+                  </span>
+                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200/80 font-mono">
+                    Privileged
                   </span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-[9.5px] font-mono px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">
-                    Privileged Cause List
-                  </span>
-                  <button
-                    ref={closeBtnRef}
-                    onClick={() => {
-                      setSelectedHearingId(null);
-                      setHighlightedRowIndex(null);
-                    }}
-                    className="size-6 rounded flex items-center justify-center hover:bg-slate-100 text-slate-500 hover:text-slate-900 transition-colors cursor-pointer border border-slate-200/60"
-                    aria-label="Close dossier"
-                  >
-                    <X className="size-3.5" />
-                  </button>
-                </div>
+                <button
+                  ref={closeBtnRef}
+                  onClick={() => {
+                    setSelectedHearingId(null);
+                    setHighlightedRowIndex(null);
+                  }}
+                  className="size-6 rounded-md flex items-center justify-center hover:bg-slate-100 text-slate-500 hover:text-slate-900 transition-colors cursor-pointer border border-slate-200/70"
+                  title="Close dossier"
+                >
+                  <X className="size-3.5" />
+                </button>
               </div>
 
-              {/* Title & Court Venue */}
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <h4 className="font-serif text-sm sm:text-base font-normal text-slate-900 leading-snug">
-                    {activeHearing.parties}
-                  </h4>
-                  <p className="text-[11px] text-slate-500 font-mono mt-0.5">
-                    {activeHearing.court} · {activeHearing.hall}
-                  </p>
-                </div>
-                <span className={cn("text-[9.5px] font-bold px-2 py-0.5 rounded border uppercase font-mono shrink-0", activeHearing.statusColor)}>
-                  {activeHearing.status}
-                </span>
+              {/* Title & Forum */}
+              <div className="pt-2">
+                <h4 className="font-serif text-base font-normal text-slate-900 leading-tight">
+                  {activeHearing.parties}
+                </h4>
+                <p className="text-[10.5px] text-slate-500 font-mono mt-0.5">
+                  Forum: {activeHearing.court} · Case ID: {activeHearing.id}
+                </p>
               </div>
 
-              {/* 4 Metric Chips */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 pt-1">
+              {/* 4 Information Parameter Cards */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs pt-2.5">
                 <div className="p-2 rounded-lg bg-slate-50 border border-slate-200/80">
-                  <span className="text-[8.5px] uppercase font-bold text-slate-400 block">Assigned Counsel</span>
+                  <span className="text-[8.5px] uppercase font-bold text-slate-400 block">Lead Advocate</span>
                   <span className="font-semibold text-slate-800 text-[10.5px] block truncate">{activeHearing.advocate}</span>
                 </div>
                 <div className="p-2 rounded-lg bg-slate-50 border border-slate-200/80">
-                  <span className="text-[8.5px] uppercase font-bold text-slate-400 block">Court Time</span>
-                  <span className="font-semibold text-blue-700 text-[10.5px] block truncate">{activeHearing.time}</span>
+                  <span className="text-[8.5px] uppercase font-bold text-slate-400 block">Current Stage</span>
+                  <span className="font-semibold text-blue-700 text-[10.5px] block truncate">{activeHearing.stage}</span>
                 </div>
                 <div className="p-2 rounded-lg bg-slate-50 border border-slate-200/80">
-                  <span className="text-[8.5px] uppercase font-bold text-slate-400 block">Cause List Item</span>
-                  <span className="font-semibold text-slate-800 text-[10.5px] block truncate">{activeHearing.status}</span>
+                  <span className="text-[8.5px] uppercase font-bold text-slate-400 block">Next Court Date</span>
+                  <span className="font-semibold text-slate-800 text-[10.5px] block truncate">{activeHearing.time} · {activeHearing.hall}</span>
                 </div>
                 <div className="p-2 rounded-lg bg-slate-50 border border-slate-200/80">
-                  <span className="text-[8.5px] uppercase font-bold text-slate-400 block">Board Sync</span>
-                  <span className="font-semibold text-emerald-700 text-[10.5px] block truncate">eCourts Live</span>
+                  <span className="text-[8.5px] uppercase font-bold text-slate-400 block">Filings Bound</span>
+                  <span className="font-semibold text-emerald-700 text-[10.5px] block truncate">{activeHearing.filings}</span>
                 </div>
               </div>
 
-              {/* Previous Proceeding History Box */}
-              <div className="p-2.5 rounded-lg bg-slate-50/90 border border-slate-200/90 text-[10.5px] space-y-1">
-                <strong className="text-slate-800 block text-[10px] uppercase font-semibold text-slate-500">
-                  Previous Proceeding History:
+              {/* Procedural Milestone Note */}
+              <div className="p-2.5 mt-2 rounded-lg bg-[#FAF8F5] border border-amber-200/70 text-[10.5px] text-slate-700 leading-relaxed">
+                <strong className="text-slate-900 block mb-0.5 text-[10px] uppercase font-semibold text-[#B48652]">
+                  Procedural Milestone Note:
                 </strong>
-                <p className="text-slate-700 text-[10.5px] leading-relaxed">
-                  {activeHearing.previousNotes}
-                </p>
+                {activeHearing.note}
               </div>
 
-              {/* Arguing Counsel Action Plan Box */}
-              <div className="p-2.5 rounded-lg bg-[#FAF8F5] border border-amber-200/80 text-[10.5px] space-y-1">
-                <strong className="text-amber-900 block text-[10px] uppercase font-semibold text-[#B48652]">
-                  Arguing Counsel Action Plan:
-                </strong>
-                <p className="text-slate-700 text-[10.5px] leading-relaxed">
-                  {activeHearing.nextAction}
-                </p>
-              </div>
-
-              {/* Two Detail Boxes: Recent Bench Order & Statutory Limitation */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10.5px]">
-                <div className="p-2 rounded-lg bg-slate-50/80 border border-slate-200/80 space-y-0.5">
+              {/* Two Detail Boxes: Recent Judicial Order & Assigned Action Item */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 text-[10.5px]">
+                <div className="p-2.5 rounded-lg bg-slate-50/80 border border-slate-200/80 space-y-1">
                   <div className="flex items-center justify-between text-[9px] uppercase font-bold text-slate-500">
-                    <span>Recent Bench Order Transcript</span>
+                    <span>Recent Judicial Order</span>
                     <span className="text-emerald-700 font-semibold">Verified</span>
                   </div>
                   <p className="text-slate-700 leading-snug text-[10px]">
@@ -1168,34 +1154,52 @@ function HearingUpdatesDashboard() {
                   </p>
                 </div>
 
-                <div className="p-2 rounded-lg bg-blue-50/50 border border-blue-200/70 space-y-0.5">
+                <div className="p-2.5 rounded-lg bg-blue-50/50 border border-blue-200/70 space-y-1">
                   <div className="flex items-center justify-between text-[9px] uppercase font-bold text-blue-900">
-                    <span>Statutory Limitation &amp; Step</span>
-                    <span className="text-blue-700 font-semibold">Mandatory</span>
+                    <span>Assigned Action Item</span>
+                    <span className="text-blue-700 font-semibold">Urgent</span>
                   </div>
                   <p className="text-slate-700 leading-snug text-[10px]">
-                    {activeHearing.limitation}
+                    {activeHearing.nextAction}
                   </p>
                 </div>
               </div>
 
-              {/* Daily Board Status Strip */}
-              <div className="p-2 rounded-lg bg-slate-50/90 border border-slate-200/80 flex items-center justify-between text-[10px] text-slate-600">
+              {/* Matter Taxonomy & Privilege Strip */}
+              <div className="p-2 mt-2 rounded-lg bg-slate-50/90 border border-slate-200/80 flex items-center justify-between text-[10px] text-slate-600">
                 <div className="flex items-center gap-1.5 truncate">
-                  <span className="font-semibold text-slate-800">Daily Board Status:</span>
-                  <span className="text-slate-500 font-mono truncate">{activeHearing.causeListItem}</span>
+                  <span className="font-semibold text-slate-800">Matter Taxonomy:</span>
+                  <span className="text-slate-500 font-mono truncate">Judicial Hearings &gt; Daily Cause List Sync &gt; Bench Docket</span>
                 </div>
                 <span className="shrink-0 font-medium text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/70 text-[9px] font-mono">
-                  Cause List Synced
+                  Daily Board Synced
                 </span>
               </div>
             </div>
 
-            {/* Footer */}
-            <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs shrink-0 mt-2">
-              <span className="text-[11px] text-slate-600 font-mono">
-                Advocate Lead: {activeHearing.counselLead}
-              </span>
+            {/* Dossier Footer with Stage Progress */}
+            <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs shrink-0 mt-1">
+              <div className="space-y-1">
+                <span className="text-[11px] text-slate-600 font-mono block">
+                  Case Stage: {activeHearing.milestones}
+                </span>
+                <div className="w-36 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                  <div
+                    className="h-full bg-blue-600 rounded-full transition-all duration-500"
+                    style={{
+                      width: activeHearing.milestones.includes("4 of 5")
+                        ? "80%"
+                        : activeHearing.milestones.includes("3 of 5")
+                        ? "60%"
+                        : activeHearing.milestones.includes("2 of 4")
+                        ? "50%"
+                        : activeHearing.milestones.includes("1 of 4")
+                        ? "25%"
+                        : "60%",
+                    }}
+                  />
+                </div>
+              </div>
               <button
                 onClick={() => {
                   setSelectedHearingId(null);
@@ -1203,7 +1207,7 @@ function HearingUpdatesDashboard() {
                 }}
                 className="px-3.5 py-1.5 rounded-md bg-[#17324D] hover:bg-[#102438] text-white text-xs font-semibold cursor-pointer shadow-2xs transition-colors"
               >
-                Close Hearing Dossier
+                Back to Case List
               </button>
             </div>
           </motion.div>
@@ -2041,7 +2045,7 @@ export interface FeatureItem {
 const FEATURES: FeatureItem[] = [
   {
     id: "feature-01",
-    categoryLabel: "FEATURE 01 / CLIENT & CASE MANAGEMENT",
+    categoryLabel: "CLIENT & CASE MANAGEMENT",
     navLabel: "Client & Case Management",
     headline: "Manage every client and case in one workspace.",
     description:
@@ -2056,7 +2060,7 @@ const FEATURES: FeatureItem[] = [
   },
   {
     id: "feature-02",
-    categoryLabel: "FEATURE 02 / HEARING UPDATES",
+    categoryLabel: "HEARING UPDATES",
     navLabel: "Hearing Updates",
     headline: "Never miss a hearing or critical court date.",
     description:
@@ -2071,7 +2075,7 @@ const FEATURES: FeatureItem[] = [
   },
   {
     id: "feature-03",
-    categoryLabel: "FEATURE 03 / DOCUMENT OCR & MANAGEMENT",
+    categoryLabel: "DOCUMENT OCR & MANAGEMENT",
     navLabel: "Document OCR & Management",
     headline: "Turn legal documents into searchable information.",
     description:
@@ -2086,7 +2090,7 @@ const FEATURES: FeatureItem[] = [
   },
   {
     id: "feature-04",
-    categoryLabel: "FEATURE 04 / LEGAL INTELLIGENCE & ECOURTS",
+    categoryLabel: "LEGAL INTELLIGENCE & ECOURTS",
     navLabel: "Legal Intelligence & eCourts",
     headline: "Stay informed with live court intelligence.",
     description:
@@ -2101,7 +2105,7 @@ const FEATURES: FeatureItem[] = [
   },
   {
     id: "feature-05",
-    categoryLabel: "FEATURE 05 / ROLE-BASED ACCESS CONTROL",
+    categoryLabel: "ROLE-BASED ACCESS CONTROL",
     navLabel: "Role-Based Access Control",
     headline: "The right information for the right person.",
     description:
@@ -2116,7 +2120,7 @@ const FEATURES: FeatureItem[] = [
   },
   {
     id: "feature-06",
-    categoryLabel: "FEATURE 06 / COMMUNICATION",
+    categoryLabel: "COMMUNICATION",
     navLabel: "Communication",
     headline: "Keep every legal conversation connected.",
     description:
@@ -2236,13 +2240,13 @@ export function LegalXFeaturesShowcase() {
                       className="inline-flex items-center gap-2 bg-[#17324D] hover:bg-[#102438] text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-lg shadow-2xs transition-all cursor-pointer"
                     >
                       <span>Start Free Trial</span>
-                      <ArrowRight className="size-3.5 text-[#B48652]" />
+                      <ArrowRight className="size-3.5 text-white" />
                     </a>
                     <a
                       href="/company#contact"
                       className="inline-flex items-center gap-2 border border-[#D8DDD9] hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-lg transition-all cursor-pointer"
                     >
-                      <span>Book Demo Walkthrough</span>
+                      <span>Contact Us</span>
                     </a>
                   </motion.div>
                 </motion.div>
