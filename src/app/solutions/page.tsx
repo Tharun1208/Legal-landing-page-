@@ -8,6 +8,7 @@ import { MarketingHeader } from "@/components/marketing/layout/MarketingHeader";
 import { MarketingFooter } from "@/components/marketing/layout/MarketingFooter";
 import { PreFooterCTA } from "@/components/marketing/layout/PreFooterCTA";
 import { Container } from "@/components/marketing/common/Container";
+import { PricingCardsSection } from "@/components/marketing/pricing/PricingCardsSection";
 import { cn } from "@/utils/cn";
 
 const framerEase = [0.22, 1, 0.36, 1] as const;
@@ -264,6 +265,9 @@ export default function SolutionsPage() {
             </AnimatePresence>
           </Container>
         </section>
+
+        {/* Pricing Cards Section (Immediately following 'Built for the way your firm works') */}
+        <PricingCardsSection bgLight={false} />
 
         {/* Pre-footer CTA */}
         <PreFooterCTA />

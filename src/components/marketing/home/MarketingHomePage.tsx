@@ -9,6 +9,7 @@ import { ContentRevealSection } from "./ContentRevealSection";
 import { PracticesSection } from "./PracticesSection";
 import { PlatformShowcaseSection } from "./PlatformShowcaseSection";
 import { HomeSolutionsSection } from "./HomeSolutionsSection";
+import { PricingCardsSection } from "../pricing/PricingCardsSection";
 import { HomeGetStartedSection } from "./HomeGetStartedSection";
 import { TestimonialsSection } from "./TestimonialsSection";
 import { InsightsSection } from "./InsightsSection";
@@ -35,6 +36,9 @@ export function MarketingHomePage() {
 
         {/* 4. Solutions by Role: Managing Partners, Advocates, Associates, Clients */}
         <HomeSolutionsSection />
+
+        {/* 4.5 Transparent Pricing Cards (Immediately after 'Built for the way your firm works') */}
+        <PricingCardsSection />
 
         {/* 5. How to Get Started: 4-Step Interactive Onboarding Rail */}
         <HomeGetStartedSection />
