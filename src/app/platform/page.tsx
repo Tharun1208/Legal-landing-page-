@@ -7,6 +7,7 @@ import { MarketingHeader } from "@/components/marketing/layout/MarketingHeader";
 import { MarketingFooter } from "@/components/marketing/layout/MarketingFooter";
 import { PreFooterCTA } from "@/components/marketing/layout/PreFooterCTA";
 import { Container } from "@/components/marketing/common/Container";
+import { MattersCaseDemoCard } from "@/components/marketing/platform/MattersCaseDemoCard";
 
 const framerEase = [0.22, 1, 0.36, 1] as const;
 
@@ -201,7 +202,7 @@ export default function PlatformPage() {
                 </ul>
               </motion.div>
 
-              {/* Card with Image on Top */}
+              {/* Interactive Demo Card using section content (Identical to Solutions page See the firm without chasing updates) */}
               <motion.div
                 initial={{ opacity: 0, y: 28 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -209,35 +210,7 @@ export default function PlatformPage() {
                 transition={{ duration: 0.85, delay: 0.1, ease: framerEase }}
                 className="lg:col-span-6"
               >
-                <div className="border border-[#D8DDD9] rounded-lg overflow-hidden bg-[#F6F5F0] shadow-sm hover:shadow-md hover:border-[#17324D] transition-all group">
-                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#F6F5F0] border-b border-[#D8DDD9]">
-                    <img
-                      src="/images/platform/matters-preview.jpg"
-                      alt="Aarav Infrastructure v. State matter workspace"
-                      className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="p-6 space-y-4">
-                    <div className="flex items-center justify-between text-xs border-b border-[#D8DDD9] pb-3">
-                      <strong className="text-base font-serif text-[#111820]">Aarav v. State</strong>
-                      <span className="px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-semibold">Active</span>
-                    </div>
-                    <div className="space-y-2.5 text-xs text-[#657078]">
-                      <div className="flex justify-between py-1 border-b border-[#D8DDD9]/60">
-                        <span>CNR</span>
-                        <span className="font-mono font-medium text-[#111820]">KAR-HC-2026-0042</span>
-                      </div>
-                      <div className="flex justify-between py-1 border-b border-[#D8DDD9]/60">
-                        <span>Priority</span>
-                        <span className="text-amber-800 font-semibold">Critical</span>
-                      </div>
-                      <div className="flex justify-between py-1">
-                        <span>Next hearing</span>
-                        <span className="font-semibold text-[#111820]">30 October 2026</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                <MattersCaseDemoCard />
               </motion.div>
             </div>
           </Container>
