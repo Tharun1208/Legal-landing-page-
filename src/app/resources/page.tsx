@@ -347,19 +347,19 @@ export default function ResourcesPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#111820] font-sans selection:bg-[#E8EFF3] selection:text-[#17324D]">
+    <div className="min-h-screen flex flex-col bg-[#F6F5F0] text-[#111820] font-sans selection:bg-[#E8EFF3] selection:text-[#17324D]">
       <MarketingHeader />
 
       <main className="flex-1">
         {/* ── Page Hero with 3-Section Anchor Navigator ── */}
-        <section className="pt-16 pb-12 sm:pt-20 sm:pb-16 border-b border-slate-100 bg-[#FCFCFD]">
+        <section className="pt-16 pb-12 sm:pt-20 sm:pb-16 border-b border-[#D8DDD9] bg-[#F6F5F0]">
           <Container>
             <div className="max-w-3xl space-y-4 text-left">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-xs font-semibold uppercase tracking-wider text-[#17324D]">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 border border-[#D8DDD9] text-xs font-semibold uppercase tracking-wider text-[#17324D] shadow-2xs">
                 <Scale className="size-3.5 text-[#B48652]" />
                 <span>Legal Hub · Practice Resources</span>
               </div>
-              <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-extrabold tracking-tight text-slate-900 leading-[1.08]">
+              <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-serif font-normal tracking-tight text-[#111820] leading-[1.08]">
                 Legal Resources, Templates &amp; News
               </h1>
               <p className="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed font-normal">
@@ -370,21 +370,21 @@ export default function ResourcesPage() {
               <div className="pt-3 flex flex-wrap items-center gap-2.5">
                 <a
                   href="#templates-section"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-slate-200 hover:border-[#17324D] text-xs font-semibold text-slate-700 hover:text-[#17324D] shadow-xs transition-colors"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#D8DDD9] hover:border-[#17324D] text-xs font-semibold text-slate-700 hover:text-[#17324D] shadow-xs transition-colors"
                 >
                   <FileText className="size-3.5 text-[#B48652]" />
                   <span>1. Legal Templates</span>
                 </a>
                 <a
                   href="#news-section"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-slate-200 hover:border-[#17324D] text-xs font-semibold text-slate-700 hover:text-[#17324D] shadow-xs transition-colors"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#D8DDD9] hover:border-[#17324D] text-xs font-semibold text-slate-700 hover:text-[#17324D] shadow-xs transition-colors"
                 >
                   <Newspaper className="size-3.5 text-blue-600" />
                   <span>2. Law Updates &amp; Live Court</span>
                 </a>
                 <a
                   href="#guides-section"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-slate-200 hover:border-[#17324D] text-xs font-semibold text-slate-700 hover:text-[#17324D] shadow-xs transition-colors"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#D8DDD9] hover:border-[#17324D] text-xs font-semibold text-slate-700 hover:text-[#17324D] shadow-xs transition-colors"
                 >
                   <BookOpen className="size-3.5 text-emerald-600" />
                   <span>3. Operational Guides</span>
@@ -397,7 +397,7 @@ export default function ResourcesPage() {
         {/* ═════════════════════════════════════════════════════════════
             SECTION 1: LEGAL TEMPLATES (FOR FIRMS AND CLIENTS)
            ═════════════════════════════════════════════════════════════ */}
-        <section id="templates-section" className="py-16 sm:py-20 border-b border-slate-100 bg-white">
+        <section id="templates-section" className="py-16 sm:py-20 border-b border-[#D8DDD9] bg-[#F6F5F0]">
           <Container>
             {/* Section Header */}
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
@@ -406,7 +406,7 @@ export default function ResourcesPage() {
                   <FileCheck2 className="size-4" />
                   <span>Section 01 · Legal Templates</span>
                 </div>
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                <h2 className="text-3xl sm:text-4xl font-serif font-normal text-[#111820] tracking-tight">
                   Free Legal Templates for Law Firms &amp; Clients
                 </h2>
                 <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -426,10 +426,10 @@ export default function ResourcesPage() {
                 return (
                   <div
                     key={tpl.id}
-                    className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs hover:shadow-md hover:border-[#17324D]/40 transition-all duration-300 flex flex-col group text-left"
+                    className="bg-white border border-[#D8DDD9] rounded-2xl overflow-hidden shadow-xs hover:shadow-md hover:border-[#17324D] transition-all duration-300 flex flex-col group text-left"
                   >
                     {/* Unique Topic SVG Illustration */}
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100 border-b border-slate-100">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100 border-b border-[#D8DDD9]">
                       <SvgComponent className="w-full h-full object-cover select-none transition-transform duration-500 group-hover:scale-102" />
                       
                       {/* Top Badges */}
@@ -457,7 +457,7 @@ export default function ResourcesPage() {
                         </p>
                       </div>
 
-                      <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
+                      <div className="pt-3 border-t border-[#D8DDD9] flex items-center justify-between">
                         <span className="text-[11px] text-slate-400 font-mono">
                           {tpl.downloads}
                         </span>
@@ -492,7 +492,7 @@ export default function ResourcesPage() {
         {/* ═════════════════════════════════════════════════════════════
             SECTION 2: LEGAL NEWS, STATUTORY AMENDMENTS & LIVE COURT SYNC
            ═════════════════════════════════════════════════════════════ */}
-        <section id="news-section" className="py-16 sm:py-20 border-b border-slate-100 bg-[#F8FAFC]">
+        <section id="news-section" className="py-16 sm:py-20 border-b border-[#D8DDD9] bg-[#F6F5F0]">
           <Container>
             {/* Section Header */}
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
@@ -501,7 +501,7 @@ export default function ResourcesPage() {
                   <Newspaper className="size-4" />
                   <span>Section 02 · Law Updates &amp; Live Court Intelligence</span>
                 </div>
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                <h2 className="text-3xl sm:text-4xl font-serif font-normal text-[#111820] tracking-tight">
                   Recent Legal Amendments &amp; Live Court Feed
                 </h2>
                 <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -509,14 +509,14 @@ export default function ResourcesPage() {
                 </p>
               </div>
 
-              <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-800 self-start md:self-end">
+              <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-800 self-start md:self-end shadow-2xs">
                 <Radio className="size-3 text-emerald-600 animate-pulse" />
                 <span>eCourts Live Sync Active</span>
               </div>
             </div>
 
             {/* Live Courtroom Intelligence Feed Box */}
-            <div className="mb-12 rounded-2xl bg-white border border-slate-200 p-6 sm:p-7 shadow-xs text-left">
+            <div className="mb-12 rounded-2xl bg-white border border-[#D8DDD9] p-6 sm:p-7 shadow-xs text-left">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-3">
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#17324D]">
@@ -576,11 +576,11 @@ export default function ResourcesPage() {
                 return (
                   <div
                     key={item.id}
-                    className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-shadow duration-300 flex flex-col justify-between"
+                    className="bg-white border border-[#D8DDD9] rounded-2xl overflow-hidden shadow-xs hover:shadow-md hover:border-[#17324D] transition-all duration-300 flex flex-col justify-between"
                   >
                     <div>
                       {/* Topic SVG Illustration */}
-                      <div className="relative aspect-[21/9] w-full overflow-hidden bg-slate-100 border-b border-slate-100">
+                      <div className="relative aspect-[21/9] w-full overflow-hidden bg-slate-100 border-b border-[#D8DDD9]">
                         <SvgComponent className="w-full h-full object-cover select-none" />
                         
                         <div className="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none">
@@ -647,7 +647,7 @@ export default function ResourcesPage() {
         {/* ═════════════════════════════════════════════════════════════
             SECTION 3: GUIDES & OPERATIONAL INSIGHTS (Exact Reference Design)
            ═════════════════════════════════════════════════════════════ */}
-        <section id="guides-section" className="py-16 sm:py-20 bg-white">
+        <section id="guides-section" className="py-16 sm:py-20 bg-[#F6F5F0]">
           <Container>
             {/* Section Header */}
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 text-left">
@@ -656,7 +656,7 @@ export default function ResourcesPage() {
                   <BookOpen className="size-4" />
                   <span>Section 03 · Operational Guides</span>
                 </div>
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                <h2 className="text-3xl sm:text-4xl font-serif font-normal text-[#111820] tracking-tight">
                   Our Blog &amp; Insights
                 </h2>
                 <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -669,7 +669,7 @@ export default function ResourcesPage() {
                 <button
                   type="button"
                   onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-200 hover:border-slate-300 bg-white text-xs font-semibold text-slate-700 shadow-xs hover:bg-slate-50 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#D8DDD9] hover:border-slate-400 bg-white text-xs font-semibold text-slate-700 shadow-xs hover:bg-slate-50 transition-colors cursor-pointer"
                 >
                   <SlidersHorizontal className="size-3.5 text-slate-500" />
                   <span>Categories</span>
@@ -684,7 +684,7 @@ export default function ResourcesPage() {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 8, scale: 0.95 }}
                       transition={{ duration: 0.15 }}
-                      className="absolute right-0 mt-2 w-48 rounded-xl bg-white border border-slate-200 shadow-xl py-1.5 z-30 text-left"
+                      className="absolute right-0 mt-2 w-48 rounded-xl bg-white border border-[#D8DDD9] shadow-xl py-1.5 z-30 text-left"
                     >
                       <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
                         Filter by Topic
@@ -724,8 +724,8 @@ export default function ResourcesPage() {
                     onClick={() => setActiveCategory(cat)}
                     className={`whitespace-nowrap px-5 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                       isActive
-                        ? "border border-[#17324D] text-[#17324D] bg-[#17324D]/5 shadow-xs"
-                        : "border border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300 bg-white"
+                        ? "border border-[#17324D] text-white bg-[#17324D] shadow-xs"
+                        : "border border-[#D8DDD9] text-slate-700 hover:text-slate-900 hover:border-slate-400 bg-white"
                     }`}
                   >
                     {cat}
@@ -745,10 +745,10 @@ export default function ResourcesPage() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-50px" }}
                     transition={{ delay: (idx % 3) * 0.08, duration: 0.65, ease: framerEase }}
-                    className="flex flex-col group cursor-pointer"
+                    className="flex flex-col group cursor-pointer bg-white border border-[#D8DDD9] rounded-2xl p-4 sm:p-5 shadow-xs hover:border-[#17324D] hover:shadow-md transition-all duration-300"
                   >
                     {/* Top Vector Container with Geometric Corner Stickers */}
-                    <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-slate-100 shadow-xs group-hover:shadow-md transition-shadow duration-300 border border-slate-100">
+                    <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-slate-100 shadow-2xs border border-slate-100">
                       <SvgComponent className="w-full h-full object-cover select-none transition-transform duration-500 ease-out group-hover:scale-102" />
 
                       {/* Decorative Geometric Stickers Matching Reference Screenshot */}
@@ -805,7 +805,7 @@ export default function ResourcesPage() {
                     </div>
 
                     {/* Card Body */}
-                    <div className="pt-4 sm:pt-5 flex-1 flex flex-col justify-between space-y-3">
+                    <div className="pt-4 flex-1 flex flex-col justify-between space-y-3">
                       <div className="space-y-1.5">
                         {/* Category in Bold */}
                         <div className="text-xs font-bold text-slate-900 group-hover:text-[#17324D] transition-colors">
@@ -849,3 +849,4 @@ export default function ResourcesPage() {
     </div>
   );
 }
+
