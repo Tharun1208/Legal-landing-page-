@@ -5,7 +5,6 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { MarketingHeader } from "@/components/marketing/layout/MarketingHeader";
 import { MarketingFooter } from "@/components/marketing/layout/MarketingFooter";
-import { TrustSection } from "@/components/marketing/home/TrustSection";
 import { PreFooterCTA } from "@/components/marketing/layout/PreFooterCTA";
 import { Container } from "@/components/marketing/common/Container";
 
@@ -658,9 +657,6 @@ export default function PlatformPage() {
             </div>
           </Container>
         </section>
-
-        {/* Trust & Security Credentials */}
-        <TrustSection />
 
         {/* Pre-footer CTA */}
         <PreFooterCTA />
