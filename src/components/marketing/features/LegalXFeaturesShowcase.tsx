@@ -595,29 +595,11 @@ function CaseManagementDashboard() {
               </div>
             </div>
 
-            {/* Dossier Footer with Stage Progress */}
+            {/* Dossier Footer */}
             <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs shrink-0 mt-1">
-              <div className="space-y-1">
-                <span className="text-[11px] text-slate-600 font-mono block">
-                  Case Stage: {activeCase.milestones}
-                </span>
-                <div className="w-36 h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                  <div
-                    className="h-full bg-blue-600 rounded-full transition-all duration-500"
-                    style={{
-                      width: activeCase.milestones.includes("4 of 5")
-                        ? "80%"
-                        : activeCase.milestones.includes("3 of 5")
-                        ? "60%"
-                        : activeCase.milestones.includes("2 of 4")
-                        ? "50%"
-                        : activeCase.milestones.includes("1 of 4")
-                        ? "25%"
-                        : "60%",
-                    }}
-                  />
-                </div>
-              </div>
+              <span className="text-[11px] text-slate-500 font-mono">
+                Assigned Counsel: {activeCase.counsel}
+              </span>
               <button
                 onClick={() => {
                   setSelectedCaseId(null);
@@ -1177,29 +1159,11 @@ function HearingUpdatesDashboard() {
               </div>
             </div>
 
-            {/* Dossier Footer with Stage Progress */}
+            {/* Dossier Footer */}
             <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs shrink-0 mt-1">
-              <div className="space-y-1">
-                <span className="text-[11px] text-slate-600 font-mono block">
-                  Case Stage: {activeHearing.milestones}
-                </span>
-                <div className="w-36 h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                  <div
-                    className="h-full bg-blue-600 rounded-full transition-all duration-500"
-                    style={{
-                      width: activeHearing.milestones.includes("4 of 5")
-                        ? "80%"
-                        : activeHearing.milestones.includes("3 of 5")
-                        ? "60%"
-                        : activeHearing.milestones.includes("2 of 4")
-                        ? "50%"
-                        : activeHearing.milestones.includes("1 of 4")
-                        ? "25%"
-                        : "60%",
-                    }}
-                  />
-                </div>
-              </div>
+              <span className="text-[11px] text-slate-500 font-mono">
+                Assigned Advocate: {activeHearing.advocate}
+              </span>
               <button
                 onClick={() => {
                   setSelectedHearingId(null);
@@ -1222,68 +1186,113 @@ function HearingUpdatesDashboard() {
    ═════════════════════════════════════════════════════════════ */
 function DocumentOcrDashboard() {
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedDocId, setSelectedDocId] = useState<string | null>("DOC-1");
+  const [selectedDocId, setSelectedDocId] = useState<string>("DOC-1");
+  const [targetedDocIndex, setTargetedDocIndex] = useState<number>(0);
+  const [highlightedDocIndex, setHighlightedDocIndex] = useState<number | null>(0);
+  const [isClicking, setIsClicking] = useState<boolean>(false);
+  const [cursorVisible, setCursorVisible] = useState<boolean>(true);
+  const [isPaused, setIsPaused] = useState<boolean>(false);
+  const [cursorCoords, setCursorCoords] = useState<{ x: number; y: number }>({ x: 120, y: 195 });
 
-  const documents = [
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const docRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  interface DocumentRecord {
+    id: string;
+    name: string;
+    caseNum: string;
+    type: string;
+    date: string;
+    status: string;
+    confidence: string;
+    pages: string;
+    size: string;
+    statute: string;
+    precedent: string;
+    snippet: string;
+    entities: string;
+  }
+
+  const documents: DocumentRecord[] = [
     {
       id: "DOC-1",
       name: "High Court Ad-Interim Stay Order.pdf",
-      caseNum: "WP(C) 1042/2026",
+      caseNum: "MP(C) 1042/2026",
       type: "Certified Order",
-      date: "24 Nov 2026",
-      status: "100% Extracted",
-      confidence: "99.4%",
-      pages: "12 Pages",
-      size: "2.4 MB",
-      statute: "Section 9 & 11 Arbitration Act 1996",
+      date: "28 Oct 2026",
+      status: "100% Processed",
+      confidence: "99.8%",
+      pages: "08 Pages",
+      size: "1.8 MB",
+      statute: "Section 9 Arbitration Act 1996",
       precedent: "Associate Builders v. DDA (2015) 3 SCC 49",
       snippet:
-        "1. Issue notice to respondents. Operative order: 'Ad-interim injunction granted restraining invocation of Bank Guarantee No. BG-8902 till next date of hearing.'",
+        "1. Issue notice to respondents. Operative order: Ad-interim stay granted restraining encashment of Bank Guarantee No. BG-8902 till next date of hearing. Registry to transmit certified order.",
+      entities: "Bank Guarantee #BG-8902 · Karnataka High Court · Commercial Bench",
     },
     {
       id: "DOC-2",
-      name: "Writ Petition Main Grounds Index.pdf",
-      caseNum: "WP(C) 1042/2026",
-      type: "Pleadings",
-      date: "21 Nov 2026",
-      status: "100% Extracted",
-      confidence: "98.8%",
-      pages: "38 Pages",
-      size: "6.1 MB",
-      statute: "Articles 226 & 14 Constitution of India",
-      precedent: "Tata Cellular v. UOI (1994) 6 SCC 651",
-      snippet:
-        "2. The impugned termination of contract by the state instrumentality is arbitrary, discriminatory and violative of wednesbury unreasonableness doctrine.",
-    },
-    {
-      id: "DOC-3",
       name: "Section 34 Arbitral Award Challenge.pdf",
       caseNum: "Arb. Pet. 88/2026",
-      type: "Arbitration",
-      date: "18 Nov 2026",
-      status: "100% Extracted",
-      confidence: "99.1%",
-      pages: "64 Pages",
-      size: "8.9 MB",
+      type: "Arbitration Plaint",
+      date: "20 Nov 2026",
+      status: "100% Processed",
+      confidence: "99.4%",
+      pages: "42 Pages",
+      size: "6.2 MB",
       statute: "Section 34(2)(b)(ii) Public Policy Bar",
       precedent: "Ssangyong Engineering v. NHAI (2019) 15 SCC 131",
       snippet:
-        "3. Arbitral tribunal committed patent illegality on the face of award by rewriting commercial terms of clause 14. Limitation: 90 days expires 02 Dec 2026.",
+        "2. Arbitral tribunal committed patent illegality on the face of award by rewriting commercial terms of clause 14 contrary to express agreement. Limitation: 90 days statutory appeal window expires 28 Nov 2026.",
+      entities: "Clause 14 Price Escalation · Sole Arbitrator Record · Exhibits CW-1 to CW-8",
+    },
+    {
+      id: "DOC-3",
+      name: "Commercial Division Plaint & Exhibits.pdf",
+      caseNum: "CS(COMM) 512/2026",
+      type: "Commercial Plaint",
+      date: "12 Nov 2026",
+      status: "100% Processed",
+      confidence: "99.2%",
+      pages: "64 Pages",
+      size: "8.4 MB",
+      statute: "Commercial Courts Act 2015 S. 12A",
+      precedent: "Patil Automation v. Rakheja (2022) 10 SCC 1",
+      snippet:
+        "3. Mandatory pre-institution mediation exhausted under Section 12A. Urgent interim relief sought under Order 39 Rules 1 & 2 CPC against deceptive brand packaging similarity.",
+      entities: "Trade Dress Mark #89102 · Delhi High Court · Non-Starter Mediation Report",
     },
     {
       id: "DOC-4",
-      name: "Certified Vakalatnama & Bar Stamps.pdf",
-      caseNum: "CS(COMM) 512/2026",
-      type: "Filing Document",
-      date: "12 Nov 2026",
-      status: "100% Extracted",
-      confidence: "99.6%",
-      pages: "02 Pages",
-      size: "840 KB",
-      statute: "Advocates Welfare Fund Act 2001",
-      precedent: "Delhi High Court Original Side Rules 2018",
+      name: "Section 8 Demand Notice Reply.pdf",
+      caseNum: "CP(IB) 119/2026",
+      type: "Insolvency Affidavit",
+      date: "08 Nov 2026",
+      status: "100% Processed",
+      confidence: "98.9%",
+      pages: "18 Pages",
+      size: "3.1 MB",
+      statute: "Insolvency & Bankruptcy Code S. 8(2)(a)",
+      precedent: "Mobilox Innovations v. Kirusa (2018) 1 SCC 353",
       snippet:
-        "4. I hereby appoint Adv. Priya Sharma and Adv. Vikramaditya Roy to plead, argue and execute all matters in the designated Commercial Court Division.",
+        "4. Pre-existing operational dispute documented prior to demand notice. Bank reconciliation statements and ledger correspondence demonstrate bona fide dispute under Section 8(2)(a).",
+      entities: "NeSL Certificate #8892 · Operational Debt Ledger · Section 8 Notice Reply",
+    },
+    {
+      id: "DOC-5",
+      name: "Supreme Court Convenience Compilation.pdf",
+      caseNum: "SLP(C) 18421/2026",
+      type: "Paper Book Precedent",
+      date: "02 Nov 2026",
+      status: "100% Processed",
+      confidence: "99.7%",
+      pages: "86 Pages",
+      size: "12.0 MB",
+      statute: "Article 136 Constitution of India",
+      precedent: "Indore Dev. Authority v. Manoharlal (2020) 8 SCC 129",
+      snippet:
+        "5. Substantial question of general public importance raised regarding statutory deemed lapse of land acquisition under Section 24(2) of Right to Fair Compensation Act 2013.",
+      entities: "SCC Headnotes Bound · CJI Constitution Bench · Section 24(2) RFCTLARR",
     },
   ];
 
@@ -1296,8 +1305,93 @@ function DocumentOcrDashboard() {
 
   const activeDoc = documents.find((d) => d.id === selectedDocId) || documents[0];
 
+  // Helper to calculate pixel coordinate of document item in the left pane
+  const getDocCoordinates = (index: number) => {
+    const docEl = docRefs.current[index];
+    const containerEl = containerRef.current;
+    if (docEl && containerEl) {
+      const docRect = docEl.getBoundingClientRect();
+      const containerRect = containerEl.getBoundingClientRect();
+      return {
+        x: Math.round(docRect.left - containerRect.left + docRect.width * 0.45),
+        y: Math.round(docRect.top - containerRect.top + docRect.height / 2),
+      };
+    }
+    return { x: 140, y: 195 + index * 48 };
+  };
+
+  // Continuous animation cycle: Glides directly onto document row, clicks to inspect,
+  // updates preview pane with extracted OCR data, rests for reading, and moves to next document!
+  useEffect(() => {
+    if (isPaused) return;
+
+    let moveTimer: NodeJS.Timeout;
+    let clickTimer: NodeJS.Timeout;
+    let waitTimer: NodeJS.Timeout;
+
+    const runStep = (docIndex: number) => {
+      setTargetedDocIndex(docIndex);
+      setCursorVisible(true);
+
+      const targetCoords = getDocCoordinates(docIndex);
+      setCursorCoords(targetCoords);
+
+      // 1. Once cursor arrives at document row (650ms), click it!
+      clickTimer = setTimeout(() => {
+        setIsClicking(true);
+        setHighlightedDocIndex(docIndex);
+
+        // 2. Select document to update OCR intelligence preview pane
+        setTimeout(() => {
+          setIsClicking(false);
+          setSelectedDocId(documents[docIndex].id);
+
+          // 3. Keep selected and visible for 2.8s reading time
+          waitTimer = setTimeout(() => {
+            // 4. Advance to next document in sequence (0 -> 1 -> ... -> length - 1 -> 0)
+            const nextIndex = (docIndex + 1) % documents.length;
+            moveTimer = setTimeout(() => {
+              runStep(nextIndex);
+            }, 300);
+          }, 2800);
+        }, 220);
+      }, 650);
+    };
+
+    // Initial run starting at Document 0
+    const initialDelay = setTimeout(() => {
+      runStep(0);
+    }, 450);
+
+    return () => {
+      clearTimeout(initialDelay);
+      clearTimeout(moveTimer);
+      clearTimeout(clickTimer);
+      clearTimeout(waitTimer);
+    };
+  }, [isPaused, documents.length]);
+
+  const handleManualDocClick = (docItem: DocumentRecord, index: number) => {
+    setIsPaused(true);
+    setTargetedDocIndex(index);
+    setHighlightedDocIndex(index);
+    setIsClicking(true);
+    setTimeout(() => {
+      setIsClicking(false);
+      setSelectedDocId(docItem.id);
+    }, 150);
+
+    // Auto-resume cycle after 8s of inactivity
+    setTimeout(() => {
+      setIsPaused(false);
+    }, 8000);
+  };
+
   return (
-    <div className="relative w-full h-full rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left flex flex-col justify-between">
+    <div
+      ref={containerRef}
+      className="relative w-full h-full rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left flex flex-col justify-between"
+    >
       {/* Top Header */}
       <div className="border-b border-slate-100 px-3.5 py-2.5 bg-white shrink-0 flex items-center justify-between">
         <div className="flex items-center gap-1.5 text-slate-500 font-medium text-xs">
@@ -1306,13 +1400,13 @@ function DocumentOcrDashboard() {
           <ChevronRight className="size-3 text-slate-400" />
           <span className="text-slate-400 text-[11px]">Bilingual OCR Normalization</span>
         </div>
-        <span className="text-[10px] text-blue-800 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded font-mono font-medium">
-          OCR Engine 99.4%
+        <span className="text-[10px] text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded font-mono font-medium">
+          OCR Engine 99.8% Synced
         </span>
       </div>
 
       {/* 4 Metric Cards */}
-      <div className="grid grid-cols-4 gap-2 p-3 bg-slate-50/70 border-b border-slate-100 text-left">
+      <div className="grid grid-cols-4 gap-2 p-2.5 bg-slate-50/70 border-b border-slate-100 text-left shrink-0">
         {[
           { label: "Total Documents", val: "1,280", sub: "Indexed" },
           { label: "Successfully Processed", val: "1,244", sub: "Searchable" },
@@ -1320,7 +1414,7 @@ function DocumentOcrDashboard() {
           { label: "Failed Extraction", val: "00", sub: "Zero errors" },
         ].map((m, i) => (
           <div key={i} className="p-2 rounded-lg bg-white border border-slate-200 shadow-2xs">
-            <span className="text-[9.5px] uppercase font-bold text-slate-400 block truncate">{m.label}</span>
+            <span className="text-[9px] uppercase font-bold text-slate-400 block truncate">{m.label}</span>
             <div className="flex items-baseline gap-1 mt-0.5">
               <span className="text-base sm:text-lg font-serif font-bold text-[#17324D]">{m.val}</span>
               <span className="text-[9px] text-slate-500 hidden sm:inline">{m.sub}</span>
@@ -1330,7 +1424,7 @@ function DocumentOcrDashboard() {
       </div>
 
       {/* Search Input Bar */}
-      <div className="px-3.5 py-2 border-b border-slate-100 bg-white flex items-center gap-2">
+      <div className="px-3.5 py-1.5 border-b border-slate-100 bg-white flex items-center gap-2 shrink-0">
         <div className="flex-1 relative flex items-center">
           <Search className="size-3.5 text-slate-400 absolute left-2.5" />
           <input
@@ -1341,79 +1435,154 @@ function DocumentOcrDashboard() {
             className="w-full pl-8 pr-3 py-1 rounded-md bg-[#FAF8F5] border border-slate-200 text-xs text-slate-800 focus:outline-none focus:border-[#17324D]"
           />
         </div>
-        <span className="text-[10px] text-slate-500 font-mono shrink-0">
+        <span className="text-[9.5px] text-slate-500 font-mono shrink-0 whitespace-nowrap">
           {filteredDocs.length} of {documents.length} Files
         </span>
       </div>
 
-      {/* Two Pane: Document List on Left, Extracted OCR Preview on Right */}
-      <div className="flex-1 grid grid-cols-1 sm:grid-cols-12 overflow-hidden">
+      {/* Two Pane Layout: Document List on Left (5 cols), Extracted OCR Preview on Right (7 cols) - ZERO SCROLLBAR */}
+      <div className="flex-1 grid grid-cols-1 sm:grid-cols-12 overflow-hidden relative">
         {/* Document List (5 cols) */}
-        <div className="sm:col-span-6 border-r border-slate-100 overflow-y-auto no-scrollbar [scrollbar-width:none] [&::-webkit-scrollbar]:hidden divide-y divide-slate-100">
-          {filteredDocs.map((doc) => {
-            const isSelected = doc.id === activeDoc.id;
+        <div className="sm:col-span-5 border-r border-slate-100 overflow-hidden divide-y divide-slate-100 bg-white flex flex-col justify-between">
+          {filteredDocs.map((doc, index) => {
+            const isSelected = highlightedDocIndex === index;
             return (
               <div
                 key={doc.id}
-                onClick={() => setSelectedDocId(doc.id)}
+                ref={(el) => {
+                  docRefs.current[index] = el;
+                }}
+                onClick={() => handleManualDocClick(doc, index)}
                 className={cn(
-                  "p-2.5 transition-colors cursor-pointer text-left select-none",
-                  isSelected ? "bg-amber-50/80 border-l-2 border-[#B48652]" : "hover:bg-slate-50"
+                  "p-2 sm:p-2.5 transition-colors cursor-pointer text-left select-none",
+                  isSelected
+                    ? "bg-amber-100/90 border-l-2 border-[#B48652] shadow-2xs"
+                    : "hover:bg-slate-50"
                 )}
               >
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-semibold text-slate-900 truncate pr-2 block">{doc.name}</span>
-                  <span className="text-[9px] font-mono font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.2 rounded border border-emerald-200 shrink-0">
+                  <span className="font-semibold text-slate-900 truncate pr-1 block leading-tight">
+                    {doc.name}
+                  </span>
+                  <span className="text-[8.5px] font-mono font-bold text-emerald-800 bg-emerald-50 px-1.5 py-0.2 rounded border border-emerald-200 shrink-0 whitespace-nowrap inline-block">
                     {doc.confidence}
                   </span>
                 </div>
-                <div className="flex items-center justify-between text-[9.5px] text-slate-500 mt-1 font-mono">
-                  <span>{doc.caseNum}</span>
-                  <span>{doc.type}</span>
+                <div className="flex items-center justify-between text-[9px] text-slate-500 mt-1 font-mono">
+                  <span className="truncate">{doc.caseNum}</span>
+                  <span className="truncate whitespace-nowrap text-slate-600 font-sans">{doc.type}</span>
                 </div>
               </div>
             );
           })}
         </div>
 
-        {/* OCR Preview Pane (6 cols) */}
-        <div className="sm:col-span-6 p-3 bg-slate-50/50 flex flex-col justify-between overflow-y-auto no-scrollbar [scrollbar-width:none] [&::-webkit-scrollbar]:hidden text-left">
+        {/* OCR Preview Pane (7 cols) with Live Updated Content */}
+        <div className="sm:col-span-7 p-3 bg-slate-50/50 flex flex-col justify-between overflow-hidden text-left">
           <div className="space-y-2 text-xs">
+            {/* Preview Header */}
             <div className="flex items-center justify-between pb-1.5 border-b border-slate-200">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#17324D]">
-                OCR Intelligence Preview
+              <div className="flex items-center gap-1.5">
+                <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#17324D] font-mono">
+                  OCR Intelligence · {activeDoc.id}
+                </span>
+              </div>
+              <span className="text-[9px] font-mono text-slate-500 whitespace-nowrap">
+                {activeDoc.pages} · {activeDoc.size}
               </span>
-              <span className="text-[9px] font-mono text-slate-500">{activeDoc.pages} · {activeDoc.size}</span>
             </div>
 
+            {/* Extracted Legal Entities Box */}
             <div className="space-y-1">
-              <span className="text-[9.5px] uppercase font-bold text-slate-400 block">Extracted Legal Entities:</span>
-              <div className="p-2 rounded bg-white border border-slate-200 space-y-1 text-[10.5px]">
-                <div className="flex justify-between">
-                  <span className="text-slate-500 font-mono text-[9.5px]">Statute Provision:</span>
-                  <strong className="text-slate-800">{activeDoc.statute}</strong>
+              <span className="text-[9px] uppercase font-bold text-slate-400 block tracking-wider">
+                Extracted Legal Entities:
+              </span>
+              <div className="p-2 rounded bg-white border border-slate-200 space-y-1 text-[10px]">
+                <div className="flex justify-between items-baseline gap-2">
+                  <span className="text-slate-500 font-mono text-[9px] shrink-0">Statute Provision:</span>
+                  <strong className="text-slate-800 truncate text-right font-medium">{activeDoc.statute}</strong>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-slate-500 font-mono text-[9.5px]">Cited SCC Precedent:</span>
-                  <strong className="text-blue-800">{activeDoc.precedent}</strong>
+                <div className="flex justify-between items-baseline gap-2">
+                  <span className="text-slate-500 font-mono text-[9px] shrink-0">Cited SCC Precedent:</span>
+                  <strong className="text-blue-800 truncate text-right font-medium">{activeDoc.precedent}</strong>
                 </div>
               </div>
             </div>
 
+            {/* Extracted OCR Paragraph Text with Legal Highlighter Effect */}
             <div className="space-y-1">
-              <span className="text-[9.5px] uppercase font-bold text-slate-400 block">Extracted OCR Paragraph Text:</span>
-              <div className="p-2.5 rounded bg-white border border-slate-200 text-[10.5px] font-mono text-slate-700 leading-relaxed max-h-24 overflow-y-auto no-scrollbar [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              <div className="flex items-center justify-between">
+                <span className="text-[9px] uppercase font-bold text-slate-400 block tracking-wider">
+                  Extracted OCR Transcript:
+                </span>
+                <span className="text-[8.5px] font-mono text-emerald-700 bg-emerald-50 px-1.5 py-0.2 rounded border border-emerald-200">
+                  {activeDoc.confidence} Confidence
+                </span>
+              </div>
+              <div className="p-2.5 rounded bg-white border border-amber-200/90 text-[10.5px] font-mono text-slate-800 leading-relaxed shadow-2xs">
                 {activeDoc.snippet}
               </div>
             </div>
+
+            {/* Extracted Entities Tag Strip */}
+            <div className="p-1.5 rounded bg-slate-100/80 border border-slate-200/70 text-[9.5px] text-slate-600 flex items-center justify-between">
+              <span className="font-semibold text-slate-700 truncate pr-1">Entities:</span>
+              <span className="text-slate-500 font-mono truncate text-[9px]">{activeDoc.entities}</span>
+            </div>
           </div>
 
-          <div className="pt-2 border-t border-slate-200 flex items-center justify-between text-[10px] text-slate-500">
-            <span className="font-mono text-emerald-700 font-bold">✓ Full-text Searchable</span>
-            <span className="text-slate-400">Section 63 BNSS Compliant</span>
+          {/* Bottom Compliance & Search Status Strip */}
+          <div className="pt-2 border-t border-slate-200 flex items-center justify-between text-[10px] text-slate-500 shrink-0">
+            <span className="font-mono text-emerald-700 font-bold flex items-center gap-1">
+              <span className="size-1.5 rounded-full bg-emerald-500" />
+              Full-Text Indexed
+            </span>
+            <span className="text-slate-400 text-[9px] font-mono">Section 63 BNSS Compliant</span>
           </div>
         </div>
       </div>
+
+      {/* Floating Animated Virtual Mouse Pointer */}
+      {cursorVisible && (
+        <motion.div
+          animate={{
+            x: cursorCoords.x,
+            y: cursorCoords.y,
+          }}
+          transition={{
+            duration: 0.65,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          className="absolute top-0 left-0 pointer-events-none z-50 drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)]"
+          style={{ transform: "translate(-2px, -2px)" }}
+        >
+          {isClicking && (
+            <motion.span
+              initial={{ scale: 0.2, opacity: 1 }}
+              animate={{ scale: 2.6, opacity: 0 }}
+              transition={{ duration: 0.35 }}
+              className="absolute -top-1 -left-1 size-5 rounded-full bg-amber-400"
+            />
+          )}
+
+          {/* SVG Mouse Cursor */}
+          <svg
+            className="w-5 h-5 text-slate-900 filter drop-shadow"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            stroke="white"
+            strokeWidth="1.5"
+          >
+            <path d="M5.5 3.21V20.8c0 .45.54.67.85.35l4.86-4.86a.5.5 0 0 1 .35-.15h6.87a.5.5 0 0 0 .35-.85L6.35 2.85a.5.5 0 0 0-.85.36z" />
+          </svg>
+
+          {/* Golden click badge */}
+          <div className="absolute -bottom-5 left-3 px-1.5 py-0.5 rounded bg-[#17324D] text-[#FAF8F5] text-[9px] font-mono whitespace-nowrap shadow-md border border-amber-300/40">
+            {isClicking ? "Extracting Entities..." : "Inspecting OCR Record..."}
+          </div>
+        </motion.div>
+      )}
     </div>
   );
 }
