@@ -3,7 +3,29 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, ChevronDown, Check, SlidersHorizontal, BookOpen, Clock, ShieldCheck, Scale, Sparkles, Search } from "lucide-react";
+import {
+  ArrowRight,
+  ChevronDown,
+  Check,
+  SlidersHorizontal,
+  FileText,
+  Download,
+  Newspaper,
+  BookOpen,
+  Scale,
+  Sparkles,
+  Search,
+  ExternalLink,
+  ShieldCheck,
+  Clock,
+  Radio,
+  FileCheck2,
+  AlertCircle,
+  TrendingUp,
+  Layers,
+  ChevronRight,
+  Gavel,
+} from "lucide-react";
 import { MarketingHeader } from "@/components/marketing/layout/MarketingHeader";
 import { MarketingFooter } from "@/components/marketing/layout/MarketingFooter";
 import { PreFooterCTA } from "@/components/marketing/layout/PreFooterCTA";
@@ -11,32 +33,209 @@ import { Container } from "@/components/marketing/common/Container";
 
 const framerEase = [0.22, 1, 0.36, 1] as const;
 
+/* ─────────────────────────────────────────────────────────────
+   SECTION 1: LEGAL TEMPLATES FOR FIRMS & CLIENTS
+   ───────────────────────────────────────────────────────────── */
+export interface LegalTemplate {
+  id: string;
+  title: string;
+  audience: "For Law Firms" | "For Clients & Firms" | "For Trial Advocates";
+  category: "Court Practice" | "Client Intake" | "Chamber Operations" | "Trial Briefing";
+  format: "DOCX + PDF" | "XLSX + PDF" | "PDF Guide";
+  desc: string;
+  downloads: string;
+  image: string;
+}
+
+const TEMPLATES: LegalTemplate[] = [
+  {
+    id: "tpl-1",
+    title: "Master Legal Retainer & Client Engagement Agreement",
+    audience: "For Clients & Firms",
+    category: "Client Intake",
+    format: "DOCX + PDF",
+    desc: "Standardized chamber engagement terms, scope boundaries, conflict waivers, and transparent fee schedule clauses.",
+    downloads: "2,420+ downloads",
+    image: "/images/landing/insights/insight_contracts.webp",
+  },
+  {
+    id: "tpl-2",
+    title: "Standard Chamber Non-Disclosure & Privilege Agreement (NDA)",
+    audience: "For Clients & Firms",
+    category: "Chamber Operations",
+    format: "DOCX + PDF",
+    desc: "Mutual attorney-client privilege clauses, trade secret isolation, and strict ethical wall protections for sensitive matters.",
+    downloads: "1,890+ downloads",
+    image: "/images/landing/about/about_reception.webp",
+  },
+  {
+    id: "tpl-3",
+    title: "Litigation Client Intake & Conflict Clearance Sheet",
+    audience: "For Law Firms",
+    category: "Client Intake",
+    format: "XLSX + PDF",
+    desc: "Mandatory corporate party disclosures, adverse counsel tracking, and chamber matter taxonomy classification checklist.",
+    downloads: "3,110+ downloads",
+    image: "/images/photography/client-consultation.webp",
+  },
+  {
+    id: "tpl-4",
+    title: "Certified Court Hearing Status Dispatch Memo",
+    audience: "For Clients & Firms",
+    category: "Court Practice",
+    format: "DOCX + PDF",
+    desc: "Client-facing operative order extract format detailing bench remarks, interim stay status, and verified next listing dates.",
+    downloads: "4,600+ downloads",
+    image: "/images/photography/advocate-working.webp",
+  },
+  {
+    id: "tpl-5",
+    title: "Senior Counsel Oral Argument Brief & Chronology Book",
+    audience: "For Trial Advocates",
+    category: "Trial Briefing",
+    format: "DOCX + PDF",
+    desc: "Tabbed bench compilation layout with indexed SCC precedent ratios, petition page cross-references, and counter-affidavit flags.",
+    downloads: "2,750+ downloads",
+    image: "/images/landing/practices/conference.webp",
+  },
+  {
+    id: "tpl-6",
+    title: "Comprehensive Evidence Index & Chain-of-Custody Sheet",
+    audience: "For Law Firms",
+    category: "Court Practice",
+    format: "XLSX + PDF",
+    desc: "Bilingual document log tracking original annexures, certified true copy tokens, and verified court filing stamps.",
+    downloads: "1,980+ downloads",
+    image: "/images/photography/legal-document-review.webp",
+  },
+];
+
+/* ─────────────────────────────────────────────────────────────
+   SECTION 2: LEGAL NEWS, STATUTORY AMENDMENTS & LIVE COURT SYNC
+   ───────────────────────────────────────────────────────────── */
+export interface LawUpdate {
+  id: string;
+  badge: "New Statute" | "Court Circular" | "Procedure Update" | "High Court Alert";
+  statute: string;
+  date: string;
+  headline: string;
+  whatChanged: string;
+  actionRequired: string;
+  impactScore: "High Impact" | "Chamber Critical" | "Compliance Alert";
+  image: string;
+}
+
+const LAW_UPDATES: LawUpdate[] = [
+  {
+    id: "news-1",
+    badge: "New Statute",
+    statute: "Bharatiya Nyaya Sanhita (BNS) & BNSS Transition",
+    date: "Updated November 2026",
+    headline: "Mandatory Electronic Evidence Recording & Audio-Visual Search Mandate",
+    whatChanged:
+      "All trial filings must now index video seizure hashes, digital certificate annexures under Section 63, and electronic summons service proofs.",
+    actionRequired: "Audit chamber filing templates and link digital metadata directly to the case timeline.",
+    impactScore: "Chamber Critical",
+    image: "/images/company/hero_bg.jpg",
+  },
+  {
+    id: "news-2",
+    badge: "Court Circular",
+    statute: "Supreme Court of India · e-Filing 3.0",
+    date: "Enforced November 2026",
+    headline: "Mandatory PDF/A-1b Standard & Embedded Bookmarking Guidelines",
+    whatChanged:
+      "All special leave petitions (SLP) and writ filings require bilingual OCR text layers and hyperlinked index bookmarks corresponding to paper page numbers.",
+    actionRequired: "Run automated OCR and bookmark validation on scanned court orders prior to token stamping.",
+    impactScore: "High Impact",
+    image: "/images/landing/practices/practice_trials.webp",
+  },
+  {
+    id: "news-3",
+    badge: "Procedure Update",
+    statute: "Commercial Courts Act (Case Management Timelines)",
+    date: "Recent Precedent Order",
+    headline: "Strict 120-Day Limit on Written Statements Reaffirmed",
+    whatChanged:
+      "High Courts confirm forfeiture of right to file defence on expiry of 120 days from summons date, regardless of consent adjournments.",
+    actionRequired: "Enable automated day-count countdowns synced to bailiff and postal tracking receipts.",
+    impactScore: "Chamber Critical",
+    image: "/images/landing/practices/investigations.webp",
+  },
+  {
+    id: "news-4",
+    badge: "High Court Alert",
+    statute: "Digital Personal Data Protection (DPDP) Chamber Rules",
+    date: "Compliance Directive",
+    headline: "Privilege Isolation Standards for In-House & Outside Counsel Communications",
+    whatChanged:
+      "Bar Councils emphasize strict data boundary protocols; transmitting unencrypted case briefs via public messaging violates audit guidelines.",
+    actionRequired: "Shift all general counsel draft exchanges to authenticated client portal dispatches.",
+    impactScore: "Compliance Alert",
+    image: "/images/landing/insights/insight_privacy.webp",
+  },
+];
+
+const LIVE_COURT_FEED = [
+  {
+    court: "Supreme Court of India",
+    hall: "Court Hall 1 · Hon'ble CJI Bench",
+    item: "Item #24 Argued",
+    status: "Stay Order Dictated",
+    time: "Live 11:15 AM",
+    note: "Interim relief continued till 15 Dec 2026. Certified copy in transcription.",
+    badgeColor: "bg-emerald-50 text-emerald-800 border-emerald-200",
+  },
+  {
+    court: "Delhi High Court",
+    hall: "Court Hall 14 · Division Bench",
+    item: "Item #12 Ongoing",
+    status: "Hearing in Progress",
+    time: "Live 11:20 AM",
+    note: "Senior Counsel oral arguments on Ground 8 (Tender bank guarantee encashment).",
+    badgeColor: "bg-amber-50 text-amber-800 border-amber-200",
+  },
+  {
+    court: "Bombay High Court",
+    hall: "Commercial Division · Court 8",
+    item: "Item #19 Ready",
+    status: "Next on Board",
+    time: "Live 11:22 AM",
+    note: "Arbitration Section 9 application listed after short passover.",
+    badgeColor: "bg-blue-50 text-blue-800 border-blue-200",
+  },
+  {
+    court: "Karnataka High Court",
+    hall: "Court Hall 4 · Principal Bench",
+    item: "Item #06 Disposed",
+    status: "Order Stamped",
+    time: "Live 11:05 AM",
+    note: "Vakalatnama accepted; Caveat No. 142 discharged with liberty to amend.",
+    badgeColor: "bg-purple-50 text-purple-800 border-purple-200",
+  },
+];
+
+/* ─────────────────────────────────────────────────────────────
+   SECTION 3: GUIDES & OPERATIONAL INSIGHTS (As Requested)
+   ───────────────────────────────────────────────────────────── */
 export interface ResourceArticle {
   id: string;
-  category: "Workflow" | "eCourts" | "Client Portal" | "Documents" | "Product updates" | "Legal News";
+  category: "Workflow" | "eCourts" | "Client Portal" | "Documents" | "Product updates";
   readTime: string;
   title: string;
   desc: string;
   date: string;
   image: string;
   stickerStyle: {
-    corner: "bl" | "tl-tr" | "tl-br" | "tr" | "tl-bl" | "br";
+    corner: "bl" | "tl-tr" | "tl-br" | "tr" | "tl-bl";
     color1: string;
     color2?: string;
   };
 }
 
-const CATEGORIES = [
-  "All",
-  "Workflow",
-  "eCourts",
-  "Client Portal",
-  "Documents",
-  "Product updates",
-  "Legal News",
-];
+const CATEGORIES = ["All", "Workflow", "eCourts", "Client Portal", "Documents", "Product updates"];
 
-export const LEGAL_RESOURCES: ResourceArticle[] = [
+const GUIDES_DATA: ResourceArticle[] = [
   {
     id: "guide-1",
     category: "Workflow",
@@ -107,56 +306,16 @@ export const LEGAL_RESOURCES: ResourceArticle[] = [
   },
   {
     id: "guide-6",
-    category: "Legal News",
-    readTime: "5 min read",
-    title: "Supreme Court of India e-Filing 3.0: Key chamber procedural guidelines.",
-    desc: "An essential breakdown of mandatory digital signatures, digital vacation benches, and indexed PDF pagination standards.",
-    date: "November 2026",
-    image: "/images/landing/practices/practice_trials.webp",
-    stickerStyle: {
-      corner: "tl-tr",
-      color1: "bg-[#EC4899]", // Pink top-left
-      color2: "bg-[#14B8A6]", // Teal top-right
-    },
-  },
-  {
-    id: "guide-7",
     category: "Workflow",
     readTime: "5 min read",
     title: "Structuring senior counsel briefing books for urgent High Court stay hearings.",
     desc: "Tabbed bench compilations, bookmarked SCC precedent ratios, and tamper-proof digital paper trails for court halls.",
     date: "October 2026",
-    image: "/images/landing/practices/conference.webp",
+    image: "/images/photography/modern-law-office.webp",
     stickerStyle: {
-      corner: "bl",
-      color1: "bg-[#6366F1]", // Indigo bottom-left
-    },
-  },
-  {
-    id: "guide-8",
-    category: "eCourts",
-    readTime: "4 min read",
-    title: "Eliminating daily cause list chaos across multiple district bar courts.",
-    desc: "How automated live tracking rescues chamber clerks from morning board scanning across Bengaluru, Delhi, and Mumbai.",
-    date: "October 2026",
-    image: "/images/platform/ecourts-preview.jpg",
-    stickerStyle: {
-      corner: "tl-br",
-      color1: "bg-[#F59E0B]", // Amber top-left
-      color2: "bg-[#059669]", // Forest green bottom-right
-    },
-  },
-  {
-    id: "guide-9",
-    category: "Client Portal",
-    readTime: "6 min read",
-    title: "Zero WhatsApp leakage: Securing client communication in corporate litigation.",
-    desc: "Moving general counsel updates to authenticated chamber portals with permanent privileged audit logs.",
-    date: "September 2026",
-    image: "/images/landing/for-in-house-portal.jpg",
-    stickerStyle: {
-      corner: "tr",
-      color1: "bg-[#8B5CF6]", // Purple top-right
+      corner: "tl-tr",
+      color1: "bg-[#EC4899]",
+      color2: "bg-[#14B8A6]",
     },
   },
 ];
@@ -164,164 +323,346 @@ export const LEGAL_RESOURCES: ResourceArticle[] = [
 export default function ResourcesPage() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
+  const [downloadingId, setDownloadingId] = useState<string | null>(null);
 
-  const filteredGuides = LEGAL_RESOURCES.filter((article) => {
-    const matchesCategory =
-      activeCategory === "All" ||
-      article.category.toLowerCase() === activeCategory.toLowerCase();
-    const matchesSearch =
-      searchQuery.trim() === "" ||
-      article.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      article.desc.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      article.category.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesCategory && matchesSearch;
-  });
+  const filteredGuides = GUIDES_DATA.filter(
+    (g) => activeCategory === "All" || g.category.toLowerCase() === activeCategory.toLowerCase()
+  );
+
+  const handleDownload = (id: string) => {
+    setDownloadingId(id);
+    setTimeout(() => {
+      setDownloadingId(null);
+    }, 1800);
+  };
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#111820] font-sans selection:bg-[#E8EFF3] selection:text-[#17324D]">
       <MarketingHeader />
 
       <main className="flex-1">
-        {/* ── Top Hero: Our Blog & Insight ── */}
-        <section className="pt-16 pb-12 sm:pt-20 sm:pb-16 border-b border-slate-100 bg-white">
+        {/* ── Page Hero with 3-Section Anchor Navigator ── */}
+        <section className="pt-16 pb-12 sm:pt-20 sm:pb-16 border-b border-slate-100 bg-[#FCFCFD]">
           <Container>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              {/* Left Headline & Intro */}
-              <motion.div
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, ease: framerEase }}
-                className="lg:col-span-7 space-y-4 text-left"
-              >
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-xs font-semibold uppercase tracking-wider text-[#17324D]">
-                  <Sparkles className="size-3 text-[#B48652]" />
-                  <span>Knowledge Base &amp; Intelligence</span>
-                </div>
-                <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-extrabold tracking-tight text-slate-900 leading-[1.08]">
-                  Our Blog &amp; Insight
-                </h1>
-                <p className="text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed font-normal">
-                  We delve into the world of legal operations, exploring the latest court intelligence, eCourts updates, chamber workflows, and best practices that drive modern law firms.
-                </p>
+            <div className="max-w-3xl space-y-4 text-left">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-xs font-semibold uppercase tracking-wider text-[#17324D]">
+                <Scale className="size-3.5 text-[#B48652]" />
+                <span>Legal Hub · Practice Resources</span>
+              </div>
+              <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-extrabold tracking-tight text-slate-900 leading-[1.08]">
+                Legal Resources, Templates &amp; News
+              </h1>
+              <p className="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed font-normal">
+                Curated operational resources for Indian law chambers and corporate legal teams—including customizable legal templates, recent law amendments with live court intelligence, and practical workflow guides.
+              </p>
 
-                {/* Quick Search Bar */}
-                <div className="pt-2 max-w-md">
-                  <div className="relative flex items-center">
-                    <Search className="absolute left-3.5 size-4 text-slate-400 pointer-events-none" />
-                    <input
-                      type="text"
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder="Search legal guides, eCourts, workflows..."
-                      className="w-full pl-10 pr-4 py-2.5 rounded-full border border-slate-200 bg-slate-50/70 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#17324D] focus:bg-white focus:ring-2 focus:ring-[#17324D]/10 transition-all"
-                    />
-                    {searchQuery && (
-                      <button
-                        onClick={() => setSearchQuery("")}
-                        className="absolute right-3 text-xs text-slate-400 hover:text-slate-700 cursor-pointer"
-                      >
-                        Clear
-                      </button>
-                    )}
-                  </div>
-                </div>
-              </motion.div>
-
-              {/* Right Hero Illustration / Legal Workspace Graphic */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.85, delay: 0.15, ease: framerEase }}
-                className="lg:col-span-5 flex justify-center lg:justify-end"
-              >
-                <div className="relative w-full max-w-[380px] aspect-[4/3] rounded-3xl bg-gradient-to-br from-amber-50/80 via-slate-50 to-blue-50/50 border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm overflow-hidden select-none">
-                  {/* Floating Legal Badges */}
-                  <div className="flex items-center justify-between z-10">
-                    <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white shadow-xs border border-slate-200 text-xs font-semibold text-slate-800">
-                      <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
-                      <span>CNR Auto-Sync</span>
-                    </div>
-                    <div className="px-2.5 py-1 rounded-md bg-[#17324D] text-white text-[11px] font-bold">
-                      Legal Intelligence
-                    </div>
-                  </div>
-
-                  {/* Central Character & Chart Vector Artwork */}
-                  <div className="relative my-auto flex items-center justify-center">
-                    {/* Decorative Ring Background */}
-                    <div className="absolute size-44 rounded-full bg-gradient-to-tr from-amber-200/40 to-blue-200/40 blur-xl" />
-
-                    <svg viewBox="0 0 200 160" className="w-52 h-36 relative z-10 drop-shadow-sm">
-                      {/* Floating Chart Tablet */}
-                      <rect x="25" y="20" width="85" height="58" rx="8" fill="#FFFFFF" stroke="#E2E8F0" strokeWidth="2" />
-                      <line x1="35" y1="35" x2="65" y2="35" stroke="#17324D" strokeWidth="3" strokeLinecap="round" />
-                      <line x1="35" y1="45" x2="95" y2="45" stroke="#94A3B8" strokeWidth="2" strokeLinecap="round" />
-                      <line x1="35" y1="55" x2="80" y2="55" stroke="#94A3B8" strokeWidth="2" strokeLinecap="round" />
-                      <circle cx="95" cy="35" r="4" fill="#10B981" />
-                      <polyline points="35,66 50,56 68,62 95,48" fill="none" stroke="#B48652" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-
-                      {/* Advocate / Mascot Character Figure */}
-                      <circle cx="140" cy="55" r="24" fill="#B48652" />
-                      {/* Smart glasses / visor */}
-                      <rect x="128" y="50" width="16" height="8" rx="3" fill="#FFFFFF" opacity="0.9" />
-                      <rect x="146" y="50" width="16" height="8" rx="3" fill="#FFFFFF" opacity="0.9" />
-                      <line x1="144" y1="54" x2="146" y2="54" stroke="#FFFFFF" strokeWidth="2" />
-                      
-                      {/* Coat / Chamber Robe */}
-                      <path d="M115,135 C115,88 165,88 165,135 Z" fill="#17324D" />
-                      {/* Advocate White Collar Bands */}
-                      <polygon points="137,88 140,112 143,88" fill="#FFFFFF" />
-                      <polygon points="143,88 146,112 149,88" fill="#FFFFFF" />
-
-                      {/* Brief Book / File in Hand */}
-                      <rect x="100" y="90" width="36" height="42" rx="4" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="2" transform="rotate(-12 100 90)" />
-                      <line x1="106" y1="102" x2="128" y2="98" stroke="#B48652" strokeWidth="2" strokeLinecap="round" />
-                      <line x1="108" y1="112" x2="126" y2="108" stroke="#64748B" strokeWidth="1.5" strokeLinecap="round" />
-                    </svg>
-                  </div>
-
-                  {/* Bottom Stats Strip */}
-                  <div className="z-10 bg-white/90 backdrop-blur-xs rounded-xl p-2.5 border border-slate-200/80 flex items-center justify-between text-[11px] text-slate-700 font-medium">
-                    <span className="flex items-center gap-1.5">
-                      <Scale className="size-3.5 text-[#B48652]" />
-                      5,400+ Court Opinions Indexed
-                    </span>
-                    <span className="text-emerald-700 font-semibold font-mono">100% Verified</span>
-                  </div>
-                </div>
-              </motion.div>
+              {/* Quick Jump Pills for the 3 Dedicated Sections */}
+              <div className="pt-3 flex flex-wrap items-center gap-2.5">
+                <a
+                  href="#templates-section"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-slate-200 hover:border-[#17324D] text-xs font-semibold text-slate-700 hover:text-[#17324D] shadow-xs transition-colors"
+                >
+                  <FileText className="size-3.5 text-[#B48652]" />
+                  <span>1. Legal Templates</span>
+                </a>
+                <a
+                  href="#news-section"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-slate-200 hover:border-[#17324D] text-xs font-semibold text-slate-700 hover:text-[#17324D] shadow-xs transition-colors"
+                >
+                  <Newspaper className="size-3.5 text-blue-600" />
+                  <span>2. Law Updates &amp; Live Court</span>
+                </a>
+                <a
+                  href="#guides-section"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-slate-200 hover:border-[#17324D] text-xs font-semibold text-slate-700 hover:text-[#17324D] shadow-xs transition-colors"
+                >
+                  <BookOpen className="size-3.5 text-emerald-600" />
+                  <span>3. Operational Guides</span>
+                </a>
+              </div>
             </div>
           </Container>
         </section>
 
-        {/* ── Filter Pills & Categories Section ── */}
-        <section className="py-8 border-b border-slate-100 bg-white sticky top-[68px] z-20 backdrop-blur-md bg-white/95">
+        {/* ═════════════════════════════════════════════════════════════
+            SECTION 1: LEGAL TEMPLATES (FOR FIRMS AND CLIENTS)
+           ═════════════════════════════════════════════════════════════ */}
+        <section id="templates-section" className="py-16 sm:py-20 border-b border-slate-100 bg-white">
           <Container>
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              {/* Category Filter Pills (Matching Screenshot Pill Buttons) */}
-              <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
-                {CATEGORIES.map((cat) => {
-                  const isActive = activeCategory === cat;
-                  return (
-                    <button
-                      key={cat}
-                      type="button"
-                      onClick={() => setActiveCategory(cat)}
-                      className={`whitespace-nowrap px-5 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                        isActive
-                          ? "border border-[#17324D] text-[#17324D] bg-[#17324D]/5 shadow-xs"
-                          : "border border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300 bg-white"
-                      }`}
-                    >
-                      {cat}
-                    </button>
-                  );
-                })}
+            {/* Section Header */}
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+              <div className="max-w-2xl space-y-2 text-left">
+                <div className="inline-flex items-center gap-2 text-xs font-bold text-[#B48652] uppercase tracking-wider">
+                  <FileCheck2 className="size-4" />
+                  <span>Section 01 · Legal Templates</span>
+                </div>
+                <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                  Free Legal Templates for Law Firms &amp; Clients
+                </h2>
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                  Ready-to-use, court-tested draft agreements, engagement terms, intake sheets, and hearing memos designed to standardize your chamber operations.
+                </p>
               </div>
 
-              {/* Categories Dropdown Button (Matching Right Side of Screenshot) */}
-              <div className="relative self-end sm:self-auto shrink-0">
+              <div className="text-xs font-medium text-slate-500 self-start md:self-end">
+                6 Standardized Formats · 100% Free Download
+              </div>
+            </div>
+
+            {/* Templates 3-Column Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+              {TEMPLATES.map((tpl) => (
+                <div
+                  key={tpl.id}
+                  className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs hover:shadow-md hover:border-[#17324D]/40 transition-all duration-300 flex flex-col group text-left"
+                >
+                  {/* Authentic Topic Image */}
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
+                    <img
+                      src={tpl.image}
+                      alt={tpl.title}
+                      className="w-full h-full object-cover select-none transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/20 to-transparent" />
+                    
+                    {/* Top Badges */}
+                    <div className="absolute top-3 left-3 right-3 flex items-center justify-between text-[11px] font-semibold text-white">
+                      <span className="px-2.5 py-1 rounded-md bg-[#17324D]/90 backdrop-blur-xs border border-white/20">
+                        {tpl.audience}
+                      </span>
+                      <span className="px-2 py-0.5 rounded-md bg-white/20 backdrop-blur-xs font-mono">
+                        {tpl.format}
+                      </span>
+                    </div>
+
+                    {/* Bottom Title on Image */}
+                    <div className="absolute bottom-3 left-3 right-3 text-white">
+                      <span className="text-[10px] text-[#B48652] uppercase font-bold tracking-wider">
+                        {tpl.category}
+                      </span>
+                      <h3 className="text-base font-bold leading-snug drop-shadow-sm line-clamp-2">
+                        {tpl.title}
+                      </h3>
+                    </div>
+                  </div>
+
+                  {/* Body Content */}
+                  <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
+                    <p className="text-xs text-slate-600 leading-relaxed">
+                      {tpl.desc}
+                    </p>
+
+                    <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
+                      <span className="text-[11px] text-slate-400 font-mono">
+                        {tpl.downloads}
+                      </span>
+
+                      <button
+                        type="button"
+                        onClick={() => handleDownload(tpl.id)}
+                        disabled={downloadingId === tpl.id}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#17324D] hover:bg-[#102438] text-white text-xs font-semibold shadow-xs transition-all cursor-pointer"
+                      >
+                        {downloadingId === tpl.id ? (
+                          <>
+                            <Check className="size-3.5 text-emerald-400" />
+                            <span>Ready to Save</span>
+                          </>
+                        ) : (
+                          <>
+                            <Download className="size-3.5 text-[#B48652]" />
+                            <span>Download</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </Container>
+        </section>
+
+        {/* ═════════════════════════════════════════════════════════════
+            SECTION 2: LEGAL NEWS, STATUTORY AMENDMENTS & LIVE COURT SYNC
+           ═════════════════════════════════════════════════════════════ */}
+        <section id="news-section" className="py-16 sm:py-20 border-b border-slate-100 bg-[#F8FAFC]">
+          <Container>
+            {/* Section Header */}
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+              <div className="max-w-2xl space-y-2 text-left">
+                <div className="inline-flex items-center gap-2 text-xs font-bold text-blue-700 uppercase tracking-wider">
+                  <Newspaper className="size-4" />
+                  <span>Section 02 · Law Updates &amp; Live Court Intelligence</span>
+                </div>
+                <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                  Recent Legal Amendments &amp; Live Court Feed
+                </h2>
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                  Track newly enacted statutes, procedural rule changes, and real-time High Court cause list movements in one unified place.
+                </p>
+              </div>
+
+              <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-800 self-start md:self-end">
+                <Radio className="size-3 text-emerald-600 animate-pulse" />
+                <span>eCourts Live Sync Active</span>
+              </div>
+            </div>
+
+            {/* Live Courtroom Intelligence Feed Box */}
+            <div className="mb-12 rounded-2xl bg-white border border-slate-200 p-6 sm:p-7 shadow-xs text-left">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-3">
+                <div className="space-y-0.5">
+                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#17324D]">
+                    <span className="size-2 rounded-full bg-emerald-500 animate-ping" />
+                    <span>Live Courtroom Board &amp; Cause List Tracker</span>
+                  </div>
+                  <p className="text-xs text-slate-500">
+                    Real-time bench progress recorded across major Indian High Courts &amp; Supreme Court.
+                  </p>
+                </div>
+                <span className="text-[11px] font-mono text-slate-400">
+                  Auto-refreshing every 60s
+                </span>
+              </div>
+
+              {/* Live Ticker Cards */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 pt-4">
+                {LIVE_COURT_FEED.map((feed, idx) => (
+                  <div
+                    key={idx}
+                    className="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-2 text-left"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-bold text-slate-900 truncate">
+                        {feed.court}
+                      </span>
+                      <span className="text-[10px] font-mono text-slate-400">
+                        {feed.time}
+                      </span>
+                    </div>
+
+                    <div className="text-[11px] text-slate-600 font-medium truncate">
+                      {feed.hall}
+                    </div>
+
+                    <div className="flex items-center justify-between pt-1">
+                      <span className="text-xs font-bold text-[#17324D]">
+                        {feed.item}
+                      </span>
+                      <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold border ${feed.badgeColor}`}>
+                        {feed.status}
+                      </span>
+                    </div>
+
+                    <p className="text-[11px] text-slate-600 leading-tight pt-1 border-t border-slate-200/60">
+                      {feed.note}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Law Updates & What Changed Grid (4 Detailed Cards) */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-7 text-left">
+              {LAW_UPDATES.map((item) => (
+                <div
+                  key={item.id}
+                  className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-shadow duration-300 flex flex-col justify-between"
+                >
+                  {/* Top Image & Header */}
+                  <div>
+                    <div className="relative aspect-[21/9] w-full overflow-hidden bg-slate-100">
+                      <img
+                        src={item.image}
+                        alt={item.statute}
+                        className="w-full h-full object-cover select-none"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/30 to-transparent" />
+                      
+                      <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
+                        <span className="px-2.5 py-1 rounded-md bg-white/90 backdrop-blur-xs text-[11px] font-bold text-slate-900">
+                          {item.badge}
+                        </span>
+                        <span className="px-2.5 py-1 rounded-md bg-rose-500/90 text-white text-[10.5px] font-bold">
+                          {item.impactScore}
+                        </span>
+                      </div>
+
+                      <div className="absolute bottom-2.5 left-3 right-3 text-white">
+                        <div className="text-[11px] text-amber-300 font-mono font-medium">
+                          {item.statute} · {item.date}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Content Section */}
+                    <div className="p-6 space-y-4">
+                      <h3 className="text-lg font-bold text-slate-900 leading-snug">
+                        {item.headline}
+                      </h3>
+
+                      {/* What Changed Box */}
+                      <div className="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200/80 text-xs space-y-1">
+                        <div className="font-bold text-amber-900 flex items-center gap-1.5">
+                          <AlertCircle className="size-3.5 text-amber-700" />
+                          <span>What Changed in the Law:</span>
+                        </div>
+                        <p className="text-amber-950/90 leading-relaxed">
+                          {item.whatChanged}
+                        </p>
+                      </div>
+
+                      {/* Chamber Action Required */}
+                      <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
+                        <div className="font-bold text-slate-800 flex items-center gap-1.5">
+                          <Check className="size-3.5 text-emerald-600" />
+                          <span>Recommended Chamber Action:</span>
+                        </div>
+                        <p className="text-slate-600 leading-relaxed">
+                          {item.actionRequired}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-6 pt-0">
+                    <Link
+                      href="/contact"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#17324D] hover:text-[#B48652] transition-colors"
+                    >
+                      <span>Read full legal advisory breakdown</span>
+                      <ArrowRight className="size-3.5" />
+                    </Link>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </Container>
+        </section>
+
+        {/* ═════════════════════════════════════════════════════════════
+            SECTION 3: GUIDES & OPERATIONAL INSIGHTS (Exact Reference Design)
+           ═════════════════════════════════════════════════════════════ */}
+        <section id="guides-section" className="py-16 sm:py-20 bg-white">
+          <Container>
+            {/* Section Header */}
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 text-left">
+              <div className="max-w-2xl space-y-2">
+                <div className="inline-flex items-center gap-2 text-xs font-bold text-emerald-700 uppercase tracking-wider">
+                  <BookOpen className="size-4" />
+                  <span>Section 03 · Operational Guides</span>
+                </div>
+                <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                  Our Blog &amp; Insights
+                </h2>
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                  Practical guides for organizing matters, deadlines, documents, clients, and chamber workflows without AI-generated fluff.
+                </p>
+              </div>
+
+              {/* Categories Dropdown Button (Matching Reference Screenshot) */}
+              <div className="relative shrink-0 self-start md:self-end">
                 <button
                   type="button"
                   onClick={() => setIsDropdownOpen(!isDropdownOpen)}
@@ -340,7 +681,7 @@ export default function ResourcesPage() {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 8, scale: 0.95 }}
                       transition={{ duration: 0.15 }}
-                      className="absolute right-0 mt-2 w-48 rounded-xl bg-white border border-slate-200 shadow-xl py-1.5 z-30"
+                      className="absolute right-0 mt-2 w-48 rounded-xl bg-white border border-slate-200 shadow-xl py-1.5 z-30 text-left"
                     >
                       <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
                         Filter by Topic
@@ -368,141 +709,137 @@ export default function ResourcesPage() {
                 </AnimatePresence>
               </div>
             </div>
-          </Container>
-        </section>
 
-        {/* ── 3-Column Resource Cards Grid (Matching Exact Screenshot Layout) ── */}
-        <section className="py-14 sm:py-18 bg-[#FCFCFD]">
-          <Container>
-            {filteredGuides.length === 0 ? (
-              <div className="py-20 text-center space-y-3">
-                <p className="text-base font-semibold text-slate-700">No guides found matching your search</p>
-                <p className="text-xs text-slate-500">Try selecting another category or clear your search query.</p>
-                <button
-                  onClick={() => {
-                    setActiveCategory("All");
-                    setSearchQuery("");
-                  }}
-                  className="mt-2 px-4 py-2 rounded-full bg-[#17324D] text-white text-xs font-semibold cursor-pointer"
-                >
-                  Reset filters
-                </button>
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-9">
-                {filteredGuides.map((guide, idx) => (
-                  <motion.article
-                    key={guide.id}
-                    initial={{ opacity: 0, y: 24 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-50px" }}
-                    transition={{ delay: (idx % 3) * 0.08, duration: 0.65, ease: framerEase }}
-                    className="flex flex-col group cursor-pointer"
+            {/* Category Filter Pills Bar */}
+            <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-8 scrollbar-none text-left">
+              {CATEGORIES.map((cat) => {
+                const isActive = activeCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setActiveCategory(cat)}
+                    className={`whitespace-nowrap px-5 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                      isActive
+                        ? "border border-[#17324D] text-[#17324D] bg-[#17324D]/5 shadow-xs"
+                        : "border border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300 bg-white"
+                    }`}
                   >
-                    {/* Top Image with Corner Stickers (Signature Decorative Geometric Accents from Reference) */}
-                    <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-slate-100 shadow-xs group-hover:shadow-md transition-shadow duration-300">
-                      <img
-                        src={guide.image}
-                        alt={guide.title}
-                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 select-none"
+                    {cat}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* 3-Column Guides Grid with Signature Geometric Stickers */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-9 text-left">
+              {filteredGuides.map((guide, idx) => (
+                <motion.article
+                  key={guide.id}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ delay: (idx % 3) * 0.08, duration: 0.65, ease: framerEase }}
+                  className="flex flex-col group cursor-pointer"
+                >
+                  {/* Top Image with Authentic Non-AI Legal Photography & Geometric Stickers */}
+                  <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-slate-100 shadow-xs group-hover:shadow-md transition-shadow duration-300">
+                    <img
+                      src={guide.image}
+                      alt={guide.title}
+                      className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 select-none"
+                    />
+
+                    {/* Decorative Geometric Stickers Matching Reference Screenshot */}
+                    {guide.stickerStyle.corner === "bl" && (
+                      <div
+                        className={`absolute -bottom-2 -left-2 size-12 rounded-tr-3xl rounded-br-md ${guide.stickerStyle.color1} opacity-90 shadow-xs pointer-events-none`}
                       />
+                    )}
 
-                      {/* Decorative Geometric Stickers Matching Reference Screenshot */}
-                      {/* Case 1: Bottom-Left sticker */}
-                      {guide.stickerStyle.corner === "bl" && (
+                    {guide.stickerStyle.corner === "tl-tr" && (
+                      <>
                         <div
-                          className={`absolute -bottom-2 -left-2 size-12 rounded-tr-3xl rounded-br-md ${guide.stickerStyle.color1} opacity-90 shadow-xs pointer-events-none`}
+                          className={`absolute -top-2 -left-2 size-12 rounded-br-3xl ${guide.stickerStyle.color1} opacity-90 shadow-xs pointer-events-none`}
                         />
-                      )}
-
-                      {/* Case 2: Top-Left and Top-Right stickers */}
-                      {guide.stickerStyle.corner === "tl-tr" && (
-                        <>
+                        {guide.stickerStyle.color2 && (
                           <div
-                            className={`absolute -top-2 -left-2 size-12 rounded-br-3xl ${guide.stickerStyle.color1} opacity-90 shadow-xs pointer-events-none`}
+                            className={`absolute -top-2 -right-2 size-12 rounded-bl-3xl ${guide.stickerStyle.color2} opacity-90 shadow-xs pointer-events-none`}
                           />
-                          {guide.stickerStyle.color2 && (
-                            <div
-                              className={`absolute -top-2 -right-2 size-12 rounded-bl-3xl ${guide.stickerStyle.color2} opacity-90 shadow-xs pointer-events-none`}
-                            />
-                          )}
-                        </>
-                      )}
+                        )}
+                      </>
+                    )}
 
-                      {/* Case 3: Top-Left and Bottom-Right stickers */}
-                      {guide.stickerStyle.corner === "tl-br" && (
-                        <>
-                          <div
-                            className={`absolute -top-2 -left-2 size-12 rounded-br-3xl ${guide.stickerStyle.color1} opacity-90 shadow-xs pointer-events-none`}
-                          />
-                          {guide.stickerStyle.color2 && (
-                            <div
-                              className={`absolute -bottom-2 -right-2 size-12 rounded-tl-3xl ${guide.stickerStyle.color2} opacity-90 shadow-xs pointer-events-none`}
-                            />
-                          )}
-                        </>
-                      )}
-
-                      {/* Case 4: Top-Right sticker */}
-                      {guide.stickerStyle.corner === "tr" && (
+                    {guide.stickerStyle.corner === "tl-br" && (
+                      <>
                         <div
-                          className={`absolute -top-2 -right-2 size-12 rounded-bl-3xl ${guide.stickerStyle.color1} opacity-90 shadow-xs pointer-events-none`}
+                          className={`absolute -top-2 -left-2 size-12 rounded-br-3xl ${guide.stickerStyle.color1} opacity-90 shadow-xs pointer-events-none`}
                         />
-                      )}
-
-                      {/* Case 5: Top-Left and Bottom-Left stickers */}
-                      {guide.stickerStyle.corner === "tl-bl" && (
-                        <>
+                        {guide.stickerStyle.color2 && (
                           <div
-                            className={`absolute -top-2 -left-2 size-12 rounded-br-3xl ${guide.stickerStyle.color1} opacity-90 shadow-xs pointer-events-none`}
+                            className={`absolute -bottom-2 -right-2 size-12 rounded-tl-3xl ${guide.stickerStyle.color2} opacity-90 shadow-xs pointer-events-none`}
                           />
-                          {guide.stickerStyle.color2 && (
-                            <div
-                              className={`absolute -bottom-2 -left-2 size-12 rounded-tr-3xl ${guide.stickerStyle.color2} opacity-90 shadow-xs pointer-events-none`}
-                            />
-                          )}
-                        </>
-                      )}
-                    </div>
+                        )}
+                      </>
+                    )}
 
-                    {/* Card Body (Matching Reference Screenshot Text Hierarchy) */}
-                    <div className="pt-4 sm:pt-5 flex-1 flex flex-col justify-between space-y-3">
-                      <div className="space-y-1.5">
-                        {/* Category Name in Bold Color */}
-                        <div className="text-xs font-bold text-slate-900 group-hover:text-[#17324D] transition-colors">
-                          {guide.category}
-                        </div>
+                    {guide.stickerStyle.corner === "tr" && (
+                      <div
+                        className={`absolute -top-2 -right-2 size-12 rounded-bl-3xl ${guide.stickerStyle.color1} opacity-90 shadow-xs pointer-events-none`}
+                      />
+                    )}
 
-                        {/* Date and Read Time Line */}
-                        <div className="text-[11.5px] text-slate-500 font-normal">
-                          {guide.date} · {guide.readTime}
-                        </div>
+                    {guide.stickerStyle.corner === "tl-bl" && (
+                      <>
+                        <div
+                          className={`absolute -top-2 -left-2 size-12 rounded-br-3xl ${guide.stickerStyle.color1} opacity-90 shadow-xs pointer-events-none`}
+                        />
+                        {guide.stickerStyle.color2 && (
+                          <div
+                            className={`absolute -bottom-2 -left-2 size-12 rounded-tr-3xl ${guide.stickerStyle.color2} opacity-90 shadow-xs pointer-events-none`}
+                          />
+                        )}
+                      </>
+                    )}
+                  </div>
 
-                        {/* Article Headline */}
-                        <h2 className="text-lg sm:text-[19px] font-bold text-slate-900 leading-snug group-hover:text-[#17324D] transition-colors pt-1">
-                          {guide.title}
-                        </h2>
-
-                        {/* Excerpt Summary */}
-                        <p className="text-xs sm:text-[13px] text-slate-600 line-clamp-2 leading-relaxed pt-0.5">
-                          {guide.desc}
-                        </p>
+                  {/* Card Body */}
+                  <div className="pt-4 sm:pt-5 flex-1 flex flex-col justify-between space-y-3">
+                    <div className="space-y-1.5">
+                      {/* Category in Bold */}
+                      <div className="text-xs font-bold text-slate-900 group-hover:text-[#17324D] transition-colors">
+                        {guide.category}
                       </div>
 
-                      {/* Action Link: Read guide → */}
-                      <div className="pt-2 flex items-center gap-1.5 text-xs font-bold text-[#17324D] group-hover:text-[#B48652] transition-colors">
-                        <span>Read guide</span>
-                        <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
+                      {/* Date and Read Time Line */}
+                      <div className="text-[11.5px] text-slate-500 font-normal">
+                        {guide.date} · {guide.readTime}
                       </div>
+
+                      {/* Headline */}
+                      <h3 className="text-lg sm:text-[19px] font-bold text-slate-900 leading-snug group-hover:text-[#17324D] transition-colors pt-1">
+                        {guide.title}
+                      </h3>
+
+                      {/* Excerpt */}
+                      <p className="text-xs sm:text-[13px] text-slate-600 line-clamp-2 leading-relaxed pt-0.5">
+                        {guide.desc}
+                      </p>
                     </div>
-                  </motion.article>
-                ))}
-              </div>
-            )}
+
+                    {/* Read Guide Link */}
+                    <div className="pt-2 flex items-center gap-1.5 text-xs font-bold text-[#17324D] group-hover:text-[#B48652] transition-colors">
+                      <span>Read guide</span>
+                      <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
+                    </div>
+                  </div>
+                </motion.article>
+              ))}
+            </div>
           </Container>
         </section>
 
-        {/* ── Pre-footer CTA ── */}
+        {/* ── Pre-Footer CTA ── */}
         <PreFooterCTA />
       </main>
 
