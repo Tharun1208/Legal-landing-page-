@@ -93,3 +93,19 @@
   -ms-overflow-style: none !important;
   scrollbar-width: none !important;
 }
+
+/* Lightweight route-transition entrance (CSS-only, no JS) */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.page-enter {
+  animation: page-enter 0.45s ease-out both;
+}

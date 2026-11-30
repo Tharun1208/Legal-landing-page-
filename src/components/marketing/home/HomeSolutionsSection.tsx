@@ -143,7 +143,7 @@ export function HomeSolutionsSection() {
           </p>
 
           {/* 4 Tabs with 5-Second Automatic Rotation & Animated Progress */}
-          <div className="inline-flex items-center gap-1.5 p-1.5 bg-white border border-[#D8DDD9] rounded-full flex-wrap justify-center mt-6 shadow-xs relative">
+          <div className="inline-flex items-center gap-1 p-1.5 bg-white border border-[#D8DDD9] rounded-full flex-nowrap overflow-x-auto max-w-full whitespace-nowrap mt-6 shadow-xs relative">
             {ROLES.map((role) => {
               const isActive = activeTab === role.id;
               return (

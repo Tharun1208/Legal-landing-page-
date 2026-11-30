@@ -1,6 +1,6 @@
-"use client";
+﻿"use client";
 
-import React, { useRef } from "react";
+import React, { useMemo, useRef } from "react";
 import { motion, useScroll, useTransform, MotionValue } from "framer-motion";
 import { cn } from "@/utils/cn";
 
@@ -22,7 +22,13 @@ interface WordProps {
   activeColor: string;
 }
 
-function Word({ children, progress, range, ghostColor, activeColor }: WordProps) {
+const Word = React.memo(function Word({
+  children,
+  progress,
+  range,
+  ghostColor,
+  activeColor,
+}: WordProps) {
   // Smoothly illuminate opacity from 0 (faint grey ghost showing) to 1 (full active ink)
   const opacity = useTransform(progress, range, [0, 1]);
 
@@ -35,14 +41,14 @@ function Word({ children, progress, range, ghostColor, activeColor }: WordProps)
 
       {/* Active layer: Deep dark ink word that reveals smoothly on scroll */}
       <motion.span
-        style={{ opacity }}
+        style={{ opacity, willChange: "opacity" }}
         className={cn("absolute inset-0 font-normal", activeColor)}
       >
         {children}
       </motion.span>
     </span>
   );
-}
+});
 
 export function ScrollFill({
   text,
@@ -61,18 +67,36 @@ export function ScrollFill({
     offset: ["start 0.85", "end 0.35"],
   });
 
-  const parsedLines = lines && lines.length > 0 ? lines : text ? [text] : [];
+  // Compute the word/range layout once per text/lines change so it is not
+  // recomputed on every render, and ranges stay referentially stable for React.memo.
+  const { parsedLines, lineWords } = useMemo(() => {
+    const parsedLines = lines && lines.length > 0 ? lines : text ? [text] : [];
 
-  let globalCount = 0;
-  const lineWords = parsedLines.map((line) => {
-    const words = line.split(" ").filter(Boolean);
-    return words.map((word) => ({
-      word,
-      globalIdx: globalCount++,
-    }));
-  });
+    let globalCount = 0;
+    const lineWords = parsedLines.map((line) => {
+      const words = line.split(" ").filter(Boolean);
+      return words.map((word) => ({
+        word,
+        globalIdx: globalCount++,
+      }));
+    });
 
-  const total = globalCount || 1;
+    const total = globalCount || 1;
+
+    return {
+      parsedLines,
+      lineWords: lineWords.map((lineGroup) =>
+        lineGroup.map(({ word, globalIdx }) => ({
+          word,
+          globalIdx,
+          range: [
+            globalIdx / total,
+            Math.min(1, globalIdx / total + 1.25 / total),
+          ] as [number, number],
+        }))
+      ),
+    };
+  }, [text, lines]);
 
   return (
     <div
@@ -88,22 +112,17 @@ export function ScrollFill({
         >
           {lineWords.map((lineGroup, lineIdx) => (
             <span key={lineIdx} className={cn(parsedLines.length > 1 ? "block" : "inline")}>
-              {lineGroup.map(({ word, globalIdx }) => {
-                const start = globalIdx / total;
-                const end = Math.min(1, start + 1.25 / total);
-
-                return (
-                  <Word
-                    key={globalIdx}
-                    progress={scrollYProgress}
-                    range={[start, end]}
-                    ghostColor={ghostColor}
-                    activeColor={activeColor}
-                  >
-                    {word}
-                  </Word>
-                );
-              })}
+              {lineGroup.map(({ word, globalIdx, range }) => (
+                <Word
+                  key={globalIdx}
+                  progress={scrollYProgress}
+                  range={range}
+                  ghostColor={ghostColor}
+                  activeColor={activeColor}
+                >
+                  {word}
+                </Word>
+              ))}
             </span>
           ))}
         </p>

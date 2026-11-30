@@ -49,11 +49,6 @@ export function TrustSecuritySection() {
             transition={{ duration: 0.7, ease: framerEase }}
             className="lg:col-span-6 space-y-6"
           >
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#D8DDD9] text-xs font-semibold uppercase tracking-[0.14em] text-[#B48652] shadow-xs">
-              <span className="size-1.5 rounded-full bg-[#B48652]" />
-              <span>Trust and security</span>
-            </div>
-
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-[46px] font-normal tracking-tight leading-[1.12] text-[#111820]">
               Your data stays in your business.{" "}
               <span className="text-[#657078]">Governed like infrastructure.</span>

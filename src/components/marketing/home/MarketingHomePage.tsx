@@ -1,27 +1,24 @@
 "use client";
 
 import React from "react";
-import { MarketingHeader } from "../layout/MarketingHeader";
-import { MarketingFooter } from "../layout/MarketingFooter";
-import { PreFooterCTA } from "../layout/PreFooterCTA";
+import dynamic from "next/dynamic";
 import { HeroSection } from "./HeroSection";
 import { ContentRevealSection } from "./ContentRevealSection";
-import { PracticesSection } from "./PracticesSection";
-import { PlatformShowcaseSection } from "./PlatformShowcaseSection";
-import { HomeSolutionsSection } from "./HomeSolutionsSection";
-import { PricingCardsSection } from "../pricing/PricingCardsSection";
-import { HomeGetStartedSection } from "./HomeGetStartedSection";
-import { TestimonialsSection } from "./TestimonialsSection";
-import { InsightsSection } from "./InsightsSection";
-import { TrustSecuritySection } from "./TrustSecuritySection";
-import { FaqShown } from "@/components/prestigeui/faq-shown";
+
+const PracticesSection = dynamic(() => import("./PracticesSection").then((m) => m.PracticesSection));
+const PlatformShowcaseSection = dynamic(() => import("./PlatformShowcaseSection").then((m) => m.PlatformShowcaseSection));
+const HomeSolutionsSection = dynamic(() => import("./HomeSolutionsSection").then((m) => m.HomeSolutionsSection));
+const PricingCardsSection = dynamic(() => import("../pricing/PricingCardsSection").then((m) => m.PricingCardsSection));
+const HomeGetStartedSection = dynamic(() => import("./HomeGetStartedSection").then((m) => m.HomeGetStartedSection));
+const TestimonialsSection = dynamic(() => import("./TestimonialsSection").then((m) => m.TestimonialsSection));
+const InsightsSection = dynamic(() => import("./InsightsSection").then((m) => m.InsightsSection));
+const TrustSecuritySection = dynamic(() => import("./TrustSecuritySection").then((m) => m.TrustSecuritySection));
+const FaqShown = dynamic(() => import("@/components/prestigeui/faq-shown").then((m) => m.FaqShown));
+const PreFooterCTA = dynamic(() => import("../layout/PreFooterCTA").then((m) => m.PreFooterCTA));
 
 export function MarketingHomePage() {
   return (
     <div className="min-h-screen flex flex-col bg-[#F6F5F0] text-[#111820] font-sans selection:bg-[#E8EFF3] selection:text-[#17324D]">
-      {/* Header */}
-      <MarketingHeader />
-
       <main className="flex-1">
         {/* 1. Hero Stage: Iconic Statue of Justice, Rotating Brass Seal & Designer Proof Card */}
         <HeroSection />
@@ -60,9 +57,6 @@ export function MarketingHomePage() {
         {/* 10. Final CTA Banner: Get your firm into focus */}
         <PreFooterCTA />
       </main>
-
-      {/* Footer */}
-      <MarketingFooter />
     </div>
   );
 }

@@ -127,11 +127,6 @@ export function PricingCardsSection({
           transition={{ duration: 0.8, ease: framerEase }}
           className="max-w-3xl mx-auto text-center space-y-4 mb-12 sm:mb-16"
         >
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F6F5F0] border border-[#D8DDD9] text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652]">
-            <Sparkles className="size-3 text-[#B48652]" />
-            <span>{kicker}</span>
-          </div>
-
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-[48px] font-normal leading-[1.1] text-[#111820] tracking-tight">
             {title}
           </h2>
@@ -172,8 +167,8 @@ export function PricingCardsSection({
           </div>
         </motion.div>
 
-        {/* 4 Pricing Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto items-stretch">
+        {/* 4 Pricing Cards: Horizontal scroll on mobile, 4-column grid on desktop */}
+        <div className="flex flex-row overflow-x-auto snap-x snap-mandatory gap-5 pb-4 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:pb-0 max-w-7xl mx-auto items-stretch">
           {PRICING_PLANS.map((plan, idx) => (
             <motion.div
               key={plan.name}
@@ -181,7 +176,7 @@ export function PricingCardsSection({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ delay: idx * 0.1, duration: 0.85, ease: framerEase }}
-              className={`rounded-2xl p-7 sm:p-9 flex flex-col justify-between transition-all duration-300 ${
+              className={`min-w-[82%] sm:min-w-[60%] snap-center lg:min-w-0 rounded-2xl p-7 sm:p-9 flex flex-col justify-between transition-all duration-300 ${
                 plan.popular
                   ? "bg-[#17324D] text-white border-2 border-[#17324D] shadow-2xl relative lg:-translate-y-2"
                   : "bg-white text-[#111820] border border-[#D8DDD9] shadow-xs hover:border-[#17324D]/40 hover:shadow-md"

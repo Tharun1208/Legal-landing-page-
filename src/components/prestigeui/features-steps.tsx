@@ -482,6 +482,16 @@ export function FeaturesSteps({
     return () => clearTimeout(timer);
   }, [reached, inView, reduce, steps.length, stepDuration, holdDuration, isPaused]);
 
+  React.useEffect(() => {
+    if (typeof window === "undefined" || window.innerWidth >= 1024) return;
+    const container = document.getElementById("features-steps-scroll");
+    const child = container?.children[reached] as HTMLElement | undefined;
+    if (container && child) {
+      const targetLeft = child.offsetLeft - (container.clientWidth - child.clientWidth) / 2;
+      container.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+    }
+  }, [reached]);
+
   const handleStepClick = (index: number) => {
     setReached(index);
     setIsPaused(true);
@@ -513,7 +523,10 @@ export function FeaturesSteps({
 
       {/* 4-Step Interactive Board */}
       <div className="overflow-hidden rounded-2xl border border-[#D8DDD9]/90 bg-white shadow-sm">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
+        <div
+          id="features-steps-scroll"
+          className="flex flex-row overflow-x-auto snap-x snap-mandatory lg:grid lg:grid-cols-4 lg:overflow-visible"
+        >
           {steps.map((step, index) => {
             const state: StepState =
               index < reached ? "done" : index === reached ? "active" : "next";
@@ -527,7 +540,7 @@ export function FeaturesSteps({
                 transition={{ duration: 0.25 }}
                 onClick={() => handleStepClick(index)}
                 className={cn(
-                  "flex flex-col border-b border-[#D8DDD9]/80 p-4 last:border-b-0 sm:p-5 lg:border-b-0 lg:border-r lg:last:border-r-0 cursor-pointer transition-colors duration-300 group relative",
+                  "min-w-[82%] sm:min-w-[60%] snap-center lg:min-w-0 flex flex-col border-r border-[#D8DDD9]/80 p-4 last:border-r-0 sm:p-5 cursor-pointer transition-colors duration-300 group relative",
                   isActive ? "bg-stone-50/40" : "hover:bg-[#F6F5F0]/70",
                 )}
               >

@@ -771,8 +771,8 @@ export function FaqShown({
                 {items.map((item, index) => {
                   const isActive = activeItem?.id === item.id;
                   return (
+                    <div key={item.id}>
                     <button
-                      key={item.id}
                       type="button"
                       onClick={() => handleSelect(item.id)}
                       aria-current={isActive ? "true" : undefined}
@@ -809,6 +809,26 @@ export function FaqShown({
                         {item.question}
                       </span>
                     </button>
+                    {isActive && (
+                      <div className="lg:hidden border-b border-[#D8DDD9] bg-[#F6F5F0]/70 px-4 py-4 text-left space-y-3">
+                        <div>
+                          {item.preview ? item.preview : renderScreen(item.id, true)}
+                        </div>
+                        <p className="text-[13px] leading-relaxed text-[#657078]">
+                          {item.answer}
+                        </p>
+                        {item.link && (
+                          <a
+                            href={item.link.href}
+                            className="inline-flex items-center gap-1 text-xs font-medium text-[#17324D] underline decoration-[#17324D]/30 underline-offset-4 hover:text-[#B48652]"
+                          >
+                            {item.link.label}
+                            <ArrowUpRight className="size-3.5" />
+                          </a>
+                        )}
+                      </div>
+                    )}
+                    </div>
                   );
                 })}
               </div>
@@ -820,7 +840,7 @@ export function FaqShown({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.75, delay: 0.1, ease: EASE }}
-              className="min-w-0"
+              className="hidden lg:block min-w-0"
             >
               <div aria-live="polite">
                 <AnimatePresence mode="wait" initial={false}>

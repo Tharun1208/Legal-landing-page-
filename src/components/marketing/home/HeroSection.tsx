@@ -1,9 +1,10 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowRight, ShieldCheck, CheckCircle2, Calendar, AlertTriangle, RefreshCw, Clock } from "lucide-react";
+import { ArrowRight, ShieldCheck } from "lucide-react";
 
 export function HeroSection() {
   const framerEase = [0.22, 1, 0.36, 1] as const;
@@ -44,7 +45,7 @@ export function HeroSection() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.3, duration: 1.8, ease: framerEase }}
-              className="w-full h-full"
+              className="hidden lg:block w-full h-full"
             >
               <svg viewBox="0 0 400 400" aria-hidden="true" className="w-full h-full block overflow-visible">
                 <defs>
@@ -67,22 +68,20 @@ export function HeroSection() {
           </div>
 
           {/* Contact Shadow at statue base: 194px × 16px at bottom 25px */}
-          <div className="absolute bottom-[25px] -translate-x-1/2 w-[194px] h-[16px] rounded-[50%] z-15 bg-[radial-gradient(50%_50%,rgba(48,30,12,0.32)_0%,rgba(48,30,12,0.12)_55%,rgba(48,30,12,0)_100%)]" />
+          <div className="hidden lg:block absolute bottom-[25px] -translate-x-1/2 w-[194px] h-[16px] rounded-[50%] z-15 bg-[radial-gradient(50%_50%,rgba(48,30,12,0.32)_0%,rgba(48,30,12,0.12)_55%,rgba(48,30,12,0)_100%)]" />
 
           {/* Statue of Justice: centered on anchor, 90% height on desktop, aspect ratio 0.5, touching bottom with 32px padding */}
-          <div className="absolute bottom-0 -translate-x-1/2 h-[76%] sm:h-[84%] lg:h-[90%] aspect-[0.5] z-20 pb-8 flex items-end justify-center">
-            <motion.div
-              initial={{ opacity: 0, y: 70, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ delay: 0.2, duration: 1.6, ease: framerEase }}
-              className="relative w-full h-full"
-            >
-              <img
+          <div className="hidden lg:flex absolute bottom-0 -translate-x-1/2 h-[76%] sm:h-[84%] lg:h-[90%] aspect-[0.5] z-20 pb-8 items-end justify-center">
+            <div className="relative w-full h-full">
+              <Image
                 src="/images/landing/hero/statue.webp"
                 alt="Statue of Justice silhouette"
-                className="w-full h-full object-contain object-bottom drop-shadow-[0_20px_40px_rgba(0,0,0,0.14)]"
+                fill
+                preload
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-contain object-bottom drop-shadow-[0_20px_40px_rgba(0,0,0,0.14)]"
               />
-            </motion.div>
+            </div>
           </div>
         </div>
       </div>
@@ -163,7 +162,7 @@ export function HeroSection() {
             transition={{ delay: 0.85, duration: 1, ease: framerEase }}
             className="w-full max-w-[320px] self-start lg:self-end text-left"
           >
-            <div className="p-4 bg-white/95 backdrop-blur-md border border-[#D8DDD9] rounded-lg shadow-[0_4px_20px_rgba(0,0,0,0.08)] space-y-2.5 text-xs select-none">
+            <div className="p-4 bg-white/95 border border-[#D8DDD9] rounded-lg shadow-[0_4px_20px_rgba(0,0,0,0.08)] space-y-2.5 text-xs select-none">
               <div className="flex items-center justify-between text-[#111820] font-semibold border-b border-[#D8DDD9] pb-2">
                 <div className="flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-[#2F7D59] animate-pulse" />

@@ -1,9 +1,9 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 
 const framerEase = [0.22, 1, 0.36, 1] as const;
 
@@ -44,6 +44,17 @@ const HOME_INSIGHTS = [
 ];
 
 export function InsightsSection() {
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  const scrollByCard = (direction: "left" | "right") => {
+    if (!scrollRef.current) return;
+    const width = scrollRef.current.clientWidth * 0.8;
+    scrollRef.current.scrollBy({
+      left: direction === "left" ? -width : width,
+      behavior: "smooth",
+    });
+  };
+
   return (
     <section id="insights" className="py-20 lg:py-24 bg-[#FAF9F6] border-b border-[#D8DDD9] font-sans">
       <div className="max-w-[1360px] mx-auto px-6 sm:px-10">
@@ -52,14 +63,10 @@ export function InsightsSection() {
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ margin: "-80px" }}
+            viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.8, ease: framerEase }}
             className="max-w-[620px] space-y-3 text-left"
           >
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#D8DDD9] text-xs font-semibold uppercase tracking-wider text-[#17324D] shadow-2xs">
-              <Sparkles className="size-3 text-[#B48652]" />
-              <span>Our Blog &amp; Insight</span>
-            </div>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-[#111820]">
               Legal News &amp; Resources
             </h2>
@@ -77,16 +84,19 @@ export function InsightsSection() {
           </Link>
         </div>
 
-        {/* 3 Modern Blog Cards with Real Photography and Frontline Blob Shapes */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {/* 3 Modern Blog Cards: Horizontal scroll on mobile with arrow controls, 3-col grid on desktop */}
+        <div
+          ref={scrollRef}
+          className="flex flex-row overflow-x-auto snap-x snap-mandatory gap-6 pb-4 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:pb-0"
+        >
           {HOME_INSIGHTS.map((item, idx) => (
             <motion.article
               key={item.id}
               initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ margin: "-60px" }}
+              viewport={{ once: true, margin: "-60px" }}
               transition={{ delay: 0.1 * idx, duration: 0.75, ease: framerEase }}
-              className="group bg-white border border-[#E5E0D8] rounded-2xl overflow-hidden shadow-2xs hover:shadow-lg hover:border-[#17324D]/40 transition-all duration-300 flex flex-col text-left cursor-pointer"
+              className="min-w-[85%] sm:min-w-[65%] snap-center md:min-w-0 group bg-white border border-[#E5E0D8] rounded-2xl overflow-hidden shadow-2xs hover:shadow-lg hover:border-[#17324D]/40 transition-all duration-300 flex flex-col text-left cursor-pointer"
             >
               {/* Photo Header with Soft Organic Blob Accent */}
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F2EDE4] p-2.5">
@@ -144,6 +154,26 @@ export function InsightsSection() {
               </div>
             </motion.article>
           ))}
+        </div>
+
+        {/* Mobile Horizontal Scroll Arrows */}
+        <div className="flex md:hidden items-center justify-end gap-2 mt-4">
+          <button
+            type="button"
+            onClick={() => scrollByCard("left")}
+            aria-label="Scroll insights left"
+            className="size-9 rounded-full border border-[#D8DDD9] bg-white text-[#17324D] flex items-center justify-center hover:bg-[#17324D] hover:text-white transition-colors cursor-pointer"
+          >
+            <ChevronLeft className="size-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollByCard("right")}
+            aria-label="Scroll insights right"
+            className="size-9 rounded-full border border-[#D8DDD9] bg-white text-[#17324D] flex items-center justify-center hover:bg-[#17324D] hover:text-white transition-colors cursor-pointer"
+          >
+            <ChevronRight className="size-4" />
+          </button>
         </div>
       </div>
     </section>

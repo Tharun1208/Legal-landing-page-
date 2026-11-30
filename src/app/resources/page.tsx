@@ -1,11 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Check,
   SlidersHorizontal,
   FileText,
@@ -270,6 +272,8 @@ export default function ResourcesPage() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
+  const [paused, setPaused] = useState(false);
+  const scrollRef = useRef<HTMLDivElement>(null);
 
   const filteredGuides = GUIDES_DATA.filter(
     (g) => activeCategory === "All" || g.category.toLowerCase() === activeCategory.toLowerCase()
@@ -281,6 +285,17 @@ export default function ResourcesPage() {
       setDownloadingId(null);
     }, 1800);
   };
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    if (paused) return;
+    const id = setInterval(() => {
+      el.scrollLeft += 1;
+      if (el.scrollLeft >= el.scrollWidth / 2) el.scrollLeft = 0;
+    }, 20);
+    return () => clearInterval(id);
+  }, [paused]);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#111820] font-sans selection:bg-[#E8EFF3] selection:text-[#17324D]">
@@ -603,66 +618,48 @@ export default function ResourcesPage() {
               </div>
             </div>
 
-            {/* ── Guides 3-Column Grid (Frontline Style Real Photos + Decorative Blobs) ── */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {filteredGuides.map((item) => (
-                <article
-                  key={item.id}
-                  className="group bg-white border border-[#E5E0D8] rounded-2xl overflow-hidden shadow-2xs hover:shadow-lg hover:border-[#17324D]/40 transition-all duration-300 flex flex-col text-left cursor-pointer"
-                >
-                  {/* Photo Header with Soft Organic Blob Accent */}
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F2EDE4] p-2.5">
-                    {/* Organic Decorative Corner Blob (Frontline Mockup Style) */}
-                    <div
-                      className={`absolute -bottom-6 -right-6 w-28 h-28 rounded-full ${item.blobColor} opacity-70 blur-xs transition-transform duration-500 group-hover:scale-110`}
-                    />
-                    <div
-                      className={`absolute -top-6 -left-6 w-20 h-20 rounded-full ${item.blobColor} opacity-30 blur-xs`}
-                    />
-
-                    {/* Real High-Resolution Photo */}
-                    <div className="relative w-full h-full rounded-xl overflow-hidden shadow-2xs">
-                      <img
-                        src={item.imgSrc}
-                        alt={item.title}
-                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-104"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Content Area */}
-                  <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between text-xs font-semibold">
-                        <span className="text-[#B48652] uppercase tracking-wider font-bold text-[11px]">
-                          {item.category}
-                        </span>
-                        <span className="text-slate-400 font-mono text-[10.5px]">
-                          {item.date} · {item.readTime}
-                        </span>
+{/* ── Guides Carousel (right-to-left) ── */}
+            <div className="relative">
+              <div ref={scrollRef} className="flex gap-8 overflow-x-auto scroll-smooth snap-x snap-mandatory scrollbar-hide pb-2">
+                {[...filteredGuides, ...filteredGuides].map((item, idx) => (
+                  <article
+                    key={`${item.id}-${idx}`}
+                    className="group bg-white border border-[#E5E0D8] rounded-2xl overflow-hidden shadow-2xs hover:shadow-lg hover:border-[#17324D]/40 transition-all duration-300 flex flex-col text-left cursor-pointer w-[360px] shrink-0 snap-start"
+                  >
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F2EDE4] p-2.5">
+                      <div className={`absolute -bottom-6 -right-6 w-28 h-28 rounded-full ${item.blobColor} opacity-70 blur-xs transition-transform duration-500 group-hover:scale-110`} />
+                      <div className={`absolute -top-6 -left-6 w-20 h-20 rounded-full ${item.blobColor} opacity-30 blur-xs`} />
+                      <div className="relative w-full h-full rounded-xl overflow-hidden shadow-2xs">
+                        <img src={item.imgSrc} alt={item.title} className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-104" />
                       </div>
-
-                      <h3 className="font-serif text-xl font-normal text-slate-900 group-hover:text-[#17324D] transition-colors leading-snug">
-                        {item.title}
-                      </h3>
-
-                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-2">
-                        {item.desc}
-                      </p>
                     </div>
-
-                    <div className="pt-3 border-t border-[#F0ECE4] flex items-center justify-between">
-                      <span className="text-xs font-semibold text-[#17324D] group-hover:text-[#B48652] transition-colors flex items-center gap-1.5">
-                        <span>Read guide</span>
-                        <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
-                      </span>
-                      <span className="text-[10px] text-slate-400 uppercase tracking-wider font-mono">
-                        {item.readTime}
-                      </span>
+                    <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between text-xs font-semibold">
+                          <span className="text-[#B48652] uppercase tracking-wider font-bold text-[11px]">{item.category}</span>
+                          <span className="text-slate-400 font-mono text-[10.5px]">{item.date} · {item.readTime}</span>
+                        </div>
+                        <h3 className="font-serif text-xl font-normal text-slate-900 group-hover:text-[#17324D] transition-colors leading-snug">{item.title}</h3>
+                        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-2">{item.desc}</p>
+                      </div>
+                      <div className="pt-3 border-t border-[#F0ECE4] flex items-center justify-between">
+                        <span className="text-xs font-semibold text-[#17324D] group-hover:text-[#B48652] transition-colors flex items-center gap-1.5">
+                          <span>Read guide</span>
+                          <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
+                        </span>
+                        <span className="text-[10px] text-slate-400 uppercase tracking-wider font-mono">{item.readTime}</span>
+                      </div>
                     </div>
-                  </div>
-                </article>
-              ))}
+                  </article>
+                ))}
+              </div>
+              {/* Arrow buttons */}
+              <button type="button" onClick={() => { setPaused(true); scrollRef.current?.scrollBy({ left: -380, behavior: "smooth" }); setTimeout(() => setPaused(false), 1200); }} className="absolute left-2 top-1/2 -translate-y-1/2 z-10 size-10 rounded-full bg-white/90 border border-[#E5E0D8] shadow flex items-center justify-center hover:bg-white">
+                <ChevronLeft className="size-5 text-[#17324D]" />
+              </button>
+              <button type="button" onClick={() => { setPaused(true); scrollRef.current?.scrollBy({ left: 380, behavior: "smooth" }); setTimeout(() => setPaused(false), 1200); }} className="absolute right-2 top-1/2 -translate-y-1/2 z-10 size-10 rounded-full bg-white/90 border border-[#E5E0D8] shadow flex items-center justify-center hover:bg-white">
+                <ChevronRight className="size-5 text-[#17324D]" />
+              </button>
             </div>
           </Container>
         </section>
