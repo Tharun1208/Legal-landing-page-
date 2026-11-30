@@ -4,8 +4,6 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Check, ChevronDown, ArrowRight, ShieldCheck, Sparkles } from "lucide-react";
-import { MarketingHeader } from "@/components/marketing/layout/MarketingHeader";
-import { MarketingFooter } from "@/components/marketing/layout/MarketingFooter";
 import { PreFooterCTA } from "@/components/marketing/layout/PreFooterCTA";
 import { Container } from "@/components/marketing/common/Container";
 import { FeaturesSteps } from "@/components/prestigeui/features-steps";
@@ -54,7 +52,6 @@ export default function PricingPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F6F5F0] text-[#111820] font-sans selection:bg-[#E8EFF3] selection:text-[#17324D]">
-      <MarketingHeader />
 
       <main className="flex-1">
         {/* 1. Pricing Hero */}
@@ -279,7 +276,6 @@ export default function PricingPage() {
         <PreFooterCTA />
       </main>
 
-      <MarketingFooter />
     </div>
   );
 }

@@ -4,8 +4,6 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { MarketingHeader } from "@/components/marketing/layout/MarketingHeader";
-import { MarketingFooter } from "@/components/marketing/layout/MarketingFooter";
 import { PreFooterCTA } from "@/components/marketing/layout/PreFooterCTA";
 import { Container } from "@/components/marketing/common/Container";
 import { TestimonialsFilm } from "@/components/prestigeui/testimonials-film";
@@ -118,7 +116,6 @@ export default function SolutionsPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F6F5F0] text-[#111820] font-sans">
-      <MarketingHeader />
 
       <main className="flex-1">
         {/* 1. Solutions Hero & Interactive Role Line Switching Section */}
@@ -286,7 +283,6 @@ export default function SolutionsPage() {
         <PreFooterCTA />
       </main>
 
-      <MarketingFooter />
     </div>
   );
 }

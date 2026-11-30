@@ -21,8 +21,6 @@ import {
   ExternalLink,
   Sparkles,
 } from "lucide-react";
-import { MarketingHeader } from "@/components/marketing/layout/MarketingHeader";
-import { MarketingFooter } from "@/components/marketing/layout/MarketingFooter";
 import { PreFooterCTA } from "@/components/marketing/layout/PreFooterCTA";
 import { Container } from "@/components/marketing/common/Container";
 import { cn } from "@/utils/cn";
@@ -299,7 +297,6 @@ export default function ResourcesPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#111820] font-sans selection:bg-[#E8EFF3] selection:text-[#17324D]">
-      <MarketingHeader />
 
       <main className="flex-1">
         {/* ── Page Hero ── */}
@@ -668,7 +665,6 @@ export default function ResourcesPage() {
         <PreFooterCTA />
       </main>
 
-      <MarketingFooter />
     </div>
   );
 }

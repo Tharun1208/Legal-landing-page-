@@ -4,8 +4,6 @@ import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, Sparkles, Scale } from "lucide-react";
-import { MarketingHeader } from "@/components/marketing/layout/MarketingHeader";
-import { MarketingFooter } from "@/components/marketing/layout/MarketingFooter";
 import { PreFooterCTA } from "@/components/marketing/layout/PreFooterCTA";
 import { Container } from "@/components/marketing/common/Container";
 import { LegalXFeaturesShowcase } from "@/components/marketing/features/LegalXFeaturesShowcase";
@@ -15,7 +13,6 @@ const framerEase = [0.22, 1, 0.36, 1] as const;
 export default function PlatformPage() {
   return (
     <div className="min-h-screen flex flex-col bg-[#F6F5F0] text-[#111820] font-sans">
-      <MarketingHeader />
 
       <main className="flex-1">
         {/* 1. Platform Hero */}
@@ -135,7 +132,6 @@ export default function PlatformPage() {
         <PreFooterCTA />
       </main>
 
-      <MarketingFooter />
     </div>
   );
 }

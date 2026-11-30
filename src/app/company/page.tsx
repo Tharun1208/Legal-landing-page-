@@ -4,8 +4,6 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Mail, Phone, ArrowRight, CheckCircle2 } from "lucide-react";
-import { MarketingHeader } from "@/components/marketing/layout/MarketingHeader";
-import { MarketingFooter } from "@/components/marketing/layout/MarketingFooter";
 import { TrustSecuritySection } from "@/components/marketing/home/TrustSecuritySection";
 import { PreFooterCTA } from "@/components/marketing/layout/PreFooterCTA";
 import { Container } from "@/components/marketing/common/Container";
@@ -26,7 +24,6 @@ export default function CompanyPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F6F5F0] text-[#111820] font-sans">
-      <MarketingHeader />
 
       <main className="flex-1">
         {/* 1. Company Hero */}
@@ -260,7 +257,6 @@ export default function CompanyPage() {
         <PreFooterCTA />
       </main>
 
-      <MarketingFooter />
     </div>
   );
 }

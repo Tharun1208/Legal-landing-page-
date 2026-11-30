@@ -3,8 +3,6 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { MarketingHeader } from "@/components/marketing/layout/MarketingHeader";
-import { MarketingFooter } from "@/components/marketing/layout/MarketingFooter";
 
 const framerEase = [0.22, 1, 0.36, 1] as const;
 
@@ -513,7 +511,6 @@ export default function PracticesPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#111820] font-general selection:bg-amber-100">
-      <MarketingHeader />
 
       <main className="flex-1">
         {/* ── Top Hero: Word-by-Word Title Reveal & Zoom Photo (Exact Framer Animations) ── */}
@@ -984,7 +981,6 @@ export default function PracticesPage() {
         </motion.section>
       </main>
 
-      <MarketingFooter />
     </div>
   );
 }

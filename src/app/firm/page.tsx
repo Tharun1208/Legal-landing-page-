@@ -2,8 +2,6 @@
 
 import React from "react";
 import Link from "next/link";
-import { MarketingHeader } from "@/components/marketing/layout/MarketingHeader";
-import { MarketingFooter } from "@/components/marketing/layout/MarketingFooter";
 import { ELLERY_CONTENT } from "@/components/marketing/content/elleryContent";
 
 export default function FirmPage() {
@@ -11,7 +9,6 @@ export default function FirmPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#ffffff] text-[#111820] font-general selection:bg-amber-100">
-      <MarketingHeader />
 
       <main className="flex-1">
         {/* Page Hero */}
@@ -106,7 +103,6 @@ export default function FirmPage() {
         </section>
       </main>
 
-      <MarketingFooter />
     </div>
   );
 }
