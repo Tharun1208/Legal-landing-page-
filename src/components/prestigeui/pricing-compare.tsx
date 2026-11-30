@@ -335,7 +335,7 @@ export function PricingCompare({
   yearlyNote = "Save 20%",
   className,
 }: PricingCompareProps) {
-  const [activeMobilePlan, setActiveMobilePlan] = useState<"starter" | "pro" | "enterprise">("pro");
+  const [activeMobilePlan, setActiveMobilePlan] = useState<"starter" | "pro" | "enterprise" | "custom">("pro");
   const [hoveredPlan, setHoveredPlan] = useState<string | null>("pro");
 
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>(() =>
@@ -561,7 +561,7 @@ export function PricingCompare({
                           )}
                         </div>
                         <div className="shrink-0 text-right">
-                          {renderValue(planVal, activeMobilePlan === "pro")}
+                          {renderValue(planVal ?? feature.enterprise, activeMobilePlan === "pro")}
                         </div>
                       </div>
                     );
