@@ -2,6 +2,7 @@
 
 import React, { useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -110,10 +111,12 @@ export function InsightsSection() {
 
                 {/* Real High-Resolution Photo */}
                 <div className="relative w-full h-full rounded-xl overflow-hidden shadow-2xs">
-                  <img
+                  <Image
                     src={item.imgSrc}
                     alt={item.title}
-                    className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-104"
+                    fill
+                    sizes="(max-width: 768px) 85vw, 33vw"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-104"
                   />
                 </div>
               </div>

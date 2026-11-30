@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
@@ -39,11 +40,13 @@ export function PlatformShowcaseSection() {
             <div className="flex min-h-0 flex-1 flex-col will-change-transform relative h-full justify-between">
               {/* Background atmospheric smoky texture */}
               <div className="absolute inset-0 md:aspect-[5/4] md:right-auto pointer-events-none">
-                <img
+                <Image
                   alt=""
                   aria-hidden="true"
                   src="/images/landing/harvey-bg-firms.webp"
-                  className="w-full h-full object-cover object-left opacity-80"
+                  fill
+                  sizes="(max-width: 768px) 85vw, 50vw"
+                  className="object-cover object-left opacity-80"
                 />
               </div>
 
@@ -72,9 +75,12 @@ export function PlatformShowcaseSection() {
 
               {/* Practice Dashboard UI Preview Image */}
               <div className="mt-2 pl-7 sm:pl-9 relative flex-1 flex items-end overflow-hidden">
-                <img
+                <Image
                   alt="Zobay Legal Firm Portal Dashboard"
                   src="/images/landing/for-law-firms-dashboard.jpg"
+                  width={906}
+                  height={322}
+                  sizes="(max-width: 768px) 100vw, 60vw"
                   className="max-w-none h-auto w-[125vw] shadow-2xl md:ml-6 md:w-[60vw] rounded-tl-lg transition-transform duration-500 ease-out group-hover/card:scale-[1.02]"
                 />
               </div>
@@ -89,11 +95,13 @@ export function PlatformShowcaseSection() {
             <div className="flex min-h-0 flex-1 flex-col will-change-transform relative h-full justify-between">
               {/* Background atmospheric smoky texture */}
               <div className="absolute inset-0 md:aspect-[5/4] md:left-auto pointer-events-none">
-                <img
+                <Image
                   alt=""
                   aria-hidden="true"
                   src="/images/landing/harvey-bg-inhouse.webp"
-                  className="w-full h-full object-cover object-right opacity-80"
+                  fill
+                  sizes="(max-width: 768px) 85vw, 50vw"
+                  className="object-cover object-right opacity-80"
                 />
               </div>
 
@@ -122,9 +130,12 @@ export function PlatformShowcaseSection() {
 
               {/* Client Portal UI Preview Image */}
               <div className="mt-2 pl-7 sm:pl-9 relative flex-1 flex items-end overflow-hidden">
-                <img
+                <Image
                   alt="Zobay Legal Client Portal"
                   src="/images/landing/for-in-house-portal.jpg"
+                  width={906}
+                  height={372}
+                  sizes="(max-width: 768px) 100vw, 60vw"
                   className="max-w-none h-auto w-[125vw] shadow-2xl md:ml-6 md:w-[60vw] rounded-tl-lg transition-transform duration-500 ease-out group-hover/card:scale-[1.02]"
                 />
               </div>

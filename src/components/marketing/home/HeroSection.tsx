@@ -72,16 +72,21 @@ export function HeroSection() {
 
           {/* Statue of Justice: centered on anchor, 90% height on desktop, aspect ratio 0.5, touching bottom with 32px padding */}
           <div className="hidden lg:flex absolute bottom-0 -translate-x-1/2 h-[76%] sm:h-[84%] lg:h-[90%] aspect-[0.5] z-20 pb-8 items-end justify-center">
-            <div className="relative w-full h-full">
+            <motion.div
+              initial={{ y: 70, scale: 0.97 }}
+              animate={{ y: 0, scale: 1 }}
+              transition={{ duration: 1.2, ease: framerEase }}
+              className="relative w-full h-full"
+            >
               <Image
-                src="/images/landing/hero/statue.webp"
+                src="/images/landing/hero/statue-indian-v3.png"
                 alt="Statue of Justice silhouette"
                 fill
                 preload
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-contain object-bottom drop-shadow-[0_20px_40px_rgba(0,0,0,0.14)]"
               />
-            </div>
+            </motion.div>
           </div>
         </div>
       </div>
