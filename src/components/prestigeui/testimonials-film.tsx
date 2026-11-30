@@ -152,11 +152,6 @@ export function TestimonialsFilm({
           transition={{ duration: 0.8, ease: framerEase }}
           className="max-w-2xl mx-auto text-center space-y-3 mb-8 sm:mb-10"
         >
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#D8DDD9] text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652] shadow-xs">
-            <Sparkles className="size-3 text-[#B48652]" />
-            <span>{eyebrow}</span>
-          </div>
-
           <h2 className="font-serif text-2xl sm:text-3xl lg:text-[38px] font-normal tracking-tight text-[#111820] leading-[1.15]">
             {title}
           </h2>
@@ -176,10 +171,10 @@ export function TestimonialsFilm({
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -16 }}
               transition={{ duration: 0.4, ease: framerEase }}
-              className="grid grid-cols-1 lg:grid-cols-12 min-h-[320px] lg:min-h-[370px]"
+              className="grid grid-cols-1 lg:grid-cols-12 h-[580px] sm:h-[600px] lg:h-[420px] overflow-hidden"
             >
               {/* Left Column: ONLY THE IMAGE, NOT ANYTHING ELSE */}
-              <div className="lg:col-span-5 relative overflow-hidden bg-slate-100 min-h-[240px] sm:min-h-[290px] lg:min-h-full">
+              <div className="lg:col-span-5 relative overflow-hidden bg-slate-100 h-[240px] sm:h-[290px] lg:h-full">
                 <img
                   src={activeItem.imageSrc}
                   alt={activeItem.imageAlt}
