@@ -58,8 +58,17 @@ export default function PricingPage() {
 
       <main className="flex-1">
         {/* 1. Pricing Hero */}
-        <section suppressHydrationWarning className="pt-20 lg:pt-24 pb-6 bg-[#F6F5F0]">
-          <Container>
+        <section
+          suppressHydrationWarning
+          className="relative overflow-hidden pt-20 lg:pt-24 pb-12"
+          style={{
+            backgroundImage: "url('/images/pricing-hero-bg.jpg')",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+          }}
+        >
+          <div className="absolute inset-0 bg-black/55 pointer-events-none" aria-hidden="true" />
+          <Container className="relative z-10">
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
@@ -69,10 +78,10 @@ export default function PricingPage() {
               <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652]">
                 Pricing / Transparent &amp; Matter-Centric
               </div>
-              <h1 className="font-serif text-4xl sm:text-5xl lg:text-[56px] font-normal leading-[1.06] tracking-tight text-[#111820]">
+              <h1 className="font-serif text-4xl sm:text-5xl lg:text-[56px] font-normal leading-[1.06] tracking-tight text-white">
                 Start small. Bring the firm in when you’re ready.
               </h1>
-              <p className="text-base sm:text-lg text-[#657078] max-w-xl mx-auto leading-relaxed">
+              <p className="text-base sm:text-lg text-white/80 max-w-xl mx-auto leading-relaxed">
                 Simple, transparent, and matter-centric pricing for modern Indian law practices.
               </p>
 

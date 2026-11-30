@@ -49,7 +49,7 @@ export function PreFooterCTA({ badge }: PreFooterCTAProps = {}) {
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-md bg-white hover:bg-[#F6F5F0] text-[#111820] font-semibold text-sm shadow-xl transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] group cursor-pointer"
           >
             <span>Start free</span>
-            <ArrowRight className="size-4 text-[#B48652] transition-transform group-hover:translate-x-1" />
+            <ArrowRight className="size-4 text-current transition-transform group-hover:translate-x-1" />
           </Link>
 
           <Link

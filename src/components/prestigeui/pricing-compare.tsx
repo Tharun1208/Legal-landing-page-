@@ -3,13 +3,13 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Check, Minus, Sparkles, ArrowRight, ShieldCheck, Zap } from "lucide-react";
+import { Check, Minus, Sparkles, ArrowRight, ShieldCheck, Zap, ChevronDown } from "lucide-react";
 import { cn } from "@/utils/cn";
 
 const framerEase = [0.22, 1, 0.36, 1] as const;
 
 export interface ComparePlan {
-  id: "starter" | "pro" | "enterprise";
+  id: "starter" | "pro" | "enterprise" | "custom";
   name: string;
   tagline: string;
   price: string;
@@ -25,6 +25,7 @@ export interface CompareFeature {
   starter: boolean | string;
   pro: boolean | string;
   enterprise: boolean | string;
+  custom?: boolean | string;
 }
 
 export interface CompareGroup {
@@ -69,9 +70,19 @@ export const DEFAULT_COMPARE_PLANS: ComparePlan[] = [
     id: "enterprise",
     name: "Enterprise",
     tagline: "For multi-office firms, chambers, and in-house legal departments.",
+    price: "₹7,999",
+    period: "per user / month (billed annually)",
+    cta: "Book a demo",
+    href: "/contact",
+    popular: false,
+  },
+  {
+    id: "custom",
+    name: "Custom",
+    tagline: "For large chambers needing bespoke deployment and SLAs.",
     price: "Custom",
     period: "tailored to your firm size",
-    cta: "Book a demo",
+    cta: "Contact sales",
     href: "/contact",
     popular: false,
   },
@@ -327,6 +338,14 @@ export function PricingCompare({
   const [activeMobilePlan, setActiveMobilePlan] = useState<"starter" | "pro" | "enterprise">("pro");
   const [hoveredPlan, setHoveredPlan] = useState<string | null>("pro");
 
+  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>(() =>
+    Object.fromEntries(groups.map((g, idx) => [g.name, idx === 0]))
+  );
+
+  const toggleGroup = (name: string) => {
+    setOpenGroups((prev) => ({ ...prev, [name]: !prev[name] }));
+  };
+
   const activePlans = React.useMemo(() => {
     if (plans !== DEFAULT_COMPARE_PLANS) return plans;
     return [
@@ -340,7 +359,12 @@ export function PricingCompare({
         price: annual ? "₹3,999" : "₹4,999",
         period: annual ? "per user / month (billed annually)" : "per user / month (billed monthly)",
       },
-      DEFAULT_COMPARE_PLANS[2],
+      {
+        ...DEFAULT_COMPARE_PLANS[2],
+        price: annual ? "₹7,999" : "₹9,999",
+        period: annual ? "per user / month (billed annually)" : "per user / month (billed monthly)",
+      },
+      DEFAULT_COMPARE_PLANS[3],
     ];
   }, [plans, annual]);
 
@@ -559,7 +583,7 @@ export function PricingCompare({
           className="hidden lg:block rounded-lg border border-[#D8DDD9] bg-white shadow-sm overflow-hidden"
         >
           {/* Table Header: Plan Summaries & Actions */}
-          <div className="grid grid-cols-[1.6fr_1fr_1fr_1fr] border-b border-[#D8DDD9] bg-white">
+          <div className="grid grid-cols-[1.6fr_1fr_1fr_1fr_1fr] border-b border-[#D8DDD9] bg-white">
             {/* Feature Column Header */}
             <div className="p-6 flex flex-col justify-end bg-white">
               <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652]">
@@ -649,21 +673,35 @@ export function PricingCompare({
           </div>
 
           {/* Feature Groups & Rows */}
-          {groups.map((group) => (
+          {groups.map((group) => {
+            const isOpen = !!openGroups[group.name];
+            return (
             <div key={group.name} className="border-b border-[#D8DDD9] last:border-b-0">
               {/* Category Header Row */}
-              <div className="bg-[#F6F5F0]/80 border-b border-[#D8DDD9] px-6 py-3">
+              <button
+                type="button"
+                onClick={() => toggleGroup(group.name)}
+                aria-expanded={isOpen}
+                className="w-full flex items-center justify-between bg-[#F6F5F0]/80 hover:bg-[#F6F5F0] border-b border-[#D8DDD9] px-6 py-3.5 text-left transition-colors cursor-pointer"
+              >
                 <span className="text-xs font-semibold uppercase tracking-wider text-[#17324D]">
                   {group.name}
                 </span>
-              </div>
+                <ChevronDown
+                  className={cn(
+                    "size-4 text-[#17324D] transition-transform duration-200",
+                    isOpen && "rotate-180"
+                  )}
+                />
+              </button>
 
               {/* Rows */}
+              {isOpen && (
               <div className="divide-y divide-[#D8DDD9]">
                 {group.features.map((feature) => (
                   <div
                     key={feature.name}
-                    className="grid grid-cols-[1.6fr_1fr_1fr_1fr] text-xs transition-colors hover:bg-[#F6F5F0]/40"
+                    className="grid grid-cols-[1.6fr_1fr_1fr_1fr_1fr] text-xs transition-colors hover:bg-[#F6F5F0]/40"
                   >
                     {/* Feature Label & Description */}
                     <div className="p-4 sm:px-6">
@@ -709,41 +747,24 @@ export function PricingCompare({
                     >
                       {renderValue(feature.enterprise, false)}
                     </div>
+
+                    {/* Custom */}
+                    <div
+                      onMouseEnter={() => setHoveredPlan("custom")}
+                      className={cn(
+                        "p-4 border-l border-[#D8DDD9] flex items-center justify-center text-center transition-colors",
+                        hoveredPlan === "custom" && "bg-[#17324D]/[0.02]"
+                      )}
+                    >
+                      {renderValue(feature.custom ?? feature.enterprise, false)}
+                    </div>
                   </div>
                 ))}
               </div>
+              )}
             </div>
-          ))}
-
-          {/* Bottom Table Action Rail */}
-          <div className="grid grid-cols-[1.6fr_1fr_1fr_1fr] border-t border-[#D8DDD9] bg-white p-6 items-center">
-            <div>
-              <span className="font-serif text-lg font-normal text-[#111820] block">
-                Ready to transform your practice?
-              </span>
-              <span className="text-xs text-[#657078] block mt-0.5">
-                Every plan comes with a 14-day free trial. No credit card required.
-              </span>
-            </div>
-            {activePlans.map((p) => (
-              <div
-                key={p.id}
-                className="px-4 border-l border-[#D8DDD9] flex justify-center"
-              >
-                <Link
-                  href={p.href}
-                  className={cn(
-                    "w-full inline-flex items-center justify-center py-2 px-3 rounded-md text-xs font-semibold transition-all shadow-xs cursor-pointer",
-                    p.popular
-                      ? "bg-[#17324D] text-white hover:bg-[#10263B]"
-                      : "border border-[#111820] text-[#111820] hover:bg-[#E8EFF3]"
-                  )}
-                >
-                  <span>{p.cta}</span>
-                </Link>
-              </div>
-            ))}
-          </div>
+            );
+          })}
         </motion.div>
       </div>
     </section>

@@ -287,45 +287,28 @@ export default function ResourcesPage() {
       <MarketingHeader />
 
       <main className="flex-1">
-        {/* ── Page Hero with 3-Section Anchor Navigator ── */}
-        <section className="pt-16 pb-12 sm:pt-20 sm:pb-16 border-b border-[#E5E0D8] bg-[#FAF9F6]">
-          <Container>
+        {/* ── Page Hero ── */}
+        <section
+          className="relative overflow-hidden pt-16 pb-12 sm:pt-20 sm:pb-16 border-b border-[#E5E0D8]"
+          style={{
+            backgroundImage: "url('/images/resources-hero-bg.jpg')",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+          }}
+        >
+          <div className="absolute inset-0 bg-black/55 pointer-events-none" aria-hidden="true" />
+          <Container className="relative z-10">
             <div className="max-w-3xl space-y-4 text-left">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#E5E0D8] text-xs font-semibold uppercase tracking-wider text-[#17324D] shadow-2xs">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/95 border border-[#E5E0D8] text-xs font-semibold uppercase tracking-wider text-[#17324D] shadow-2xs">
                 <Scale className="size-3.5 text-[#B48652]" />
                 <span>Legal Hub · Practice Resources &amp; Editorial</span>
               </div>
-              <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-serif font-normal tracking-tight text-[#111820] leading-[1.08]">
+              <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-serif font-normal tracking-tight text-white leading-[1.08]">
                 Legal Resources, Templates &amp; Insights
               </h1>
-              <p className="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed font-normal">
+              <p className="text-base sm:text-lg text-white/85 max-w-2xl leading-relaxed font-normal">
                 Curated operational resources for Indian law chambers and corporate legal teams—including customizable legal templates, recent law amendments with live court intelligence, and practical workflow guides.
               </p>
-
-              {/* Quick Jump Navigation */}
-              <div className="pt-3 flex flex-wrap items-center gap-2.5">
-                <a
-                  href="#templates-section"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#E5E0D8] hover:border-[#17324D] text-xs font-semibold text-slate-700 hover:text-[#17324D] shadow-2xs transition-colors cursor-pointer"
-                >
-                  <FileText className="size-3.5 text-[#B48652]" />
-                  <span>1. Legal Templates</span>
-                </a>
-                <a
-                  href="#news-section"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#E5E0D8] hover:border-[#17324D] text-xs font-semibold text-slate-700 hover:text-[#17324D] shadow-2xs transition-colors cursor-pointer"
-                >
-                  <Newspaper className="size-3.5 text-blue-600" />
-                  <span>2. Law Updates &amp; Live Court</span>
-                </a>
-                <a
-                  href="#guides-section"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#E5E0D8] hover:border-[#17324D] text-xs font-semibold text-slate-700 hover:text-[#17324D] shadow-2xs transition-colors cursor-pointer"
-                >
-                  <BookOpen className="size-3.5 text-emerald-600" />
-                  <span>3. Operational Guides</span>
-                </a>
-              </div>
             </div>
           </Container>
         </section>
@@ -340,7 +323,7 @@ export default function ResourcesPage() {
               <div className="max-w-2xl space-y-2">
                 <div className="inline-flex items-center gap-2 text-xs font-bold text-[#B48652] uppercase tracking-wider">
                   <FileCheck2 className="size-4" />
-                  <span>Section 01 · Legal Templates</span>
+                  <span>Legal Templates</span>
                 </div>
                 <h2 className="text-3xl sm:text-4xl font-serif font-normal text-[#111820] tracking-tight">
                   Free Legal Templates for Law Firms &amp; Clients
@@ -442,95 +425,7 @@ export default function ResourcesPage() {
         <section id="news-section" className="py-16 sm:py-20 border-b border-[#E5E0D8] bg-[#FAF9F6]">
           <Container>
             {/* Section Header */}
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 text-left">
-              <div className="max-w-2xl space-y-2">
-                <div className="inline-flex items-center gap-2 text-xs font-bold text-blue-700 uppercase tracking-wider">
-                  <Newspaper className="size-4" />
-                  <span>Section 02 · Law Updates &amp; Live Court Intelligence</span>
-                </div>
-                <h2 className="text-3xl sm:text-4xl font-serif font-normal text-[#111820] tracking-tight">
-                  Recent Legal Amendments &amp; Live Court Feed
-                </h2>
-                <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                  Track newly enacted statutes, procedural rule changes, and real-time High Court cause list movements in one unified place.
-                </p>
-              </div>
-
-              <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-800 self-start md:self-end shadow-2xs">
-                <Radio className="size-3 text-emerald-600 animate-pulse" />
-                <span>eCourts Live Sync Active</span>
-              </div>
-            </div>
-
-            {/* Live Courtroom Intelligence Feed Box */}
-            <div className="mb-12 rounded-2xl bg-white border border-[#E5E0D8] p-6 sm:p-7 shadow-2xs text-left">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-3">
-                <div className="space-y-0.5">
-                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#17324D]">
-                    <span className="size-2 rounded-full bg-emerald-500 animate-ping" />
-                    <span>Live Courtroom Board &amp; Cause List Tracker</span>
-                  </div>
-                  <p className="text-xs text-slate-500">
-                    Real-time bench progress recorded across major Indian High Courts &amp; Supreme Court.
-                  </p>
-                </div>
-                <div className="text-[11px] text-slate-400 font-mono">
-                  Auto-refreshed 2 mins ago
-                </div>
-              </div>
-
-              {/* 4 Live Court Tickers */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 pt-4">
-                {[
-                  {
-                    court: "Supreme Court of India",
-                    bench: "CJI Court · Court 1",
-                    item: "Item #14 Called",
-                    stage: "Final Disposal",
-                    status: "Hearing in progress",
-                    color: "text-emerald-700 bg-emerald-50 border-emerald-200",
-                  },
-                  {
-                    court: "High Court of Delhi",
-                    bench: "Commercial Division · Hall 3",
-                    item: "Item #22 Next",
-                    stage: "Interim Injunction",
-                    status: "Pass-over till 2:15 PM",
-                    color: "text-amber-800 bg-amber-50 border-amber-200",
-                  },
-                  {
-                    court: "High Court of Bombay",
-                    bench: "Original Side · Hall 12",
-                    item: "Item #09 Concluded",
-                    stage: "Section 34 Arb",
-                    status: "Stay Order dictation ongoing",
-                    color: "text-blue-700 bg-blue-50 border-blue-200",
-                  },
-                  {
-                    court: "High Court of Karnataka",
-                    bench: "Writ Division · Hall 4",
-                    item: "Item #18 Listed",
-                    stage: "Notice Returnable",
-                    status: "Listed after supplementary",
-                    color: "text-slate-700 bg-slate-50 border-slate-200",
-                  },
-                ].map((item, idx) => (
-                  <div key={idx} className="p-3.5 rounded-xl bg-[#FAF9F6] border border-[#EAE6DF] space-y-1.5">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="font-semibold text-slate-900">{item.court}</span>
-                      <span className={`text-[10px] px-1.5 py-0.5 rounded font-bold font-mono border ${item.color}`}>
-                        {item.item}
-                      </span>
-                    </div>
-                    <p className="text-[11px] text-slate-500 font-medium">{item.bench}</p>
-                    <div className="pt-1.5 border-t border-slate-200/60 flex items-center justify-between text-[10.5px]">
-                      <span className="text-slate-400">{item.stage}</span>
-                      <span className="text-slate-700 font-semibold">{item.status}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+            {/* Law Updates Grid */}
 
             {/* 4 Law Updates Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
@@ -617,10 +512,10 @@ export default function ResourcesPage() {
               <div className="max-w-2xl space-y-2">
                 <div className="inline-flex items-center gap-2 text-xs font-bold text-emerald-700 uppercase tracking-wider">
                   <BookOpen className="size-4" />
-                  <span>Section 03 · Operational Guides &amp; Insights</span>
+                  <span>Chamber Practice &amp; Legal Tech Blogs</span>
                 </div>
                 <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal text-[#111820] tracking-tight">
-                  Chamber Practice &amp; Technology Guides
+                  Practice Insights &amp; Editorial Blog
                 </h2>
                 <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
                   Step-by-step operational workflows, case management tutorials, and release notes for modern Indian legal practices.

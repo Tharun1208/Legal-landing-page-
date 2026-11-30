@@ -61,9 +61,9 @@ export const PRICING_PLANS: PricingPlan[] = [
   {
     name: "Enterprise",
     tagline: "For multi-office firms, chambers, and in-house legal departments.",
-    monthlyPrice: "Custom",
-    annualPrice: "Custom",
-    period: "tailored to your firm",
+    monthlyPrice: "₹9,999",
+    annualPrice: "₹7,999",
+    period: "per user / month",
     cta: "Book a demo",
     href: "/contact",
     popular: false,
@@ -74,6 +74,23 @@ export const PRICING_PLANS: PricingPlan[] = [
       "Custom CNR & document integrations",
       "Firm-level security & bespoke SLA",
       "Dedicated account manager",
+    ],
+  },
+  {
+    name: "Custom",
+    tagline: "For large chambers and enterprises needing bespoke deployment and SLAs.",
+    monthlyPrice: "Custom",
+    annualPrice: "Custom",
+    period: "tailored to your firm",
+    cta: "Contact sales",
+    href: "/contact",
+    popular: false,
+    features: [
+      "Everything in Enterprise",
+      "Dedicated private cloud or on-prem options",
+      "Custom API & legacy ERP integrations",
+      "Unlimited workspaces & matter archives",
+      "24/7 dedicated engineering & legal support",
     ],
   },
 ];
@@ -155,8 +172,8 @@ export function PricingCardsSection({
           </div>
         </motion.div>
 
-        {/* 3 Pricing Cards Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-6xl mx-auto items-stretch">
+        {/* 4 Pricing Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto items-stretch">
           {PRICING_PLANS.map((plan, idx) => (
             <motion.div
               key={plan.name}

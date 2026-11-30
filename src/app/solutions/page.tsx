@@ -122,8 +122,16 @@ export default function SolutionsPage() {
 
       <main className="flex-1">
         {/* 1. Solutions Hero & Interactive Role Line Switching Section */}
-        <section className="py-16 sm:py-20 lg:py-24 border-b border-[#D8DDD9] bg-white">
-          <Container>
+        <section
+          className="relative overflow-hidden py-16 sm:py-20 lg:py-24 border-b border-[#D8DDD9]"
+          style={{
+            backgroundImage: "url('/images/solutions-hero-bg.jpg')",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+          }}
+        >
+          <div className="absolute inset-0 bg-black/45 pointer-events-none" aria-hidden="true" />
+          <Container className="relative z-10">
             {/* Header */}
             <motion.div
               initial={{ opacity: 0, y: 24 }}
@@ -134,14 +142,19 @@ export default function SolutionsPage() {
               <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652]">
                 Solutions / Built for Indian Law Firms
               </div>
-              <h1 className="font-serif text-3xl sm:text-5xl lg:text-[54px] font-normal leading-[1.08] tracking-tight text-[#111820]">
+              <h1 className="font-serif text-3xl sm:text-5xl lg:text-[54px] font-normal leading-[1.08] tracking-tight text-white">
                 Built for the way your firm works.
               </h1>
-              <p className="text-base sm:text-lg text-[#657078] leading-relaxed max-w-2xl mx-auto">
+              <p className="text-base sm:text-lg text-white/80 leading-relaxed max-w-2xl mx-auto">
                 Give every person the right context without making them learn a different system. One matter viewed through four tailored role lenses.
               </p>
             </motion.div>
+          </Container>
+        </section>
 
+        {/* 1.5 Interactive Role Line Switching Section */}
+        <section className="py-16 sm:py-20 border-b border-[#D8DDD9] bg-white">
+          <Container>
             {/* ── Top Line Switching Tabs Bar ── */}
             <div className="relative mb-10 sm:mb-14">
               <div className="relative w-full border-t border-[#D8DDD9]">

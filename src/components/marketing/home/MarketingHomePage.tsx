@@ -13,6 +13,7 @@ import { PricingCardsSection } from "../pricing/PricingCardsSection";
 import { HomeGetStartedSection } from "./HomeGetStartedSection";
 import { TestimonialsSection } from "./TestimonialsSection";
 import { InsightsSection } from "./InsightsSection";
+import { TrustSecuritySection } from "./TrustSecuritySection";
 import { FaqShown } from "@/components/prestigeui/faq-shown";
 
 export function MarketingHomePage() {
@@ -49,6 +50,9 @@ export function MarketingHomePage() {
         
         {/* 8. From the Desk: Practical Guidance Resources & Blog */}
         <InsightsSection />
+
+        {/* 8.5 Trust & Security */}
+        <TrustSecuritySection />
 
         {/* 9. Questions, Answered: FAQ Accordion */}
         <FaqShown />

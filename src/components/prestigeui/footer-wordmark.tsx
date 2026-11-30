@@ -151,7 +151,7 @@ export function FooterWordmark({
       </div>
 
       {/* ── Signature Giant Prestige Wordmark ── */}
-      <div className="relative w-full overflow-hidden select-none pointer-events-none pb-3 sm:pb-6 pt-4 border-t border-[#D8DDD9]/50 flex items-center justify-center px-4">
+      <div className="relative w-full overflow-hidden select-none pointer-events-none pb-3 sm:pb-6 pt-4 flex items-center justify-center px-4">
         <div className="w-full text-center font-serif font-normal text-[11vw] sm:text-[11.8vw] md:text-[12.2vw] lg:text-[12.5vw] leading-[0.84] tracking-tight text-[#111820]/[0.055] uppercase whitespace-nowrap [mask-image:linear-gradient(to_bottom,black_50%,transparent_100%)]">
           {wordmark}
         </div>

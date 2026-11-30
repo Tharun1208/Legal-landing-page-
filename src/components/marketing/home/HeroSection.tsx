@@ -113,33 +113,22 @@ export function HeroSection() {
             </motion.span>
           </h1>
 
-          <motion.div
-            initial={{ scaleX: 0, opacity: 0 }}
-            animate={{ scaleX: 1, opacity: 1 }}
-            transition={{ delay: 0.45, duration: 1.2, ease: framerEase }}
-            style={{ transformOrigin: "left" }}
-            className="w-full max-w-[340px] h-px bg-[#D8DDD9] my-6"
-          />
-
           {/* Supporting Copy */}
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.55, duration: 1, ease: framerEase }}
-            className="font-sans text-[15px] sm:text-[16.5px] leading-relaxed text-[#657078] max-w-[520px]"
+            className="mt-6 font-sans text-[15px] sm:text-[16.5px] leading-relaxed text-[#657078] max-w-[520px]"
           >
             Zobay Legal brings cases, clients, hearings, deadlines, documents, eCourts updates, team tasks, and client communication into one connected workspace.
           </motion.p>
-        </div>
 
-        {/* Bottom Area: Actions & Right Visual Proof Card */}
-        <div className="pt-10 sm:pt-14 lg:pt-16 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           {/* Action Buttons & Reassurance Note */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.7, duration: 1, ease: framerEase }}
-            className="max-w-[480px] space-y-3 text-left"
+            className="mt-6 max-w-[480px] space-y-3 text-left"
           >
             <div className="flex flex-wrap items-center gap-3">
               <Link
@@ -162,6 +151,10 @@ export function HeroSection() {
               <span>Start with one matter. Invite your team when you are ready.</span>
             </p>
           </motion.div>
+        </div>
+
+        {/* Bottom Area: Right Visual Proof Card */}
+        <div className="pt-10 sm:pt-14 lg:pt-16 flex flex-col lg:flex-row lg:items-end justify-end gap-8">
 
           {/* Bottom Right: Compact UI Proof Card (Firm Portal / Today) */}
           <motion.div
