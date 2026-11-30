@@ -51,7 +51,7 @@ export function PlatformShowcaseSection() {
               </div>
 
               {/* Card Header Content */}
-              <div className="gap-3 p-7 sm:p-9 relative flex flex-col z-10">
+              <div className="gap-3 p-7 sm:p-9 relative flex flex-col md:h-[260px] z-10">
                 <div className="flex items-center gap-2">
                   <span className="text-[10px] font-semibold uppercase tracking-wider text-[#B48652] bg-[#B48652]/20 px-2 py-0.5 rounded">
                     Chambers &amp; Law Firms
@@ -74,14 +74,14 @@ export function PlatformShowcaseSection() {
               </div>
 
               {/* Practice Dashboard UI Preview Image */}
-              <div className="mt-2 pl-7 sm:pl-9 relative flex-1 flex items-end overflow-hidden">
+              <div className="mt-4 pl-7 sm:pl-9 relative h-[300px] sm:h-[340px] md:h-[360px] flex items-start overflow-hidden">
                 <Image
                   alt="Zobay Legal Firm Portal Dashboard"
                   src="/images/landing/for-law-firms-dashboard.jpg"
                   width={906}
                   height={322}
-                  sizes="(max-width: 768px) 100vw, 60vw"
-                  className="max-w-none h-auto w-[125vw] shadow-2xl md:ml-6 md:w-[60vw] rounded-tl-lg transition-transform duration-500 ease-out group-hover/card:scale-[1.02]"
+                  sizes="(max-width: 768px) 90vw, 50vw"
+                  className="max-w-none h-full w-auto object-cover object-left-top shadow-2xl rounded-tl-lg transition-transform duration-500 ease-out group-hover/card:scale-[1.02]"
                 />
               </div>
             </div>
@@ -106,7 +106,7 @@ export function PlatformShowcaseSection() {
               </div>
 
               {/* Card Header Content */}
-              <div className="gap-3 p-7 sm:p-9 relative flex flex-col z-10">
+              <div className="gap-3 p-7 sm:p-9 relative flex flex-col md:h-[260px] z-10">
                 <div className="flex items-center gap-2">
                   <span className="text-[10px] font-semibold uppercase tracking-wider text-[#B48652] bg-[#B48652]/20 px-2 py-0.5 rounded">
                     Client Experience
@@ -129,14 +129,14 @@ export function PlatformShowcaseSection() {
               </div>
 
               {/* Client Portal UI Preview Image */}
-              <div className="mt-2 pl-7 sm:pl-9 relative flex-1 flex items-end overflow-hidden">
+              <div className="mt-4 pl-7 sm:pl-9 relative h-[300px] sm:h-[340px] md:h-[360px] flex items-start overflow-hidden">
                 <Image
                   alt="Zobay Legal Client Portal"
                   src="/images/landing/for-in-house-portal.jpg"
                   width={906}
                   height={372}
-                  sizes="(max-width: 768px) 100vw, 60vw"
-                  className="max-w-none h-auto w-[125vw] shadow-2xl md:ml-6 md:w-[60vw] rounded-tl-lg transition-transform duration-500 ease-out group-hover/card:scale-[1.02]"
+                  sizes="(max-width: 768px) 90vw, 50vw"
+                  className="max-w-none h-full w-auto object-cover object-left-top shadow-2xl rounded-tl-lg transition-transform duration-500 ease-out group-hover/card:scale-[1.02]"
                 />
               </div>
             </div>
