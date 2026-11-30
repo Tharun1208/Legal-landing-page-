@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { TextReveal } from "@/components/prestigeui/text-reveal";
@@ -15,9 +16,8 @@ interface RoleData {
   headline: string;
   description: string;
   highlights: string[];
-  proofTitle: string;
-  proofBadge: string;
-  proofItems: { label: string; value: string; status?: "success" | "warning" | "neutral" }[];
+  image: string;
+  imageAlt: string;
 }
 
 const ROLES: RoleData[] = [
@@ -34,15 +34,8 @@ const ROLES: RoleData[] = [
       "Workload & associate distribution",
       "Confidential matter isolation & audit log",
     ],
-    proofTitle: "Chamber Operations Summary",
-    proofBadge: "Real-time",
-    proofItems: [
-      { label: "Active matters", value: "124" },
-      { label: "Critical deadlines", value: "08", status: "warning" },
-      { label: "Hearings this week", value: "32" },
-      { label: "Matters at risk", value: "00", status: "success" },
-      { label: "Advocates & team", value: "28 active" },
-    ],
+    image: "/images/role-partner.jpg",
+    imageAlt: "Managing partner reviewing firm-wide matter overview on a tablet",
   },
   {
     id: "counsel",
@@ -57,14 +50,8 @@ const ROLES: RoleData[] = [
       "Bilingual OCR-indexed evidence search",
       "Direct client status broadcast",
     ],
-    proofTitle: "Matter Docket: Aarav v. State",
-    proofBadge: "Court Hall 4",
-    proofItems: [
-      { label: "Next hearing", value: "Tomorrow Â· 10:30 AM" },
-      { label: "Bench", value: "High Court of Delhi Â· Division Bench II" },
-      { label: "Current action", value: "Prepare rejoinder arguments", status: "warning" },
-      { label: "Client notified", value: "Verified at 09:15 AM", status: "success" },
-    ],
+    image: "/images/role-counsel.jpg",
+    imageAlt: "Lead advocate reviewing case dockets and court schedule in chambers",
   },
   {
     id: "associate",
@@ -79,14 +66,8 @@ const ROLES: RoleData[] = [
       "Court hall listing checklists",
       "Shared legal research folders",
     ],
-    proofTitle: "Associate Desk Queue",
-    proofBadge: "3 pending today",
-    proofItems: [
-      { label: "Draft rejoinder", value: "Arb. 412/2026 Â· Due 2:00 PM", status: "warning" },
-      { label: "Court index", value: "Annexures A through G verified", status: "success" },
-      { label: "Cause list check", value: "Item #14 called on stage 2" },
-      { label: "Precedent notes", value: "Added to matter archive" },
-    ],
+    image: "/images/role-associate.jpg",
+    imageAlt: "Legal associate working on prioritized research briefs and task queues",
   },
   {
     id: "client",
@@ -101,14 +82,8 @@ const ROLES: RoleData[] = [
       "Direct document exchange",
       "Privilege & draft protection",
     ],
-    proofTitle: "Client Portal Preview",
-    proofBadge: "Enterprise View",
-    proofItems: [
-      { label: "Matter reference", value: "Arb. Petition 88/2026" },
-      { label: "Next court date", value: "April 18, 2026" },
-      { label: "Current stage", value: "Evidence & Cross-examination" },
-      { label: "Latest order", value: "Certified copy uploaded", status: "success" },
-    ],
+    image: "/images/role-client.jpg",
+    imageAlt: "In-house counsel reviewing matter progress on the client portal",
   },
 ];
 
@@ -259,47 +234,16 @@ export function HomeSolutionsSection() {
               </div>
             </div>
 
-            {/* Right Column: Live Data Proof Mockup */}
+            {/* Right Column: Role Image */}
             <div className="lg:col-span-5">
-              <div className="bg-[#F6F5F0] border border-[#D8DDD9] rounded-md p-6 shadow-xs space-y-4">
-                <div className="flex items-center justify-between border-b border-[#D8DDD9] pb-3">
-                  <span className="font-serif text-sm font-semibold text-[#111820]">
-                    {selectedRole.proofTitle}
-                  </span>
-                  <span className="px-2 py-0.5 bg-white text-[#B48652] rounded-full text-[10px] font-semibold tracking-wide uppercase border border-[#D8DDD9]">
-                    {selectedRole.proofBadge}
-                  </span>
-                </div>
-
-                <div className="space-y-2.5 text-xs">
-                  {selectedRole.proofItems.map((item, idx) => (
-                    <div
-                      key={idx}
-                      className="flex items-center justify-between py-2 px-3 rounded-md bg-white border border-[#D8DDD9]"
-                    >
-                      <span className="text-[#657078]">{item.label}</span>
-                      <span
-                        className={`font-semibold ${
-                          item.status === "warning"
-                            ? "text-[#A66A24]"
-                            : item.status === "success"
-                            ? "text-[#2F7D59]"
-                            : "text-[#111820]"
-                        }`}
-                      >
-                        {item.value}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="pt-2 flex items-center justify-between text-[11px] text-[#657078] border-t border-[#D8DDD9]">
-                  <span>Matter: Arb. No. 412 / 2026</span>
-                  <span className="text-[#2F7D59] flex items-center gap-1 font-medium">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#2F7D59]" />
-                    eCourts Synced
-                  </span>
-                </div>
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-md border border-[#D8DDD9] bg-[#F6F5F0] shadow-xs">
+                <Image
+                  src={selectedRole.image}
+                  alt={selectedRole.imageAlt}
+                  fill
+                  className="object-contain"
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                />
               </div>
             </div>
           </motion.div>

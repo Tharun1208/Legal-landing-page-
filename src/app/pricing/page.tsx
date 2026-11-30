@@ -191,7 +191,7 @@ export default function PricingPage() {
                   className="inline-flex items-center gap-2 bg-[#17324D] text-white px-7 py-3 rounded-md text-sm font-semibold hover:bg-[#10263B] transition-all shadow-sm group cursor-pointer"
                 >
                   <span>Start free</span>
-                  <ArrowRight className="size-4 text-[#B48652] transition-transform group-hover:translate-x-0.5" />
+                  <ArrowRight className="size-4 text-white transition-transform group-hover:translate-x-0.5" />
                 </Link>
 
                 <Link

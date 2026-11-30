@@ -1419,7 +1419,7 @@ function DocumentOcrDashboard() {
               >
                 <Sparkles className="size-3.5 text-[#B48652]" />
                 <span>Translate &amp; Extract with Legal OCR (ಕನ್ನಡ → English)</span>
-                <ArrowRight className="size-3.5 text-slate-300 group-hover:translate-x-0.5 transition-transform" />
+                <ArrowRight className="size-3.5 text-white group-hover:translate-x-0.5 transition-transform" />
               </button>
               <span className="text-[9.5px] text-slate-400 font-mono block mt-1.5">
                 Press to generate certified English legal translation

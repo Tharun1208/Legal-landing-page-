@@ -147,7 +147,7 @@ export function HeroSection() {
                 className="inline-flex h-11 items-center gap-2 bg-[#17324D] text-white px-6 rounded-md text-sm font-medium hover:bg-[#10263B] transition-all shadow-sm group cursor-pointer"
               >
                 <span>Start free</span>
-                <ArrowRight className="size-4 text-[#B48652] transition-transform group-hover:translate-x-0.5" />
+                <ArrowRight className="size-4 text-white transition-transform group-hover:translate-x-0.5" />
               </Link>
 
               <Link

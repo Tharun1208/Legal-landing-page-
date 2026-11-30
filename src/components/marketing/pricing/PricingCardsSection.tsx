@@ -229,7 +229,11 @@ export function PricingCardsSection({
                   }`}
                 >
                   <span>{plan.cta}</span>
-                  <ArrowRight className="size-3.5 text-[#B48652] transition-transform group-hover:translate-x-1" />
+                  <ArrowRight
+                    className={`size-3.5 transition-transform group-hover:translate-x-1 ${
+                      plan.popular ? "text-[#B48652]" : "text-white"
+                    }`}
+                  />
                 </Link>
               </div>
             </motion.div>

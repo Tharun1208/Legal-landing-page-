@@ -221,7 +221,7 @@ export default function SolutionsPage() {
                       className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-[#17324D] text-white text-xs sm:text-sm font-medium hover:bg-[#10263B] transition-all shadow-sm group cursor-pointer"
                     >
                       <span>Start free workspace</span>
-                      <ArrowRight className="size-3.5 text-[#B48652] transition-transform group-hover:translate-x-1" />
+                      <ArrowRight className="size-3.5 text-white transition-transform group-hover:translate-x-1" />
                     </Link>
                     <Link
                       href="/contact"
