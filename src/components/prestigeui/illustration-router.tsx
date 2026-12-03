@@ -56,9 +56,9 @@ export function IllustrationRouter({
         className
       )}
     >
-      {/* Scroll container for responsiveness without any clipping of cards or drop-shadows */}
-      <div className="w-full overflow-x-auto py-4 px-2 scrollbar-none flex justify-center">
-        <div className="w-[660px] shrink-0 flex items-center justify-between relative px-3 py-4">
+      {/* Responsive scaled container so the full diagram fits without horizontal scrolling */}
+      <div className="w-full overflow-hidden py-0 sm:py-4 flex justify-center items-center h-[165px] sm:h-auto">
+        <div className="w-[660px] shrink-0 flex items-center justify-between relative px-3 py-4 origin-center scale-[0.5] sm:scale-[0.78] md:scale-100">
           {/* ==================================================================== */}
           {/* 1. LEFT CARD: Input Query Node                                       */}
           {/* ==================================================================== */}
