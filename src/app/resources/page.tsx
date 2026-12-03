@@ -270,7 +270,6 @@ export default function ResourcesPage() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
-  const [paused, setPaused] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const filteredGuides = GUIDES_DATA.filter(
@@ -283,17 +282,6 @@ export default function ResourcesPage() {
       setDownloadingId(null);
     }, 1800);
   };
-
-  useEffect(() => {
-    const el = scrollRef.current;
-    if (!el) return;
-    if (paused) return;
-    const id = setInterval(() => {
-      el.scrollLeft += 1;
-      if (el.scrollLeft >= el.scrollWidth / 2) el.scrollLeft = 0;
-    }, 20);
-    return () => clearInterval(id);
-  }, [paused]);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#111820] font-sans selection:bg-[#E8EFF3] selection:text-[#17324D]">
@@ -618,7 +606,7 @@ export default function ResourcesPage() {
 {/* ── Guides Carousel (right-to-left) ── */}
             <div className="relative">
               <div ref={scrollRef} className="flex gap-4 sm:gap-8 overflow-x-auto scroll-smooth snap-x snap-mandatory scrollbar-hide pb-2">
-                {[...filteredGuides, ...filteredGuides].map((item, idx) => (
+                {filteredGuides.map((item, idx) => (
                   <article
                     key={`${item.id}-${idx}`}
                     className="group bg-white border border-[#E5E0D8] rounded-2xl overflow-hidden shadow-2xs hover:shadow-lg hover:border-[#17324D]/40 transition-all duration-300 flex flex-col text-left cursor-pointer w-full sm:w-[360px] shrink-0 snap-start"
@@ -651,10 +639,10 @@ export default function ResourcesPage() {
                 ))}
               </div>
               {/* Arrow buttons */}
-              <button type="button" onClick={() => { setPaused(true); scrollRef.current?.scrollBy({ left: -380, behavior: "smooth" }); setTimeout(() => setPaused(false), 1200); }} className="absolute left-2 top-[100px] sm:top-1/2 -translate-y-1/2 z-10 size-9 sm:size-10 rounded-full bg-white/95 border border-[#E5E0D8] shadow flex items-center justify-center hover:bg-white">
+              <button type="button" onClick={() => scrollRef.current?.scrollBy({ left: -380, behavior: "smooth" })} className="absolute left-2 top-[100px] sm:top-1/2 -translate-y-1/2 z-10 size-9 sm:size-10 rounded-full bg-white/95 border border-[#E5E0D8] shadow flex items-center justify-center hover:bg-white">
                 <ChevronLeft className="size-4 sm:size-5 text-[#17324D]" />
               </button>
-              <button type="button" onClick={() => { setPaused(true); scrollRef.current?.scrollBy({ left: 380, behavior: "smooth" }); setTimeout(() => setPaused(false), 1200); }} className="absolute right-2 top-[100px] sm:top-1/2 -translate-y-1/2 z-10 size-9 sm:size-10 rounded-full bg-white/95 border border-[#E5E0D8] shadow flex items-center justify-center hover:bg-white">
+              <button type="button" onClick={() => scrollRef.current?.scrollBy({ left: 380, behavior: "smooth" })} className="absolute right-2 top-[100px] sm:top-1/2 -translate-y-1/2 z-10 size-9 sm:size-10 rounded-full bg-white/95 border border-[#E5E0D8] shadow flex items-center justify-center hover:bg-white">
                 <ChevronRight className="size-4 sm:size-5 text-[#17324D]" />
               </button>
             </div>
