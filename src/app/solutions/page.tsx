@@ -155,7 +155,7 @@ export default function SolutionsPage() {
             {/* ── Top Line Switching Tabs Bar ── */}
             <div className="relative mb-10 sm:mb-14">
               <div className="relative w-full border-t border-[#D8DDD9]">
-                <div className="grid grid-cols-2 sm:grid-cols-4">
+                <div className="grid grid-cols-4">
                   {ROLES.map((role) => {
                     const isActive = role.id === activeRoleId;
                     return (
@@ -163,7 +163,7 @@ export default function SolutionsPage() {
                         key={role.id}
                         type="button"
                         onClick={() => setActiveRoleId(role.id)}
-                        className="group relative pt-4 pb-3 text-center focus:outline-none cursor-pointer"
+                        className="group relative pt-4 pb-3 px-1 text-center focus:outline-none cursor-pointer"
                       >
                         {isActive && (
                           <motion.div
@@ -181,7 +181,7 @@ export default function SolutionsPage() {
                         <motion.span
                           whileHover={{ scale: 1.02 }}
                           className={cn(
-                            "block text-xs sm:text-sm font-semibold uppercase tracking-[0.12em] transition-colors duration-200",
+                            "block text-[9px] sm:text-sm font-semibold uppercase tracking-[0.04em] sm:tracking-[0.12em] leading-tight transition-colors duration-200",
                             isActive
                               ? "text-[#17324D] font-bold"
                               : "text-[#657078] group-hover:text-[#111820]"
