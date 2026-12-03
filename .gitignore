@@ -39,3 +39,8 @@ bento_chunk.js
 bento_signal_extracted.js
 bento_signal_formatted.txt
 framer_source.html
+
+# local editor & helper scripts
+.kilo/
+push-to-github.bat
+push-to-github.ps1

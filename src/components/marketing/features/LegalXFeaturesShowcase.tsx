@@ -464,7 +464,7 @@ function CaseManagementDashboard() {
             duration: 0.65,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="hidden sm:block absolute top-0 left-0 pointer-events-none z-50 drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)]"
+          className="absolute top-0 left-0 pointer-events-none z-50 drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)]"
           style={{ transform: "translate(-2px, -2px)" }}
         >
           {isClicking && (
@@ -1025,7 +1025,7 @@ function HearingUpdatesDashboard() {
             duration: 0.65,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="hidden sm:block absolute top-0 left-0 pointer-events-none z-50 drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)]"
+          className="absolute top-0 left-0 pointer-events-none z-50 drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)]"
           style={{ transform: "translate(-2px, -2px)" }}
         >
           {isClicking && (
@@ -1607,7 +1607,7 @@ function DocumentOcrDashboard() {
             duration: 0.65,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="hidden sm:block absolute top-0 left-0 pointer-events-none z-50 drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)]"
+          className="absolute top-0 left-0 pointer-events-none z-50 drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)]"
           style={{ transform: "translate(-2px, -2px)" }}
         >
           {isClicking && (
@@ -2276,7 +2276,7 @@ function LegalIntelligenceDashboard() {
       {/* Floating Animated Virtual Mouse Pointer */}
       {cursorVisible && (
         <motion.div
-          className="hidden sm:block pointer-events-none absolute z-50 text-slate-900"
+          className="pointer-events-none absolute z-50 text-slate-900"
           animate={{
             x: cursorCoords.x,
             y: cursorCoords.y,
