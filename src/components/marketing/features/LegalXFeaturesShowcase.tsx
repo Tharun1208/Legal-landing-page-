@@ -350,20 +350,20 @@ function CaseManagementDashboard() {
       className="relative w-full h-full rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left flex flex-col justify-between"
     >
       {/* Top Header */}
-      <div className="border-b border-slate-100 px-3.5 py-2.5 bg-white shrink-0 flex items-center justify-between">
-        <div className="flex items-center gap-1.5 text-slate-500 font-medium text-xs">
-          <Briefcase className="size-3.5 text-[#B48652]" />
-          <span className="text-[#17324D] font-bold">Client &amp; Case Management Workspace</span>
-          <ChevronRight className="size-3 text-slate-400" />
-          <span className="text-slate-400 text-[11px]">Matter Records</span>
+      <div className="border-b border-slate-100 px-3.5 py-2.5 bg-white shrink-0 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-1.5 text-slate-500 font-medium text-xs min-w-0">
+          <Briefcase className="size-3.5 text-[#B48652] shrink-0" />
+          <span className="text-[#17324D] font-bold truncate">Client &amp; Case Management Workspace</span>
+          <ChevronRight className="size-3 text-slate-400 hidden sm:block shrink-0" />
+          <span className="text-slate-400 text-[11px] hidden sm:inline shrink-0">Matter Records</span>
         </div>
-        <span className="text-[10px] text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded font-mono font-medium">
+        <span className="text-[10px] text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded font-mono font-medium shrink-0">
           Live Directory
         </span>
       </div>
 
       {/* 4 Metrics Strip */}
-      <div className="grid grid-cols-4 gap-2 p-3 bg-slate-50/70 border-b border-slate-100 text-left shrink-0">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-3 bg-slate-50/70 border-b border-slate-100 text-left shrink-0">
         {[
           { label: "Total Clients", val: "142", sub: "+8 this month" },
           { label: "Active Cases", val: "86", sub: "Court linked" },
@@ -390,15 +390,15 @@ function CaseManagementDashboard() {
           </span>
         </div>
 
-        <div className="flex-1 overflow-hidden relative">
+        <div className="flex-1 overflow-x-auto overflow-y-hidden relative">
           <table className="w-full table-fixed text-left text-[10px]">
             <thead>
               <tr className="border-b border-slate-100 bg-slate-50/50 text-[9px] font-semibold text-slate-400 uppercase tracking-wider h-6">
-                <th className="py-1 px-3 w-[34%]">CLIENT &amp; CASE NO.</th>
-                <th className="py-1 px-2.5 w-[22%]">COURT FORUM</th>
-                <th className="py-1 px-2.5 w-[22%]">ASSIGNED ADVOCATE</th>
-                <th className="py-1 px-2 w-[11%]">STATUS</th>
-                <th className="py-1 px-3 w-[11%] text-right">PRIORITY</th>
+                <th className="py-1 px-3 w-[48%] sm:w-[34%]">CLIENT &amp; CASE NO.</th>
+                <th className="py-1 px-2.5 w-[22%] hidden sm:table-cell">COURT FORUM</th>
+                <th className="py-1 px-2.5 w-[22%] hidden sm:table-cell">ASSIGNED ADVOCATE</th>
+                <th className="py-1 px-2 w-[28%] sm:w-[11%]">STATUS</th>
+                <th className="py-1 px-3 w-[24%] sm:w-[11%] text-right">PRIORITY</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 relative">
@@ -424,8 +424,8 @@ function CaseManagementDashboard() {
                       </span>
                       <span className="text-[9px] text-slate-500 font-mono block truncate">{c.caseNum}</span>
                     </td>
-                    <td className="py-1.5 px-2.5 text-slate-600 text-[9.5px] truncate whitespace-nowrap">{c.court}</td>
-                    <td className="py-1.5 px-2.5 text-slate-700 font-medium text-[9.5px] truncate whitespace-nowrap">{c.advocate}</td>
+                    <td className="py-1.5 px-2.5 text-slate-600 text-[9.5px] truncate whitespace-nowrap hidden sm:table-cell">{c.court}</td>
+                    <td className="py-1.5 px-2.5 text-slate-700 font-medium text-[9.5px] truncate whitespace-nowrap hidden sm:table-cell">{c.advocate}</td>
                     <td className="py-1.5 px-2">
                       <span className="text-[9px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-medium whitespace-nowrap inline-block">
                         {c.status}
@@ -464,7 +464,7 @@ function CaseManagementDashboard() {
             duration: 0.65,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="absolute top-0 left-0 pointer-events-none z-50 drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)]"
+          className="hidden sm:block absolute top-0 left-0 pointer-events-none z-50 drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)]"
           style={{ transform: "translate(-2px, -2px)" }}
         >
           {isClicking && (
@@ -499,7 +499,7 @@ function CaseManagementDashboard() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 16 }}
             transition={{ type: "spring", stiffness: 400, damping: 28 }}
-            className="absolute inset-x-3 bottom-3 top-14 bg-white rounded-xl border border-slate-200/95 shadow-2xl p-3.5 text-left z-40 flex flex-col justify-between overflow-hidden"
+            className="absolute inset-x-3 bottom-3 top-14 bg-white rounded-xl border border-slate-200/95 shadow-2xl p-3.5 text-left z-40 flex flex-col justify-between overflow-y-auto"
           >
             {/* Dossier Header */}
             <div>
@@ -912,20 +912,20 @@ function HearingUpdatesDashboard() {
       className="relative w-full h-full rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left flex flex-col justify-between"
     >
       {/* Top Header */}
-      <div className="border-b border-slate-100 px-3.5 py-2.5 bg-white shrink-0 flex items-center justify-between">
-        <div className="flex items-center gap-1.5 text-slate-500 font-medium text-xs">
-          <Calendar className="size-3.5 text-[#B48652]" />
-          <span className="text-[#17324D] font-bold">Judicial Hearing Schedule &amp; Cause Lists</span>
-          <ChevronRight className="size-3 text-slate-400" />
-          <span className="text-slate-400 text-[11px]">Court Appearances</span>
+      <div className="border-b border-slate-100 px-3.5 py-2.5 bg-white shrink-0 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-1.5 text-slate-500 font-medium text-xs min-w-0">
+          <Calendar className="size-3.5 text-[#B48652] shrink-0" />
+          <span className="text-[#17324D] font-bold truncate">Judicial Hearing Schedule &amp; Cause Lists</span>
+          <ChevronRight className="size-3 text-slate-400 hidden sm:block shrink-0" />
+          <span className="text-slate-400 text-[11px] hidden sm:inline shrink-0">Court Appearances</span>
         </div>
-        <span className="text-[10px] text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded font-mono font-medium">
+        <span className="text-[10px] text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded font-mono font-medium shrink-0">
           Daily Board Synced
         </span>
       </div>
 
       {/* 4 Metric Cards */}
-      <div className="grid grid-cols-4 gap-2 p-3 bg-slate-50/70 border-b border-slate-100 text-left shrink-0">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-3 bg-slate-50/70 border-b border-slate-100 text-left shrink-0">
         {[
           { label: "Upcoming Hearings", val: "18", sub: "Next 14 days" },
           { label: "Hearings Today", val: "04", sub: "In 3 courts" },
@@ -952,14 +952,14 @@ function HearingUpdatesDashboard() {
           </span>
         </div>
 
-        <div className="flex-1 overflow-hidden relative">
+        <div className="flex-1 overflow-x-auto overflow-y-hidden relative">
           <table className="w-full table-fixed text-left text-[10px]">
             <thead>
               <tr className="border-b border-slate-100 bg-slate-50/50 text-[9px] font-semibold text-slate-400 uppercase tracking-wider h-6">
-                <th className="py-1 px-3 w-[36%]">CASE &amp; COURT BENCH</th>
-                <th className="py-1 px-2.5 w-[23%]">DATE &amp; TIME</th>
-                <th className="py-1 px-2.5 w-[21%]">ASSIGNED ADVOCATE</th>
-                <th className="py-1 px-3 w-[20%] text-right">HEARING STATUS</th>
+                <th className="py-1 px-3 w-[44%] sm:w-[36%]">CASE &amp; COURT BENCH</th>
+                <th className="py-1 px-2.5 w-[28%] sm:w-[23%]">DATE &amp; TIME</th>
+                <th className="py-1 px-2.5 w-[21%] hidden sm:table-cell">ASSIGNED ADVOCATE</th>
+                <th className="py-1 px-3 w-[28%] sm:w-[20%] text-right">HEARING STATUS</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 relative">
@@ -991,7 +991,7 @@ function HearingUpdatesDashboard() {
                       <span className="font-semibold text-slate-800 text-[9.5px] block truncate whitespace-nowrap">{h.time}</span>
                       <span className="text-[9px] text-slate-400 font-mono block truncate whitespace-nowrap">{h.court}</span>
                     </td>
-                    <td className="py-1.5 px-2.5 text-slate-700 font-medium text-[9.5px] truncate whitespace-nowrap">{h.advocate}</td>
+                    <td className="py-1.5 px-2.5 text-slate-700 font-medium text-[9.5px] truncate whitespace-nowrap hidden sm:table-cell">{h.advocate}</td>
                     <td className="py-1.5 px-3 text-right whitespace-nowrap">
                       <span className={cn("text-[8.5px] font-bold px-2 py-0.5 rounded border uppercase font-mono whitespace-nowrap inline-block", h.statusColor)}>
                         {h.status}
@@ -1025,7 +1025,7 @@ function HearingUpdatesDashboard() {
             duration: 0.65,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="absolute top-0 left-0 pointer-events-none z-50 drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)]"
+          className="hidden sm:block absolute top-0 left-0 pointer-events-none z-50 drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)]"
           style={{ transform: "translate(-2px, -2px)" }}
         >
           {isClicking && (
@@ -1058,7 +1058,7 @@ function HearingUpdatesDashboard() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 16 }}
             transition={{ type: "spring", stiffness: 420, damping: 30 }}
-            className="absolute inset-x-3 bottom-3 top-14 bg-white rounded-xl border border-slate-200/95 shadow-2xl p-3.5 text-left z-40 flex flex-col justify-between overflow-hidden"
+            className="absolute inset-x-3 bottom-3 top-14 bg-white rounded-xl border border-slate-200/95 shadow-2xl p-3.5 text-left z-40 flex flex-col justify-between overflow-y-auto"
           >
             <div>
               {/* Header */}
@@ -1338,20 +1338,20 @@ function DocumentOcrDashboard() {
       className="relative w-full h-full rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left flex flex-col justify-between"
     >
       {/* Top Header */}
-      <div className="border-b border-slate-100 px-3.5 py-2.5 bg-white shrink-0 flex items-center justify-between">
-        <div className="flex items-center gap-1.5 text-slate-500 font-medium text-xs">
-          <FileText className="size-3.5 text-[#B48652]" />
-          <span className="text-[#17324D] font-bold">Document OCR &amp; Vernacular Translation Workspace</span>
-          <ChevronRight className="size-3 text-slate-400" />
-          <span className="text-slate-400 text-[11px]">Bilingual Kannada (ಕನ್ನಡ) → English (EN)</span>
+      <div className="border-b border-slate-100 px-3.5 py-2.5 bg-white shrink-0 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-1.5 text-slate-500 font-medium text-xs min-w-0">
+          <FileText className="size-3.5 text-[#B48652] shrink-0" />
+          <span className="text-[#17324D] font-bold truncate">Document OCR &amp; Vernacular Translation Workspace</span>
+          <ChevronRight className="size-3 text-slate-400 hidden sm:block shrink-0" />
+          <span className="text-slate-400 text-[11px] hidden sm:inline shrink-0">Bilingual Kannada (ಕನ್ನಡ) → English (EN)</span>
         </div>
-        <span className="text-[10px] text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded font-mono font-medium">
+        <span className="text-[10px] text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded font-mono font-medium shrink-0">
           OCR Engine 99.8% Synced
         </span>
       </div>
 
       {/* 4 Metric Cards */}
-      <div className="grid grid-cols-4 gap-2 p-2.5 bg-slate-50/70 border-b border-slate-100 text-left shrink-0">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-2.5 bg-slate-50/70 border-b border-slate-100 text-left shrink-0">
         {[
           { label: "Total Processed", val: "1,280", sub: "Indexed" },
           { label: "Vernacular Accuracy", val: "99.8%", sub: "Verified" },
@@ -1607,7 +1607,7 @@ function DocumentOcrDashboard() {
             duration: 0.65,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="absolute top-0 left-0 pointer-events-none z-50 drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)]"
+          className="hidden sm:block absolute top-0 left-0 pointer-events-none z-50 drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)]"
           style={{ transform: "translate(-2px, -2px)" }}
         >
           {isClicking && (
@@ -2276,7 +2276,7 @@ function LegalIntelligenceDashboard() {
       {/* Floating Animated Virtual Mouse Pointer */}
       {cursorVisible && (
         <motion.div
-          className="pointer-events-none absolute z-50 text-slate-900"
+          className="hidden sm:block pointer-events-none absolute z-50 text-slate-900"
           animate={{
             x: cursorCoords.x,
             y: cursorCoords.y,
@@ -2709,7 +2709,7 @@ function RoleAccessDashboard() {
       {/* Floating Animated Virtual Mouse Pointer (Clean - No floating badge) */}
       {cursorVisible && (
         <motion.div
-          className="pointer-events-none absolute z-50 text-slate-900"
+          className="hidden sm:block pointer-events-none absolute z-50 text-slate-900"
           animate={{
             x: cursorCoords.x,
             y: cursorCoords.y,
@@ -3123,7 +3123,7 @@ function CommunicationDashboard() {
       {/* Two-Pane WhatsApp Style: Channel List on Left, Active Chat on Right */}
       <div className="flex-1 grid grid-cols-1 sm:grid-cols-12 overflow-hidden">
         {/* Channel Sidebar (4.5 cols) */}
-        <div className="sm:col-span-4 border-r border-slate-100 overflow-hidden divide-y divide-slate-100 bg-slate-50/40 flex flex-col justify-between">
+        <div className="hidden sm:flex sm:col-span-4 border-r border-slate-100 overflow-hidden divide-y divide-slate-100 bg-slate-50/40 flex-col justify-between">
           <div className="p-2 text-[9px] font-bold uppercase text-slate-400 tracking-wider bg-slate-50 border-b border-slate-100">
             Case Channels ({channels.length})
           </div>
@@ -3268,7 +3268,7 @@ function CommunicationDashboard() {
       {/* Floating Animated Virtual Mouse Pointer (Clean - No floating badge) */}
       {cursorVisible && (
         <motion.div
-          className="pointer-events-none absolute z-50 text-slate-900"
+          className="hidden sm:block pointer-events-none absolute z-50 text-slate-900"
           animate={{
             x: cursorCoords.x,
             y: cursorCoords.y,
