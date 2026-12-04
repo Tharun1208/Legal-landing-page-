@@ -10,11 +10,11 @@ const CERTIFICATIONS = [
   {
     id: "iso-27001",
     title: "ISO/IEC 27001",
-    badge: "Certified ISMS",
+    badge: "Compliant ISMS",
     badgeClass: "bg-[#E8EFF3] text-[#17324D] border-[#D8DDD9]",
     image: "/images/cert-iso27001.jpg",
     description:
-      "Certified Information Security Management. Strict encryption, access boundaries, and zero cross-tenant leakage.",
+      "Compliant Information Security Management. Strict encryption, access boundaries, and zero cross-tenant leakage.",
   },
   {
     id: "iso-42001",
@@ -55,7 +55,7 @@ export function TrustSecuritySection() {
             </h2>
 
             <p className="text-sm sm:text-base text-[#657078] leading-relaxed max-w-xl">
-              SOC 2 Type II audited, ISO 27001 certified, and ISO 42001 compliant. Zobay provides enterprise workspace isolation, encrypted infrastructure, and granular access controls so your case files, client records, and matter data never leave your secure perimeter.
+              SOC 2 Type II audited, ISO 27001 compliant, and ISO 42001 compliant. Zobay provides enterprise workspace isolation, encrypted infrastructure, and granular access controls so your case files, client records, and matter data never leave your secure perimeter.
             </p>
           </motion.div>
 

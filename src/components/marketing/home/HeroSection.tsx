@@ -156,50 +156,6 @@ export function HeroSection() {
             </p>
           </motion.div>
         </div>
-
-        {/* Bottom Area: Right Visual Proof Card */}
-        <div className="pt-10 sm:pt-14 lg:pt-16 flex flex-col lg:flex-row lg:items-end justify-end gap-8">
-
-          {/* Bottom Right: Compact UI Proof Card (Firm Portal / Today) */}
-          <motion.div
-            initial={{ opacity: 0, x: 24 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.85, duration: 1, ease: framerEase }}
-            className="w-full max-w-[320px] self-start lg:self-end text-left"
-          >
-            <div className="p-4 bg-white/95 border border-[#D8DDD9] rounded-lg shadow-[0_4px_20px_rgba(0,0,0,0.08)] space-y-2.5 text-xs select-none">
-              <div className="flex items-center justify-between text-[#111820] font-semibold border-b border-[#D8DDD9] pb-2">
-                <div className="flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[#2F7D59] animate-pulse" />
-                  <span className="text-[11px] font-bold">Firm Portal / Today</span>
-                </div>
-                <span className="text-[10px] text-[#B48652] uppercase font-semibold">Overview</span>
-              </div>
-              <div className="space-y-1.5 text-[#657078] text-[11px]">
-                <div className="flex justify-between items-center">
-                  <span>Active matters</span>
-                  <span className="font-bold text-[#111820]">24</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span>Hearings this week</span>
-                  <span className="font-medium text-[#111820]">06</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span>Critical deadlines</span>
-                  <span className="font-bold text-[#A34343] bg-red-50 px-1.5 py-0.2 rounded-xs">03</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span>eCourts sync</span>
-                  <span className="font-medium text-[#2F7D59]">Updated 4m ago</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span>Open team tasks</span>
-                  <span className="font-bold text-[#111820]">12</span>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        </div>
       </div>
     </section>
   );

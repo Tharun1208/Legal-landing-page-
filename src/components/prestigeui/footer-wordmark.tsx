@@ -6,6 +6,42 @@ import { ArrowRight, Check, Sparkles, ShieldCheck, Mail } from "lucide-react";
 import { BrandMark } from "./prestige-brand";
 import { cn } from "@/utils/cn";
 
+/* Brand icons (lucide-react no longer ships social logos) */
+function InstagramIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <rect x="2" y="2" width="20" height="20" rx="5.5" />
+      <circle cx="12" cy="12" r="4.2" />
+      <circle cx="17.4" cy="6.6" r="0.9" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function YoutubeIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <rect x="2" y="4.5" width="20" height="15" rx="4.5" />
+      <path d="M10 8.5v7l6-3.5Z" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function LinkedinIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.25h3.96V21H3V9.25Zm6.5 0h3.8v1.6h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.76V21h-3.96v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.19 1.45-2.19 2.96V21H9.5V9.25Z" />
+    </svg>
+  );
+}
+
+function FacebookIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5H16.7V3.6c-.28-.04-1.24-.12-2.36-.12-2.34 0-3.94 1.43-3.94 4.05v2.26H7.7V13h2.7v8h3.1Z" />
+    </svg>
+  );
+}
+
 export interface FooterLink {
   label: string;
   href: string;
@@ -71,6 +107,13 @@ const DEFAULT_COLUMNS: FooterColumn[] = [
   },
 ];
 
+const SOCIAL_LINKS = [
+  { label: "Instagram", href: "https://www.instagram.com/", icon: InstagramIcon },
+  { label: "YouTube", href: "https://www.youtube.com/", icon: YoutubeIcon },
+  { label: "LinkedIn", href: "https://www.linkedin.com/", icon: LinkedinIcon },
+  { label: "Facebook", href: "https://www.facebook.com/", icon: FacebookIcon },
+] as const;
+
 export function FooterWordmark({
   wordmark = "ZOBAY LEGAL",
   brandName = "Zobay Legal",
@@ -103,6 +146,23 @@ export function FooterWordmark({
               <p className="text-sm text-[#111820]/70 leading-relaxed max-w-sm">
                 {brandTagline}
               </p>
+            </div>
+
+            {/* Social Media Links */}
+            <div className="flex items-center gap-3">
+              {SOCIAL_LINKS.map(({ label, href, icon: Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  title={label}
+                  className="inline-flex size-9 items-center justify-center rounded-full border border-[#D8DDD9] bg-white/60 text-[#111820]/70 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#B48652]/50 hover:bg-[#111820] hover:text-[#F6F5F0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B48652]/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#F6F5F0]"
+                >
+                  <Icon className="size-4" aria-hidden="true" />
+                </a>
+              ))}
             </div>
           </div>
 

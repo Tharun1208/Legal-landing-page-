@@ -24,10 +24,10 @@ export const PRICING_PLANS: PricingPlan[] = [
   {
     name: "Starter",
     tagline: "For solo advocates and small boutique practices.",
-    monthlyPrice: "₹2,499",
-    annualPrice: "₹1,999",
-    period: "per user / month",
-    cta: "Start free trial",
+    monthlyPrice: "Free",
+    annualPrice: "Free",
+    period: "forever",
+    cta: "Get started free",
     href: "/auth/signup?plan=starter",
     popular: false,
     features: [
@@ -35,7 +35,7 @@ export const PRICING_PLANS: PricingPlan[] = [
       "Clients & relationships directory",
       "Hearings & deadlines calendar",
       "Documents and folder storage",
-      "Basic Client Portal access",
+      "Team tasks & internal messaging",
       "Email & community support",
     ],
   },
@@ -59,7 +59,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     ],
   },
   {
-    name: "Enterprise",
+    name: "Firm",
     tagline: "For multi-office firms, chambers, and in-house legal departments.",
     monthlyPrice: "₹9,999",
     annualPrice: "₹7,999",
@@ -77,7 +77,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     ],
   },
   {
-    name: "Custom",
+    name: "Enterprise",
     tagline: "For large chambers and enterprises needing bespoke deployment and SLAs.",
     monthlyPrice: "Custom",
     annualPrice: "Custom",
@@ -86,7 +86,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     href: "/contact",
     popular: false,
     features: [
-      "Everything in Enterprise",
+      "Everything in Firm",
       "Dedicated private cloud or on-prem options",
       "Custom API & legacy ERP integrations",
       "Unlimited workspaces & matter archives",
@@ -183,7 +183,12 @@ export function PricingCardsSection({
               }`}
             >
               <div className="space-y-6">
-                <div className="flex items-center justify-between">
+                <div>
+                  {plan.popular && (
+                    <span className="inline-block mb-2 text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded bg-[#B48652] text-white shadow-2xs whitespace-nowrap">
+                      Most Popular
+                    </span>
+                  )}
                   <h3
                     className={`font-serif text-2xl sm:text-3xl font-normal tracking-tight ${
                       plan.popular ? "text-white" : "text-[#111820]"
@@ -191,11 +196,6 @@ export function PricingCardsSection({
                   >
                     {plan.name}
                   </h3>
-                  {plan.popular && (
-                    <span className="text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded bg-[#B48652] text-white shadow-2xs">
-                      Most Popular
-                    </span>
-                  )}
                 </div>
 
                 <p

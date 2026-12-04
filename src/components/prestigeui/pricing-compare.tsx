@@ -68,7 +68,7 @@ export const DEFAULT_COMPARE_PLANS: ComparePlan[] = [
   },
   {
     id: "enterprise",
-    name: "Enterprise",
+    name: "Firm",
     tagline: "For multi-office firms, chambers, and in-house legal departments.",
     price: "₹7,999",
     period: "per user / month (billed annually)",
@@ -78,7 +78,7 @@ export const DEFAULT_COMPARE_PLANS: ComparePlan[] = [
   },
   {
     id: "custom",
-    name: "Custom",
+    name: "Enterprise",
     tagline: "For large chambers needing bespoke deployment and SLAs.",
     price: "Custom",
     period: "tailored to your firm size",
@@ -351,7 +351,7 @@ export function PricingCompare({
     return [
       {
         ...DEFAULT_COMPARE_PLANS[0],
-        price: annual ? "₹1,999" : "₹2,499",
+        price: "Free",
         period: annual ? "per user / month (billed annually)" : "per user / month (billed monthly)",
       },
       {
