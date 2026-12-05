@@ -27,7 +27,7 @@ export default function CompanyPage() {
 
       <main className="flex-1">
         {/* 1. Company Hero */}
-        <section className="relative overflow-hidden min-h-[580px] sm:min-h-[640px] lg:min-h-[720px] flex items-center border-b border-[#D8DDD9] bg-[#111820] py-20 lg:py-24">
+        <section className="relative overflow-hidden lg:min-h-[720px] flex items-center border-b border-[#D8DDD9] bg-[#111820] py-20 lg:py-24">
           {/* Background Image & Atmospheric Legal Lighting */}
           <div className="absolute inset-0 z-0">
             <img
@@ -47,8 +47,7 @@ export default function CompanyPage() {
               transition={{ duration: 0.8, ease: framerEase }}
               className="max-w-2xl space-y-6"
             >
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-xs border border-white/20 text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652] shadow-xs">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#B48652]" />
+              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652]">
                 Company &amp; Purpose / Zobay Legal
               </div>
               <h1 className="font-serif text-4xl sm:text-5xl lg:text-[60px] font-normal leading-[1.06] tracking-tight text-white drop-shadow-sm">

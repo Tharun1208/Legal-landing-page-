@@ -47,16 +47,12 @@ export function HomeResourcesSection() {
           </p>
         </div>
 
-        {/* 3 Suggested Cards Specified by Designer */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7 max-w-5xl mx-auto">
-          {articles.map((art, idx) => (
-            <motion.div
+        {/* 3 Suggested Cards: Horizontal scroll on mobile, 3-col grid on md+ */}
+        <div className="flex flex-row overflow-x-auto snap-x snap-mandatory gap-5 pb-4 md:grid md:grid-cols-3 md:gap-7 md:overflow-visible md:pb-0 max-w-5xl mx-auto">
+          {articles.map((art) => (
+            <div
               key={art.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.6, delay: idx * 0.1, ease: framerEase }}
-              className="rounded-lg border border-[#D8DDD9] bg-white p-6 sm:p-7 flex flex-col justify-between shadow-xs hover:border-[#17324D] transition-all group"
+              className="min-w-[82%] sm:min-w-[65%] snap-center md:min-w-0 rounded-lg border border-[#D8DDD9] bg-white p-6 sm:p-7 flex flex-col justify-between shadow-xs hover:border-[#17324D] transition-all group"
             >
               <div className="space-y-3.5">
                 <div className="flex items-center justify-between text-xs">
@@ -84,7 +80,7 @@ export function HomeResourcesSection() {
                   <ArrowRight className="size-3 text-[#B48652] transition-transform group-hover:translate-x-1" />
                 </Link>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
 

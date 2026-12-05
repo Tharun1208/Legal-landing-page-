@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowRight, ShieldCheck } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export function HeroSection() {
   const framerEase = [0.22, 1, 0.36, 1] as const;
@@ -23,7 +23,7 @@ export function HeroSection() {
   };
 
   return (
-    <section className="relative overflow-hidden bg-white min-h-[720px] lg:h-[840px] flex flex-col justify-between pt-8 pb-10 border-b border-[#D8DDD9]">
+    <section className="relative overflow-hidden bg-white lg:h-[840px] flex flex-col justify-between pt-8 pb-24 sm:pb-28 lg:pb-10 border-b border-[#D8DDD9]">
       {/* ── Giant Background Watermark at bottom across the screen ── */}
       <motion.div
         initial={{ opacity: 0 }}
@@ -127,12 +127,12 @@ export function HeroSection() {
             Zobay Legal brings cases, clients, hearings, deadlines, documents, eCourts updates, team tasks, and client communication into one connected workspace.
           </motion.p>
 
-          {/* Action Buttons & Reassurance Note */}
+          {/* Action Buttons */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.7, duration: 1, ease: framerEase }}
-            className="mt-6 max-w-[480px] space-y-3 text-left"
+            className="mt-6 max-w-[480px] text-left"
           >
             <div className="flex flex-wrap items-center gap-3">
               <Link
@@ -150,10 +150,6 @@ export function HeroSection() {
                 Book a demo
               </Link>
             </div>
-            <p className="text-xs text-[#657078] flex items-center gap-1.5">
-              <ShieldCheck className="size-3.5 text-[#B48652]" />
-              <span>Start with one matter. Invite your team when you are ready.</span>
-            </p>
           </motion.div>
         </div>
       </div>

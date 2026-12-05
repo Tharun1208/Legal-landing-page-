@@ -52,6 +52,11 @@
     --color-info: #2B648A;
   }
 
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   body {
     background-color: #ffffff;
     color: #1c130c;

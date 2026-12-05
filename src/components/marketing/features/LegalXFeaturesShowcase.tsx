@@ -394,11 +394,11 @@ function CaseManagementDashboard() {
           <table className="w-full table-fixed text-left text-[10px]">
             <thead>
               <tr className="border-b border-slate-100 bg-slate-50/50 text-[9px] font-semibold text-slate-400 uppercase tracking-wider h-6">
-                <th className="py-1 px-3 w-[48%] sm:w-[34%]">CLIENT &amp; CASE NO.</th>
+                <th className="py-1 px-2 sm:px-3 w-[44%] sm:w-[34%]">CLIENT &amp; CASE NO.</th>
                 <th className="py-1 px-2.5 w-[22%] hidden sm:table-cell">COURT FORUM</th>
                 <th className="py-1 px-2.5 w-[22%] hidden sm:table-cell">ASSIGNED ADVOCATE</th>
-                <th className="py-1 px-2 w-[28%] sm:w-[11%]">STATUS</th>
-                <th className="py-1 px-3 w-[24%] sm:w-[11%] text-right">PRIORITY</th>
+                <th className="py-1 px-1 sm:px-2 w-[29%] sm:w-[11%]">STATUS</th>
+                <th className="py-1 px-2 sm:px-3 w-[27%] sm:w-[11%] text-right">PRIORITY</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 relative">
@@ -418,7 +418,7 @@ function CaseManagementDashboard() {
                         : "hover:bg-amber-50/70"
                     )}
                   >
-                    <td className="py-1.5 px-3">
+                    <td className="py-1.5 px-2 sm:px-3">
                       <span className="font-semibold text-slate-900 block group-hover:text-[#17324D] leading-tight truncate">
                         {c.client}
                       </span>
@@ -426,13 +426,13 @@ function CaseManagementDashboard() {
                     </td>
                     <td className="py-1.5 px-2.5 text-slate-600 text-[9.5px] truncate whitespace-nowrap hidden sm:table-cell">{c.court}</td>
                     <td className="py-1.5 px-2.5 text-slate-700 font-medium text-[9.5px] truncate whitespace-nowrap hidden sm:table-cell">{c.advocate}</td>
-                    <td className="py-1.5 px-2">
-                      <span className="text-[9px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-medium whitespace-nowrap inline-block">
+                    <td className="py-1.5 px-1 sm:px-2">
+                      <span className="text-[9px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-medium whitespace-nowrap inline-block max-w-full truncate align-middle">
                         {c.status}
                       </span>
                     </td>
-                    <td className="py-1.5 px-3 text-right">
-                      <span className={cn("text-[9px] font-bold px-1.5 py-0.5 rounded border uppercase whitespace-nowrap inline-block", c.priorityColor)}>
+                    <td className="py-1.5 px-2 sm:px-3 text-right">
+                      <span className={cn("text-[8.5px] sm:text-[9px] font-bold px-1.5 py-0.5 rounded border uppercase whitespace-nowrap inline-block", c.priorityColor)}>
                         {c.priority}
                       </span>
                     </td>
@@ -499,7 +499,7 @@ function CaseManagementDashboard() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 16 }}
             transition={{ type: "spring", stiffness: 400, damping: 28 }}
-            className="absolute inset-x-3 bottom-3 top-14 bg-white rounded-xl border border-slate-200/95 shadow-2xl p-3.5 text-left z-40 flex flex-col justify-between overflow-y-auto"
+            className="absolute inset-x-5 sm:inset-x-3 bottom-5 sm:bottom-3 top-10 sm:top-14 bg-white rounded-xl border border-slate-200/95 shadow-2xl p-2 sm:p-3.5 text-left z-40 flex flex-col justify-between gap-1.5 sm:gap-2 overflow-y-auto"
           >
             {/* Dossier Header */}
             <div>
@@ -537,51 +537,51 @@ function CaseManagementDashboard() {
               </div>
 
               {/* 4 Information Parameter Cards */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs pt-2.5">
-                <div className="p-2 rounded-lg bg-slate-50 border border-slate-200/80">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2 text-xs pt-1.5 sm:pt-2.5">
+                <div className="p-1.5 sm:p-2 rounded-lg bg-slate-50 border border-slate-200/80">
                   <span className="text-[8.5px] uppercase font-bold text-slate-400 block">Lead Advocate</span>
-                  <span className="font-semibold text-slate-800 text-[10.5px] block truncate">{activeCase.advocate}</span>
+                  <span className="font-semibold text-slate-800 text-[10px] sm:text-[10.5px] block truncate">{activeCase.advocate}</span>
                 </div>
-                <div className="p-2 rounded-lg bg-slate-50 border border-slate-200/80">
+                <div className="p-1.5 sm:p-2 rounded-lg bg-slate-50 border border-slate-200/80">
                   <span className="text-[8.5px] uppercase font-bold text-slate-400 block">Current Stage</span>
-                  <span className="font-semibold text-blue-700 text-[10.5px] block truncate">{activeCase.stage}</span>
+                  <span className="font-semibold text-blue-700 text-[10px] sm:text-[10.5px] block truncate">{activeCase.stage}</span>
                 </div>
-                <div className="p-2 rounded-lg bg-slate-50 border border-slate-200/80">
+                <div className="p-1.5 sm:p-2 rounded-lg bg-slate-50 border border-slate-200/80">
                   <span className="text-[8.5px] uppercase font-bold text-slate-400 block">Next Court Date</span>
-                  <span className="font-semibold text-slate-800 text-[10.5px] block truncate">{activeCase.nextDate}</span>
+                  <span className="font-semibold text-slate-800 text-[10px] sm:text-[10.5px] block truncate">{activeCase.nextDate}</span>
                 </div>
-                <div className="p-2 rounded-lg bg-slate-50 border border-slate-200/80">
+                <div className="p-1.5 sm:p-2 rounded-lg bg-slate-50 border border-slate-200/80">
                   <span className="text-[8.5px] uppercase font-bold text-slate-400 block">Filings Bound</span>
-                  <span className="font-semibold text-emerald-700 text-[10.5px] block truncate">{activeCase.filings}</span>
+                  <span className="font-semibold text-emerald-700 text-[10px] sm:text-[10.5px] block truncate">{activeCase.filings}</span>
                 </div>
               </div>
 
               {/* Procedural Milestone Note */}
-              <div className="p-2.5 mt-2 rounded-lg bg-[#FAF8F5] border border-amber-200/70 text-[10.5px] text-slate-700 leading-relaxed">
-                <strong className="text-slate-900 block mb-0.5 text-[10px] uppercase font-semibold text-[#B48652]">
+              <div className="p-2 sm:p-2.5 mt-1.5 sm:mt-2 rounded-lg bg-[#FAF8F5] border border-amber-200/70 text-[9.5px] sm:text-[10.5px] text-slate-700 leading-snug sm:leading-relaxed">
+                <strong className="text-slate-900 block mb-0.5 text-[9.5px] sm:text-[10px] uppercase font-semibold text-[#B48652]">
                   Procedural Milestone Note:
                 </strong>
                 {activeCase.proceduralNote}
               </div>
 
               {/* Two Detail Boxes: Recent Orders & Next Actions */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 text-[10.5px]">
-                <div className="p-2.5 rounded-lg bg-slate-50/80 border border-slate-200/80 space-y-1">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-2 pt-1.5 sm:pt-2 text-[10px] sm:text-[10.5px]">
+                <div className="p-1.5 sm:p-2.5 rounded-lg bg-slate-50/80 border border-slate-200/80 space-y-0.5 sm:space-y-1">
                   <div className="flex items-center justify-between text-[9px] uppercase font-bold text-slate-500">
                     <span>Recent Judicial Order</span>
                     <span className="text-emerald-700 font-semibold">Verified</span>
                   </div>
-                  <p className="text-slate-700 leading-snug text-[10px]">
+                  <p className="text-slate-700 leading-snug text-[9.5px] sm:text-[10px]">
                     {activeCase.recentOrder}
                   </p>
                 </div>
 
-                <div className="p-2.5 rounded-lg bg-blue-50/50 border border-blue-200/70 space-y-1">
+                <div className="p-1.5 sm:p-2.5 rounded-lg bg-blue-50/50 border border-blue-200/70 space-y-0.5 sm:space-y-1">
                   <div className="flex items-center justify-between text-[9px] uppercase font-bold text-blue-900">
                     <span>Assigned Action Item</span>
                     <span className="text-blue-700 font-semibold">Urgent</span>
                   </div>
-                  <p className="text-slate-700 leading-snug text-[10px]">
+                  <p className="text-slate-700 leading-snug text-[9.5px] sm:text-[10px]">
                     {activeCase.nextAction}
                   </p>
                 </div>
@@ -1058,7 +1058,7 @@ function HearingUpdatesDashboard() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 16 }}
             transition={{ type: "spring", stiffness: 420, damping: 30 }}
-            className="absolute inset-x-3 bottom-3 top-14 bg-white rounded-xl border border-slate-200/95 shadow-2xl p-3.5 text-left z-40 flex flex-col justify-between overflow-y-auto"
+            className="absolute inset-x-5 sm:inset-x-3 bottom-5 sm:bottom-3 top-10 sm:top-14 bg-white rounded-xl border border-slate-200/95 shadow-2xl p-2 sm:p-3.5 text-left z-40 flex flex-col justify-between gap-1.5 sm:gap-2 overflow-y-auto"
           >
             <div>
               {/* Header */}
@@ -1096,51 +1096,51 @@ function HearingUpdatesDashboard() {
               </div>
 
               {/* 4 Information Parameter Cards */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs pt-2.5">
-                <div className="p-2 rounded-lg bg-slate-50 border border-slate-200/80">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2 text-xs pt-1.5 sm:pt-2.5">
+                <div className="p-1.5 sm:p-2 rounded-lg bg-slate-50 border border-slate-200/80">
                   <span className="text-[8.5px] uppercase font-bold text-slate-400 block">Lead Advocate</span>
-                  <span className="font-semibold text-slate-800 text-[10.5px] block truncate">{activeHearing.advocate}</span>
+                  <span className="font-semibold text-slate-800 text-[10px] sm:text-[10.5px] block truncate">{activeHearing.advocate}</span>
                 </div>
-                <div className="p-2 rounded-lg bg-slate-50 border border-slate-200/80">
+                <div className="p-1.5 sm:p-2 rounded-lg bg-slate-50 border border-slate-200/80">
                   <span className="text-[8.5px] uppercase font-bold text-slate-400 block">Current Stage</span>
-                  <span className="font-semibold text-blue-700 text-[10.5px] block truncate">{activeHearing.stage}</span>
+                  <span className="font-semibold text-blue-700 text-[10px] sm:text-[10.5px] block truncate">{activeHearing.stage}</span>
                 </div>
-                <div className="p-2 rounded-lg bg-slate-50 border border-slate-200/80">
+                <div className="p-1.5 sm:p-2 rounded-lg bg-slate-50 border border-slate-200/80">
                   <span className="text-[8.5px] uppercase font-bold text-slate-400 block">Next Court Date</span>
-                  <span className="font-semibold text-slate-800 text-[10.5px] block truncate">{activeHearing.time} · {activeHearing.hall}</span>
+                  <span className="font-semibold text-slate-800 text-[10px] sm:text-[10.5px] block truncate">{activeHearing.time} · {activeHearing.hall}</span>
                 </div>
-                <div className="p-2 rounded-lg bg-slate-50 border border-slate-200/80">
+                <div className="p-1.5 sm:p-2 rounded-lg bg-slate-50 border border-slate-200/80">
                   <span className="text-[8.5px] uppercase font-bold text-slate-400 block">Filings Bound</span>
-                  <span className="font-semibold text-emerald-700 text-[10.5px] block truncate">{activeHearing.filings}</span>
+                  <span className="font-semibold text-emerald-700 text-[10px] sm:text-[10.5px] block truncate">{activeHearing.filings}</span>
                 </div>
               </div>
 
               {/* Procedural Milestone Note */}
-              <div className="p-2.5 mt-2 rounded-lg bg-[#FAF8F5] border border-amber-200/70 text-[10.5px] text-slate-700 leading-relaxed">
-                <strong className="text-slate-900 block mb-0.5 text-[10px] uppercase font-semibold text-[#B48652]">
+              <div className="p-2 sm:p-2.5 mt-1.5 sm:mt-2 rounded-lg bg-[#FAF8F5] border border-amber-200/70 text-[9.5px] sm:text-[10.5px] text-slate-700 leading-snug sm:leading-relaxed">
+                <strong className="text-slate-900 block mb-0.5 text-[9.5px] sm:text-[10px] uppercase font-semibold text-[#B48652]">
                   Procedural Milestone Note:
                 </strong>
                 {activeHearing.note}
               </div>
 
               {/* Two Detail Boxes: Recent Judicial Order & Assigned Action Item */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 text-[10.5px]">
-                <div className="p-2.5 rounded-lg bg-slate-50/80 border border-slate-200/80 space-y-1">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-2 pt-1.5 sm:pt-2 text-[10px] sm:text-[10.5px]">
+                <div className="p-1.5 sm:p-2.5 rounded-lg bg-slate-50/80 border border-slate-200/80 space-y-0.5 sm:space-y-1">
                   <div className="flex items-center justify-between text-[9px] uppercase font-bold text-slate-500">
                     <span>Recent Judicial Order</span>
                     <span className="text-emerald-700 font-semibold">Verified</span>
                   </div>
-                  <p className="text-slate-700 leading-snug text-[10px]">
+                  <p className="text-slate-700 leading-snug text-[9.5px] sm:text-[10px]">
                     {activeHearing.benchOrder}
                   </p>
                 </div>
 
-                <div className="p-2.5 rounded-lg bg-blue-50/50 border border-blue-200/70 space-y-1">
+                <div className="p-1.5 sm:p-2.5 rounded-lg bg-blue-50/50 border border-blue-200/70 space-y-0.5 sm:space-y-1">
                   <div className="flex items-center justify-between text-[9px] uppercase font-bold text-blue-900">
                     <span>Assigned Action Item</span>
                     <span className="text-blue-700 font-semibold">Urgent</span>
                   </div>
-                  <p className="text-slate-700 leading-snug text-[10px]">
+                  <p className="text-slate-700 leading-snug text-[9.5px] sm:text-[10px]">
                     {activeHearing.nextAction}
                   </p>
                 </div>
@@ -1369,17 +1369,17 @@ function DocumentOcrDashboard() {
       </div>
 
       {/* Main Interactive Stage: Upload View vs Processing vs Side-by-Side Dual View */}
-      <div className="flex-1 overflow-hidden relative p-3 flex flex-col justify-between">
+      <div className="flex-1 min-h-0 overflow-y-auto sm:overflow-hidden relative p-2.5 sm:p-3 flex flex-col justify-between">
         {viewMode === "upload" && (
           <motion.div
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.98 }}
             transition={{ duration: 0.3 }}
-            className="h-full border-2 border-dashed border-[#B48652]/40 rounded-xl bg-[#FAF9F5]/70 p-4 sm:p-5 flex flex-col items-center justify-between text-center select-none"
+            className="min-h-full border-2 border-dashed border-[#B48652]/40 rounded-xl bg-[#FAF9F5]/70 p-3 sm:p-5 flex flex-col items-center justify-between gap-2.5 sm:gap-3 text-center select-none"
           >
             <div className="space-y-1">
-              <div className="size-10 rounded-full bg-amber-50 border border-amber-200 flex items-center justify-center mx-auto text-[#B48652]">
+              <div className="size-8 sm:size-10 rounded-full bg-amber-50 border border-amber-200 flex items-center justify-center mx-auto text-[#B48652]">
                 <Upload className="size-5" />
               </div>
               <h4 className="font-serif text-sm sm:text-base font-bold text-slate-900 pt-1">
@@ -1391,8 +1391,8 @@ function DocumentOcrDashboard() {
             </div>
 
             {/* Uploaded File Card (Sample Kannada Document) */}
-            <div className="w-full max-w-md p-3 rounded-lg bg-white border border-slate-200 shadow-2xs flex items-center justify-between gap-3 text-left">
-              <div className="flex items-center gap-2.5 truncate">
+            <div className="w-full max-w-md p-2.5 sm:p-3 rounded-lg bg-white border border-slate-200 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 text-left">
+              <div className="flex items-center gap-2.5 min-w-0 flex-1">
                 <div className="size-8 rounded bg-amber-100/70 border border-amber-200 flex items-center justify-center text-amber-800 shrink-0">
                   <FileText className="size-4" />
                 </div>
@@ -1405,21 +1405,21 @@ function DocumentOcrDashboard() {
                   </span>
                 </div>
               </div>
-              <span className="text-[9px] font-mono px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 shrink-0 font-medium whitespace-nowrap">
+              <span className="text-[9px] font-mono px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 shrink-0 font-medium whitespace-nowrap self-start sm:self-center">
                 Kannada Detected
               </span>
             </div>
 
             {/* Translate Call to Action Button */}
-            <div className="pt-2">
+            <div className="pt-1 sm:pt-2 w-full sm:w-auto flex flex-col items-center">
               <button
                 ref={translateBtnRef}
                 onClick={handleManualTranslate}
-                className="px-5 py-2.5 rounded-lg bg-[#17324D] hover:bg-[#102438] text-white text-xs font-semibold cursor-pointer shadow-md transition-all flex items-center gap-2 group"
+                className="px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-lg bg-[#17324D] hover:bg-[#102438] text-white text-[11px] sm:text-xs font-semibold cursor-pointer shadow-md transition-all flex items-center justify-center gap-1.5 sm:gap-2 group max-w-full"
               >
-                <Sparkles className="size-3.5 text-[#B48652]" />
-                <span>Translate &amp; Extract with Legal OCR (ಕನ್ನಡ → English)</span>
-                <ArrowRight className="size-3.5 text-white group-hover:translate-x-0.5 transition-transform" />
+                <Sparkles className="size-3.5 text-[#B48652] shrink-0" />
+                <span className="leading-snug">Translate &amp; Extract with Legal OCR (ಕನ್ನಡ → English)</span>
+                <ArrowRight className="size-3.5 text-white shrink-0 group-hover:translate-x-0.5 transition-transform" />
               </button>
               <span className="text-[9.5px] text-slate-400 font-mono block mt-1.5">
                 Press to generate certified English legal translation
@@ -1943,6 +1943,7 @@ function LegalIntelligenceDashboard() {
               onKeyDown={(e) => {
                 if (e.key === "Enter") handleManualSearch(searchQuery);
               }}
+              aria-label="Enter 16-Digit CNR"
               placeholder="Enter 16-Digit CNR (e.g. KAR-HC-2026-0042)..."
               className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-white border border-slate-300 font-mono text-xs sm:text-[12.5px] font-bold text-[#17324D] tracking-wide placeholder:font-sans placeholder:font-normal placeholder:text-slate-400 focus:outline-none focus:border-[#17324D] transition-all"
             />
@@ -2030,8 +2031,8 @@ function LegalIntelligenceDashboard() {
           >
             {/* Court, Case Number & Bench Coram */}
             <div className="p-2 sm:p-2.5 rounded-lg bg-[#FAF8F5] border border-amber-900/10 shrink-0">
-              <div className="flex items-center justify-between text-xs">
-                <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-1.5 text-xs">
+                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0">
                   <span className="font-bold text-[#17324D] text-[12px] sm:text-[13px]">{currentCase.court}</span>
                   <span className="text-[9px] bg-amber-100 text-amber-900 px-1.5 py-0.2 rounded font-medium border border-amber-200 whitespace-nowrap">
                     {currentCase.courtBadge}
@@ -2563,21 +2564,21 @@ function RoleAccessDashboard() {
     >
       {/* Top Header */}
       <div className="border-b border-slate-100 px-3.5 py-2.5 bg-white shrink-0 flex items-center justify-between">
-        <div className="flex items-center gap-1.5 text-slate-500 font-medium text-xs">
-          <Shield className="size-3.5 text-blue-600" />
-          <span className="text-[#17324D] font-bold text-[11.5px] sm:text-xs">
+        <div className="flex items-center gap-1.5 text-slate-500 font-medium text-xs min-w-0">
+          <Shield className="size-3.5 text-blue-600 shrink-0" />
+          <span className="text-[#17324D] font-bold text-[11.5px] sm:text-xs truncate">
             Role-Based Access Control &amp; Ethical Walls
           </span>
-          <ChevronRight className="size-3 text-slate-400" />
-          <span className="text-slate-400 text-[10.5px]">Page Permission Toggles</span>
+          <ChevronRight className="size-3 text-slate-400 hidden sm:block shrink-0" />
+          <span className="text-slate-400 text-[10.5px] hidden sm:inline shrink-0">Page Permission Toggles</span>
         </div>
       </div>
 
       {/* 3 Interactive Role Switcher Tabs */}
       <div className="p-2 sm:p-2.5 bg-slate-50 border-b border-slate-100 flex items-center justify-between shrink-0">
-        <div className="flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5">
           <span className="text-slate-400 uppercase font-bold text-[8.5px] shrink-0">Select Role:</span>
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
             {roleOrder.map((r, i) => (
               <button
                 key={r}
@@ -2709,7 +2710,7 @@ function RoleAccessDashboard() {
       {/* Floating Animated Virtual Mouse Pointer (Clean - No floating badge) */}
       {cursorVisible && (
         <motion.div
-          className="hidden sm:block pointer-events-none absolute z-50 text-slate-900"
+          className="pointer-events-none absolute z-50 text-slate-900"
           animate={{
             x: cursorCoords.x,
             y: cursorCoords.y,
@@ -3244,6 +3245,7 @@ function CommunicationDashboard() {
                 onKeyDown={(e) => {
                   if (e.key === "Enter") handleUserSendMessage();
                 }}
+                aria-label="Type confidential case message or dispatch note"
                 placeholder="Type confidential case message or dispatch note..."
                 className="flex-1 px-2.5 py-1.5 rounded-lg bg-[#FAF8F5] border border-slate-200 text-[11px] text-slate-800 focus:outline-none focus:border-[#17324D]"
               />
@@ -3268,7 +3270,7 @@ function CommunicationDashboard() {
       {/* Floating Animated Virtual Mouse Pointer (Clean - No floating badge) */}
       {cursorVisible && (
         <motion.div
-          className="hidden sm:block pointer-events-none absolute z-50 text-slate-900"
+          className="pointer-events-none absolute z-50 text-slate-900"
           animate={{
             x: cursorCoords.x,
             y: cursorCoords.y,
@@ -3523,18 +3525,18 @@ export function LegalXFeaturesShowcase() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.5, delay: 0.38, ease: framerEase }}
-                    className="pt-3 flex flex-wrap items-center gap-3"
+                    className="pt-3 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3"
                   >
                     <a
                       href="/login?mode=signup"
-                      className="inline-flex items-center gap-2 bg-[#17324D] hover:bg-[#102438] text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-lg shadow-2xs transition-all cursor-pointer"
+                      className="inline-flex items-center justify-center gap-1.5 sm:gap-2 w-full sm:w-auto sm:min-w-[156px] h-10 bg-[#17324D] hover:bg-[#102438] text-white text-xs sm:text-sm font-semibold px-3 sm:px-5 rounded-lg shadow-2xs transition-all cursor-pointer whitespace-nowrap"
                     >
                       <span>Start Free Trial</span>
-                      <ArrowRight className="size-3.5 text-white" />
+                      <ArrowRight className="size-3.5 text-white shrink-0" />
                     </a>
                     <a
                       href="/company#contact"
-                      className="inline-flex items-center gap-2 border border-[#D8DDD9] hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-lg transition-all cursor-pointer"
+                      className="inline-flex items-center justify-center gap-1.5 sm:gap-2 w-full sm:w-auto sm:min-w-[156px] h-10 border border-[#D8DDD9] hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-semibold px-3 sm:px-5 rounded-lg transition-all cursor-pointer whitespace-nowrap"
                     >
                       <span>Contact Us</span>
                     </a>
