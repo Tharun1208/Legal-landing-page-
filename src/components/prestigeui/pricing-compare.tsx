@@ -533,16 +533,32 @@ export function PricingCompare({
           </div>
 
           {/* Mobile Feature Accordion / Table */}
-          <div className="space-y-6">
-            {groups.map((group) => (
-              <div
-                key={group.name}
-                className="rounded-lg border border-[#D8DDD9] bg-white shadow-xs overflow-hidden"
-              >
-                <div className="border-b border-[#D8DDD9] bg-[#F6F5F0] px-4 py-3 font-medium text-xs text-[#17324D] uppercase tracking-wider">
-                  {group.name}
-                </div>
-                <div className="divide-y divide-[#D8DDD9]">
+          <div className="space-y-4">
+            {groups.map((group) => {
+              const isExpanded = openGroups[group.name] ?? true;
+              const panelId = `pricing-group-${group.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+              return (
+                <div
+                  key={group.name}
+                  className="rounded-lg border border-[#D8DDD9] bg-white shadow-xs overflow-hidden"
+                >
+                  <button
+                    type="button"
+                    aria-expanded={isExpanded}
+                    aria-controls={panelId}
+                    onClick={() => toggleGroup(group.name)}
+                    className="w-full border-b border-[#D8DDD9] bg-[#F6F5F0] px-4 py-3 font-medium text-xs text-[#17324D] uppercase tracking-wider flex items-center justify-between gap-2 cursor-pointer text-left"
+                  >
+                    <span>{group.name}</span>
+                    <ChevronDown
+                      className={cn(
+                        "size-4 text-[#17324D] shrink-0 transition-transform duration-200",
+                        isExpanded && "rotate-180"
+                      )}
+                    />
+                  </button>
+                  {isExpanded && (
+                    <div id={panelId} className="divide-y divide-[#D8DDD9]">
                   {group.features.map((feature) => {
                     const planVal = feature[activeMobilePlan];
                     return (
@@ -566,9 +582,11 @@ export function PricingCompare({
                       </div>
                     );
                   })}
+                  </div>
+                  )}
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
 

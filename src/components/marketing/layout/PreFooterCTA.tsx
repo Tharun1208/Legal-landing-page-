@@ -61,7 +61,7 @@ export function PreFooterCTA({ badge }: PreFooterCTAProps = {}) {
         </div>
 
         {/* Micro Trust Guarantees */}
-        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-4 text-xs text-white/85 font-medium drop-shadow-sm">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-4 text-xs text-white/85 font-medium drop-shadow-sm text-center">
           <span className="inline-flex items-center gap-1.5">
             <CheckCircle2 className="size-3.5 text-[#B48652]" />
             <span>No credit card required</span>

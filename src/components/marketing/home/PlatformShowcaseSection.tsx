@@ -35,7 +35,7 @@ export function PlatformShowcaseSection() {
           {/* Card 1: Firm Portal */}
           <Link
             href="/solutions#partner"
-            className="text-white group/card relative flex min-w-[85%] sm:min-w-[75%] snap-center md:min-w-0 aspect-[3/4] flex-1 flex-col overflow-hidden rounded-lg md:aspect-auto duration-500 transition-[flex-grow,opacity] ease-in-out md:hover:grow-[1.35] md:group-hover/row:opacity-40 md:group-hover/row:hover:opacity-100 cursor-pointer bg-[#17324D] shadow-md hover:shadow-2xl border border-[#D8DDD9]/30"
+            className="text-white group/card relative flex min-w-[72%] sm:min-w-[62%] snap-center md:min-w-0 aspect-square flex-1 flex-col overflow-hidden rounded-lg md:aspect-auto duration-500 transition-[flex-grow,opacity] ease-in-out md:hover:grow-[1.35] md:group-hover/row:opacity-40 md:group-hover/row:hover:opacity-100 cursor-pointer bg-[#17324D] shadow-md hover:shadow-2xl border border-[#D8DDD9]/30"
           >
             <div className="flex min-h-0 flex-1 flex-col will-change-transform relative h-full justify-between">
               {/* Background atmospheric smoky texture */}
@@ -90,7 +90,7 @@ export function PlatformShowcaseSection() {
           {/* Card 2: Client Portal */}
           <Link
             href="/solutions#client"
-            className="text-white group/card relative flex min-w-[85%] sm:min-w-[75%] snap-center md:min-w-0 aspect-[3/4] flex-1 flex-col overflow-hidden rounded-lg md:aspect-auto duration-500 transition-[flex-grow,opacity] ease-in-out md:hover:grow-[1.35] md:group-hover/row:opacity-40 md:group-hover/row:hover:opacity-100 cursor-pointer bg-[#10263B] shadow-md hover:shadow-2xl border border-[#D8DDD9]/30"
+            className="text-white group/card relative flex min-w-[85%] sm:min-w-[75%] snap-center md:min-w-0 aspect-square flex-1 flex-col overflow-hidden rounded-lg md:aspect-auto duration-500 transition-[flex-grow,opacity] ease-in-out md:hover:grow-[1.35] md:group-hover/row:opacity-40 md:group-hover/row:hover:opacity-100 cursor-pointer bg-[#10263B] shadow-md hover:shadow-2xl border border-[#D8DDD9]/30"
           >
             <div className="flex min-h-0 flex-1 flex-col will-change-transform relative h-full justify-between">
               {/* Background atmospheric smoky texture */}
