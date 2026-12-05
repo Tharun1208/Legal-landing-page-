@@ -5,6 +5,15 @@ import { motion, AnimatePresence } from "framer-motion";
 
 const FEEDBACKS = [
   {
+    id: "fb-2",
+    quote:
+      "“Having cases, eCourts updates, and client portal access in one connected workspace eliminated hours of manual status tracking every week.”",
+    name: "Adv. Murthy",
+    role: "Senior Litigation Counsel",
+    firm: "Anekal Law Firm",
+    image: "/images/adv-murthy.jpg",
+  },
+  {
     id: "fb-1",
     quote:
       "“What we have seen at our chambers with Zobay Legal is by far the most organized matter and hearing workflow adoption our team has ever been a part of.”",
@@ -12,15 +21,6 @@ const FEEDBACKS = [
     role: "Managing Partner",
     firm: "Sharma & Associates",
     image: "/images/landing/partners/avatar1.webp",
-  },
-  {
-    id: "fb-2",
-    quote:
-      "“Having cases, eCourts updates, and client portal access in one connected workspace eliminated hours of manual status tracking every week.”",
-    name: "Arjun Mehta",
-    role: "Senior Litigation Counsel",
-    firm: "Mehta Chambers, Delhi",
-    image: "/images/landing/partners/avatar2.webp",
   },
   {
     id: "fb-3",

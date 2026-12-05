@@ -114,3 +114,120 @@
 .page-enter {
   animation: page-enter 0.45s ease-out both;
 }
+
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   Responsive Breakpoints & Capabilities Foundation (Designer Guide v1.0)
+   ══════════════════════════════════════════════════════════════════════════════ */
+:root {
+  --page-padding: 16px;
+  --content-max: 100%;
+  --grid-columns: 1;
+  --gap: 16px;
+  --control-height: 44px;
+}
+
+@media (min-width: 360px) {
+  :root {
+    --page-padding: 18px;
+  }
+}
+
+@media (min-width: 480px) {
+  :root {
+    --page-padding: 20px;
+    --grid-columns: 2;
+    --gap: 18px;
+  }
+}
+
+@media (min-width: 600px) {
+  :root {
+    --page-padding: 24px;
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --grid-columns: 2;
+    --gap: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --page-padding: 32px;
+    --grid-columns: 3;
+    --gap: 24px;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --page-padding: 40px;
+    --content-max: 1280px;
+  }
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --content-max: 1440px;
+  }
+}
+
+@media (min-width: 1920px) {
+  :root {
+    --page-padding: 64px;
+    --content-max: 1600px;
+  }
+}
+
+@media (min-width: 2560px) {
+  :root {
+    --content-max: 1800px;
+  }
+}
+
+.page {
+  width: min(calc(100% - 2 * var(--page-padding)), var(--content-max));
+  margin-inline: auto;
+  padding-left: max(0px, env(safe-area-inset-left));
+  padding-right: max(0px, env(safe-area-inset-right));
+  padding-bottom: max(0px, env(safe-area-inset-bottom));
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.full-screen-section {
+  min-height: 100dvh;
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .modal {
+    max-height: 90dvh;
+    overflow-y: auto;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  button,
+  a[role="button"],
+  input,
+  select {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
