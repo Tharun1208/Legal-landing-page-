@@ -536,6 +536,7 @@ export function PricingCompare({
           <div className="space-y-4">
             {groups.map((group) => {
               const isExpanded = openGroups[group.name] ?? true;
+              const panelId = `pricing-group-${group.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
               return (
                 <div
                   key={group.name}
@@ -543,6 +544,8 @@ export function PricingCompare({
                 >
                   <button
                     type="button"
+                    aria-expanded={isExpanded}
+                    aria-controls={panelId}
                     onClick={() => toggleGroup(group.name)}
                     className="w-full border-b border-[#D8DDD9] bg-[#F6F5F0] px-4 py-3 font-medium text-xs text-[#17324D] uppercase tracking-wider flex items-center justify-between gap-2 cursor-pointer text-left"
                   >
@@ -555,7 +558,7 @@ export function PricingCompare({
                     />
                   </button>
                   {isExpanded && (
-                    <div className="divide-y divide-[#D8DDD9]">
+                    <div id={panelId} className="divide-y divide-[#D8DDD9]">
                   {group.features.map((feature) => {
                     const planVal = feature[activeMobilePlan];
                     return (

@@ -1369,7 +1369,7 @@ function DocumentOcrDashboard() {
       </div>
 
       {/* Main Interactive Stage: Upload View vs Processing vs Side-by-Side Dual View */}
-      <div className="flex-1 min-h-0 overflow-y-auto sm:overflow-hidden relative p-2.5 sm:p-3 flex flex-col justify-between">
+      <div className="flex-1 min-h-0 overflow-visible sm:overflow-hidden relative p-2.5 sm:p-3 flex flex-col justify-between">
         {viewMode === "upload" && (
           <motion.div
             initial={{ opacity: 0, scale: 0.98 }}

@@ -118,22 +118,12 @@ export function HeroSection() {
           </h1>
 
           {/* Supporting Copy */}
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.55, duration: 1, ease: framerEase }}
-            className="mt-6 font-sans text-[15px] sm:text-[16.5px] leading-relaxed text-[#657078] max-w-[520px]"
-          >
+          <p className="mt-6 font-sans text-[15px] sm:text-[16.5px] leading-relaxed text-[#657078] max-w-[520px]">
             Zobay Legal brings cases, clients, hearings, deadlines, documents, eCourts updates, team tasks, and client communication into one connected workspace.
-          </motion.p>
+          </p>
 
           {/* Action Buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.7, duration: 1, ease: framerEase }}
-            className="mt-6 max-w-[480px] text-left"
-          >
+          <div className="mt-6 max-w-[480px] text-left">
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="/auth/signup"
@@ -150,7 +140,7 @@ export function HeroSection() {
                 Book a demo
               </Link>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
