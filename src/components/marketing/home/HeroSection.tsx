@@ -104,7 +104,7 @@ export function HeroSection() {
               variants={wordVariants}
               className="block"
             >
-              Manage every matter.
+              Keep your legal work organized.
             </motion.span>
             <motion.span
               custom={2}
@@ -113,7 +113,7 @@ export function HeroSection() {
               variants={wordVariants}
               className="block text-[#17324D]"
             >
-              Keep the whole firm moving.
+              Keep your firm moving.
             </motion.span>
           </h1>
 
