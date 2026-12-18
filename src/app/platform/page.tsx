@@ -1,9 +1,8 @@
 "use client";
 
-import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Sparkles, Scale } from "lucide-react";
+import { ArrowRight, Scale } from "lucide-react";
 import { PreFooterCTA } from "@/components/marketing/layout/PreFooterCTA";
 import { Container } from "@/components/marketing/common/Container";
 import { LegalXFeaturesShowcase } from "@/components/marketing/features/LegalXFeaturesShowcase";
@@ -37,9 +36,8 @@ export default function PlatformPage() {
                 transition={{ duration: 0.8, ease: framerEase }}
                 className="lg:col-span-7 space-y-6"
               >
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-semibold uppercase tracking-[0.16em] text-[#D8A76B] shadow-xs">
-                  <Sparkles className="size-3 text-[#D8A76B]" />
-                  <span>Platform / The Connected Legal Operating System</span>
+                <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D8A76B]">
+                  Platform / The Connected Legal Operating System
                 </div>
                 <h1 className="font-serif text-3xl sm:text-5xl lg:text-[54px] font-normal leading-[1.08] tracking-tight text-white drop-shadow-sm">
                   Everything your firm needs to move matters forward.

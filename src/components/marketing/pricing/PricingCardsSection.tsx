@@ -169,13 +169,9 @@ export function PricingCardsSection({
 
         {/* 4 Pricing Cards: Horizontal scroll on mobile, 4-column grid on desktop */}
         <div className="flex flex-row overflow-x-auto snap-x snap-mandatory gap-5 pb-4 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:pb-0 max-w-7xl mx-auto items-stretch">
-          {PRICING_PLANS.map((plan, idx) => (
-            <motion.div
+          {PRICING_PLANS.map((plan) => (
+            <div
               key={plan.name}
-              initial={{ opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ delay: idx * 0.1, duration: 0.85, ease: framerEase }}
               className={`min-w-[82%] sm:min-w-[60%] snap-center lg:min-w-0 rounded-2xl p-7 sm:p-9 flex flex-col justify-between transition-all duration-300 ${
                 plan.popular
                   ? "bg-[#17324D] text-white border-2 border-[#17324D] shadow-2xl relative lg:-translate-y-2"
@@ -248,7 +244,7 @@ export function PricingCardsSection({
                   />
                 </Link>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
 

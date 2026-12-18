@@ -1,8 +1,6 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from "react";
-import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState, useRef } from "react";
 import {
   ArrowRight,
   ChevronDown,
@@ -10,22 +8,14 @@ import {
   ChevronRight,
   Check,
   SlidersHorizontal,
-  FileText,
   Download,
-  Newspaper,
   BookOpen,
-  Scale,
-  Radio,
   FileCheck2,
-  AlertCircle,
-  ExternalLink,
   Sparkles,
 } from "lucide-react";
 import { PreFooterCTA } from "@/components/marketing/layout/PreFooterCTA";
 import { Container } from "@/components/marketing/common/Container";
 import { cn } from "@/utils/cn";
-
-const framerEase = [0.22, 1, 0.36, 1] as const;
 
 /* ─────────────────────────────────────────────────────────────
    SECTION 1: LEGAL TEMPLATES FOR FIRMS & CLIENTS
@@ -298,15 +288,14 @@ export default function ResourcesPage() {
         >
           <div className="absolute inset-0 bg-black/55 pointer-events-none" aria-hidden="true" />
           <Container className="relative z-10">
-            <div className="max-w-3xl space-y-4 text-left">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/95 border border-[#E5E0D8] text-xs font-semibold uppercase tracking-wider text-[#17324D] shadow-2xs">
-                <Scale className="size-3.5 text-[#B48652]" />
-                <span>Legal Hub · Practice Resources &amp; Editorial</span>
+            <div className="max-w-3xl mx-auto space-y-4 text-center">
+              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D8A76B]">
+                Legal Hub · Practice Resources &amp; Editorial
               </div>
               <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-serif font-normal tracking-tight text-white leading-[1.08]">
                 Legal Resources, Templates &amp; Insights
               </h1>
-              <p className="text-base sm:text-lg text-white/85 max-w-2xl leading-relaxed font-normal">
+              <p className="text-base sm:text-lg text-white/85 max-w-2xl mx-auto leading-relaxed font-normal">
                 Curated operational resources for Indian law chambers and corporate legal teams—including customizable legal templates, recent law amendments with live court intelligence, and practical workflow guides.
               </p>
             </div>
@@ -531,7 +520,7 @@ export default function ResourcesPage() {
 
             {/* ── Category Filter Tabs (Frontline Style with All, Workflow, eCourts, etc.) ── */}
             <div className="flex flex-wrap items-center justify-between gap-4 mb-10 pb-4 border-b border-[#E5E0D8]">
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-nowrap overflow-x-auto max-w-full items-center gap-2 pb-1">
                 {[
                   "All",
                   "Workflow",
@@ -547,7 +536,7 @@ export default function ResourcesPage() {
                       type="button"
                       onClick={() => setActiveCategory(category)}
                       className={cn(
-                        "px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer shadow-2xs",
+                        "px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer shadow-2xs shrink-0 whitespace-nowrap",
                         isActive
                           ? "bg-[#17324D] text-white font-semibold shadow-xs"
                           : "bg-white text-slate-700 border border-[#E5E0D8] hover:border-slate-400 hover:text-slate-900"
@@ -572,14 +561,12 @@ export default function ResourcesPage() {
                 </button>
 
                 {isDropdownOpen && (
-                  <div className="absolute right-0 mt-2 w-48 rounded-xl bg-white border border-[#E5E0D8] shadow-lg py-1.5 z-20 text-left">
+                  <div className="absolute left-0 sm:left-auto sm:right-0 mt-2 w-48 rounded-xl bg-white border border-[#E5E0D8] shadow-lg py-1.5 z-20 text-left">
                     {[
                       "All",
                       "Workflow",
                       "eCourts",
-                      "Client Portal",
                       "Documents",
-                      "Product updates",
                     ].map((cat) => (
                       <button
                         key={cat}
