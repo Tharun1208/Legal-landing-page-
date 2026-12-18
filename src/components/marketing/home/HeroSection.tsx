@@ -1,10 +1,11 @@
-﻿"use client";
+"use client";
 
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { SilkRibbonWebGL } from "./SilkRibbonWebGL";
 
 export function HeroSection() {
   const framerEase = [0.22, 1, 0.36, 1] as const;
@@ -23,55 +24,86 @@ export function HeroSection() {
   };
 
   return (
-    <section className="relative overflow-hidden bg-white lg:h-[840px] flex flex-col justify-between pt-8 pb-24 sm:pb-28 lg:pb-10 border-b border-[#D8DDD9]">
-      {/* ── Giant Background Watermark at bottom across the screen ── */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.6, duration: 2, ease: framerEase }}
-        className="pointer-events-none select-none absolute bottom-0 left-0 right-0 w-full text-center font-serif font-normal text-[18vw] leading-[0.76] tracking-[-0.04em] text-stone-900/[0.035] uppercase z-0 whitespace-nowrap overflow-hidden pb-4"
+    <section className="relative overflow-hidden bg-[#FDFCFA] lg:h-[840px] flex flex-col justify-between pt-8 pb-24 sm:pb-28 lg:pb-10 border-b border-[#D8DDD9]">
+      {/* ── Layer 1 (Completely Still): Pillar, Gold Ring & Wall on Right Half ── */}
+      <div
+        className="pointer-events-none select-none absolute inset-0 overflow-hidden z-0"
         aria-hidden="true"
+        style={{
+          WebkitMaskImage:
+            "linear-gradient(to right, transparent 0%, transparent 42%, rgba(0,0,0,0.45) 54%, black 68%, black 100%)",
+          maskImage:
+            "linear-gradient(to right, transparent 0%, transparent 42%, rgba(0,0,0,0.45) 54%, black 68%, black 100%)",
+        }}
       >
-        WORKSPACE
-      </motion.div>
+        <div
+          className="relative w-full h-full"
+          style={{
+            WebkitMaskImage:
+              "linear-gradient(to top, transparent 0%, rgba(0,0,0,0.5) 12%, black 28%, black 100%)",
+            maskImage:
+              "linear-gradient(to top, transparent 0%, rgba(0,0,0,0.5) 12%, black 28%, black 100%)",
+          }}
+        >
+          {/* Sharp Gold Ring & Base */}
+          <Image
+            src="/images/landing/hero/hero-pillar-bg.jpg"
+            alt="Classical marble column and gold ring"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center scale-[1.08] origin-top-left brightness-[1.12] contrast-[0.94] saturate-[0.78]"
+          />
 
-      {/* ── Exact Framer Anchor System: Statue of Justice & Rotating Seal Halo ── */}
-      <div className="pointer-events-none select-none absolute inset-0 overflow-hidden">
-        {/* Anchor point at 50% on mobile, 64% on desktop */}
-        <div className="absolute top-0 bottom-0 left-1/2 lg:left-[64%] w-px">
-          {/* Rotating Seal Halo: centered on anchor, 102px from top, 522px wide on desktop */}
-          <div className="absolute top-[80px] sm:top-[90px] lg:top-[102px] -translate-x-1/2 w-[340px] sm:w-[420px] lg:w-[522px] aspect-square z-10">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.3, duration: 1.8, ease: framerEase }}
-              className="hidden lg:block w-full h-full"
-            >
-              <svg viewBox="0 0 400 400" aria-hidden="true" className="w-full h-full block overflow-visible">
-                <defs>
-                  <path id="seal-path" d="M200,200 m-168,0 a168,168 0 1,1 336,0 a168,168 0 1,1 -336,0" />
-                </defs>
-                <style>{`
-                  @keyframes seal-spin { to { transform: rotate(360deg); } }
-                `}</style>
-                <circle cx="200" cy="200" r="196" fill="none" stroke="rgb(180, 134, 82)" strokeWidth="1" opacity="0.38" />
-                <circle cx="200" cy="200" r="142" fill="none" stroke="rgb(180, 134, 82)" strokeWidth="1" strokeDasharray="2 6" opacity="0.45" />
-                <g style={{ transformOrigin: "200px 200px", animation: "seal-spin 90s linear infinite" }}>
-                  <text style={{ fontFamily: "var(--font-sans), sans-serif", fontWeight: 500, fontSize: "13px", letterSpacing: "0.34em", fill: "rgb(180, 134, 82)" }} opacity="0.6">
-                    <textPath href="#seal-path" textLength="1040">
-                      ZOBAY LEGAL · PRACTICE MANAGEMENT · MATTER-CENTRIC WORKSPACE · ESTABLISHED 2024 ·
-                    </textPath>
-                  </text>
-                </g>
-              </svg>
-            </motion.div>
+          {/* Soft Depth-of-Field Blur Over the Marble Pillar Only */}
+          <div
+            className="absolute inset-0"
+            style={{
+              WebkitMaskImage:
+                "linear-gradient(to right, transparent 0%, transparent 62%, rgba(0,0,0,0.75) 68%, black 74%, black 100%)",
+              maskImage:
+                "linear-gradient(to right, transparent 0%, transparent 62%, rgba(0,0,0,0.75) 68%, black 74%, black 100%)",
+            }}
+          >
+            <Image
+              src="/images/landing/hero/hero-pillar-bg.jpg"
+              alt=""
+              fill
+              sizes="100vw"
+              className="object-cover object-center scale-[1.08] origin-top-left blur-[5px] brightness-[1.14] contrast-[0.9] saturate-[0.72]"
+            />
           </div>
+        </div>
+      </div>
 
-          {/* Contact Shadow at statue base: 194px × 16px at bottom 25px */}
-          <div className="hidden lg:block absolute bottom-[25px] -translate-x-1/2 w-[194px] h-[16px] rounded-[50%] z-15 bg-[radial-gradient(50%_50%,rgba(48,30,12,0.32)_0%,rgba(48,30,12,0.12)_55%,rgba(48,30,12,0)_100%)]" />
+      {/* ── Layer 2 (Realistic Cloth Waving): Transparent Silk Ribbon PNG ── */}
+      <div
+        className="pointer-events-none select-none absolute inset-0 overflow-hidden z-10"
+        aria-hidden="true"
+        style={{
+          WebkitMaskImage:
+            "linear-gradient(to right, transparent 0%, transparent 42%, rgba(0,0,0,0.55) 54%, black 66%, black 100%)",
+          maskImage:
+            "linear-gradient(to right, transparent 0%, transparent 42%, rgba(0,0,0,0.55) 54%, black 66%, black 100%)",
+        }}
+      >
+        <div className="absolute right-[-4%] top-[-3%] w-[880px] sm:w-[1120px] lg:w-[1440px] xl:w-[1560px] h-auto">
+          <SilkRibbonWebGL
+            src="/images/landing/hero/ribbon.png"
+            className="w-full h-auto block scale-[1.03] brightness-[1.12] contrast-[0.94] saturate-[0.78]"
+          />
+        </div>
+      </div>
 
-          {/* Statue of Justice: centered on anchor, 90% height on desktop, aspect ratio 0.5, touching bottom with 32px padding */}
-          <div className="hidden lg:flex absolute bottom-0 -translate-x-1/2 h-[76%] sm:h-[84%] lg:h-[90%] aspect-[0.5] z-20 pb-8 items-end justify-center">
+      {/* ── Layer 3: Statue of Justice Anchor System (In Front of Curtain) ── */}
+      <div className="pointer-events-none select-none absolute inset-0 overflow-hidden z-20">
+        {/* Anchor point at 50% on mobile, 72% on desktop */}
+        <div className="absolute top-0 bottom-0 left-1/2 lg:left-[72%] w-px">
+          {/* Contact Shadow at statue base */}
+          <div className="hidden lg:block absolute bottom-0 -translate-x-1/2 w-[194px] h-[16px] rounded-[50%] z-15 bg-[radial-gradient(50%_50%,rgba(48,30,12,0.32)_0%,rgba(48,30,12,0.12)_55%,rgba(48,30,12,0)_100%)]" />
+
+          {/* Statue of Justice: centered on anchor, 90% height on desktop, aspect ratio 0.5 */}
+          <div className="hidden lg:flex absolute bottom-0 -translate-x-1/2 h-[76%] sm:h-[84%] lg:h-[90%] aspect-[0.5] z-20 pb-0 items-end justify-center">
             <motion.div
               initial={{ y: 70, scale: 0.97 }}
               animate={{ y: 0, scale: 1 }}
@@ -82,16 +114,16 @@ export function HeroSection() {
                 src="/images/landing/hero/statue-indian-v3.png"
                 alt="Statue of Justice silhouette"
                 fill
-                preload
+                priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-contain object-bottom drop-shadow-[0_20px_40px_rgba(0,0,0,0.14)]"
+                className="object-contain object-bottom brightness-[1.16] contrast-[0.88] saturate-[0.72] sepia-[0.15] opacity-100 drop-shadow-[0_16px_32px_rgba(140,115,82,0.12)]"
               />
             </motion.div>
           </div>
         </div>
       </div>
 
-      {/* ── Content Grid Overlay ── */}
+      {/* ── Layer 4: Content Grid Overlay ── */}
       <div className="relative z-30 max-w-[1360px] mx-auto px-6 sm:px-10 w-full flex-1 flex flex-col justify-between">
         {/* Top Left Headline & Product Positioning (Designer Copy) */}
         <div className="max-w-[620px] pt-10 sm:pt-14 md:pt-20 lg:pt-24 text-left">
@@ -118,7 +150,7 @@ export function HeroSection() {
           </h1>
 
           {/* Supporting Copy */}
-          <p className="mt-6 font-sans text-[15px] sm:text-[16.5px] leading-relaxed text-[#657078] max-w-[520px]">
+          <p className="mt-6 font-sans text-[15px] sm:text-[16.5px] leading-relaxed text-[#4E5961] max-w-[520px]">
             Zobay Legal brings cases, clients, hearings, deadlines, documents, eCourts updates, team tasks, and client communication into one connected workspace.
           </p>
 
@@ -135,7 +167,7 @@ export function HeroSection() {
 
               <Link
                 href="/contact"
-                className="inline-flex h-11 items-center px-5 rounded-md text-sm font-medium text-[#111820] bg-white border border-[#D8DDD9] hover:bg-[#E8EFF3] hover:border-[#111820] transition-all cursor-pointer"
+                className="inline-flex h-11 items-center px-5 rounded-md text-sm font-medium text-[#111820] bg-white/90 border border-[#D8DDD9] hover:bg-[#E8EFF3] hover:border-[#111820] transition-all cursor-pointer"
               >
                 Book a demo
               </Link>
