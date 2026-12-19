@@ -62,7 +62,7 @@ export function HomePortalsSection() {
 
             <div className="pt-6 mt-4 border-t border-[#D8DDD9]">
               <Link
-                href="/solutions#partner"
+                href="/features#matters"
                 className="inline-flex items-center gap-2 text-sm font-semibold text-[#17324D] hover:text-[#10263B] group cursor-pointer"
               >
                 <span>Explore the Firm Portal</span>
@@ -104,7 +104,7 @@ export function HomePortalsSection() {
 
             <div className="pt-6 mt-4 border-t border-[#D8DDD9]">
               <Link
-                href="/solutions#client"
+                href="/features#communication"
                 className="inline-flex items-center gap-2 text-sm font-semibold text-[#17324D] hover:text-[#10263B] group cursor-pointer"
               >
                 <span>Explore the Client Portal</span>

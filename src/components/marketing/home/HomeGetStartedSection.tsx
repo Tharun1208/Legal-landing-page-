@@ -56,14 +56,14 @@ export function HomeGetStartedSection() {
           className="text-center max-w-3xl mx-auto space-y-3 mb-12 sm:mb-14"
         >
           <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652]">
-            Fast Onboarding
+            Get started
           </div>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-[#111820]">
-            Your first workspace can be ready in minutes.
+            Your workspace can be ready in minutes.
           </h2>
 
           <p className="text-sm sm:text-base text-[#657078] leading-relaxed max-w-xl mx-auto">
-            No complex installations, consultant retainers, or weeks of training. Start with your active matters and invite your team when you are ready.
+            No installation, no consultants, no weeks of training. Add the cases you are working on today and invite your team when you are ready.
           </p>
         </motion.div>
 
@@ -85,10 +85,10 @@ export function HomeGetStartedSection() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#B48652] opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#B48652]" />
               </span>
-              <span>Complimentary Migration Assistance</span>
+              <span>We move your data for you, free</span>
             </div>
             <p className="text-xs sm:text-sm text-[#657078] max-w-xl leading-relaxed">
-              Moving from Excel diaries, WhatsApp groups, or another legal CRM? Our team handles matter mapping, contact migration, and cause list imports at zero fee.
+              Using Excel diaries, WhatsApp groups or another legal app today? Our team moves your cases, contacts and hearing dates over for you, at no cost.
             </p>
           </div>
 
@@ -104,7 +104,7 @@ export function HomeGetStartedSection() {
               href="/contact"
               className="inline-flex items-center px-4 py-2.5 border border-[#111820] text-[#111820] rounded-md text-xs font-medium hover:bg-[#E8EFF3] transition-colors"
             >
-              Book a guided onboarding
+              Book a demo
             </Link>
           </div>
         </motion.div>

@@ -55,14 +55,14 @@ export function HeroSection() {
             className="object-cover object-center scale-[1.08] origin-top-left brightness-[1.12] contrast-[0.94] saturate-[0.78]"
           />
 
-          {/* Soft Depth-of-Field Blur Over the Marble Pillar Only */}
+          {/* Soft Depth-of-Field Blur Over the Marble Pillar Capital & Top-Right */}
           <div
             className="absolute inset-0"
             style={{
               WebkitMaskImage:
-                "linear-gradient(to right, transparent 0%, transparent 62%, rgba(0,0,0,0.75) 68%, black 74%, black 100%)",
+                "radial-gradient(ellipse 17% 26% at 88% 12%, black 0%, black 55%, rgba(0,0,0,0.6) 78%, transparent 100%)",
               maskImage:
-                "linear-gradient(to right, transparent 0%, transparent 62%, rgba(0,0,0,0.75) 68%, black 74%, black 100%)",
+                "radial-gradient(ellipse 17% 26% at 88% 12%, black 0%, black 55%, rgba(0,0,0,0.6) 78%, transparent 100%)",
             }}
           >
             <Image
@@ -70,8 +70,37 @@ export function HeroSection() {
               alt=""
               fill
               sizes="100vw"
-              className="object-cover object-center scale-[1.08] origin-top-left blur-[5px] brightness-[1.14] contrast-[0.9] saturate-[0.72]"
+              className="object-cover object-center scale-[1.08] origin-top-left blur-[2px] brightness-[1.14] contrast-[0.9] saturate-[0.72]"
             />
+          </div>
+
+          {/* Subtle Blur Over the Fluted Pillar Shaft Lines */}
+          <div
+            className="absolute inset-0"
+            style={{
+              WebkitMaskImage:
+                "linear-gradient(to bottom, transparent 0%, transparent 28%, black 38%, black 100%)",
+              maskImage:
+                "linear-gradient(to bottom, transparent 0%, transparent 28%, black 38%, black 100%)",
+            }}
+          >
+            <div
+              className="relative w-full h-full"
+              style={{
+                WebkitMaskImage:
+                  "linear-gradient(to right, transparent 0%, transparent 78%, black 82%, black 93%, transparent 98%, transparent 100%)",
+                maskImage:
+                  "linear-gradient(to right, transparent 0%, transparent 78%, black 82%, black 93%, transparent 98%, transparent 100%)",
+              }}
+            >
+              <Image
+                src="/images/landing/hero/hero-pillar-bg.jpg"
+                alt=""
+                fill
+                sizes="100vw"
+                className="object-cover object-center scale-[1.08] origin-top-left blur-[3px] brightness-[1.12] contrast-[0.94] saturate-[0.78]"
+              />
+            </div>
           </div>
         </div>
       </div>
@@ -126,9 +155,9 @@ export function HeroSection() {
       {/* ── Layer 4: Content Grid Overlay ── */}
       <div className="relative z-30 max-w-[1360px] mx-auto px-6 sm:px-10 w-full flex-1 flex flex-col justify-between">
         {/* Top Left Headline & Product Positioning (Designer Copy) */}
-        <div className="max-w-[620px] pt-10 sm:pt-14 md:pt-20 lg:pt-24 text-left">
+        <div className="max-w-[740px] pt-10 sm:pt-14 md:pt-20 lg:pt-24 text-left">
           {/* Main Headline */}
-          <h1 className="font-serif text-[44px] sm:text-[60px] lg:text-[70px] font-normal leading-[1.02] tracking-[-0.035em] text-[#111820]">
+          <h1 className="font-serif text-[36px] sm:text-[48px] lg:text-[52px] xl:text-[56px] font-normal leading-[1.05] tracking-[-0.035em] text-[#111820]">
             <motion.span
               custom={1}
               initial="hidden"
@@ -136,7 +165,9 @@ export function HeroSection() {
               variants={wordVariants}
               className="block"
             >
-              Keep your legal work organized.
+              India’s best AI-powered{" "}
+              <br className="hidden sm:inline" />
+              Law firm management platform
             </motion.span>
             <motion.span
               custom={2}
@@ -145,13 +176,13 @@ export function HeroSection() {
               variants={wordVariants}
               className="block text-[#17324D]"
             >
-              Keep your firm moving.
+              for Indian law firms.
             </motion.span>
           </h1>
 
           {/* Supporting Copy */}
           <p className="mt-6 font-sans text-[15px] sm:text-[16.5px] leading-relaxed text-[#4E5961] max-w-[520px]">
-            Zobay Legal brings cases, clients, hearings, deadlines, documents, eCourts updates, team tasks, and client communication into one connected workspace.
+          Zobay Legal brings cases, clients, hearings, deadlines, documents, eCourts updates, team tasks, and client communication into one connected workspace.
           </p>
 
           {/* Action Buttons */}

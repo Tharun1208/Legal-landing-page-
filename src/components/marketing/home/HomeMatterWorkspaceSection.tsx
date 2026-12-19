@@ -39,7 +39,7 @@ export function HomeMatterWorkspaceSection() {
 
             <div className="pt-2">
               <Link
-                href="/platform#matters"
+                href="/features#matters"
                 className="inline-flex h-11 items-center justify-center gap-2 px-6 rounded-md bg-[#17324D] text-white text-sm font-medium hover:bg-[#10263B] transition-all shadow-sm cursor-pointer group"
               >
                 <span>Explore matter management</span>

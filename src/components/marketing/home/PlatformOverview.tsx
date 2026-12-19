@@ -11,7 +11,7 @@ const CAPABILITIES = [
     description: "Organize complete case matters with team assignments, procedural history, CNR references, and active stages.",
     points: ["Hierarchical case structure", "Restricted matter privacy", "Procedural milestone tracking"],
     icon: Briefcase,
-    href: "/platform#matters",
+    href: "/features#matters",
   },
   {
     number: "02",
@@ -19,7 +19,7 @@ const CAPABILITIES = [
     description: "Centralize corporate and individual client records, dispute histories, billing engagements, and contact directories.",
     points: ["Single client view", "Linked case matters", "Controlled portal access"],
     icon: Users,
-    href: "/platform#clients",
+    href: "/features#clients",
   },
   {
     number: "03",
@@ -27,7 +27,7 @@ const CAPABILITIES = [
     description: "Stay ahead of high-stakes court dates, cause list appearances, statutory limitation deadlines, and task queues.",
     points: ["Judicial calendar sync", "Lawyer workload view", "Statutory deadline alerts"],
     icon: Calendar,
-    href: "/platform#hearings",
+    href: "/features#hearings",
   },
   {
     number: "04",
@@ -35,7 +35,7 @@ const CAPABILITIES = [
     description: "Secure matter document vaults with search, OCR text normalization, verified PDF extractions, and bilingual support.",
     points: ["Privileged document storage", "Search & legal extraction", "Strict confidentiality control"],
     icon: FileText,
-    href: "/platform#documents",
+    href: "/features#documents",
   },
   {
     number: "05",
@@ -43,7 +43,7 @@ const CAPABILITIES = [
     description: "Direct CNR linkage to track status transitions, interim orders, and daily cause lists across High Courts and District Courts.",
     points: ["CNR case binding", "Historical case orders", "Verified judicial registry data"],
     icon: Scale,
-    href: "/platform#ecourts",
+    href: "/features#ecourts",
   },
   {
     number: "06",
@@ -51,7 +51,7 @@ const CAPABILITIES = [
     description: "Direct team messaging, client communications, expense tracking, and GST-compliant invoicing workflows.",
     points: ["Encrypted direct messaging", "Disbursement & expense logging", "Multi-role practice governance"],
     icon: MessageSquare,
-    href: "/platform#operations",
+    href: "/features#operations",
   },
 ];
 

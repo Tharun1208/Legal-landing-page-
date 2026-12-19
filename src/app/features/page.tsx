@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, Scale } from "lucide-react";
-import { PreFooterCTA } from "@/components/marketing/layout/PreFooterCTA";
 import { Container } from "@/components/marketing/common/Container";
 import { LegalXFeaturesShowcase } from "@/components/marketing/features/LegalXFeaturesShowcase";
 
@@ -37,24 +36,24 @@ export default function PlatformPage() {
                 className="lg:col-span-7 space-y-6"
               >
                 <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D8A76B]">
-                  Platform / The Connected Legal Operating System
+                  Features / Everything in one workspace
                 </div>
                 <h1 className="font-serif text-3xl sm:text-5xl lg:text-[54px] font-normal leading-[1.08] tracking-tight text-white drop-shadow-sm">
-                  Everything your firm needs to move matters forward.
+                  Everything your chamber needs, in one place.
                 </h1>
                 <p className="text-base sm:text-lg text-white/85 leading-relaxed max-w-xl drop-shadow-xs">
-                  LegalX connects the work around every matter—from client intake and dispute taxonomy to live court hearing intelligence and privileged case messaging.
+                  Cases, hearings, scanned papers, live court updates, your team and your clients. One app, with AI doing the heavy reading.
                 </p>
                 <div className="flex flex-wrap items-center gap-3 pt-2">
                   <a
                     href="#features-showcase"
                     className="inline-flex items-center gap-2 bg-[#B48652] text-white px-6 py-3.5 rounded-lg text-sm font-semibold hover:bg-[#9E7343] transition-colors shadow-md cursor-pointer"
                   >
-                    <span>Explore 6 Live Feature Demos</span>
+                    <span>See the features</span>
                     <ArrowRight className="size-4 text-white" />
                   </a>
                   <Link
-                    href="/company#contact"
+                    href="/about#contact"
                     className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/30 text-white px-6 py-3.5 rounded-lg text-sm font-medium hover:bg-white/20 transition-colors"
                   >
                     Book a demo
@@ -125,9 +124,6 @@ export default function PlatformPage() {
 
         {/* 2. LegalX Interactive Features Showcase (All 6 Features Displayed One by One) */}
         <LegalXFeaturesShowcase />
-
-        {/* 3. Pre-footer CTA */}
-        <PreFooterCTA />
       </main>
 
     </div>

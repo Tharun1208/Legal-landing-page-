@@ -34,12 +34,12 @@ export function PreFooterCTA({ badge }: PreFooterCTAProps = {}) {
 
         {/* Headline */}
         <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-normal tracking-tight text-white leading-[1.12] drop-shadow-md">
-          Get your firm into focus.
+          Start with your first case.
         </h2>
 
         {/* Supporting Copy */}
         <p className="text-base sm:text-lg text-white/90 max-w-xl mx-auto font-normal leading-relaxed drop-shadow-sm">
-          Create your workspace, add your first matter, and invite your team when you are ready.
+          Create your workspace, add one case and invite your team when you are ready. Free to start.
         </p>
 
         {/* Action Buttons */}
@@ -53,7 +53,7 @@ export function PreFooterCTA({ badge }: PreFooterCTAProps = {}) {
           </Link>
 
           <Link
-            href="/contact"
+            href="/about#contact"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-black/35 backdrop-blur-sm hover:bg-black/50 text-white font-medium text-sm border border-white/70 hover:border-white shadow-md transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
           >
             <span>Book a demo</span>
@@ -68,11 +68,11 @@ export function PreFooterCTA({ badge }: PreFooterCTAProps = {}) {
           </span>
           <span className="inline-flex items-center gap-1.5">
             <CheckCircle2 className="size-3.5 text-[#B48652]" />
-            <span>Automated eCourts CNR sync</span>
+            <span>Live court updates built in</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
             <CheckCircle2 className="size-3.5 text-[#B48652]" />
-            <span>Chamber setup takes 2 minutes</span>
+            <span>Set up in about 2 minutes</span>
           </span>
         </div>
       </div>

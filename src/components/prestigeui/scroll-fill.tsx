@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useMemo, useRef } from "react";
 import { motion, useScroll, useTransform, MotionValue } from "framer-motion";
@@ -64,7 +64,7 @@ export function ScrollFill({
   // Track scroll position across the container
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start 0.85", "end 0.35"],
+    offset: ["start 0.9", "end 0.55"],
   });
 
   // Compute the word/range layout once per text/lines change so it is not

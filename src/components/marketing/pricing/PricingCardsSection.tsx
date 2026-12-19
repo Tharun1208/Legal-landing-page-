@@ -22,26 +22,28 @@ export interface PricingPlan {
 
 export const PRICING_PLANS: PricingPlan[] = [
   {
-    name: "Starter",
-    tagline: "For solo advocates and small boutique practices.",
-    monthlyPrice: "Free",
-    annualPrice: "Free",
-    period: "forever",
-    cta: "Get started free",
-    href: "/auth/signup?plan=starter",
+    name: "Free",
+    tagline:
+      "Everything for your cases and team. AI and the client portal come with paid plans.",
+    monthlyPrice: "₹0",
+    annualPrice: "₹0",
+    period: "free to start",
+    cta: "Start free",
+    href: "/auth/signup?plan=free",
     popular: false,
     features: [
-      "Cases & matters workspace",
-      "Clients & relationships directory",
-      "Hearings & deadlines calendar",
-      "Documents and folder storage",
-      "Team tasks & internal messaging",
-      "Email & community support",
+      "Unlimited cases and clients",
+      "Unlimited document storage",
+      "Hearings, reminders and calendar",
+      "Team tasks and chat inside your firm",
+      "Roles for partners, juniors and clerks",
+      "Limited number of team members",
+      "Email and community support",
     ],
   },
   {
     name: "Professional",
-    tagline: "For growing law firms needing court synchronization and OCR intelligence.",
+    tagline: "For growing firms that want AI and a portal for their clients.",
     monthlyPrice: "₹4,999",
     annualPrice: "₹3,999",
     period: "per user / month",
@@ -49,18 +51,17 @@ export const PRICING_PLANS: PricingPlan[] = [
     href: "/auth/signup?plan=professional",
     popular: true,
     features: [
-      "Everything in Starter",
-      "Team permissions & member chat",
-      "eCourts CNR synchronization & cause lists",
-      "OCR text extraction & legal intelligence",
-      "Advanced matter workflows & task delegation",
-      "Dedicated Client Portal for all clients",
-      "Priority advocate support & onboarding",
+      "Everything in Free",
+      "AI credits for papers and translation",
+      "AI credits for live court updates and CNR case checks",
+      "Client portal and client chat",
+      "Custom roles and private cases",
+      "Priority chat and phone support",
     ],
   },
   {
     name: "Firm",
-    tagline: "For multi-office firms, chambers, and in-house legal departments.",
+    tagline: "For multi-office firms, chambers and in-house legal teams.",
     monthlyPrice: "₹9,999",
     annualPrice: "₹7,999",
     period: "per user / month",
@@ -69,16 +70,17 @@ export const PRICING_PLANS: PricingPlan[] = [
     popular: false,
     features: [
       "Everything in Professional",
-      "Custom onboarding & data migration support",
-      "Advanced firm administration & full audit logs",
-      "Custom CNR & document integrations",
-      "Firm-level security & bespoke SLA",
+      "More AI credits for the whole firm",
+      "Single sign-on and full audit logs",
+      "Help moving your data over",
       "Dedicated account manager",
+      "Security review and support terms for your firm",
     ],
   },
   {
     name: "Enterprise",
-    tagline: "For large chambers and enterprises needing bespoke deployment and SLAs.",
+    tagline:
+      "For large chambers that need their own setup and support terms.",
     monthlyPrice: "Custom",
     annualPrice: "Custom",
     period: "tailored to your firm",
@@ -87,10 +89,10 @@ export const PRICING_PLANS: PricingPlan[] = [
     popular: false,
     features: [
       "Everything in Firm",
-      "Dedicated private cloud or on-prem options",
-      "Custom API & legacy ERP integrations",
-      "Unlimited workspaces & matter archives",
-      "24/7 dedicated engineering & legal support",
+      "Private cloud or on-premise options",
+      "Custom connections to your own systems",
+      "Unlimited workspaces and case archives",
+      "24/7 dedicated support",
     ],
   },
 ];
@@ -105,8 +107,8 @@ interface PricingCardsSectionProps {
 
 export function PricingCardsSection({
   kicker = "Pricing / Transparent & Matter-Centric",
-  title = "Start small. Bring the firm in when you’re ready.",
-  subtitle = "Simple, transparent, and matter-centric pricing for modern Indian law practices.",
+  title = "Start free. Add AI and your clients when you are ready.",
+  subtitle = "Free for your cases, hearings and team. Pay only when you want AI and the client portal.",
   className = "",
   bgLight = true,
 }: PricingCardsSectionProps) {
@@ -252,14 +254,14 @@ export function PricingCardsSection({
         <div className="mt-12 text-center space-y-3">
           <div className="inline-flex items-center gap-2 text-xs text-[#657078]">
             <ShieldCheck className="size-3.5 text-[#B48652]" />
-            <span>14-day free trial on all plans · No credit card required · Cancel anytime</span>
+            <span>14-day free trial on paid plans · No credit card needed · Cancel any time</span>
           </div>
           <div>
             <Link
               href="/pricing"
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#17324D] hover:text-[#B48652] transition-colors"
             >
-              <span>Need a detailed breakdown? Compare all plan features</span>
+              <span>Want the full list? Compare every plan</span>
               <ArrowRight className="size-3 text-[#B48652]" />
             </Link>
           </div>

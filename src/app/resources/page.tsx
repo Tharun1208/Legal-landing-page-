@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import {
   ArrowRight,
   ChevronDown,
@@ -13,7 +13,6 @@ import {
   FileCheck2,
   Sparkles,
 } from "lucide-react";
-import { PreFooterCTA } from "@/components/marketing/layout/PreFooterCTA";
 import { Container } from "@/components/marketing/common/Container";
 import { cn } from "@/utils/cn";
 
@@ -260,11 +259,38 @@ export default function ResourcesPage() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
+  const [isCarouselPaused, setIsCarouselPaused] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const filteredGuides = GUIDES_DATA.filter(
     (g) => activeCategory === "All" || g.category.toLowerCase() === activeCategory.toLowerCase()
   );
+
+  useEffect(() => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollLeft = 0;
+    }
+  }, [activeCategory]);
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el || isCarouselPaused) return;
+
+    let rafId: number;
+    const step = () => {
+      if (el.scrollWidth > el.clientWidth) {
+        if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 1) {
+          el.scrollLeft = 0;
+        } else {
+          el.scrollLeft += 0.65;
+        }
+      }
+      rafId = requestAnimationFrame(step);
+    };
+
+    rafId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(rafId);
+  }, [isCarouselPaused, activeCategory]);
 
   const handleDownload = (id: string) => {
     setDownloadingId(id);
@@ -590,9 +616,15 @@ export default function ResourcesPage() {
               </div>
             </div>
 
-{/* ── Guides Carousel (right-to-left) ── */}
-            <div className="relative">
-              <div ref={scrollRef} className="flex gap-4 sm:gap-8 overflow-x-auto scroll-smooth snap-x snap-mandatory scrollbar-hide pb-2">
+{/* ── Guides Carousel (auto-scrolling right-to-left, pauses on hover) ── */}
+            <div
+              className="relative"
+              onMouseEnter={() => setIsCarouselPaused(true)}
+              onMouseLeave={() => setIsCarouselPaused(false)}
+              onTouchStart={() => setIsCarouselPaused(true)}
+              onTouchEnd={() => setIsCarouselPaused(false)}
+            >
+              <div ref={scrollRef} className="flex gap-4 sm:gap-8 overflow-x-auto scrollbar-hide pb-2">
                 {filteredGuides.map((item, idx) => (
                   <article
                     key={`${item.id}-${idx}`}
@@ -635,9 +667,6 @@ export default function ResourcesPage() {
             </div>
           </Container>
         </section>
-
-        {/* Pre-footer CTA */}
-        <PreFooterCTA />
       </main>
 
     </div>

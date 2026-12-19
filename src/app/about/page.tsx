@@ -4,8 +4,6 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Mail, Phone, ArrowRight, CheckCircle2 } from "lucide-react";
-import { TrustSecuritySection } from "@/components/marketing/home/TrustSecuritySection";
-import { PreFooterCTA } from "@/components/marketing/layout/PreFooterCTA";
 import { Container } from "@/components/marketing/common/Container";
 import { IllustrationRouter } from "@/components/prestigeui/illustration-router";
 
@@ -48,17 +46,17 @@ export default function CompanyPage() {
               className="max-w-2xl space-y-6"
             >
               <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652]">
-                Company &amp; Purpose / Zobay Legal
+                About Us / Zobay Legal
               </div>
               <h1 className="font-serif text-4xl sm:text-5xl lg:text-[60px] font-normal leading-[1.06] tracking-tight text-white drop-shadow-sm">
-                Legal work should feel connected.
+                Built so advocates can get back to the law.
               </h1>
               <p className="text-base sm:text-lg text-white/90 leading-relaxed max-w-xl font-normal drop-shadow-sm">
-                Zobay Legal helps law firms spend less time searching, switching, and asking for updates—and more time moving matters forward.
+                Zobay Legal helps law firms spend less time chasing dates, papers and updates, and more time on their cases and their clients.
               </p>
               <div className="pt-2 text-xs text-white/70 font-medium flex items-center gap-2">
                 <span className="w-1 h-1 rounded-full bg-[#B48652]" />
-                <span>A product by Zobay · Built for the work around every matter.</span>
+                <span>A product of Zobay · Built for Indian courts and chambers</span>
               </div>
             </motion.div>
           </Container>
@@ -76,16 +74,16 @@ export default function CompanyPage() {
                 className="lg:col-span-5 space-y-5"
               >
                 <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[#B48652]">
-                  Our Purpose
+                  Our story
                 </div>
                 <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#111820]">
-                  Make the work around the law easier to see.
+                  Your day shouldn&apos;t go to chasing.
                 </h2>
                 <p className="text-[#111820]/70 text-base leading-relaxed">
-                  Every legal matter is more than just a case number. It encompasses clients, advocates, appearance dates, statutory limitation periods, evidentiary documents, client correspondence, and next actions.
+                  Every case is more than a case number. It is clients, advocates, hearing dates, limitation periods, papers, phone calls and next steps.
                 </p>
                 <p className="text-sm text-stone-600 leading-relaxed">
-                  When these elements live in separate places—spreadsheets, notebooks, WhatsApp, and hard drives—practitioners waste time coordinating instead of practicing law. Zobay Legal brings all of it into one clear, connected record.
+                  When all of this lives in diaries, spreadsheets, WhatsApp groups and hard drives, advocates spend their day coordinating instead of practising. Zobay Legal brings it into one place, and uses AI to do the reading and the chasing.
                 </p>
               </motion.div>
 
@@ -103,8 +101,173 @@ export default function CompanyPage() {
           </Container>
         </section>
 
-        {/* 3. Trust & Security */}
-        <TrustSecuritySection />
+        {/* 3. Where we are headed */}
+        <section className="py-20 lg:py-24 border-b border-[#D8DDD9] bg-white">
+          <Container>
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.75, ease: framerEase }}
+              className="text-center max-w-2xl mx-auto space-y-3 mb-12 sm:mb-14"
+            >
+              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652]">
+                Where we are headed
+              </div>
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#111820]">
+                A calmer day for every advocate.
+              </h2>
+            </motion.div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-5xl mx-auto">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.6, ease: framerEase }}
+                className="rounded-lg border border-[#D8DDD9] bg-[#F6F5F0] p-8 sm:p-10 shadow-xs space-y-4"
+              >
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#D8DDD9] text-xs font-semibold uppercase tracking-wider text-[#B48652]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#B48652]" />
+                  <span>Our mission</span>
+                </div>
+                <p className="font-serif text-2xl sm:text-[26px] leading-[1.3] text-[#111820]">
+                  To give every advocate in India a calmer working day.
+                </p>
+                <p className="text-sm text-[#657078] leading-relaxed">
+                  We take the chasing, the reading and the reminding off your desk, so your time goes to your clients and your cases.
+                </p>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.6, delay: 0.08, ease: framerEase }}
+                className="rounded-lg border border-[#D8DDD9] bg-[#F6F5F0] p-8 sm:p-10 shadow-xs space-y-4"
+              >
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#D8DDD9] text-xs font-semibold uppercase tracking-wider text-[#B48652]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#B48652]" />
+                  <span>Our vision</span>
+                </div>
+                <p className="font-serif text-2xl sm:text-[26px] leading-[1.3] text-[#111820]">
+                  A legal system where no hearing is missed and no client has to phone to ask.
+                </p>
+                <p className="text-sm text-[#657078] leading-relaxed">
+                  No paper goes unread and no date slips through, starting with the chambers and law firms of India.
+                </p>
+              </motion.div>
+            </div>
+
+            <div className="mt-8 max-w-5xl mx-auto overflow-hidden rounded-lg border border-[#D8DDD9] bg-white shadow-sm">
+              <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#D8DDD9] bg-[#F6F5F0]/60">
+                <div className="p-6 sm:p-7 space-y-1.5">
+                  <h3 className="font-serif text-[15px] font-semibold text-[#111820]">
+                    Simple on day one
+                  </h3>
+                  <p className="text-xs text-[#657078] leading-relaxed">
+                    If your clerk cannot use it in an afternoon, we have not finished building it.
+                  </p>
+                </div>
+                <div className="p-6 sm:p-7 space-y-1.5">
+                  <h3 className="font-serif text-[15px] font-semibold text-[#111820]">
+                    Private by default
+                  </h3>
+                  <p className="text-xs text-[#657078] leading-relaxed">
+                    Your client files stay yours. Every firm has its own space, and AI never learns from it.
+                  </p>
+                </div>
+                <div className="p-6 sm:p-7 space-y-1.5">
+                  <h3 className="font-serif text-[15px] font-semibold text-[#111820]">
+                    Built for Indian courts
+                  </h3>
+                  <p className="text-xs text-[#657078] leading-relaxed">
+                    CNR numbers, vakalatnamas, Kannada and Hindi papers. We start from how Indian chambers actually work.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </Container>
+        </section>
+
+        {/* 3.5 The Zobay family */}
+        <section className="py-20 lg:py-24 border-b border-[#D8DDD9] bg-[#F6F5F0]">
+          <Container>
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.75, ease: framerEase }}
+              className="text-center max-w-2xl mx-auto space-y-3 mb-12 sm:mb-14"
+            >
+              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652]">
+                The Zobay family
+              </div>
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#111820]">
+                Zobay Legal is part of Zobay.
+              </h2>
+              <p className="text-sm sm:text-base text-[#657078] leading-relaxed">
+                Zobay builds simple, AI-powered software for the way Indian businesses work. Zobay Legal is the first product for law firms, and more are on the way.
+              </p>
+            </motion.div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-5xl mx-auto">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.55, ease: framerEase }}
+                className="rounded-xl border border-[#D8DDD9] bg-white p-6 shadow-xs hover:shadow-sm transition-shadow space-y-3"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="font-serif text-xl text-[#111820]">Zobay Legal</h3>
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium border bg-[#E8EFF3] text-[#17324D] border-[#D8DDD9]">
+                    You are here
+                  </span>
+                </div>
+                <p className="text-xs sm:text-[13px] text-[#657078] leading-relaxed">
+                  The AI workspace for law firms and advocates: cases, hearings, papers and clients in one place.
+                </p>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.55, delay: 0.08, ease: framerEase }}
+                className="rounded-xl border border-[#D8DDD9] bg-white p-6 shadow-xs hover:shadow-sm transition-shadow space-y-3"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="font-serif text-xl text-[#111820]">Zobay Ledgers</h3>
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium border bg-[#F6F5F0] text-[#B48652] border-[#D8DDD9]">
+                    Coming soon
+                  </span>
+                </div>
+                <p className="text-xs sm:text-[13px] text-[#657078] leading-relaxed">
+                  Accounts and billing, made simple for Indian businesses.
+                </p>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.55, delay: 0.16, ease: framerEase }}
+                className="rounded-xl border border-[#D8DDD9] bg-white p-6 shadow-xs hover:shadow-sm transition-shadow space-y-3"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="font-serif text-xl text-[#111820]">Zobay Voice</h3>
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium border bg-[#F6F5F0] text-[#B48652] border-[#D8DDD9]">
+                    Coming soon
+                  </span>
+                </div>
+                <p className="text-xs sm:text-[13px] text-[#657078] leading-relaxed">
+                  Voice tools that help your business talk to customers.
+                </p>
+              </motion.div>
+            </div>
+          </Container>
+        </section>
 
         {/* 4. Contact and Demo */}
         <section id="contact" className="py-20 border-t border-b border-[#D8DDD9] bg-[#F6F5F0]">
@@ -249,11 +412,6 @@ export default function CompanyPage() {
             </motion.div>
           </Container>
         </section>
-
-        
-        
-        {/* Pre-footer CTA */}
-        <PreFooterCTA />
       </main>
 
     </div>
