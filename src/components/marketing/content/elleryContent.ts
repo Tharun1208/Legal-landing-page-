@@ -95,11 +95,10 @@ export const ELLERY_CONTENT = {
 
   navigation: [
     { label: "Home", href: "/" },
-    { label: "Platform", href: "/platform" },
-    { label: "Solutions", href: "/solutions" },
+    { label: "Features", href: "/features" },
     { label: "Pricing", href: "/pricing" },
     { label: "Resources", href: "/resources" },
-    { label: "Company", href: "/company" },
+    { label: "About Us", href: "/about" },
   ] as NavItem[],
 
   hero: {
@@ -119,9 +118,9 @@ export const ELLERY_CONTENT = {
       "/images/landing/partners/avatar4.webp",
     ],
     chips: [
-      { name: "Cases & matters", href: "/platform" },
-      { name: "Clients & relationships", href: "/solutions" },
-      { name: "Hearings & deadlines", href: "/platform" },
+      { name: "Cases & matters", href: "/features" },
+      { name: "Clients & relationships", href: "/features#clients" },
+      { name: "Hearings & deadlines", href: "/features" },
     ],
   },
 

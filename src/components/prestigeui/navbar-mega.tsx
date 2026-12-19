@@ -61,11 +61,10 @@ const defaultMenus: NavMenu[] = [];
 // Direct navigation links with Home
 const defaultLinks: NavLink[] = [
   { label: "Home", href: "/" },
-  { label: "Platform", href: "/platform" },
-  { label: "Solutions", href: "/solutions" },
+  { label: "Features", href: "/features" },
   { label: "Pricing", href: "/pricing" },
   { label: "Resources", href: "/resources" },
-  { label: "Company", href: "/company" },
+  { label: "About Us", href: "/about" },
 ];
 
 const EASE = [0.23, 1, 0.32, 1] as const;

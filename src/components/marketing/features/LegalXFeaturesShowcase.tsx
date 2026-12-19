@@ -41,13 +41,13 @@ const framerEase = [0.22, 1, 0.36, 1] as const;
    SHARED CONTAINER FOR THE RIGHT-SIDE INTERACTIVE DASHBOARD
    Soft blue-grey frame matching the reference image & solutions cards
    ───────────────────────────────────────────────────────────── */
-const DASHBOARD_CONTAINER =
+export const DASHBOARD_CONTAINER =
   "relative w-full h-[520px] sm:h-[550px] lg:h-[580px] rounded-2xl bg-[#B8D3E5] p-3 sm:p-4.5 select-none shadow-sm overflow-hidden flex items-center justify-center";
 
 /* ═════════════════════════════════════════════════════════════
    DASHBOARD 01: CLIENT & CASE MANAGEMENT
    ═════════════════════════════════════════════════════════════ */
-function CaseManagementDashboard() {
+export function CaseManagementDashboard() {
   const [selectedCaseId, setSelectedCaseId] = useState<string | null>(null);
   const [targetedRowIndex, setTargetedRowIndex] = useState<number>(0);
   const [highlightedRowIndex, setHighlightedRowIndex] = useState<number | null>(null);
@@ -1185,7 +1185,7 @@ function HearingUpdatesDashboard() {
    Upload handwritten/scanned paper document (Kannada) ->
    Click translate -> Side-by-side Dual View (Original on Left, Translated on Right)
    ═════════════════════════════════════════════════════════════ */
-function DocumentOcrDashboard() {
+export function DocumentOcrDashboard() {
   const [viewMode, setViewMode] = useState<"upload" | "processing" | "result">("upload");
   const [isClicking, setIsClicking] = useState<boolean>(false);
   const [cursorVisible, setCursorVisible] = useState<boolean>(true);
@@ -1639,7 +1639,7 @@ function DocumentOcrDashboard() {
    DASHBOARD 04: LEGAL INTELLIGENCE & ECOURTS
    Enter CNR number in the search bar -> Fetch eCourts data -> Display Case Information
    ═════════════════════════════════════════════════════════════ */
-function LegalIntelligenceDashboard() {
+export function LegalIntelligenceDashboard() {
   const [searchQuery, setSearchQuery] = useState("");
   const [searchStatus, setSearchStatus] = useState<"empty" | "searching" | "loaded">("empty");
   const [activeCaseIndex, setActiveCaseIndex] = useState(0);
@@ -2781,7 +2781,7 @@ interface ChatChannelItem {
   matter: string;
 }
 
-function CommunicationDashboard() {
+export function CommunicationDashboard() {
   const [activeChannelId, setActiveChannelId] = useState<string>("CH-1");
   const [inputMsg, setInputMsg] = useState<string>("");
   const [cursorCoords, setCursorCoords] = useState<{ x: number; y: number }>({ x: 120, y: 110 });
@@ -3330,100 +3330,114 @@ export interface FeatureItem {
   navLabel: string;
   headline: string;
   description: string;
+  badge: string;
   highlights: string[];
+  useCaseNote: string;
   dashboardComponent: React.ComponentType;
 }
 
 const FEATURES: FeatureItem[] = [
   {
     id: "feature-01",
-    categoryLabel: "CLIENT & CASE MANAGEMENT",
-    navLabel: "Client & Case Management",
-    headline: "Manage every client and case in one workspace.",
+    categoryLabel: "CASES & CLIENTS",
+    navLabel: "Cases & Clients",
+    headline: "Every case, every client, one list.",
     description:
-      "Centralize client information, matter records, case creation, advocate assignments, case stages and priorities in one organized workspace.",
+      "Stop hunting through diaries, Excel sheets and WhatsApp groups. Every case, its client, its advocate and its status sit together on one screen.",
+    badge: "Free",
     highlights: [
-      "Client registration and profile management.",
-      "Case creation and matter tracking.",
-      "Advocate assignment and case ownership.",
-      "Case status, priority and milestone tracking.",
+      "Add a client once and link all their cases to them.",
+      "Assign an advocate to every case.",
+      "See the stage and priority of each case at a glance.",
+      "Keep notes, orders and a timeline inside the case.",
     ],
+    useCaseNote: "When a client calls and you need the status of their case in seconds.",
     dashboardComponent: CaseManagementDashboard,
   },
   {
     id: "feature-02",
-    categoryLabel: "HEARING UPDATES",
-    navLabel: "Hearing Updates",
-    headline: "Never miss a hearing or critical court date.",
+    categoryLabel: "HEARINGS & DEADLINES",
+    navLabel: "Hearings & Deadlines",
+    headline: "Never miss a hearing or a deadline.",
     description:
-      "Track hearing schedules, previous proceedings, upcoming court dates, hearing outcomes and important procedural updates.",
+      "Today's hearings, next dates and earlier orders for every case, shown to the right advocate every morning.",
+    badge: "Free",
     highlights: [
-      "Upcoming hearing calendar.",
-      "Previous hearing history.",
-      "Next hearing date tracking.",
-      "Hearing reminders and court order updates.",
+      "Calendar of every upcoming hearing, by court and by advocate.",
+      "History of earlier hearings and what happened in each.",
+      "Reminders before each hearing and before every limitation date.",
+      "Sync with your Google and Outlook calendars.",
     ],
+    useCaseNote: "When a junior asks, “which courts are we in tomorrow?”",
     dashboardComponent: HearingUpdatesDashboard,
   },
   {
     id: "feature-03",
-    categoryLabel: "DOCUMENT OCR & MANAGEMENT",
-    navLabel: "Document OCR & Management",
-    headline: "Turn legal documents into searchable information.",
+    categoryLabel: "PAPERS & TRANSLATION",
+    navLabel: "Papers & Translation",
+    headline: "Upload a scan. Read it in English.",
     description:
-      "Upload legal documents, extract their contents using OCR, organize records and make important case information searchable.",
+      "Scanned petitions, old orders and handwritten Kannada records become searchable text. AI reads the paper, translates it and files it in the right case.",
+    badge: "AI credits",
     highlights: [
-      "PDF and image document uploads.",
-      "OCR text extraction.",
-      "Document classification and indexing.",
-      "Searchable document records and extraction status.",
+      "Upload PDFs and photos straight from your phone or computer.",
+      "AI reads the text, even from poor-quality photocopies.",
+      "Kannada, Hindi and other regional languages translated into English.",
+      "Search inside every page of every paper.",
     ],
+    useCaseNote: "When a 400-page paper book arrives as a scan and the hearing is tomorrow.",
     dashboardComponent: DocumentOcrDashboard,
   },
   {
     id: "feature-04",
-    categoryLabel: "LEGAL INTELLIGENCE & ECOURTS",
-    navLabel: "Legal Intelligence & eCourts",
-    headline: "Stay informed with live court intelligence.",
+    categoryLabel: "LIVE COURT UPDATES",
+    navLabel: "Live Court Updates",
+    headline: "Know the moment your case moves.",
     description:
-      "Access case-related legal intelligence, court updates and eCourts information through a centralized interface.",
+      "Type a CNR number and AI brings in the live status, orders and judgments from eCourts. No more refreshing court websites.",
+    badge: "AI credits",
     highlights: [
-      "CNR-based case search.",
-      "Live case status and proceedings.",
-      "Court orders and judgments.",
-      "Cause lists and hearing updates.",
+      "Search any case with its 16-digit CNR number.",
+      "See live status, next date and proceedings.",
+      "New orders and judgments land inside your case.",
+      "Get told the moment your case is listed.",
     ],
+    useCaseNote: "When the court uploads an order at 6 PM and you need it tonight.",
     dashboardComponent: LegalIntelligenceDashboard,
   },
   {
     id: "feature-05",
-    categoryLabel: "ROLE-BASED ACCESS CONTROL",
-    navLabel: "Role-Based Access Control",
-    headline: "The right information for the right person.",
+    categoryLabel: "CLIENT PORTAL & CHAT",
+    navLabel: "Client Portal & Chat",
+    headline: "Keep clients in the loop, without the phone calls.",
     description:
-      "Control access to sensitive legal information through role-based permissions, matter-level restrictions and secure user management.",
+      "Invite your client once. They log in to the same app, see only what you choose to share, and chat with your team, with every message tied to the case.",
+    badge: "Paid plans",
     highlights: [
-      "Role-based permissions.",
-      "Advocate and staff access management.",
-      "Restricted matter confidentiality.",
-      "Secure document and case access.",
+      "Invite clients from inside the case.",
+      "Clients see next dates, orders and shared files.",
+      "Chat one-to-one or in groups, with read receipts.",
+      "Share PDFs, photos and documents securely.",
     ],
-    dashboardComponent: RoleAccessDashboard,
+    useCaseNote: "When clients keep calling just to ask the next date.",
+    dashboardComponent: CommunicationDashboard,
   },
   {
     id: "feature-06",
-    categoryLabel: "COMMUNICATION",
-    navLabel: "Communication",
-    headline: "Keep every legal conversation connected.",
+    categoryLabel: "TEAM & ACCESS",
+    navLabel: "Team & Access",
+    headline: "Everyone sees what they should. Nothing more.",
     description:
-      "Connect advocates, associates, staff and clients through centralized case-linked communication and secure document sharing.",
+      "Partners, advocates, juniors and interns each get their own access. Keep a sensitive case private to a few people, and see who opened what.",
+    badge: "Free",
     highlights: [
-      "Real-time messaging.",
-      "Single and group conversations.",
-      "Message read receipts.",
-      "PDF, image and document sharing.",
+      "Different access for senior advocates, juniors and interns.",
+      "Keep a sensitive case private inside your own firm.",
+      "Add or remove people without losing any case files.",
+      "Every view and download is recorded.",
     ],
-    dashboardComponent: CommunicationDashboard,
+    useCaseNote: "When an associate leaves and you need to switch off their access today.",
+    dashboardComponent: RoleAccessDashboard,
   },
 ];
 
@@ -3433,8 +3447,8 @@ export function LegalXFeaturesShowcase() {
     "feature-02": ["hearings", "dates", "calendar"],
     "feature-03": ["documents", "ocr", "document-ocr"],
     "feature-04": ["ecourts", "intelligence", "live-sync"],
-    "feature-05": ["roles", "rbac", "permissions", "operations"],
-    "feature-06": ["communication", "messages", "chat"],
+    "feature-05": ["communication", "messages", "chat"],
+    "feature-06": ["roles", "rbac", "permissions", "operations"],
   };
 
   return (
@@ -3501,6 +3515,11 @@ export function LegalXFeaturesShowcase() {
                     >
                       {feature.description}
                     </motion.p>
+
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#D8DDD9] text-xs font-semibold uppercase tracking-wider text-[#B48652] bg-[#F6F5F0]">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#B48652]" />
+                      <span>{feature.badge}</span>
+                    </div>
                   </div>
 
                   {/* Four Feature Highlights with Warm Gold Bullet Accents */}
@@ -3519,6 +3538,10 @@ export function LegalXFeaturesShowcase() {
                     ))}
                   </motion.div>
 
+                  <p className="text-xs italic text-[#657078] pt-1">
+                    {feature.useCaseNote}
+                  </p>
+
                   {/* Action Buttons */}
                   <motion.div
                     initial={{ opacity: 0, y: 14 }}
@@ -3528,17 +3551,17 @@ export function LegalXFeaturesShowcase() {
                     className="pt-3 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3"
                   >
                     <a
-                      href="/login?mode=signup"
+                      href="/auth/signup"
                       className="inline-flex items-center justify-center gap-1.5 sm:gap-2 w-full sm:w-auto sm:min-w-[156px] h-10 bg-[#17324D] hover:bg-[#102438] text-white text-xs sm:text-sm font-semibold px-3 sm:px-5 rounded-lg shadow-2xs transition-all cursor-pointer whitespace-nowrap"
                     >
-                      <span>Start Free Trial</span>
+                      <span>Start free</span>
                       <ArrowRight className="size-3.5 text-white shrink-0" />
                     </a>
                     <a
-                      href="/company#contact"
+                      href="/about#contact"
                       className="inline-flex items-center justify-center gap-1.5 sm:gap-2 w-full sm:w-auto sm:min-w-[156px] h-10 border border-[#D8DDD9] hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-semibold px-3 sm:px-5 rounded-lg transition-all cursor-pointer whitespace-nowrap"
                     >
-                      <span>Contact Us</span>
+                      <span>Book a demo</span>
                     </a>
                   </motion.div>
                 </motion.div>

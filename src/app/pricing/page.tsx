@@ -6,7 +6,6 @@ import { motion } from "framer-motion";
 import { Check, ChevronDown, ArrowRight, ShieldCheck, Sparkles } from "lucide-react";
 import { PreFooterCTA } from "@/components/marketing/layout/PreFooterCTA";
 import { Container } from "@/components/marketing/common/Container";
-import { FeaturesSteps } from "@/components/prestigeui/features-steps";
 import { PricingCompare } from "@/components/prestigeui/pricing-compare";
 
 const framerEase = [0.22, 1, 0.36, 1] as const;
@@ -115,7 +114,7 @@ export default function PricingPage() {
         {/* Feature Comparison Table (Prestige UI PricingCompare) */}
         <PricingCompare annual={annual} />
 
-        {/* 4. Fast Setup Rail: Your first workspace can be ready in minutes */}
+        {/* 4. Pricing-Specific FAQ Accordion */}
         <section className="py-20 lg:py-24 border-b border-[#D8DDD9] bg-white">
           <Container>
             <motion.div
@@ -126,45 +125,46 @@ export default function PricingPage() {
               className="text-center max-w-2xl mx-auto space-y-3 mb-12 sm:mb-14"
             >
               <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652]">
-                Instant Chamber Setup
+                Pricing questions
               </div>
               <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#111820]">
-                Your first workspace can be ready in minutes.
+                Pricing questions, answered.
               </h2>
               <p className="text-sm sm:text-base text-[#657078]">
-                No complex enterprise onboarding cycles. Start practicing immediately.
+                Plain answers about Free, AI credits, your clients and billing.
               </p>
             </motion.div>
 
-            <FeaturesSteps
-              className="mx-auto max-w-5xl"
-              steps={[
-                {
-                  id: "account",
-                  title: "Create your account",
-                  description: "Sign up with your practice email in seconds.",
-                  time: "About 1 minute",
-                },
-                {
-                  id: "firm",
-                  title: "Set up your firm",
-                  description: "Configure your chamber name and practice details.",
-                  time: "About 2 minutes",
-                },
-                {
-                  id: "matter",
-                  title: "Add your first matter",
-                  description: "Enter case title, forum, and connect CNR numbers.",
-                  time: "About 2 minutes",
-                },
-                {
-                  id: "team",
-                  title: "Invite your team",
-                  description: "Add colleagues with appropriate access levels.",
-                  time: "About 1 minute",
-                },
-              ]}
-            />
+            <div className="max-w-3xl mx-auto space-y-3">
+              {PRICING_FAQS.map((faq, idx) => (
+                <motion.div
+                  key={idx}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  transition={{ delay: idx * 0.05, duration: 0.6, ease: framerEase }}
+                  className="border border-[#D8DDD9] rounded-lg bg-[#F6F5F0] overflow-hidden shadow-xs transition-colors"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
+                    className="w-full px-6 py-4 flex items-center justify-between text-left text-sm font-medium text-[#111820] cursor-pointer"
+                  >
+                    <span>{faq.q}</span>
+                    <ChevronDown
+                      className={`w-4 h-4 text-[#657078] transition-transform ${
+                        openFaq === idx ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+                  {openFaq === idx && (
+                    <div className="px-6 pb-5 text-xs text-[#657078] leading-relaxed border-t border-[#D8DDD9] pt-3 bg-white">
+                      {faq.a}
+                    </div>
+                  )}
+                </motion.div>
+              ))}
+            </div>
           </Container>
         </section>
 
@@ -217,61 +217,6 @@ export default function PricingPage() {
           </Container>
         </section>
 
-        {/* 6. Pricing-Specific FAQ Accordion */}
-        <section className="py-20 lg:py-24 border-b border-[#D8DDD9] bg-white">
-          <Container>
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.8, ease: framerEase }}
-              className="text-center max-w-2xl mx-auto space-y-3 mb-12 sm:mb-14"
-            >
-              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652]">
-                Pricing &amp; Billing Clarity
-              </div>
-              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#111820]">
-                Frequently answered pricing questions.
-              </h2>
-              <p className="text-sm sm:text-base text-[#657078]">
-                Clear answers about plans, team seats, billing cycles, trials, and invoices.
-              </p>
-            </motion.div>
-
-            <div className="max-w-3xl mx-auto space-y-3">
-              {PRICING_FAQS.map((faq, idx) => (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-40px" }}
-                  transition={{ delay: idx * 0.05, duration: 0.6, ease: framerEase }}
-                  className="border border-[#D8DDD9] rounded-lg bg-[#F6F5F0] overflow-hidden shadow-xs transition-colors"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                    className="w-full px-6 py-4 flex items-center justify-between text-left text-sm font-medium text-[#111820] cursor-pointer"
-                  >
-                    <span>{faq.q}</span>
-                    <ChevronDown
-                      className={`w-4 h-4 text-[#657078] transition-transform ${
-                        openFaq === idx ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
-                  {openFaq === idx && (
-                    <div className="px-6 pb-5 text-xs text-[#657078] leading-relaxed border-t border-[#D8DDD9] pt-3 bg-white">
-                      {faq.a}
-                    </div>
-                  )}
-                </motion.div>
-              ))}
-            </div>
-          </Container>
-        </section>
-
-        
         {/* Pre-footer CTA */}
         <PreFooterCTA />
       </main>

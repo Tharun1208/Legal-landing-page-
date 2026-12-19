@@ -45,11 +45,8 @@ export function MobileNavigation({ isOpen, onClose }: MobileNavigationProps) {
           <Link href="/" onClick={onClose} className="py-2 border-b border-[#DFE2DE]/50">
             Home
           </Link>
-          <Link href="/platform" onClick={onClose} className="py-2 border-b border-[#DFE2DE]/50">
-            Platform
-          </Link>
-          <Link href="/solutions" onClick={onClose} className="py-2 border-b border-[#DFE2DE]/50">
-            Solutions
+          <Link href="/features" onClick={onClose} className="py-2 border-b border-[#DFE2DE]/50">
+            Features
           </Link>
           <Link href="/pricing" onClick={onClose} className="py-2 border-b border-[#DFE2DE]/50">
             Pricing
@@ -57,8 +54,8 @@ export function MobileNavigation({ isOpen, onClose }: MobileNavigationProps) {
           <Link href="/resources" onClick={onClose} className="py-2 border-b border-[#DFE2DE]/50">
             Resources
           </Link>
-          <Link href="/company" onClick={onClose} className="py-2 border-b border-[#DFE2DE]/50">
-            Company
+          <Link href="/about" onClick={onClose} className="py-2 border-b border-[#DFE2DE]/50">
+            About Us
           </Link>
         </nav>
 

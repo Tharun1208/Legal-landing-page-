@@ -683,21 +683,21 @@ const DEFAULT_ITEMS: FaqShownItem[] = [
     question: "How do I invite my team?",
     answer:
       "Go to Settings, then Members, and paste their emails or share an invite link. Choose a role — Owner, Admin, or Member — and you only pay for the people who accept.",
-    link: { label: "Team & permissions", href: "/platform" },
+    link: { label: "Team & permissions", href: "/features" },
   },
   {
     id: "ecourts",
     question: "How does eCourts sync work?",
     answer:
       "Link a matter to its CNR number once. Zobay Legal then pulls cause lists, listing changes, hearing dates, and uploaded orders into the matter timeline automatically, so nobody checks five portals every morning.",
-    link: { label: "eCourts sync", href: "/platform" },
+    link: { label: "eCourts sync", href: "/features" },
   },
   {
     id: "portal",
     question: "Can clients see our internal notes?",
     answer:
       "No. The Client Portal is a separate, authenticated view showing only the matters, hearings, and documents you explicitly share. Drafts, internal notes, and matter discussions stay inside the firm workspace.",
-    link: { label: "Client portal", href: "/platform" },
+    link: { label: "Client portal", href: "/features" },
   },
   {
     id: "pricing",
@@ -711,7 +711,7 @@ const DEFAULT_ITEMS: FaqShownItem[] = [
     question: "Can I export my data?",
     answer:
       "Anytime. Export matters, clients, and documents from Settings → Data. Data is hosted in India, encrypted at rest, and every access is written to an immutable audit log.",
-    link: { label: "Data & security", href: "/company#security" },
+    link: { label: "Data & security", href: "/about#security" },
   },
 ];
 

@@ -66,43 +66,31 @@ export interface FooterWordmarkProps {
 
 const DEFAULT_COLUMNS: FooterColumn[] = [
   {
-    title: "Platform",
+    title: "Product",
     links: [
-      { label: "Matter Workspace", href: "/platform" },
-      { label: "eCourts CNR Sync", href: "/platform" },
-      { label: "Hearing Docket", href: "/platform" },
-      { label: "Document OCR & AI", href: "/platform" },
-      { label: "Client Portal", href: "/solutions#client" },
-    ],
-  },
-  {
-    title: "Solutions",
-    links: [
-      { label: "Managing Partners", href: "/solutions#partner" },
-      { label: "Trial Advocates", href: "/solutions#advocate" },
-      { label: "Associates & Interns", href: "/solutions#associate" },
-      { label: "In-House Legal", href: "/solutions#client" },
-      { label: "Independent Chambers", href: "/solutions" },
-    ],
-  },
-  {
-    title: "Resources",
-    links: [
-      { label: "Firm Setup Guide", href: "/resources" },
-      { label: "Cause List Tracking", href: "/resources" },
-      { label: "Privilege Boundaries", href: "/resources" },
-      { label: "Security Whitepaper", href: "/resources" },
-      { label: "Autumn 2026 Release", href: "/resources" },
+      { label: "Features", href: "/features" },
+      { label: "Pricing", href: "/pricing" },
+      { label: "AI for your papers", href: "/features#documents" },
+      { label: "Live court updates", href: "/features#ecourts" },
+      { label: "Client portal", href: "/features#communication" },
     ],
   },
   {
     title: "Company",
     links: [
-      { label: "About Zobay", href: "/company" },
-      { label: "Leadership & Counsel", href: "/company" },
-      { label: "Practice Areas", href: "/practices" },
+      { label: "About Zobay Legal", href: "/about" },
+      { label: "Resources", href: "/resources" },
+      { label: "Book a demo", href: "/about#contact" },
       { label: "support.legal@zobay.in", href: "mailto:support.legal@zobay.in" },
       { label: "+91 98450 66216", href: "tel:+919845066216" },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      { label: "Privacy Policy", href: "/privacy" },
+      { label: "Terms of Engagement", href: "/terms" },
+      { label: "Your data and security", href: "/#security" },
     ],
   },
 ];
@@ -117,7 +105,7 @@ const SOCIAL_LINKS = [
 export function FooterWordmark({
   wordmark = "ZOBAY LEGAL",
   brandName = "Zobay Legal",
-  brandTagline = "The legal workspace built around your firm’s matters. Connecting clients, dockets, eCourts updates, and documents in one verified environment.",
+  brandTagline = "The AI workspace for law firms. Your cases, hearings, papers and clients in one place.",
   columns = DEFAULT_COLUMNS,
   copyrightText = "© 2026 Zobay Legal Technologies LLP. All rights reserved.",
   className,
@@ -167,7 +155,7 @@ export function FooterWordmark({
           </div>
 
           {/* Navigation Links Columns (Right 7 Cols) */}
-          <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-8">
+          <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
             {columns.map((col) => (
               <div key={col.title} className="space-y-4">
                 <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#B48652]">
@@ -202,7 +190,7 @@ export function FooterWordmark({
               Terms of Engagement
             </Link>
             <span className="text-stone-300">·</span>
-            <Link href="/platform" className="hover:text-[#111820] transition-colors flex items-center gap-1">
+            <Link href="/features" className="hover:text-[#111820] transition-colors flex items-center gap-1">
               <ShieldCheck className="size-3.5 text-[#B48652]" />
               <span>SOC 2 Type II</span>
             </Link>

@@ -5,39 +5,39 @@ import { motion, AnimatePresence } from "framer-motion";
 
 const FEEDBACKS = [
   {
-    id: "fb-2",
-    quote:
-      "“Having cases, eCourts updates, and client portal access in one connected workspace eliminated hours of manual status tracking every week.”",
-    name: "Adv. Murthy",
-    role: "Senior Litigation Counsel",
-    firm: "Anekal Law Firm",
-    image: "/images/adv-murthy.jpg",
-  },
-  {
     id: "fb-1",
     quote:
-      "“What we have seen at our chambers with Zobay Legal is by far the most organized matter and hearing workflow adoption our team has ever been a part of.”",
-    name: "Priya Sharma",
-    role: "Managing Partner",
-    firm: "Sharma & Associates",
+      "“My clerk used to check the courts every morning. Now the day’s hearings are on my phone before I leave home.”",
+    name: "Senior Advocate",
+    role: "High Court, Bengaluru",
+    firm: "Chamber of 6 advocates",
+    image: "/images/landing/partners/avatar2.webp",
+  },
+  {
+    id: "fb-2",
+    quote:
+      "“Clients stopped calling to ask the next date. They just open the portal and see it.”",
+    name: "Managing Partner",
+    role: "Litigation and advisory",
+    firm: "Mid-size firm, Delhi",
     image: "/images/landing/partners/avatar1.webp",
   },
   {
     id: "fb-3",
     quote:
-      "“Our clients love the clarity of the Client Portal, and our associates never miss a limitation deadline or court listing.”",
-    name: "Neha Kulkarni",
-    role: "Partner, Corporate & Advisory",
-    firm: "Kulkarni Legal LLP",
+      "“We upload the scan and read the Kannada paper in English the same evening. That used to take days.”",
+    name: "Partner",
+    role: "Commercial disputes",
+    firm: "Law firm, Karnataka",
     image: "/images/landing/partners/avatar3.webp",
   },
   {
     id: "fb-4",
     quote:
-      "“Restricted matter permissions and audit history gave our firm the confidence to move every sensitive engagement onto one platform.”",
-    name: "Rohan Deshmukh",
-    role: "Head of Firm Operations",
-    firm: "Deshmukh & Co.",
+      "“I decide who sees which case. When someone leaves, I switch off their access the same day.”",
+    name: "Head of Operations",
+    role: "Chamber administration",
+    firm: "Multi-office firm",
     image: "/images/landing/partners/avatar4.webp",
   },
 ];

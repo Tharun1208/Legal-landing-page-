@@ -169,7 +169,7 @@ export function HomeHearingsEcourtsSection() {
               Automate Indian court calendar synchronization across all partners and associates.
             </span>
             <Link
-              href="/platform#ecourts"
+              href="/features#ecourts"
               className="inline-flex items-center gap-2 text-xs font-semibold text-[#17324D] hover:text-[#10263B] group cursor-pointer"
             >
               <span>See court and deadline workflows</span>
