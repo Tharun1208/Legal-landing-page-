@@ -77,7 +77,7 @@ export function TestimonialsSection() {
           </div>
 
           {/* Right Quote & Attribution */}
-          <div className="md:col-span-7">
+          <div className="md:col-span-7 min-h-[340px] sm:min-h-[290px] md:min-h-[320px] flex items-center">
             <AnimatePresence mode="wait">
               <motion.div
                 key={current.id}

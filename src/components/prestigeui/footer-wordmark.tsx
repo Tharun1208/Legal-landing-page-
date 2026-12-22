@@ -2,8 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Sparkles, ShieldCheck, Mail } from "lucide-react";
-import { BrandMark } from "./prestige-brand";
+import { ShieldCheck } from "lucide-react";
 import { cn } from "@/utils/cn";
 
 /* Brand icons (lucide-react no longer ships social logos) */
@@ -126,7 +125,11 @@ export function FooterWordmark({
             {/* Logo */}
             <div className="space-y-3.5">
               <Link href="/" className="inline-flex items-center gap-2.5 group">
-                <BrandMark tone="light" className="size-6 transition-transform group-hover:scale-105" />
+                <img
+                  src="/images/legal-logo-light.svg"
+                  alt=""
+                  className="size-8 w-8 h-8 object-contain transition-transform group-hover:scale-105"
+                />
                 <span className="font-gambetta text-2xl font-bold tracking-tight text-white">
                   {brandName}
                 </span>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, useScroll, useTransform, MotionValue } from "framer-motion";
 import { ArrowRight, Bell, CalendarDays } from "lucide-react";
@@ -89,6 +89,7 @@ interface StackedFeatureCardProps {
   index: number;
   total: number;
   progress: MotionValue<number>;
+  isDesktop: boolean;
 }
 
 function StackedFeatureCard({
@@ -96,6 +97,7 @@ function StackedFeatureCard({
   index,
   total,
   progress,
+  isDesktop,
 }: StackedFeatureCardProps) {
   const DashboardComponent = feature.dashboardComponent;
   const isEven = index % 2 === 0;
@@ -108,15 +110,19 @@ function StackedFeatureCard({
   return (
     <div
       id={feature.id}
-      className="sticky scroll-mt-24 mb-10 sm:mb-14 lg:mb-20 last:mb-0"
-      style={{
-        top: `calc(92px + ${index * 16}px)`,
-        zIndex: index + 1,
-      }}
+      className="lg:sticky scroll-mt-24 mb-8 sm:mb-12 lg:mb-20 last:mb-0"
+      style={
+        isDesktop
+          ? {
+              top: `calc(92px + ${index * 16}px)`,
+              zIndex: index + 1,
+            }
+          : undefined
+      }
     >
       <motion.div
         style={{
-          scale,
+          scale: isDesktop ? scale : 1,
           transformOrigin: "top center",
         }}
         className={cn(
@@ -202,6 +208,15 @@ function StackedFeatureCard({
 export function HomeFeatureProofSection() {
   const stackContainerRef = useRef<HTMLDivElement>(null);
   const [activeRole, setActiveRole] = useState<"Partner" | "Associate" | "Clerk">("Partner");
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: stackContainerRef,
@@ -240,6 +255,7 @@ export function HomeFeatureProofSection() {
               index={index}
               total={CORE_FEATURES.length}
               progress={scrollYProgress}
+              isDesktop={isDesktop}
             />
           ))}
         </div>
@@ -250,7 +266,7 @@ export function HomeFeatureProofSection() {
               {/* Pillar 1: Access for each person */}
               <div className="p-6 sm:p-7 flex flex-col justify-between space-y-4">
                 <div className="flex h-8 items-center">
-                  <div className="flex h-8 rounded-[6px] border border-[#D8DDD9] bg-white p-0.5 text-[11px] font-medium shadow-xs relative">
+                  <div className="flex h-8 items-center overflow-hidden rounded-[6px] border border-[#D8DDD9] bg-white p-0.5 text-[11px] font-medium shadow-xs relative">
                     {(["Partner", "Associate", "Clerk"] as const).map((role) => {
                       const isActive = activeRole === role;
                       return (
@@ -259,7 +275,7 @@ export function HomeFeatureProofSection() {
                           type="button"
                           onClick={() => setActiveRole(role)}
                           className={cn(
-                            "relative z-10 px-2.5 py-0.5 rounded-md transition-colors cursor-pointer",
+                            "relative z-10 h-full min-h-0 inline-flex items-center justify-center px-2.5 rounded-[4px] transition-colors cursor-pointer",
                             isActive
                               ? "text-white font-semibold"
                               : "text-[#111820]/60 hover:text-[#111820]"
@@ -269,7 +285,7 @@ export function HomeFeatureProofSection() {
                             <motion.div
                               layoutId="home-pillar-role-pill"
                               transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                              className="absolute inset-0 bg-[#17324D] rounded-md"
+                              className="absolute inset-0 bg-[#17324D] rounded-[4px]"
                             />
                           )}
                           <span className="relative z-20">{role}</span>

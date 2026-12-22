@@ -40,9 +40,11 @@ export function HeroSection() {
           className="relative w-full h-full"
           style={{
             WebkitMaskImage:
-              "linear-gradient(to top, transparent 0%, rgba(0,0,0,0.5) 12%, black 28%, black 100%)",
+              "linear-gradient(to top, transparent 0%, rgba(0,0,0,0.5) 16%, black 32%, black 100%), radial-gradient(ellipse 14% 24% at 94% 90%, transparent 0%, transparent 65%, black 100%)",
             maskImage:
-              "linear-gradient(to top, transparent 0%, rgba(0,0,0,0.5) 12%, black 28%, black 100%)",
+              "linear-gradient(to top, transparent 0%, rgba(0,0,0,0.5) 16%, black 32%, black 100%), radial-gradient(ellipse 14% 24% at 94% 90%, transparent 0%, transparent 65%, black 100%)",
+            WebkitMaskComposite: "source-in",
+            maskComposite: "intersect",
           }}
         >
           {/* Sharp Gold Ring & Base */}
@@ -116,7 +118,15 @@ export function HeroSection() {
             "linear-gradient(to right, transparent 0%, transparent 42%, rgba(0,0,0,0.55) 54%, black 66%, black 100%)",
         }}
       >
-        <div className="absolute right-[-4%] top-[-3%] w-[880px] sm:w-[1120px] lg:w-[1440px] xl:w-[1560px] h-auto">
+        <div
+          className="absolute right-[-4%] top-[-3%] w-[880px] sm:w-[1120px] lg:w-[1440px] xl:w-[1560px] h-auto"
+          style={{
+            WebkitMaskImage:
+              "radial-gradient(circle at 96% 94%, transparent 0%, transparent 7%, black 14%)",
+            maskImage:
+              "radial-gradient(circle at 96% 94%, transparent 0%, transparent 7%, black 14%)",
+          }}
+        >
           <SilkRibbonWebGL
             src="/images/landing/hero/ribbon.png"
             className="w-full h-auto block scale-[1.03] brightness-[1.12] contrast-[0.94] saturate-[0.78]"
@@ -127,7 +137,7 @@ export function HeroSection() {
       {/* ── Layer 3: Statue of Justice Anchor System (In Front of Curtain) ── */}
       <div className="pointer-events-none select-none absolute inset-0 overflow-hidden z-20">
         {/* Anchor point at 50% on mobile, 72% on desktop */}
-        <div className="absolute top-0 bottom-0 left-1/2 lg:left-[72%] w-px">
+        <div className="absolute top-0 bottom-0 left-1/2 lg:left-[75%] xl:left-[72%] w-px">
           {/* Contact Shadow at statue base */}
           <div className="hidden lg:block absolute bottom-0 -translate-x-1/2 w-[194px] h-[16px] rounded-[50%] z-15 bg-[radial-gradient(50%_50%,rgba(48,30,12,0.32)_0%,rgba(48,30,12,0.12)_55%,rgba(48,30,12,0)_100%)]" />
 
@@ -155,26 +165,26 @@ export function HeroSection() {
       {/* ── Layer 4: Content Grid Overlay ── */}
       <div className="relative z-30 max-w-[1360px] mx-auto px-6 sm:px-10 w-full flex-1 flex flex-col justify-between">
         {/* Top Left Headline & Product Positioning (Designer Copy) */}
-        <div className="max-w-[740px] pt-10 sm:pt-14 md:pt-20 lg:pt-24 text-left">
+        <div className="max-w-[600px] lg:max-w-[500px] xl:max-w-[700px] 2xl:max-w-[740px] pt-10 sm:pt-14 md:pt-20 lg:pt-24 text-left">
           {/* Main Headline */}
-          <h1 className="font-serif text-[36px] sm:text-[48px] lg:text-[52px] xl:text-[56px] font-normal leading-[1.05] tracking-[-0.035em] text-[#111820]">
+          <h1 className="font-serif text-[30px] sm:text-[32px] md:text-[34px] lg:text-[36px] xl:text-[38px] 2xl:text-[42px] font-normal leading-[1.08] tracking-[-0.03em] text-[#111820]">
             <motion.span
               custom={1}
               initial="hidden"
               animate="visible"
               variants={wordVariants}
-              className="block"
+              className="block xl:inline"
             >
               India’s best AI-powered{" "}
-              <br className="hidden sm:inline" />
-              Law firm management platform
+              <br className="hidden sm:inline xl:hidden" />
+              Law firm management platform{" "}
             </motion.span>
             <motion.span
               custom={2}
               initial="hidden"
               animate="visible"
               variants={wordVariants}
-              className="block text-[#17324D]"
+              className="block xl:inline text-[#17324D]"
             >
               for Indian law firms.
             </motion.span>
