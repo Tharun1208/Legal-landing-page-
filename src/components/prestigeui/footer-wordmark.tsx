@@ -114,24 +114,24 @@ export function FooterWordmark({
   return (
     <footer
       className={cn(
-        "relative overflow-hidden bg-[#F6F5F0] text-[#111820] border-t border-[#D8DDD9] font-sans selection:bg-[#E8EFF3] selection:text-[#17324D]",
+        "relative overflow-hidden bg-[#0B1622] text-white font-sans selection:bg-white/20 selection:text-white",
         className
       )}
     >
       {/* ── Top Main Footer Area ── */}
       <div className="max-w-[1360px] mx-auto px-6 sm:px-10 pt-16 sm:pt-20 lg:pt-24 pb-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 pb-16 border-b border-[#D8DDD9]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 pb-16 border-b border-white/15">
           {/* Brand Info (Left 5 Cols) */}
           <div className="lg:col-span-5 space-y-7">
             {/* Logo */}
             <div className="space-y-3.5">
               <Link href="/" className="inline-flex items-center gap-2.5 group">
-                <BrandMark className="size-6 text-[#111820] transition-transform group-hover:scale-105" />
-                <span className="font-gambetta text-2xl font-bold tracking-tight text-[#111820]">
+                <BrandMark tone="light" className="size-6 transition-transform group-hover:scale-105" />
+                <span className="font-gambetta text-2xl font-bold tracking-tight text-white">
                   {brandName}
                 </span>
               </Link>
-              <p className="text-sm text-[#111820]/70 leading-relaxed max-w-sm">
+              <p className="text-sm text-white/75 leading-relaxed max-w-sm">
                 {brandTagline}
               </p>
             </div>
@@ -146,7 +146,7 @@ export function FooterWordmark({
                   rel="noopener noreferrer"
                   aria-label={label}
                   title={label}
-                  className="inline-flex size-9 items-center justify-center rounded-full border border-[#D8DDD9] bg-white/60 text-[#111820]/70 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#B48652]/50 hover:bg-[#111820] hover:text-[#F6F5F0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B48652]/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#F6F5F0]"
+                  className="inline-flex size-9 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white/75 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#B48652] hover:bg-[#B48652] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B48652]/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1622]"
                 >
                   <Icon className="size-4" aria-hidden="true" />
                 </a>
@@ -158,7 +158,7 @@ export function FooterWordmark({
           <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
             {columns.map((col) => (
               <div key={col.title} className="space-y-4">
-                <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#B48652]">
+                <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#D8A76B]">
                   {col.title}
                 </h4>
                 <ul className="space-y-2.5">
@@ -166,7 +166,7 @@ export function FooterWordmark({
                     <li key={link.label}>
                       <Link
                         href={link.href}
-                        className="text-[13px] text-[#111820]/70 hover:text-[#111820] transition-colors hover:underline decoration-stone-300 underline-offset-4"
+                        className="text-[13px] text-white/75 hover:text-white transition-colors"
                       >
                         {link.label}
                       </Link>
@@ -179,19 +179,19 @@ export function FooterWordmark({
         </div>
 
         {/* ── Mid Bottom Sub-bar: Legal, Security & Copyright ── */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#111820]/60">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
           <div>{copyrightText}</div>
-          <div className="flex items-center gap-5 text-xs text-[#111820]/70">
-            <Link href="/privacy" className="hover:text-[#111820] transition-colors">
+          <div className="flex items-center gap-5 text-xs text-white/75">
+            <Link href="/privacy" className="hover:text-white transition-colors">
               Privacy Policy
             </Link>
-            <span className="text-stone-300">·</span>
-            <Link href="/terms" className="hover:text-[#111820] transition-colors">
+            <span className="text-white/25">·</span>
+            <Link href="/terms" className="hover:text-white transition-colors">
               Terms of Engagement
             </Link>
-            <span className="text-stone-300">·</span>
-            <Link href="/features" className="hover:text-[#111820] transition-colors flex items-center gap-1">
-              <ShieldCheck className="size-3.5 text-[#B48652]" />
+            <span className="text-white/25">·</span>
+            <Link href="/features" className="hover:text-white transition-colors flex items-center gap-1">
+              <ShieldCheck className="size-3.5 text-[#D8A76B]" />
               <span>SOC 2 Type II</span>
             </Link>
           </div>
@@ -200,7 +200,7 @@ export function FooterWordmark({
 
       {/* ── Signature Giant Prestige Wordmark ── */}
       <div className="relative w-full overflow-hidden select-none pointer-events-none pb-3 sm:pb-6 pt-4 flex items-center justify-center px-4">
-        <div className="w-full text-center font-serif font-normal text-[11vw] sm:text-[11.8vw] md:text-[12.2vw] lg:text-[12.5vw] leading-[0.84] tracking-tight text-[#111820]/[0.055] uppercase whitespace-nowrap [mask-image:linear-gradient(to_bottom,black_50%,transparent_100%)]">
+        <div className="w-full text-center font-serif font-normal text-[11vw] sm:text-[11.8vw] md:text-[12.2vw] lg:text-[12.5vw] leading-[0.84] tracking-tight text-white/[0.12] uppercase whitespace-nowrap [mask-image:linear-gradient(to_bottom,black_50%,transparent_100%)]">
           {wordmark}
         </div>
       </div>

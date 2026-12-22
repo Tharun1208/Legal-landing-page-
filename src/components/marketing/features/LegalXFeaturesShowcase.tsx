@@ -2382,7 +2382,7 @@ function RoleAccessDashboard() {
   const rolesMetadata: Record<
     ChamberRoleKey,
     {
-      badge: string;
+      badge?: string;
       counselName: string;
       description: string;
       privilegeSummary: string;
@@ -3330,7 +3330,7 @@ export interface FeatureItem {
   navLabel: string;
   headline: string;
   description: string;
-  badge: string;
+  badge?: string;
   highlights: string[];
   useCaseNote: string;
   dashboardComponent: React.ComponentType;
@@ -3361,7 +3361,6 @@ const FEATURES: FeatureItem[] = [
     headline: "Never miss a hearing or a deadline.",
     description:
       "Today's hearings, next dates and earlier orders for every case, shown to the right advocate every morning.",
-    badge: "Free",
     highlights: [
       "Calendar of every upcoming hearing, by court and by advocate.",
       "History of earlier hearings and what happened in each.",
@@ -3516,10 +3515,12 @@ export function LegalXFeaturesShowcase() {
                       {feature.description}
                     </motion.p>
 
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#D8DDD9] text-xs font-semibold uppercase tracking-wider text-[#B48652] bg-[#F6F5F0]">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#B48652]" />
-                      <span>{feature.badge}</span>
-                    </div>
+                    {feature.badge && (
+                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#D8DDD9] text-xs font-semibold uppercase tracking-wider text-[#B48652] bg-[#F6F5F0]">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#B48652]" />
+                        <span>{feature.badge}</span>
+                      </div>
+                    )}
                   </div>
 
                   {/* Four Feature Highlights with Warm Gold Bullet Accents */}

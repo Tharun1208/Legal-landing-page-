@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, Scale } from "lucide-react";
 import { Container } from "@/components/marketing/common/Container";
+import { PrestigeBannerBackdrop } from "@/components/marketing/common/PrestigeBannerBackdrop";
 import { LegalXFeaturesShowcase } from "@/components/marketing/features/LegalXFeaturesShowcase";
 
 const framerEase = [0.22, 1, 0.36, 1] as const;
@@ -15,110 +16,32 @@ export default function PlatformPage() {
       <main className="flex-1">
         {/* 1. Platform Hero */}
         <section className="relative overflow-hidden py-18 sm:py-24 lg:py-28 border-b border-[#D8DDD9]">
-          {/* User-provided legal workspace background with laptop and scale of justice (No white background wash) */}
-          <div className="absolute inset-0 z-0 pointer-events-none select-none">
-            <img
-              src="/images/hero/hero_laptop_scale_bg.jpg"
-              alt="Legal workspace background with scales of justice and laptop"
-              className="w-full h-full object-cover object-[center_35%]"
-            />
-            {/* Directional scrim focused only on left text column for razor-sharp legibility while keeping the photograph vivid and rich */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0F1E2E]/92 via-[#0F1E2E]/65 via-50% to-[#0F1E2E]/15" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0F1E2E]/75 via-transparent to-black/25" />
-          </div>
+          {/* Animated Editorial Backdrop (pass mode="photo" to revert to /images/hero/hero_laptop_scale_bg.jpg) */}
+          <PrestigeBannerBackdrop
+            variant="spotlight-beams"
+            photoSrc="/images/hero/hero_laptop_scale_bg.jpg"
+            photoAlt="Legal workspace background with scales of justice and laptop"
+            photoClassName="object-[center_35%]"
+            scrimClassName="bg-[#0F1E2E]/60"
+          />
 
           <Container className="relative z-10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-              <motion.div
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, ease: framerEase }}
-                className="lg:col-span-7 space-y-6"
-              >
-                <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D8A76B]">
-                  Features / Everything in one workspace
-                </div>
-                <h1 className="font-serif text-3xl sm:text-5xl lg:text-[54px] font-normal leading-[1.08] tracking-tight text-white drop-shadow-sm">
-                  Everything your chamber needs, in one place.
-                </h1>
-                <p className="text-base sm:text-lg text-white/85 leading-relaxed max-w-xl drop-shadow-xs">
-                  Cases, hearings, scanned papers, live court updates, your team and your clients. One app, with AI doing the heavy reading.
-                </p>
-                <div className="flex flex-wrap items-center gap-3 pt-2">
-                  <a
-                    href="#features-showcase"
-                    className="inline-flex items-center gap-2 bg-[#B48652] text-white px-6 py-3.5 rounded-lg text-sm font-semibold hover:bg-[#9E7343] transition-colors shadow-md cursor-pointer"
-                  >
-                    <span>See the features</span>
-                    <ArrowRight className="size-4 text-white" />
-                  </a>
-                  <Link
-                    href="/about#contact"
-                    className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/30 text-white px-6 py-3.5 rounded-lg text-sm font-medium hover:bg-white/20 transition-colors"
-                  >
-                    Book a demo
-                  </Link>
-                </div>
-              </motion.div>
-
-              {/* Interactive Firm Overview Snapshot Widget */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.98, y: 20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.15, ease: framerEase }}
-                className="lg:col-span-5"
-              >
-                <div className="border border-white/30 rounded-2xl overflow-hidden bg-white/95 backdrop-blur-md shadow-2xl">
-                  <div className="bg-[#17324D] p-4 text-white flex items-center justify-between">
-                    <div className="flex items-center gap-2.5">
-                      <Scale className="size-4 text-[#B48652]" />
-                      <span className="font-serif font-medium text-sm tracking-wide">Firm Operational Chamber</span>
-                    </div>
-                    <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded bg-white/10 text-[#FAF8F5] border border-white/15">
-                      Live Pulse
-                    </span>
-                  </div>
-                  <div className="p-5 space-y-4 bg-white/70">
-                    <div className="grid grid-cols-2 gap-3 text-xs">
-                      <div className="bg-white border border-[#D8DDD9] p-3.5 rounded-xl shadow-2xs">
-                        <span className="text-[10px] uppercase font-bold text-slate-400 block">Hearings Today</span>
-                        <div className="flex items-baseline gap-1.5 mt-1">
-                          <span className="text-2xl font-serif font-bold text-[#17324D]">06</span>
-                          <span className="text-[10px] text-emerald-700 font-semibold">HC &amp; Tribunals</span>
-                        </div>
-                      </div>
-                      <div className="bg-white border border-[#D8DDD9] p-3.5 rounded-xl shadow-2xs">
-                        <span className="text-[10px] uppercase font-bold text-slate-400 block">Critical Filings</span>
-                        <div className="flex items-baseline gap-1.5 mt-1">
-                          <span className="text-2xl font-serif font-bold text-[#B48652]">03</span>
-                          <span className="text-[10px] text-amber-700 font-semibold">Appeal Windows</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="bg-white border border-[#D8DDD9] p-3 rounded-xl space-y-1.5 text-xs shadow-2xs">
-                      <div className="flex items-center justify-between">
-                        <span className="font-semibold text-[#111820] flex items-center gap-1.5">
-                          <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
-                          eCourts CIS Live Sync
-                        </span>
-                        <span className="text-[10px] text-[#B48652] font-mono">Synced 4 min ago</span>
-                      </div>
-                      <p className="text-[11px] text-[#657078] leading-relaxed">
-                        3 cause list movements detected across 8 tracked Karnataka &amp; Delhi High Court matters.
-                      </p>
-                    </div>
-
-                    <div className="pt-2 border-t border-[#D8DDD9] flex items-center justify-between text-xs text-[#657078]">
-                      <span className="text-[11px]">Primary Workspace: <strong>Aarav v. State</strong></span>
-                      <a href="#features-showcase" className="text-[#B48652] font-semibold text-[11px] hover:underline">
-                        Interact below ↓
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            </div>
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, ease: framerEase }}
+              className="max-w-3xl mx-auto space-y-4 text-center"
+            >
+              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D8A76B]">
+                Features / Everything in one workspace
+              </div>
+              <h1 className="font-serif text-3xl sm:text-5xl lg:text-[54px] font-normal leading-[1.08] tracking-tight text-white drop-shadow-sm">
+                Everything your chamber needs, in one place.
+              </h1>
+              <p className="text-base sm:text-lg text-white/85 max-w-2xl mx-auto leading-relaxed drop-shadow-xs">
+                Cases, hearings, scanned papers, live court updates, your team and your clients. One app, with AI doing the heavy reading.
+              </p>
+            </motion.div>
           </Container>
         </section>
 

@@ -14,6 +14,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Container } from "@/components/marketing/common/Container";
+import { PrestigeBannerBackdrop } from "@/components/marketing/common/PrestigeBannerBackdrop";
 import { cn } from "@/utils/cn";
 
 /* ─────────────────────────────────────────────────────────────
@@ -304,15 +305,13 @@ export default function ResourcesPage() {
 
       <main className="flex-1">
         {/* ── Page Hero ── */}
-        <section
-          className="relative overflow-hidden pt-16 pb-12 sm:pt-20 sm:pb-16 border-b border-[#E5E0D8]"
-          style={{
-            backgroundImage: "url('/images/resources-hero-bg.jpg')",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }}
-        >
-          <div className="absolute inset-0 bg-black/55 pointer-events-none" aria-hidden="true" />
+        <section className="relative overflow-hidden pt-16 pb-12 sm:pt-20 sm:pb-16 border-b border-[#E5E0D8]">
+          {/* Animated Editorial Backdrop (pass mode="photo" to revert to /images/resources-hero-bg.jpg) */}
+          <PrestigeBannerBackdrop
+            variant="editorial-stripes"
+            photoSrc="/images/resources-hero-bg.jpg"
+            photoAlt="Zobay Legal resources banner"
+          />
           <Container className="relative z-10">
             <div className="max-w-3xl mx-auto space-y-4 text-center">
               <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D8A76B]">
