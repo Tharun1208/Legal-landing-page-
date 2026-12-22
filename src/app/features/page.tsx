@@ -18,6 +18,7 @@ export default function PlatformPage() {
         <section className="relative overflow-hidden py-18 sm:py-24 lg:py-28 border-b border-[#D8DDD9]">
           {/* Animated Editorial Backdrop (pass mode="photo" to revert to /images/hero/hero_laptop_scale_bg.jpg) */}
           <PrestigeBannerBackdrop
+            mode="photo"
             variant="spotlight-beams"
             photoSrc="/images/hero/hero_laptop_scale_bg.jpg"
             photoAlt="Legal workspace background with scales of justice and laptop"

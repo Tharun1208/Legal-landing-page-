@@ -60,6 +60,7 @@ export default function PricingPage() {
         >
           {/* Animated Editorial Backdrop (pass mode="photo" to revert to /images/pricing-hero-bg.jpg) */}
           <PrestigeBannerBackdrop
+            mode="photo"
             variant="horizon-mesh"
             photoSrc="/images/pricing-hero-bg.jpg"
             photoAlt="Zobay Legal pricing banner"

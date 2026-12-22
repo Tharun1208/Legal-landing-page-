@@ -308,6 +308,7 @@ export default function ResourcesPage() {
         <section className="relative overflow-hidden pt-16 pb-12 sm:pt-20 sm:pb-16 border-b border-[#E5E0D8]">
           {/* Animated Editorial Backdrop (pass mode="photo" to revert to /images/resources-hero-bg.jpg) */}
           <PrestigeBannerBackdrop
+            mode="photo"
             variant="editorial-stripes"
             photoSrc="/images/resources-hero-bg.jpg"
             photoAlt="Zobay Legal resources banner"
