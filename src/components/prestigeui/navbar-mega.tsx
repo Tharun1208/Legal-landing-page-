@@ -43,15 +43,12 @@ type NavbarMegaProps = {
 };
 
 const defaultBrand = (
-  <span className="flex flex-col items-center gap-0.5 text-[#111820]">
+  <span className="flex items-center">
     <img
-      src="/images/zobay-logo.svg"
+      src="/images/legal-horizontal-dark.svg"
       alt="Zobay Legal"
-      className="h-8 w-auto object-contain"
+      className="h-9 sm:h-10 w-auto object-contain"
     />
-    <span className="text-[11px] font-semibold tracking-wider text-[#111820] font-serif leading-none">
-      Zobay Legal
-    </span>
   </span>
 );
 
