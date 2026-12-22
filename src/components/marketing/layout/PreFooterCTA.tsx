@@ -1,25 +1,26 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, ShieldCheck, Scale, Sparkles } from "lucide-react";
-import { PrestigeBannerBackdrop } from "@/components/marketing/common/PrestigeBannerBackdrop";
+import { FluxPayBackdrop } from "@/components/ui/fluxpay-backdrop";
 
 export interface PreFooterCTAProps {
   badge?: React.ReactNode;
 }
 
 export function PreFooterCTA({ badge }: PreFooterCTAProps = {}) {
+  const cardRef = useRef<HTMLDivElement>(null);
+
   return (
     <section className="bg-[#F6F5F0] py-5 sm:py-7 lg:py-8 px-3 sm:px-5 lg:px-6 font-sans">
-      <div className="relative w-full overflow-hidden rounded-2xl sm:rounded-3xl py-20 sm:py-24 lg:py-28 px-6 sm:px-10 shadow-xl border border-[#17324D]/30">
-        {/* Animated Editorial Backdrop (pass mode="photo" to revert to /images/banner_bg.jpg) */}
-        <PrestigeBannerBackdrop
-          photoSrc="/images/banner_bg.jpg"
-          photoAlt="Collaborative legal workspace banner"
-          scrimClassName="bg-black/55 sm:bg-black/50"
-        />
+      <div
+        ref={cardRef}
+        className="relative w-full overflow-hidden rounded-2xl sm:rounded-3xl py-20 sm:py-24 lg:py-28 px-6 sm:px-10 shadow-xl border border-[#17324D]/30"
+      >
+        {/* FluxPay Pixel-Grid Canvas & Bottom Glow Backdrop */}
+        <FluxPayBackdrop areaRef={cardRef} />
 
         {/* Center Content Column */}
       <div className="relative z-10 max-w-3xl mx-auto text-center space-y-6 sm:space-y-7">

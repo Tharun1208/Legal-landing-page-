@@ -26,9 +26,10 @@ export default function CompanyPage() {
 
       <main className="flex-1">
         {/* 1. Company Hero */}
-        <section className="relative overflow-hidden lg:min-h-[720px] flex items-center border-b border-[#D8DDD9] bg-[#111820] py-20 lg:py-24">
+        <section className="relative overflow-hidden border-b border-[#D8DDD9] bg-[#111820] py-18 sm:py-24 lg:py-28">
           {/* Animated Editorial Backdrop (pass mode="photo" to revert to /images/company/hero_bg.jpg) */}
           <PrestigeBannerBackdrop
+            mode="photo"
             variant="concentric-seal"
             photoSrc="/images/company/hero_bg.jpg"
             photoAlt="Statue of Justice, Indian Courtroom and Constitution of India"
