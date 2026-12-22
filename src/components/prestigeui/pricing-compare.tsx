@@ -48,18 +48,18 @@ export interface PricingCompareProps {
 export const DEFAULT_COMPARE_PLANS: ComparePlan[] = [
   {
     id: "starter",
-    name: "Starter",
-    tagline: "For solo advocates and small boutique practices.",
-    price: "₹1,999",
-    period: "per user / month (billed annually)",
+    name: "Free",
+    tagline: "Everything for your cases and team. AI and the client portal come with paid plans.",
+    price: "₹0",
+    period: "free to start",
     cta: "Start free",
-    href: "/auth/signup?plan=starter",
+    href: "/auth/signup?plan=free",
     popular: false,
   },
   {
     id: "pro",
     name: "Professional",
-    tagline: "For growing law firms needing court synchronization and OCR intelligence.",
+    tagline: "For growing firms that want AI and a portal for their clients.",
     price: "₹3,999",
     period: "per user / month (billed annually)",
     cta: "Start free trial",
@@ -69,7 +69,7 @@ export const DEFAULT_COMPARE_PLANS: ComparePlan[] = [
   {
     id: "enterprise",
     name: "Firm",
-    tagline: "For multi-office firms, chambers, and in-house legal departments.",
+    tagline: "For multi-office firms, chambers and in-house legal teams.",
     price: "₹7,999",
     period: "per user / month (billed annually)",
     cta: "Book a demo",
@@ -79,7 +79,7 @@ export const DEFAULT_COMPARE_PLANS: ComparePlan[] = [
   {
     id: "custom",
     name: "Enterprise",
-    tagline: "For large chambers needing bespoke deployment and SLAs.",
+    tagline: "For large chambers that need their own setup and support terms.",
     price: "Custom",
     period: "tailored to your firm size",
     cta: "Contact sales",
@@ -90,235 +90,118 @@ export const DEFAULT_COMPARE_PLANS: ComparePlan[] = [
 
 export const DEFAULT_COMPARE_GROUPS: CompareGroup[] = [
   {
-    name: "Matter & Case Management",
+    name: "Cases & hearings",
     features: [
       {
-        name: "Active Matters & Case Records",
-        description: "Unlimited case files, petition details, and court jurisdiction logs",
+        name: "Cases and clients",
+        description: "Add as many cases and clients as you need",
         starter: "Unlimited",
         pro: "Unlimited",
         enterprise: "Unlimited",
+        custom: "Unlimited",
       },
       {
-        name: "Matter Chronology & Milestone Timeline",
-        description: "Unified historical feed of all filings, interim orders, and diary notes",
+        name: "Hearings, reminders and calendar",
+        description: "Every next date, with reminders and Google and Outlook calendar sync",
         starter: true,
         pro: true,
         enterprise: true,
+        custom: true,
       },
       {
-        name: "Confidential Matter Isolation",
-        description: "Restrict sensitive matter access strictly to named partners and advocates",
-        starter: false,
-        pro: true,
-        enterprise: true,
-      },
-      {
-        name: "Hierarchical Tags & Urgency Scoring",
-        description: "Multi-axis case categorisation by forum, partner, and limitation urgency",
-        starter: "Standard",
-        pro: "Advanced",
-        enterprise: "Custom schemas",
-      },
-      {
-        name: "Custom Client Intake Workflows",
-        description: "Standardised matter onboarding forms and conflict-of-interest checks",
-        starter: false,
-        pro: true,
-        enterprise: true,
-      },
-    ],
-  },
-  {
-    name: "Hearings, Deadlines & eCourts",
-    features: [
-      {
-        name: "National eCourts CNR Sync",
-        description: "Automated real-time synchronization with High Courts & District Courts across India",
-        starter: false,
-        pro: "Daily automated",
-        enterprise: "Real-time sync",
-      },
-      {
-        name: "Daily Cause List Change Alerts",
-        description: "Instant SMS/email notifications when your matter appears in tomorrow's listing",
-        starter: false,
-        pro: true,
-        enterprise: true,
-      },
-      {
-        name: "Limitation Period Calculators",
-        description: "Pre-configured Indian statutory limitation rules with alert escalations",
-        starter: "Basic",
-        pro: "Comprehensive",
-        enterprise: "Custom rulesets",
-      },
-      {
-        name: "Court Hearing Calendar & Diary",
-        description: "Centralized firm diary synchronized with Google, Apple, and Outlook calendars",
-        starter: true,
-        pro: true,
-        enterprise: true,
-      },
-      {
-        name: "Daily Advocate Docket",
-        description: "Per-lawyer daily morning briefing of appearances and courtroom numbers",
-        starter: true,
-        pro: true,
-        enterprise: true,
-      },
-    ],
-  },
-  {
-    name: "Documents, OCR & Legal AI",
-    features: [
-      {
-        name: "Encrypted Document Repository",
-        description: "AES-256 encrypted storage per matter with folder permissions",
-        starter: "10 GB",
-        pro: "100 GB",
-        enterprise: "Unlimited",
-      },
-      {
-        name: "Scanned PDF OCR & Full-Text Search",
-        description: "Instant OCR extraction across bilingual petitions and scanned court orders",
-        starter: false,
-        pro: true,
-        enterprise: "High-volume batch",
-      },
-      {
-        name: "Clause & Precedent Extraction",
-        description: "Surface recurring citations, statutory provisions, and winning arguments",
-        starter: false,
-        pro: true,
-        enterprise: "Firm-wide library",
-      },
-      {
-        name: "Automated Document Bundling & Indexing",
-        description: "One-click pagination, bookmarks, and court-compliant compilation export",
-        starter: "Basic",
-        pro: true,
-        enterprise: "Dedicated engine",
-      },
-      {
-        name: "Version Control & Document History",
-        description: "Restore previous draft versions and trace advocate edits",
-        starter: "30 days",
+        name: "Document storage",
+        description: "Keep every paper inside its case, encrypted",
+        starter: "Unlimited",
         pro: "Unlimited",
-        enterprise: "Immutable audit",
+        enterprise: "Unlimited",
+        custom: "Unlimited",
       },
     ],
   },
   {
-    name: "Client Collaboration & Portal",
+    name: "AI features",
     features: [
       {
-        name: "Dedicated Client Portal",
-        description: "Branded self-service login for clients to view case progress without calling",
-        starter: "Included",
-        pro: "Included",
-        enterprise: "Included",
-      },
-      {
-        name: "Client Seat Cost",
-        description: "Extra cost per client profile or external guest viewer",
-        starter: "Free / Unlimited",
-        pro: "Free / Unlimited",
-        enterprise: "Free / Unlimited",
-      },
-      {
-        name: "Real-Time Matter Status Sharing",
-        description: "Selective visibility for next hearing dates, interim orders, and next actions",
-        starter: true,
-        pro: true,
-        enterprise: true,
-      },
-      {
-        name: "Secure Client Document Exchange",
-        description: "Clients can upload ID proofs, annexures, and receipts directly to matter files",
-        starter: true,
-        pro: true,
-        enterprise: true,
-      },
-      {
-        name: "Firm-Branded Client Portal Domain",
-        description: "Custom subdomain or white-label portal under your firm's web address",
+        name: "AI credits",
+        description: "Credits are used each time AI reads a paper or checks a court",
         starter: false,
-        pro: "Subdomain",
-        enterprise: "Custom domain",
+        pro: "Included",
+        enterprise: "More credits",
+        custom: "Custom",
+      },
+      {
+        name: "Papers and translation-OCR",
+        description: "Upload a scan, read it in English, and search every page",
+        starter: false,
+        pro: true,
+        enterprise: true,
+        custom: true,
+      },
+      {
+        name: "Live court updates and CNR case check",
+        description: "Live status, orders and judgments from eCourts, using a CNR number",
+        starter: false,
+        pro: true,
+        enterprise: true,
+        custom: true,
       },
     ],
   },
   {
-    name: "Security, Governance & Audit",
+    name: "Clients",
     features: [
       {
-        name: "Role-Based Access Control (RBAC)",
-        description: "Granular permissions for Partners, Senior Advocates, Associates, and Clerks",
-        starter: "Standard roles",
-        pro: "Custom roles",
-        enterprise: "Full policy engine",
+        name: "Client portal and client chat",
+        description: "Invite clients to the same app. They see what you share and chat inside each case",
+        starter: false,
+        pro: true,
+        enterprise: true,
+        custom: true,
       },
       {
-        name: "Single Sign-On (SAML / Okta / Azure AD)",
-        description: "Enterprise identity provider integration for firm-wide authentication",
+        name: "Seats for clients",
+        description: "Clients never take up a paid seat",
+        starter: false,
+        pro: "Free for clients",
+        enterprise: "Free for clients",
+        custom: "Free for clients",
+      },
+    ],
+  },
+  {
+    name: "Team, security & support",
+    features: [
+      {
+        name: "Team members",
+        description: "The number of advocates, juniors and clerks in your firm",
+        starter: "Limited",
+        pro: "Per user",
+        enterprise: "Per user",
+        custom: "Custom",
+      },
+      {
+        name: "Roles and private cases",
+        description: "Decide who sees which case, and keep sensitive cases private",
+        starter: "Basic roles",
+        pro: "Custom roles",
+        enterprise: "Custom roles",
+        custom: "Full control",
+      },
+      {
+        name: "Single sign-on and full audit logs",
+        description: "One login for your whole firm, and a record of every view and download",
         starter: false,
         pro: false,
         enterprise: true,
+        custom: true,
       },
       {
-        name: "Two-Factor Authentication (2FA)",
-        description: "TOTP authenticator app enforcement for all firm personnel",
-        starter: true,
-        pro: true,
-        enterprise: "Enforced firm-wide",
-      },
-      {
-        name: "Comprehensive Security Audit Logs",
-        description: "Detailed exportable records of file views, downloads, logins, and edits",
-        starter: "30 days",
-        pro: "1 year",
-        enterprise: "Permanent",
-      },
-      {
-        name: "Data Sovereignty (Indian Cloud)",
-        description: "All client files, documents, and databases hosted strictly within Indian datacenters",
-        starter: true,
-        pro: true,
-        enterprise: "Dedicated instance",
-      },
-    ],
-  },
-  {
-    name: "Support, Onboarding & SLAs",
-    features: [
-      {
-        name: "Support Level",
-        description: "Direct assistance channels for advocates and chamber managers",
-        starter: "Standard email",
-        pro: "Priority chat & phone",
+        name: "Support",
+        description: "How you reach us when you need help",
+        starter: "Email and community",
+        pro: "Priority chat and phone",
         enterprise: "Dedicated manager",
-      },
-      {
-        name: "Onboarding & Data Migration Assistance",
-        description: "Assistance importing legacy spreadsheets, Word lists, and existing drive folders",
-        starter: "Self-serve guides",
-        pro: "Assisted import",
-        enterprise: "White-glove migration",
-      },
-      {
-        name: "Uptime SLA Guarantee",
-        description: "Guaranteed platform availability backed by formal agreement",
-        starter: "99.5%",
-        pro: "99.9%",
-        enterprise: "99.99% backed",
-      },
-      {
-        name: "Chamber Training Sessions",
-        description: "Live workflow walkthroughs for associates, clerks, and front-desk staff",
-        starter: "Knowledge base",
-        pro: "Quarterly webinar",
-        enterprise: "Bespoke on-site",
+        custom: "24/7 dedicated team",
       },
     ],
   },
@@ -349,11 +232,7 @@ export function PricingCompare({
   const activePlans = React.useMemo(() => {
     if (plans !== DEFAULT_COMPARE_PLANS) return plans;
     return [
-      {
-        ...DEFAULT_COMPARE_PLANS[0],
-        price: "Free",
-        period: annual ? "per user / month (billed annually)" : "per user / month (billed monthly)",
-      },
+      DEFAULT_COMPARE_PLANS[0],
       {
         ...DEFAULT_COMPARE_PLANS[1],
         price: annual ? "₹3,999" : "₹4,999",
@@ -605,13 +484,13 @@ export function PricingCompare({
             {/* Feature Column Header */}
             <div className="p-6 flex flex-col justify-end bg-white">
               <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652]">
-                Platform Capabilities
+                What is included
               </span>
               <span className="font-serif text-2xl font-normal text-[#111820] mt-1">
-                Full Plan Matrix
+                Compare every plan
               </span>
               <span className="text-xs text-[#657078] mt-1">
-                All features include Indian cloud residency and bank-grade data security.
+                Every plan keeps your data in India and private to your firm.
               </span>
             </div>
 

@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, ShieldCheck, Scale, Sparkles } from "lucide-react";
+import { PrestigeBannerBackdrop } from "@/components/marketing/common/PrestigeBannerBackdrop";
 
 export interface PreFooterCTAProps {
   badge?: React.ReactNode;
@@ -11,19 +12,16 @@ export interface PreFooterCTAProps {
 
 export function PreFooterCTA({ badge }: PreFooterCTAProps = {}) {
   return (
-    <section className="relative overflow-hidden py-24 lg:py-28 px-4 sm:px-6 lg:px-8 border-b border-[#D8DDD9] font-sans">
-      {/* Background Photographic Banner Layer (Zero Blue Tint) */}
-      <div className="absolute inset-0 z-0">
-        <img
-          src="/images/banner_bg.jpg"
-          alt="Collaborative legal workspace banner"
-          className="w-full h-full object-cover object-center select-none"
+    <section className="bg-[#F6F5F0] py-5 sm:py-7 lg:py-8 px-3 sm:px-5 lg:px-6 font-sans">
+      <div className="relative w-full overflow-hidden rounded-2xl sm:rounded-3xl py-20 sm:py-24 lg:py-28 px-6 sm:px-10 shadow-xl border border-[#17324D]/30">
+        {/* Animated Editorial Backdrop (pass mode="photo" to revert to /images/banner_bg.jpg) */}
+        <PrestigeBannerBackdrop
+          photoSrc="/images/banner_bg.jpg"
+          photoAlt="Collaborative legal workspace banner"
+          scrimClassName="bg-black/55 sm:bg-black/50"
         />
-        {/* Neutral dark scrim allowing the photography to show through clearly with crisp text contrast */}
-        <div className="absolute inset-0 bg-black/55 sm:bg-black/50" />
-      </div>
 
-      {/* Center Content Column */}
+        {/* Center Content Column */}
       <div className="relative z-10 max-w-3xl mx-auto text-center space-y-6 sm:space-y-7">
         {/* Eyebrow Badge (if provided) */}
         {badge && (
@@ -75,6 +73,7 @@ export function PreFooterCTA({ badge }: PreFooterCTAProps = {}) {
             <span>Set up in about 2 minutes</span>
           </span>
         </div>
+      </div>
       </div>
     </section>
   );

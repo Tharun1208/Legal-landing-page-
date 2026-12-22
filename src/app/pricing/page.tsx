@@ -1,47 +1,47 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
 import { motion } from "framer-motion";
-import { Check, ChevronDown, ArrowRight, ShieldCheck, Sparkles } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { PreFooterCTA } from "@/components/marketing/layout/PreFooterCTA";
 import { Container } from "@/components/marketing/common/Container";
+import { PrestigeBannerBackdrop } from "@/components/marketing/common/PrestigeBannerBackdrop";
 import { PricingCompare } from "@/components/prestigeui/pricing-compare";
 
 const framerEase = [0.22, 1, 0.36, 1] as const;
 
 const PRICING_FAQS = [
   {
-    q: "Is there a free trial available?",
-    a: "Yes. Every plan includes an instant 14-day free trial with full feature access. No credit card is required to sign up or begin managing your matters.",
+    q: "Is Free really free?",
+    a: "Yes. You can add unlimited cases and clients, store unlimited documents, track every hearing and work with your team, for as long as you like. Free has a limit on the number of team members. AI credits, the client portal and client chat are on the paid plans.",
+  },
+  {
+    q: "What are AI credits?",
+    a: "AI credits are used each time AI does a job for you: reading and translating a scanned paper, bringing in live court updates, or checking a case by its CNR number. Professional includes credits, and Firm includes more.",
+  },
+  {
+    q: "Is my data used to train AI?",
+    a: "No. Your client files are not used to train AI. Every firm has its own private space, your data is stored in India, and every view and download is recorded.",
+  },
+  {
+    q: "Do my clients have to pay?",
+    a: "No. Clients never take up a paid seat. On the paid plans you invite them into the same app, they log in once, and they see only what you choose to share.",
+  },
+  {
+    q: "Is there a free trial for the paid plans?",
+    a: "Yes. Professional and Firm come with a 14-day free trial. You do not need a credit card to start.",
   },
   {
     q: "How does per-user pricing work?",
-    a: "Pricing is calculated per active team member (partners, advocates, associates, and litigation clerks) per month. You can add or remove seats at any time with automated prorated billing.",
+    a: "You pay for each person who works in your firm, such as partners, advocates, associates and clerks. You can add or remove people at any time, and billing adjusts for the days left in the month.",
   },
   {
-    q: "Do clients pay for Client Portal access?",
-    a: "No. Client Portal access is completely free and unlimited across all tiers. Clients can view their active matters, next hearings, shared filings, and case updates without consuming any billable team seats.",
+    q: "Do you give GST invoices?",
+    a: "Yes. Every payment comes with a GST invoice in your firm's name, with your address and GSTIN, sent to your billing contact.",
   },
   {
-    q: "What is included with annual billing?",
-    a: "Annual billing gives your firm a 20% discount compared to monthly subscriptions. Annual plans can be paid via credit card, UPI, Net Banking, or corporate invoice.",
-  },
-  {
-    q: "Can we upgrade, downgrade, or cancel at any time?",
-    a: "Yes. You can upgrade from Starter to Professional at any time directly from Firm Settings for immediate access to eCourts sync and OCR tools. You can also cancel your subscription anytime with zero penalty fees.",
-  },
-  {
-    q: "Do you provide GST invoices for law firms and LLPs?",
-    a: "Yes. Complete tax-compliant GST invoices containing your firm's legal entity name, address, and GSTIN are automatically generated and emailed to your billing admin with every payment.",
-  },
-  {
-    q: "Is automated eCourts CNR sync included in every plan?",
-    a: "Automated eCourts CNR tracking, daily cause list sync, and bench listing alerts are fully included in the Professional and Enterprise tiers without any extra per-case or per-search API charges.",
-  },
-  {
-    q: "What is included in the Enterprise plan?",
-    a: "Enterprise is designed for multi-branch firms and large chambers. It includes bespoke matter migration assistance, custom CNR integration, dedicated account management, full RBAC and audit logging, and tailored SLAs.",
+    q: "Can I upgrade, downgrade or cancel any time?",
+    a: "Yes. You can move between plans from your firm settings whenever you like, and you can cancel any time without any penalty. Your cases stay yours.",
   },
 ];
 
@@ -57,13 +57,13 @@ export default function PricingPage() {
         <section
           suppressHydrationWarning
           className="relative overflow-hidden pt-20 lg:pt-24 pb-12"
-          style={{
-            backgroundImage: "url('/images/pricing-hero-bg.jpg')",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }}
         >
-          <div className="absolute inset-0 bg-black/55 pointer-events-none" aria-hidden="true" />
+          {/* Animated Editorial Backdrop (pass mode="photo" to revert to /images/pricing-hero-bg.jpg) */}
+          <PrestigeBannerBackdrop
+            variant="horizon-mesh"
+            photoSrc="/images/pricing-hero-bg.jpg"
+            photoAlt="Zobay Legal pricing banner"
+          />
           <Container className="relative z-10">
             <motion.div
               initial={{ opacity: 0, y: 24 }}
@@ -72,13 +72,13 @@ export default function PricingPage() {
               className="max-w-3xl mx-auto text-center space-y-5"
             >
               <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652]">
-                Pricing / Transparent &amp; Matter-Centric
+                Pricing / Simple and fair
               </div>
               <h1 className="font-serif text-4xl sm:text-5xl lg:text-[56px] font-normal leading-[1.06] tracking-tight text-white">
-                Start small. Bring the firm in when you’re ready.
+                Start free. Add AI and your clients when you are ready.
               </h1>
               <p className="text-base sm:text-lg text-white/80 max-w-xl mx-auto leading-relaxed">
-                Simple, transparent, and matter-centric pricing for modern Indian law practices.
+                Free for your cases, hearings and team. Pay only when you want AI and the client portal.
               </p>
 
               {/* Billing Toggle */}
@@ -165,55 +165,6 @@ export default function PricingPage() {
                 </motion.div>
               ))}
             </div>
-          </Container>
-        </section>
-
-        {/* 5. User Requested Section (immediately after 'Your first workspace can be ready in minutes') */}
-        <section className="py-20 lg:py-24 border-b border-[#D8DDD9] bg-[#F6F5F0]">
-          <Container>
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.8, ease: framerEase }}
-              className="max-w-3xl mx-auto text-center space-y-6 bg-white border border-[#D8DDD9] rounded-lg p-10 sm:p-14 shadow-sm"
-            >
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F6F5F0] border border-[#D8DDD9] text-xs font-semibold uppercase tracking-wider text-[#B48652]">
-                <Sparkles className="size-3 text-[#B48652]" />
-                <span>Get Started Today</span>
-              </div>
-
-              <h2 className="font-serif text-3xl sm:text-4xl lg:text-[44px] font-normal text-[#111820] leading-tight">
-                Choose the right starting point for your firm.
-              </h2>
-
-              <p className="text-base sm:text-lg text-[#657078] max-w-xl mx-auto leading-relaxed">
-                Every plan is built around matters, people, and client visibility.
-              </p>
-
-              <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
-                <Link
-                  href="/auth/signup"
-                  className="inline-flex items-center gap-2 bg-[#17324D] text-white px-7 py-3 rounded-md text-sm font-semibold hover:bg-[#10263B] transition-all shadow-sm group cursor-pointer"
-                >
-                  <span>Start free</span>
-                  <ArrowRight className="size-4 text-white transition-transform group-hover:translate-x-0.5" />
-                </Link>
-
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 border border-[#111820] text-[#111820] px-6 py-3 rounded-md text-sm font-medium hover:bg-[#E8EFF3] transition-all cursor-pointer"
-                >
-                  <span>Book a demo</span>
-                </Link>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-2 text-xs text-[#657078]">
-                <span>✓ 14-day free trial on all plans</span>
-                <span>✓ No credit card required</span>
-                <span>✓ Chamber setup takes 2 minutes</span>
-              </div>
-            </motion.div>
           </Container>
         </section>
 

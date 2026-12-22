@@ -209,8 +209,7 @@ export function HomeFeatureProofSection() {
   });
 
   return (
-    <>
-      <section className="bg-[#F6F5F0] pt-20 lg:pt-24 pb-16 lg:pb-24 border-b border-[#D8DDD9] font-sans">
+    <section className="bg-[#F6F5F0] pt-20 lg:pt-24 pb-16 lg:pb-24 border-b border-[#D8DDD9] font-sans">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -244,11 +243,8 @@ export function HomeFeatureProofSection() {
             />
           ))}
         </div>
-      </section>
-
       {/* 4-Pillar Feature Strip */}
-      <section className="bg-[#F6F5F0] py-16 lg:py-20 border-b border-[#D8DDD9] font-sans">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-8 lg:mt-12">
           <div className="overflow-hidden rounded-lg border border-[#D8DDD9] bg-white shadow-sm">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#D8DDD9] bg-[#F6F5F0]/60">
               {/* Pillar 1: Access for each person */}
@@ -361,7 +357,7 @@ export function HomeFeatureProofSection() {
             </div>
           </div>
 
-          <div className="mt-8 text-center">
+          <div className="mt-6 flex justify-end">
             <Link
               href="/features"
               className="inline-flex items-center gap-2 text-sm font-semibold text-[#17324D] hover:text-[#B48652] transition-colors group"
@@ -371,8 +367,7 @@ export function HomeFeatureProofSection() {
             </Link>
           </div>
         </div>
-      </section>
-    </>
+    </section>
   );
 }
 
