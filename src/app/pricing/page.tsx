@@ -76,7 +76,7 @@ export default function PricingPage() {
                 Pricing / Simple and fair
               </div>
               <h1 className="font-serif text-4xl sm:text-5xl lg:text-[56px] font-normal leading-[1.06] tracking-tight text-white">
-                Start free. Add AI and your clients when you are ready.
+                Pricing built for legal work.
               </h1>
               <p className="text-base sm:text-lg text-white/80 max-w-xl mx-auto leading-relaxed">
                 Free for your cases, hearings and team. Pay only when you want AI and the client portal.

@@ -71,7 +71,7 @@ const CORE_FEATURES: CoreFeatureItem[] = [
   {
     id: "home-portal",
     categoryLabel: "CLIENT PORTAL",
-    headline: "Invite your client. Stop the phone calls.",
+    headline: "Client portal access built in.",
     description:
       "Your client logs in to the same app and sees only what you share: next dates, orders and files. You chat inside the case, in one place.",
     badge: "Paid plans",
@@ -335,7 +335,7 @@ export function HomeFeatureProofSection() {
                 </div>
                 <div>
                   <h3 className="font-serif text-[15px] font-semibold text-[#111820]">
-                    Works with your calendar
+                    Built-in scheduler for hearing follow-ups.
                   </h3>
                   <p className="mt-1.5 text-xs text-[#657078] leading-relaxed">
                     Your hearings show up in Google and Outlook calendars too.
