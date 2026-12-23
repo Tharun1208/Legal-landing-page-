@@ -7,6 +7,7 @@ import { Mail, Phone, ArrowRight, CheckCircle2 } from "lucide-react";
 import { Container } from "@/components/marketing/common/Container";
 import { PrestigeBannerBackdrop } from "@/components/marketing/common/PrestigeBannerBackdrop";
 import { IllustrationRouter } from "@/components/prestigeui/illustration-router";
+import { ZobayFamilySection } from "@/components/marketing/about/ZobayFamilySection";
 
 const framerEase = [0.22, 1, 0.36, 1] as const;
 
@@ -335,83 +336,7 @@ export default function CompanyPage() {
         </section>
 
         {/* 3.5 The Zobay family */}
-        <section className="py-20 lg:py-24 border-b border-[#D8DDD9] bg-[#F6F5F0]">
-          <Container>
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.75, ease: framerEase }}
-              className="text-center max-w-2xl mx-auto space-y-3 mb-12 sm:mb-14"
-            >
-              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652]">
-                The Zobay family
-              </div>
-              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#111820]">
-                Zobay Legal is part of Zobay.
-              </h2>
-              <p className="text-sm sm:text-base text-[#657078] leading-relaxed">
-                Zobay builds simple, AI-powered software for the way Indian businesses work. Zobay Legal is the first product for law firms, and more are on the way.
-              </p>
-            </motion.div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-5xl mx-auto">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.55, ease: framerEase }}
-                className="rounded-xl border border-[#D8DDD9] bg-white p-6 shadow-xs hover:shadow-sm transition-shadow space-y-3"
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <h3 className="font-serif text-xl text-[#111820]">Zobay Legal</h3>
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium border bg-[#E8EFF3] text-[#17324D] border-[#D8DDD9]">
-                    You are here
-                  </span>
-                </div>
-                <p className="text-xs sm:text-[13px] text-[#657078] leading-relaxed">
-                  The AI workspace for law firms and advocates: cases, hearings, papers and clients in one place.
-                </p>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.55, delay: 0.08, ease: framerEase }}
-                className="rounded-xl border border-[#D8DDD9] bg-white p-6 shadow-xs hover:shadow-sm transition-shadow space-y-3"
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <h3 className="font-serif text-xl text-[#111820]">Zobay Ledgers</h3>
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium border bg-[#F6F5F0] text-[#B48652] border-[#D8DDD9]">
-                    Coming soon
-                  </span>
-                </div>
-                <p className="text-xs sm:text-[13px] text-[#657078] leading-relaxed">
-                  Accounts and billing, made simple for Indian businesses.
-                </p>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.55, delay: 0.16, ease: framerEase }}
-                className="rounded-xl border border-[#D8DDD9] bg-white p-6 shadow-xs hover:shadow-sm transition-shadow space-y-3"
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <h3 className="font-serif text-xl text-[#111820]">Zobay Voice</h3>
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium border bg-[#F6F5F0] text-[#B48652] border-[#D8DDD9]">
-                    Coming soon
-                  </span>
-                </div>
-                <p className="text-xs sm:text-[13px] text-[#657078] leading-relaxed">
-                  Voice tools that help your business talk to customers.
-                </p>
-              </motion.div>
-            </div>
-          </Container>
-        </section>
+        <ZobayFamilySection />
 
 
 
