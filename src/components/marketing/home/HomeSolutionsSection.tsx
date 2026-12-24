@@ -25,7 +25,7 @@ const AUDIENCES: AudienceCard[] = [
     headline: "Your whole practice, in your pocket.",
     today: "Dates in a diary, papers in a bag, clients phoning at night.",
     withZobay: "One screen for today's hearings and every case. Free to start.",
-    image: "/images/role-counsel.jpg",
+    image: "/images/role-counsel-in.jpg",
     imageAlt: "Advocate checking the day's hearings in chambers",
   },
   {
@@ -34,7 +34,7 @@ const AUDIENCES: AudienceCard[] = [
     headline: "Seniors, juniors and clerks on the same page.",
     today: "Everyone keeps their own list, and nobody has the full picture.",
     withZobay: "The whole team works from the same cases and hearings.",
-    image: "/images/role-associate.jpg",
+    image: "/images/role-associate-in.jpg",
     imageAlt: "Associates working together on case papers",
   },
   {
@@ -44,8 +44,8 @@ const AUDIENCES: AudienceCard[] = [
     today: "Partners chase updates and cannot tell who is overloaded.",
     withZobay:
       "One view of every case, hearing and advocate, with access you control.",
-    image: "/images/role-partner.jpg",
-    imageAlt: "Managing partner reviewing firm-wide matter overview",
+    image: "/images/role-partner-in.jpg",
+    imageAlt: "Managing partner reviewing firm-wide case overview",
   },
   {
     id: "in-house",
@@ -54,8 +54,8 @@ const AUDIENCES: AudienceCard[] = [
     today: "Updates from outside counsel arrive by email and get lost.",
     withZobay:
       "One place for every case and update, shared with the business.",
-    image: "/images/role-client.jpg",
-    imageAlt: "In-house counsel reviewing matter progress on the client portal",
+    image: "/images/role-client-in.jpg",
+    imageAlt: "In-house counsel reviewing case progress on the client portal",
   },
 ];
 

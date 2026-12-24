@@ -12,7 +12,7 @@ export function HomeResourcesSection() {
   const articles = [
     {
       category: "Workflow",
-      title: "Design the matter around the next action.",
+      title: "Design the case around the next action.",
       desc: "Practical strategies for structuring Indian litigation files so every advocate knows what needs filing before court roll-call.",
       readTime: "4 min read",
     },
@@ -43,7 +43,7 @@ export function HomeResourcesSection() {
           </h2>
 
           <p className="text-base sm:text-lg text-[#657078] leading-relaxed max-w-2xl mx-auto">
-            Short reads about matters, eCourts, client communication, documents, and running a better firm.
+            Short reads about cases, eCourts, client communication, documents, and running a better firm.
           </p>
         </div>
 

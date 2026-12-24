@@ -5,7 +5,7 @@ import { MarketingFooter } from "@/components/marketing/layout/MarketingFooter";
 
 export const metadata: Metadata = {
   title: "Zobay Legal — Legal Practice Management",
-  description: "The legal workspace built around your firm’s matters.",
+  description: "The legal workspace built around your firm’s cases.",
 };
 
 export default function RootLayout({

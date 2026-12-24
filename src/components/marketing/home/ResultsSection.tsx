@@ -40,7 +40,7 @@ export function ResultsSection() {
         <div className="flex flex-wrap items-center gap-2 mb-10 border-b border-slate-200 pb-3 font-general">
           {(
             [
-              { id: "all", label: "All Matters" },
+              { id: "all", label: "All Cases" },
               { id: "disputes", label: "Disputes" },
               { id: "transactions", label: "Transactions" },
               { id: "investigations", label: "Investigations" },

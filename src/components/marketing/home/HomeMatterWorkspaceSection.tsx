@@ -26,23 +26,23 @@ export function HomeMatterWorkspaceSection() {
             className="lg:col-span-5 space-y-6 text-left"
           >
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[3px] bg-[#F6F5F0] border border-[#D8DDD9] text-xs font-semibold uppercase tracking-[0.14em] text-[#B48652]">
-              <span>01 / Matter management</span>
+              <span>01 / Case management</span>
             </div>
 
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-[44px] font-normal leading-[1.12] text-[#111820] tracking-tight">
-              Open a matter and see what needs to happen next.
+              Open a case and see what needs to happen next.
             </h2>
 
             <p className="text-base text-[#657078] leading-relaxed">
-              Every matter has one clear place for its people, documents, hearings, deadlines, tasks, communications, and history.
+              Every case has one clear place for its people, documents, hearings, deadlines, tasks, communications, and history.
             </p>
 
             <div className="pt-2">
               <Link
-                href="/features#matters"
+                href="/features#cases"
                 className="inline-flex h-11 items-center justify-center gap-2 px-6 rounded-md bg-[#17324D] text-white text-sm font-medium hover:bg-[#10263B] transition-all shadow-sm cursor-pointer group"
               >
-                <span>Explore matter management</span>
+                <span>Explore case management</span>
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </div>

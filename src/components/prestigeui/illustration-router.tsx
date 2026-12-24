@@ -31,7 +31,7 @@ export function IllustrationRouter({
   queryLight = "connect across desks?",
   node1Title = "eCourts CIS",
   node1Status = "Waiting",
-  node2Title = "Matter Dossier",
+  node2Title = "Case Dossier",
   node2Status = "Waiting",
   node3Title = "Client Portal",
   node3Status = "Waiting",

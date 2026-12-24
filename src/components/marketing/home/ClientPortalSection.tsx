@@ -19,13 +19,13 @@ export function ClientPortalSection() {
             </h2>
 
             <p className="text-[16px] sm:text-[17px] leading-relaxed text-[#454D54]">
-              Give your clients direct, self-service access to authorized matter updates, shared court orders, hearing schedules, and billing records—while keeping internal lawyer notes and draft pleadings strictly confidential.
+              Give your clients direct, self-service access to authorized case updates, shared court orders, hearing schedules, and billing records—while keeping internal lawyer notes and draft pleadings strictly confidential.
             </p>
 
             <ul className="space-y-2.5 text-[14px] text-[#6C7379]">
               <li className="flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#163E63]" />
-                <span>Matter status updates without disruptive phone calls</span>
+                <span>Case status updates without disruptive phone calls</span>
               </li>
               <li className="flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#163E63]" />

@@ -42,15 +42,15 @@ export function MattersCaseDemoCard() {
   const rows = [
     {
       badge: "01",
-      category: "MATTER RECORDS & HIERARCHICAL DISPUTE TAGS",
-      featureTitle: "Matter records & hierarchical dispute tags",
+      category: "CASE RECORDS & HIERARCHICAL DISPUTE TAGS",
+      featureTitle: "Case records & hierarchical dispute tags",
       caseRecord: "Aarav Infrastructure v. State · CNR: KAR-HC-2026-0042",
       liveData: "Tags: Commercial Infra > EPC Contract > Sec. 9 Stay",
       proceduralDetail: "14 case filings & orders bound to living record timeline",
       assignedAdvocate: "Adv. Priya Sharma (Senior Counsel)",
       statusColor: "emerald",
       statusBadge: "Hierarchy Bound",
-      detailsTitle: "Matter Records & Hierarchical Dispute Tags",
+      detailsTitle: "Case Records & Hierarchical Dispute Tags",
       detailsSummary:
         "Unified case taxonomy: Connects arbitration proceedings, High Court appeals, and contract disputes under one living certified CNR record.",
       detailsQuote:
@@ -74,15 +74,15 @@ export function MattersCaseDemoCard() {
     },
     {
       badge: "03",
-      category: "RESTRICTED MATTER CONFIDENTIALITY CONTROLS",
-      featureTitle: "Restricted matter confidentiality controls",
+      category: "RESTRICTED CASE CONFIDENTIALITY CONTROLS",
+      featureTitle: "Restricted case confidentiality controls",
       caseRecord: "Attorney-Client Privilege Wall Architecture",
       liveData: "Confidentiality: Partner-Locked · Restricted Access Only",
       proceduralDetail: "Ethical wall: Partner margin notes & fee ledgers masked",
       assignedAdvocate: "Adv. Kabir Sen (Access Controller)",
       statusColor: "indigo",
       statusBadge: "Privilege Enforced",
-      detailsTitle: "Restricted Matter Confidentiality Controls",
+      detailsTitle: "Restricted Case Confidentiality Controls",
       detailsSummary:
         "Multi-tier privilege shielding: Isolates sensitive corporate disputes so junior associates and clients never see internal partner margin notes or fee ledgers.",
       detailsQuote:
@@ -100,7 +100,7 @@ export function MattersCaseDemoCard() {
       statusBadge: "Task In Progress",
       detailsTitle: "Next Actions & Case-Level Tasks",
       detailsSummary:
-        "Work from the matter, not the inbox. Assign case-level tasks with automated reminders so lead counsel, associates, and court clerks never lose context.",
+        "Work from the case, not the inbox. Assign case-level tasks with automated reminders so lead counsel, associates, and court clerks never lose context.",
       detailsQuote:
         "Action item assigned: Senior Counsel bench compilation due tomorrow, 4:00 PM. Precedents bookmarked and indexed with SCC citations for hearing on 30 Oct 2026.",
     },
@@ -196,7 +196,7 @@ export function MattersCaseDemoCard() {
                 Aarav Infrastructure v. State
               </span>
               <ChevronRight className="size-3 text-slate-400" />
-              <span className="text-slate-400 text-[10px] sm:text-[11px]">Living Matter Workspace</span>
+              <span className="text-slate-400 text-[10px] sm:text-[11px]">Living Case Workspace</span>
             </div>
 
             <div className="flex items-center gap-2">
@@ -375,7 +375,7 @@ export function MattersCaseDemoCard() {
         <AnimatePresence mode="wait">
           {isDetailsOpen && (
             <motion.div
-              key={`modal-matters-${highlightedRow ?? targetedRow}`}
+              key={`modal-cases-${highlightedRow ?? targetedRow}`}
               initial={{ opacity: 0, y: 16, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.96 }}

@@ -31,7 +31,7 @@ export const INDIAN_LEGAL_FILM_TESTIMONIALS: TestimonialFilmItem[] = [
   {
     id: "delhi-hc-counsel",
     quote:
-      "Before LegalX, our clerks spent two hours every morning manually comparing PDF cause lists. Now, courtroom listings sync directly into each advocate's matter docket by 7:30 AM before we even leave for the High Court.",
+      "Before LegalX, our clerks spent two hours every morning manually comparing PDF cause lists. Now, courtroom listings sync directly into each advocate's case docket by 7:30 AM before we even leave for the High Court.",
     author: "Adv. Rajeshwar Sharma",
     designation: "Senior Advocate & Chamber Head",
     firm: "Sharma & Associates Chambers",

@@ -11,7 +11,7 @@ const FEEDBACKS = [
     name: "Senior Advocate",
     role: "High Court, Bengaluru",
     firm: "Chamber of 6 advocates",
-    image: "/images/landing/partners/avatar2.webp",
+    image: "/images/landing/partners/avatar2-in.webp",
   },
   {
     id: "fb-2",
@@ -20,7 +20,7 @@ const FEEDBACKS = [
     name: "Managing Partner",
     role: "Litigation and advisory",
     firm: "Mid-size firm, Delhi",
-    image: "/images/landing/partners/avatar1.webp",
+    image: "/images/landing/partners/avatar1-in.webp",
   },
   {
     id: "fb-3",
@@ -29,7 +29,7 @@ const FEEDBACKS = [
     name: "Partner",
     role: "Commercial disputes",
     firm: "Law firm, Karnataka",
-    image: "/images/landing/partners/avatar3.webp",
+    image: "/images/landing/partners/avatar3-in.webp",
   },
   {
     id: "fb-4",
@@ -38,7 +38,7 @@ const FEEDBACKS = [
     name: "Head of Operations",
     role: "Chamber administration",
     firm: "Multi-office firm",
-    image: "/images/landing/partners/avatar4.webp",
+    image: "/images/landing/partners/avatar4-in.webp",
   },
 ];
 

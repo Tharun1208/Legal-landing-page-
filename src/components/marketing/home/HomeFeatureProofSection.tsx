@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { motion, useScroll, useTransform, MotionValue } from "framer-motion";
+import { AnimatePresence, motion, useScroll, useTransform, MotionValue } from "framer-motion";
 import { ArrowRight, Bell, CalendarDays } from "lucide-react";
 import { cn } from "@/utils/cn";
 import {
@@ -15,12 +15,17 @@ import {
 
 const framerEase = [0.22, 1, 0.36, 1] as const;
 
+const ROLE_DESCRIPTIONS: Record<"Partner" | "Associate" | "Clerk", string> = {
+  Partner: "Full visibility across all firm cases, billing, client portals, and team permissions.",
+  Associate: "Access to assigned cases, hearing prep, document drafts, and case notes.",
+  Clerk: "Cause lists, filing deadlines, and court hall schedules without sensitive client data.",
+};
+
 interface CoreFeatureItem {
   id: string;
   categoryLabel: string;
   headline: string;
   description: string;
-  badge: string;
   highlights: string[];
   dashboardComponent: React.ComponentType;
 }
@@ -32,7 +37,6 @@ const CORE_FEATURES: CoreFeatureItem[] = [
     headline: "Today's hearings, ready before you leave home.",
     description:
       "Every case, its next date and its last order in one list. Your day is on the screen before you reach court.",
-    badge: "Free",
     highlights: [
       "Every case with its client, advocate and stage.",
       "A calendar of every hearing, with reminders.",
@@ -46,7 +50,6 @@ const CORE_FEATURES: CoreFeatureItem[] = [
     headline: "Upload a scan. Read it in English.",
     description:
       "Scanned petitions, old orders and handwritten Kannada records become searchable text. AI reads and translates them, and files them in the right case.",
-    badge: "AI credits",
     highlights: [
       "Works on photos and scans, even poor photocopies.",
       "Kannada, Hindi and other languages into English.",
@@ -60,7 +63,6 @@ const CORE_FEATURES: CoreFeatureItem[] = [
     headline: "Know the moment your case moves.",
     description:
       "Type a CNR number and AI brings in the live status, new orders and next dates from eCourts. No more refreshing court websites.",
-    badge: "AI credits",
     highlights: [
       "Live status and proceedings for any case.",
       "New orders and judgments land inside your case.",
@@ -74,7 +76,6 @@ const CORE_FEATURES: CoreFeatureItem[] = [
     headline: "Client portal access built in.",
     description:
       "Your client logs in to the same app and sees only what you share: next dates, orders and files. You chat inside the case, in one place.",
-    badge: "Paid plans",
     highlights: [
       "Invite clients from inside the case.",
       "Chat and share documents securely.",
@@ -150,11 +151,6 @@ function StackedFeatureCard({
               <p className="text-sm sm:text-[15.5px] text-[#657078] leading-relaxed font-normal">
                 {feature.description}
               </p>
-
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#D8DDD9] text-xs font-semibold uppercase tracking-wider text-[#B48652] bg-[#F6F5F0]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#B48652]" />
-                <span>{feature.badge}</span>
-              </div>
             </div>
 
             {/* Three Feature Highlights */}
@@ -298,9 +294,18 @@ export function HomeFeatureProofSection() {
                   <h3 className="font-serif text-[15px] font-semibold text-[#111820]">
                     Access for each person
                   </h3>
-                  <p className="mt-1.5 text-xs text-[#657078] leading-relaxed">
-                    Partners, juniors and clerks each see only what they should.
-                  </p>
+                  <AnimatePresence mode="wait">
+                    <motion.p
+                      key={activeRole}
+                      initial={{ opacity: 0, y: 4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.18, ease: framerEase }}
+                      className="mt-1.5 text-xs text-[#657078] leading-relaxed"
+                    >
+                      {ROLE_DESCRIPTIONS[activeRole]}
+                    </motion.p>
+                  </AnimatePresence>
                 </div>
               </div>
 
@@ -335,7 +340,7 @@ export function HomeFeatureProofSection() {
                 </div>
                 <div>
                   <h3 className="font-serif text-[15px] font-semibold text-[#111820]">
-                    Built-in scheduler for hearing follow-ups.
+                    Scheduler for hearing follow-ups.
                   </h3>
                   <p className="mt-1.5 text-xs text-[#657078] leading-relaxed">
                     Your hearings show up in Google and Outlook calendars too.

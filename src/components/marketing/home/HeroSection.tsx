@@ -177,7 +177,7 @@ export function HeroSection() {
             >
               India’s best AI-powered{" "}
               <br className="hidden sm:inline xl:hidden" />
-              Law firm management platform{" "}
+              Law firm management platform.{" "}
             </motion.span>
             <motion.span
               custom={2}
@@ -186,7 +186,6 @@ export function HeroSection() {
               variants={wordVariants}
               className="block xl:inline text-[#17324D]"
             >
-              for Indian law firms.
             </motion.span>
           </h1>
 

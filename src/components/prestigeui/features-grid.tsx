@@ -98,7 +98,7 @@ function DocumentCollaborationTile() {
     >
       {/* Workspace Top Bar */}
       <div className="flex h-10 items-center gap-2 border-b border-[#D8DDD9]/80 px-4 text-xs bg-stone-50/50">
-        <span className="text-[#111820]/50">Matters</span>
+        <span className="text-[#111820]/50">Cases</span>
         <span className="text-[#111820]/30">/</span>
         <span className="font-semibold text-[#111820] truncate">
           Aarav v. State Â· Submissions
@@ -357,7 +357,7 @@ function IntegrationsTile() {
 
 // --- Tile 3: Automated Case Workflow with Traveling Light Beam ---
 const WORKFLOW_STEPS = [
-  { title: "Matter intake submitted", detail: "Vakalatnama & client brief logged", time: "0.1s" },
+  { title: "Case intake submitted", detail: "Vakalatnama & client brief logged", time: "0.1s" },
   { title: "CNR & conflict check", detail: "eCourts registry Â· No conflict found", time: "0.4s" },
   { title: "Drafting lead assigned", detail: "Assigned to Senior Counsel Priya Sharma", time: "0.2s" },
   { title: "Cause list monitor armed", detail: "Court Hall 4 notifications scheduled", time: "0.3s" },
@@ -381,7 +381,7 @@ function WorkflowRoutingTile() {
       className="w-full max-w-[360px] rounded-[10px] border border-[#D8DDD9]/90 bg-white shadow-[0_1px_3px_rgba(0,0,0,0.04),0_12px_28px_-10px_rgba(28,19,12,0.12)] overflow-hidden text-left font-sans"
     >
       <div className="flex h-10 items-center justify-between border-b border-[#D8DDD9]/80 px-4 text-xs bg-stone-50/50">
-        <span className="font-semibold text-[#111820]">Automated Matter Routing</span>
+        <span className="font-semibold text-[#111820]">Automated Case Routing</span>
         <div className="flex items-center gap-1.5">
           <span className="text-[11px] text-emerald-700 font-medium">Auto-trigger</span>
           <span className="relative flex h-2 w-2">
@@ -470,7 +470,7 @@ function WorkflowRoutingTile() {
 // --- Tile 4: Metrics Curve with Drawing Path & Hover Guide ---
 const METRIC_PERIODS = {
   "7d": { total: "42", label: "Hearings this week", delta: "+8% vs last week", points: [12, 18, 14, 22, 28, 35, 42] },
-  "30d": { total: "148", label: "Matters actively moving", delta: "+18% this month", points: [45, 60, 58, 80, 95, 120, 148] },
+  "30d": { total: "148", label: "Cases actively moving", delta: "+18% this month", points: [45, 60, 58, 80, 95, 120, 148] },
   "90d": { total: "412", label: "Filings & orders tracked", delta: "+34% this quarter", points: [110, 160, 220, 290, 340, 380, 412] },
 };
 
@@ -647,7 +647,7 @@ function AnalyticsTile() {
             className="absolute -top-3 z-30 -translate-x-1/2 bg-[#17324D] text-white px-2 py-0.5 rounded text-[11px] font-mono pointer-events-none shadow-md"
             style={{ left: `${currentHoverPoint.x + 20}px` }}
           >
-            {currentHoverPoint.val} matters
+            {currentHoverPoint.val} cases
           </div>
         )}
 
@@ -826,7 +826,7 @@ export interface FeaturesGridProps {
 
 export function FeaturesGrid({
   title = "Less switching. More legal work.",
-  subtitle = "Everything around a matter stays connected, from the first client record to the next hearing.",
+  subtitle = "Everything around a case stays connected, from the first client record to the next hearing.",
   eyebrow,
   className = "",
 }: FeaturesGridProps) {

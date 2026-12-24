@@ -15,7 +15,7 @@ const BELIEFS = [
   "Important court deadlines should never depend on individual human memory.",
   "Clients deserve calm visibility into their case progress without unnecessary complexity.",
   "Every associate and intern should know what needs attention next on their desk.",
-  "Sensitive and high-stakes matters require clear, auditable access boundaries.",
+  "Sensitive and high-stakes cases require clear, auditable access boundaries.",
   "Software must support and empower advocate craftsmanship, never compromise it.",
 ];
 

@@ -7,7 +7,7 @@ const ROLES = [
   {
     role: "Managing Partners",
     headline: "Complete firm oversight & operational health",
-    description: "Monitor matter progress, revenue realization, client retention, and associate utilization across every practice group.",
+    description: "Monitor case progress, revenue realization, client retention, and associate utilization across every practice group.",
     icon: Award,
   },
   {

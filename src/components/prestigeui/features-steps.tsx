@@ -40,12 +40,12 @@ const DEFAULT_STEPS: FeaturesStepsItem[] = [
   {
     id: "firm",
     title: "Set up your firm",
-    description: "Choose your practice areas and primary courts so matters file themselves correctly.",
+    description: "Choose your practice areas and primary courts so cases file themselves correctly.",
     time: "About 2 minutes",
   },
   {
     id: "matter",
-    title: "Add your first matter",
+    title: "Add your first case",
     description: "Enter the case title and CNR once. The timeline and cause lists fill in automatically.",
     time: "About 2 minutes",
   },
@@ -317,7 +317,7 @@ function FirmPreview({ state }: { state: StepState }) {
 
 function MatterPreview({ state }: { state: StepState }) {
   return (
-    <MockShell initial="01" title="Initial Matter Intake" subtitle="High Court Dispute">
+    <MockShell initial="01" title="Initial Case Intake" subtitle="High Court Dispute">
       <div className="my-auto space-y-1.5 py-0.5">
         <MockField
           label="Case Title"
@@ -341,7 +341,7 @@ function MatterPreview({ state }: { state: StepState }) {
       <MockButton
         state={state}
         idle="Link to eCourts registry"
-        done="Matter bound to cause list"
+        done="Case bound to cause list"
       />
     </MockShell>
   );

@@ -34,7 +34,7 @@ export function HomeDocumentsIntelligenceSection() {
             </h2>
 
             <p className="text-base text-[#657078] leading-relaxed">
-              Upload legal files, search scanned pages, extract facts, identify clauses, review risks, and keep the output with the matter.
+              Upload legal files, search scanned pages, extract facts, identify clauses, review risks, and keep the output with the case.
             </p>
 
             <div className="pt-2">
@@ -166,7 +166,7 @@ export function HomeDocumentsIntelligenceSection() {
 
                     <div className="pt-2 border-t border-[#D8DDD9]">
                       <div className="p-2.5 rounded-md bg-emerald-50 border border-emerald-200 text-center text-[10.5px] font-semibold text-[#2F7D59]">
-                        Report ready · Saved to matter record
+                        Report ready · Saved to case record
                       </div>
                     </div>
                   </div>

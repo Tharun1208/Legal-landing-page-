@@ -106,7 +106,7 @@ interface PricingCardsSectionProps {
 }
 
 export function PricingCardsSection({
-  kicker = "Pricing / Transparent & Matter-Centric",
+  kicker = "Pricing / Transparent & Case-Centric",
   title = "Start free. Add AI and your clients when you are ready.",
   subtitle = "Free for your cases, hearings and team. Pay only when you want AI and the client portal.",
   className = "",

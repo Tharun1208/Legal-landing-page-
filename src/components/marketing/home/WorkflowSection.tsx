@@ -10,8 +10,8 @@ const STEPS = [
   },
   {
     step: "02",
-    title: "Matter Creation",
-    description: "Structure legal matters, assign lead counsel, associates, and set confidentiality levels.",
+    title: "Case Creation",
+    description: "Structure legal cases, assign lead counsel, associates, and set confidentiality levels.",
   },
   {
     step: "03",
@@ -42,7 +42,7 @@ export function WorkflowSection() {
         <SectionHeading
           kicker="03 / Connected Workflows"
           heading="From the first client conversation to the next court date."
-          lead="Eliminate fragmented files, missed court calls, and manual follow-ups with an integrated matter lifecycle."
+          lead="Eliminate fragmented files, missed court calls, and manual follow-ups with an integrated case lifecycle."
         />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-6">
