@@ -20,7 +20,7 @@ export function HomeFinalCTASection() {
 
           {/* Supporting Copy */}
           <p className="text-base sm:text-lg text-[#E8EFF3]/80 leading-relaxed max-w-xl mx-auto">
-            Create your workspace, add your first matter, and invite your team when you are ready.
+            Create your workspace, add your first case, and invite your team when you are ready.
           </p>
 
           {/* Actions */}
@@ -42,7 +42,7 @@ export function HomeFinalCTASection() {
 
           <div className="pt-2 text-xs text-[#E8EFF3]/60 flex items-center justify-center gap-2">
             <ShieldCheck className="size-3.5 text-[#B48652]" />
-            <span>Encrypted matter repositories · Role-based permissions · eCourts ready</span>
+            <span>Encrypted case repositories · Role-based permissions · eCourts ready</span>
           </div>
         </div>
       </Container>

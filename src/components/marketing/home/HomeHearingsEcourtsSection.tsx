@@ -117,7 +117,7 @@ export function HomeHearingsEcourtsSection() {
                       <span className="text-[#2F7D59]">PDF Ready</span>
                     </div>
                     <p className="text-[#657078] text-[10px]">
-                      Interim order copy fetched and attached to matter record.
+                      Interim order copy fetched and attached to case record.
                     </p>
                   </div>
                 </div>
@@ -150,7 +150,7 @@ export function HomeHearingsEcourtsSection() {
                     <span>Due in 6 days</span>
                   </div>
                   <div className="pt-2 border-t border-red-100 space-y-1 text-[10.5px] text-[#657078]">
-                    <div>Matter: <strong className="text-[#111820]">Aarav v. State</strong></div>
+                    <div>Case: <strong className="text-[#111820]">Aarav v. State</strong></div>
                     <div>Assigned to: <strong className="text-[#111820]">Arjun Mehta</strong></div>
                     <div>Priority: <strong className="text-[#A34343]">Critical</strong></div>
                   </div>

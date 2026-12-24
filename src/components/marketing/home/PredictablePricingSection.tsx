@@ -168,7 +168,7 @@ export function PredictablePricingSection() {
                   Schedule A · Fixed Fees
                 </h3>
                 <p className="font-general text-xs text-[#1c130c]/55 mt-1">
-                  Standard corporate &amp; advisory matters
+                  Standard corporate &amp; advisory cases
                 </p>
               </div>
               <span className="text-[11px] font-semibold text-[#9a6a35] uppercase tracking-wider">
@@ -193,7 +193,7 @@ export function PredictablePricingSection() {
             </div>
 
             <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-[#1c130c]/50">
-              <span>All fixed fee matters include an initial scoping memorandum.</span>
+              <span>All fixed fee cases include an initial scoping memorandum.</span>
               <span></span>
             </div>
           </motion.div>

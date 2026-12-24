@@ -56,13 +56,13 @@ const PRACTICES: PracticeData[] = [
     id: "matters",
     slug: "matters",
     number: "01",
-    name: "Matters & cases",
+    name: "Cases & briefs",
     tier: "Starter",
     sidebarBadge: "From Starter",
-    title: "Matters & cases,",
+    title: "Cases & briefs,",
     subtitle: "one connected truth.",
     summary:
-      "One source of truth for the case team, activity, deadlines, hearings, documents and history. Every record, memo and order stays linked to the matter.",
+      "One source of truth for the case team, activity, deadlines, hearings, documents and history. Every record, memo and order stays linked to the case.",
     feeAmount: "Starter",
     feeSubtitle: "Case workspace & teams",
     feeDesc:
@@ -72,16 +72,16 @@ const PRACTICES: PracticeData[] = [
     whatWeHandle: [
       "Single-pane case workspaces with team collaboration",
       "Dynamic case timeline and chronological action history",
-      "Team assignments, role boundaries and matter permissions",
+      "Team assignments, role boundaries and case permissions",
       "Priority flagging, limitation alerts and stage tracking",
       "Opposing counsel records and party relationship trees",
       "Connected notes, case diaries and billable time logs",
-      "Cross-matter search across documents and client records",
-      "Exportable matter summaries and case brief generators",
+      "Cross-case search across documents and client records",
+      "Exportable case summaries and case brief generators",
     ],
     whenClientsCallUs: [
       "Multiple associates are working on the same brief without shared context.",
-      "A client calls asking for immediate status on a pending matter.",
+      "A client calls asking for immediate status on a pending case.",
       "Crucial orders and evidence are scattered across personal inboxes.",
     ],
     whereWeArgue: [
@@ -103,14 +103,14 @@ const PRACTICES: PracticeData[] = [
     results: [
       {
         stat: "100%",
-        headline: "Matter records unified in single workspace",
+        headline: "Case records unified in single workspace",
         desc: "Eliminates duplicate tracking across Excel spreadsheets and scattered WhatsApp groups.",
         tag: "Efficiency",
         year: "2026",
       },
       {
         stat: "3.5x",
-        headline: "Faster matter handoffs between senior advocates & juniors",
+        headline: "Faster case handoffs between senior advocates & juniors",
         desc: "Complete context preserved when delegating drafting and hearing preparations.",
         tag: "Speed",
         year: "2026",
@@ -127,7 +127,7 @@ const PRACTICES: PracticeData[] = [
     title: "Clients & relationships,",
     subtitle: "transparent by design.",
     summary:
-      "Keep client information, interactions, cases and portal access in one unified record. Clients see their active matters, next dates, and shared documents without calling your office.",
+      "Keep client information, interactions, cases and portal access in one unified record. Clients see their active cases, next dates, and shared documents without calling your office.",
     feeAmount: "Starter",
     feeSubtitle: "Client records & portal",
     feeDesc:
@@ -135,7 +135,7 @@ const PRACTICES: PracticeData[] = [
     image: "/images/features/clients-feature.webp",
     imagePosition: "right",
     whatWeHandle: [
-      "Unified client profile with multi-matter association",
+      "Unified client profile with multi-case association",
       "Self-service client portal with secure document viewing",
       "Automated hearing date updates without phone inquiries",
       "Interaction log: emails, calls, memos and meeting notes",
@@ -146,7 +146,7 @@ const PRACTICES: PracticeData[] = [
     ],
     whenClientsCallUs: [
       "Clients repeatedly call the office just to ask when the next hearing is.",
-      "Corporate clients demand real-time visibility into matter task completion.",
+      "Corporate clients demand real-time visibility into case task completion.",
       "Confidential orders need to be shared securely without unencrypted email attachments.",
     ],
     fixedPackages: [
@@ -208,9 +208,9 @@ const PRACTICES: PracticeData[] = [
       "Google & Outlook Calendar bi-directional synchronization",
     ],
     whenClientsCallUs: [
-      "Matter is listed unexpectedly as item 4 before another bench.",
+      "Case is listed unexpectedly as item 4 before another bench.",
       "Limitation period for filing an appeal or objection is approaching.",
-      "Senior counsel requires an instant briefing docket on all matters for tomorrow.",
+      "Senior counsel requires an instant briefing docket on all cases for tomorrow.",
     ],
     fixedPackages: [
       {
@@ -236,7 +236,7 @@ const PRACTICES: PracticeData[] = [
     results: [
       {
         stat: "Zero",
-        headline: "Missed limitation deadlines across all active matters",
+        headline: "Missed limitation deadlines across all active cases",
         desc: "Automated countdown alerts trigger 15, 7, 3, and 1 day before statutory expiry.",
         tag: "Compliance",
         year: "2026",
@@ -260,7 +260,7 @@ const PRACTICES: PracticeData[] = [
     title: "Documents & intelligence,",
     subtitle: "read beside the original.",
     summary:
-      "Upload, OCR, translate, and review documents without leaving the matter. Intelligent clause extraction detects liability caps, indemnities, and objection windows automatically.",
+      "Upload, OCR, translate, and review documents without leaving the case. Intelligent clause extraction detects liability caps, indemnities, and objection windows automatically.",
     feeAmount: "Professional",
     feeSubtitle: "OCR, extraction & diligence",
     feeDesc:
@@ -273,7 +273,7 @@ const PRACTICES: PracticeData[] = [
       "Automatic detection of liability caps, arbitration clauses, and indemnities",
       "Objection window and limitation period auto-detection",
       "Bilingual translation support (Hindi and regional languages to English)",
-      "Full-text search across thousands of pages of matter pleadings",
+      "Full-text search across thousands of pages of case pleadings",
       "Automated document index generator and page numbering",
       "Redaction and privilege review tools for production",
     ],
@@ -323,7 +323,7 @@ const PRACTICES: PracticeData[] = [
     title: "eCourts & research,",
     subtitle: "synced with the bench.",
     summary:
-      "Link matters by CNR number to follow automated cause lists, daily orders, and certified copy status. Research Supreme Court and High Court judgments in the exact context of your brief.",
+      "Link cases by CNR number to follow automated cause lists, daily orders, and certified copy status. Research Supreme Court and High Court judgments in the exact context of your brief.",
     feeAmount: "Professional",
     feeSubtitle: "CNR auto-sync & research",
     feeDesc:
@@ -331,10 +331,10 @@ const PRACTICES: PracticeData[] = [
     image: "/images/features/collaboration-feature.webp",
     imagePosition: "right",
     whatWeHandle: [
-      "One-click CNR linking for High Court and District Court matters",
+      "One-click CNR linking for High Court and District Court cases",
       "Automated retrieval of interim orders and final judgments",
       "Next listing date auto-population from official court registries",
-      "Daily business transacted summaries pushed to the matter feed",
+      "Daily business transacted summaries pushed to the case feed",
       "Contextual legal research engine with precedent citation linking",
       "Overruled law and negative treatment warning badges",
       "Cause list tracking across all commercial benches and tribunals",
@@ -370,7 +370,7 @@ const PRACTICES: PracticeData[] = [
       {
         stat: "Instant",
         headline: "Order upload notifications",
-        desc: "Receives signed PDF orders directly into matter workspace the moment registry posts them.",
+        desc: "Receives signed PDF orders directly into case workspace the moment registry posts them.",
         tag: "eCourts Sync",
         year: "2026",
       },
@@ -393,18 +393,18 @@ const PRACTICES: PracticeData[] = [
     title: "Firm operations,",
     subtitle: "managed in one place.",
     summary:
-      "Manage advocates, clerks, billing rates, restricted matters, and internal firm communication in one clean system. Keep confidential matters walled off and audit trails complete.",
+      "Manage advocates, clerks, billing rates, restricted cases, and internal firm communication in one clean system. Keep confidential cases walled off and audit trails complete.",
     feeAmount: "Professional",
     feeSubtitle: "Team channels & audit",
     feeDesc:
-      "Role-based security, ethical walls for conflict matters, integrated team messaging, and comprehensive activity logging.",
+      "Role-based security, ethical walls for conflict cases, integrated team messaging, and comprehensive activity logging.",
     image: "/images/features/firm-operations.webp",
     imagePosition: "left",
     whatWeHandle: [
       "Managing partner dashboard with firm-wide capacity overview",
-      "Matter-level ethical walls and confidential access restrictions",
+      "Case-level ethical walls and confidential access restrictions",
       "Member role governance: Senior Advocate, Associate, Intern, Clerk",
-      "Dedicated matter chat channels with document pinning",
+      "Dedicated case chat channels with document pinning",
       "Billable hours tracking and client invoice generation",
       "Firm-wide task delegation and workload distribution",
       "Full exportable audit log of every document view and download",
@@ -423,7 +423,7 @@ const PRACTICES: PracticeData[] = [
         bullets: [
           "Ethical walls for client conflicts",
           "Granular role-based permission matrix",
-          "End-to-end encrypted matter communication",
+          "End-to-end encrypted case communication",
           "Exportable regulatory compliance audit reports",
         ],
       },
@@ -446,8 +446,8 @@ const PRACTICES: PracticeData[] = [
       },
       {
         stat: "Zero",
-        headline: "Information leakage between confidential Chinese-wall matters",
-        desc: "Restricted matter tagging prevents unauthorized firm members from viewing briefs.",
+        headline: "Information leakage between confidential Chinese-wall cases",
+        desc: "Restricted case tagging prevents unauthorized firm members from viewing briefs.",
         tag: "Governance",
         year: "2026",
       },
@@ -456,7 +456,7 @@ const PRACTICES: PracticeData[] = [
 ];
 
 export default function PracticesPage() {
-  const [activeSlug, setActiveSlug] = useState<string>("matters");
+  const [activeSlug, setActiveSlug] = useState<string>("cases");
 
   // Handle hash changes on mount or URL hash changes (with aliases for backwards compatibility)
   useEffect(() => {
@@ -465,7 +465,7 @@ export default function PracticesPage() {
       if (!rawHash) return;
 
       const aliasMap: Record<string, string> = {
-        disputes: "matters",
+        disputes: "cases",
         corporate: "clients",
         employment: "hearings",
         investigations: "documents",
@@ -590,7 +590,7 @@ export default function PracticesPage() {
                 transition={{ delay: 0.25, duration: 1.0, ease: framerEase }}
                 className="font-general text-[16px] sm:text-[18px] leading-relaxed text-[#111820]/75"
               >
-                Everything around a matter stays connected, from the first client record to the next hearing. Below: how each capability connects your firm.
+                Everything around a case stays connected, from the first client record to the next hearing. Below: how each capability connects your firm.
               </motion.p>
             </div>
 
@@ -670,7 +670,7 @@ export default function PracticesPage() {
 
               {/* Sidebar bottom product prompt */}
               <div className="mt-10 pt-6 border-t border-[#D8DDD9] text-xs text-[#111820]/70 space-y-1.5 font-general">
-                <p className="leading-relaxed">All capabilities connected around each matter.</p>
+                <p className="leading-relaxed">All capabilities connected around each case.</p>
                 <Link
                   href="/login"
                   className="font-semibold text-[#111820] hover:underline block text-sm pt-0.5"
@@ -693,7 +693,7 @@ export default function PracticesPage() {
                   className="scroll-mt-28 border-b border-[#D8DDD9] pb-20 sm:pb-28 last:border-b-0"
                 >
                   {/* Alias anchor targets for backward compatibility */}
-                  {practice.slug === "matters" && <span id="disputes" className="sr-only" />}
+                  {practice.slug === "cases" && <span id="disputes" className="sr-only" />}
                   {practice.slug === "clients" && <span id="corporate" className="sr-only" />}
                   {practice.slug === "hearings" && <span id="employment" className="sr-only" />}
                   {practice.slug === "documents" && <span id="investigations" className="sr-only" />}
@@ -959,7 +959,7 @@ export default function PracticesPage() {
             </h2>
 
             <p className="text-[16px] sm:text-[18px] text-[#111820]/75 max-w-xl mx-auto font-general leading-relaxed">
-              Every matter, hearing, document and client interaction stays connected. Start your firm workspace in under two minutes.
+              Every case, hearing, document and client interaction stays connected. Start your firm workspace in under two minutes.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">

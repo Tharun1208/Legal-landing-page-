@@ -27,7 +27,7 @@ export function HomeWhySection() {
             <div className="p-5 sm:p-6 rounded-lg border border-[#D8DDD9] bg-[#F6F5F0]/50 space-y-2">
               <div className="flex items-center gap-2 font-serif text-lg font-bold text-[#111820]">
                 <Eye className="size-4 text-[#17324D]" />
-                <h3>See the whole matter</h3>
+                <h3>See the whole case</h3>
               </div>
               <p className="text-xs sm:text-sm text-[#657078] leading-relaxed">
                 Case details, client records, hearings, documents, tasks, and history stay connected.
@@ -72,7 +72,7 @@ export function HomeWhySection() {
                   Email · spreadsheets · folders · separate calendars
                 </div>
                 <p className="text-[11px] text-[#657078] leading-relaxed">
-                  Scattered matter updates across WhatsApp groups, missed cause list changes, and repetitive client status phone calls.
+                  Scattered case updates across WhatsApp groups, missed cause list changes, and repetitive client status phone calls.
                 </p>
               </div>
 
@@ -83,7 +83,7 @@ export function HomeWhySection() {
                   <span>After</span>
                 </div>
                 <div className="text-xs sm:text-sm font-bold text-[#111820]">
-                  One matter workspace · shared deadlines · controlled client access
+                  One case workspace · shared deadlines · controlled client access
                 </div>
                 <p className="text-[11px] text-[#657078] leading-relaxed">
                   Automatic eCourts synchronization, single-source case records, and verified client transparency without leaking firm billing.

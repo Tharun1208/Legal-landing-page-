@@ -7,17 +7,17 @@ import { Briefcase, Users, Calendar, FileText, Scale, MessageSquare, ArrowRight 
 const CAPABILITIES = [
   {
     number: "01",
-    title: "Matters and Cases",
-    description: "Organize complete case matters with team assignments, procedural history, CNR references, and active stages.",
-    points: ["Hierarchical case structure", "Restricted matter privacy", "Procedural milestone tracking"],
+    title: "Cases and Briefs",
+    description: "Organize complete case cases with team assignments, procedural history, CNR references, and active stages.",
+    points: ["Hierarchical case structure", "Restricted case privacy", "Procedural milestone tracking"],
     icon: Briefcase,
-    href: "/features#matters",
+    href: "/features#cases",
   },
   {
     number: "02",
     title: "Clients and Relationships",
     description: "Centralize corporate and individual client records, dispute histories, billing engagements, and contact directories.",
-    points: ["Single client view", "Linked case matters", "Controlled portal access"],
+    points: ["Single client view", "Linked case cases", "Controlled portal access"],
     icon: Users,
     href: "/features#clients",
   },
@@ -32,7 +32,7 @@ const CAPABILITIES = [
   {
     number: "04",
     title: "Documents and Legal Intelligence",
-    description: "Secure matter document vaults with search, OCR text normalization, verified PDF extractions, and bilingual support.",
+    description: "Secure case document vaults with search, OCR text normalization, verified PDF extractions, and bilingual support.",
     points: ["Privileged document storage", "Search & legal extraction", "Strict confidentiality control"],
     icon: FileText,
     href: "/features#documents",

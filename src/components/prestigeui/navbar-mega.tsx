@@ -399,7 +399,7 @@ function NavbarMega({
                       >
                         <div className="font-bold text-xs text-[#111820]">Client Portal</div>
                         <div className="text-[10px] text-[#657078] leading-tight mt-0.5">
-                          For clients who need to view their matters, hearings, documents, and updates
+                          For clients who need to view their cases, hearings, documents, and updates
                         </div>
                       </Link>
                     </div>

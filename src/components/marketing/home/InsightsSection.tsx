@@ -14,7 +14,7 @@ const HOME_INSIGHTS = [
     tag: "Workflow",
     readTime: "4 min read",
     date: "November 2026",
-    title: "Design the matter around the next action.",
+    title: "Design the case around the next action.",
     summary:
       "How Indian law chambers eliminate lost context across partner, associate, and clerk handoffs with unified case timelines.",
     imgSrc: "/images/resources/laptop-collaboration.jpg",
@@ -72,7 +72,7 @@ export function InsightsSection() {
               Legal News &amp; Resources
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-              Practical guides and chamber intelligence for organizing matters, deadlines, documents, clients, and litigation workflows.
+              Practical guides and chamber intelligence for organizing cases, deadlines, documents, clients, and litigation workflows.
             </p>
           </motion.div>
 

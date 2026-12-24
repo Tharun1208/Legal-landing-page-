@@ -22,10 +22,10 @@ const WORKFLOW_TABS = [
     id: "litigation",
     label: "Litigation & Court Practice",
     badge: "Trial Practice",
-    headline: "Centralized matter intelligence from listing to final judgment.",
+    headline: "Centralized case intelligence from listing to final judgment.",
     details: "Track high court cause lists, automated eCourts CNR sync, advocate appearance rosters, and court orders without scattered diary entries.",
     metrics: [
-      { label: "Active Dockets", val: "148 Matters" },
+      { label: "Active Dockets", val: "148 Cases" },
       { label: "High Court Sync", val: "100% Automated" },
       { label: "Limitation Risks", val: "0 Overdue" },
     ],

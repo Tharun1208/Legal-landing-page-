@@ -101,7 +101,7 @@ export function CaseManagementDashboard() {
     },
     {
       id: "C-102",
-      client: "Tata Power Corporation",
+      client: "Vindhya Energy Corporation",
       caseNum: "Arb. Pet. 88/2026",
       court: "Arbitral Tribunal",
       advocate: "Adv. Rajeshwar Sharma",
@@ -120,7 +120,7 @@ export function CaseManagementDashboard() {
     },
     {
       id: "C-103",
-      client: "Reliance Retail Enterprises",
+      client: "Deccan Retail Enterprises",
       caseNum: "CS(COMM) 512/2026",
       court: "Delhi High Court",
       advocate: "Adv. Vikramaditya Roy",
@@ -158,7 +158,7 @@ export function CaseManagementDashboard() {
     },
     {
       id: "C-105",
-      client: "Godrej Commercial Assets",
+      client: "Sahyadri Commercial Assets",
       caseNum: "SLP(C) 18492/2026",
       court: "Supreme Court of India",
       advocate: "Sr. Adv. Rajeshwar Sharma",
@@ -177,7 +177,7 @@ export function CaseManagementDashboard() {
     },
     {
       id: "C-106",
-      client: "Hindustan Unilever Ltd.",
+      client: "Kaveri Consumer Goods Ltd.",
       caseNum: "FA 244/2026",
       court: "Bombay High Court",
       advocate: "Adv. Meenakshi Sundaram",
@@ -196,7 +196,7 @@ export function CaseManagementDashboard() {
     },
     {
       id: "C-107",
-      client: "Larsen & Toubro EPC",
+      client: "Navaratna Engineering & EPC",
       caseNum: "OMP (COMM) 189/2026",
       court: "Delhi High Court",
       advocate: "Adv. Ananya Roy",
@@ -356,7 +356,7 @@ export function CaseManagementDashboard() {
           <span className="text-[#17324D] font-bold truncate sm:hidden">Case Workspace</span>
           <span className="text-[#17324D] font-bold truncate hidden sm:inline">Client &amp; Case Management Workspace</span>
           <ChevronRight className="size-3 text-slate-400 hidden sm:block shrink-0" />
-          <span className="text-slate-400 text-[11px] hidden sm:inline shrink-0">Matter Records</span>
+          <span className="text-slate-400 text-[11px] hidden sm:inline shrink-0">Case Records</span>
         </div>
         <span className="text-[9.5px] sm:text-[10px] text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded font-mono font-medium shrink-0 whitespace-nowrap">
           Live Directory
@@ -596,7 +596,7 @@ export function CaseManagementDashboard() {
               {/* Matter Taxonomy & Privilege Strip (Completely eliminates any white space) */}
               <div className="p-2 mt-2 rounded-lg bg-slate-50/90 border border-slate-200/80 flex items-center justify-between text-[10px] text-slate-600">
                 <div className="flex items-center gap-1.5 truncate">
-                  <span className="font-semibold text-slate-800">Matter Taxonomy:</span>
+                  <span className="font-semibold text-slate-800">Case Taxonomy:</span>
                   <span className="text-slate-500 font-mono truncate">Commercial &gt; Infrastructure &gt; Section 9 Injunction</span>
                 </div>
                 <span className="shrink-0 font-medium text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/70 text-[9px] font-mono">
@@ -682,7 +682,7 @@ function HearingUpdatesDashboard() {
     {
       id: "H-02",
       caseNum: "Arb. Pet. 88/2026",
-      parties: "Tata Power Corporation",
+      parties: "Vindhya Energy Corporation",
       court: "Arbitral Tribunal",
       hall: "Tribunal A · Justice Rao",
       time: "28 Nov 2026",
@@ -699,7 +699,7 @@ function HearingUpdatesDashboard() {
     {
       id: "H-03",
       caseNum: "CS(COMM) 512/2026",
-      parties: "Reliance Retail Enterprises",
+      parties: "Deccan Retail Enterprises",
       court: "Delhi High Court",
       hall: "Court Hall 3 · Commercial Division",
       time: "02 Dec 2026",
@@ -733,7 +733,7 @@ function HearingUpdatesDashboard() {
     {
       id: "H-05",
       caseNum: "SLP(C) 18421/2026",
-      parties: "Godrej Commercial Assets",
+      parties: "Sahyadri Commercial Assets",
       court: "Supreme Court of India",
       hall: "Court Hall 1 · Hon'ble Chief Justice",
       time: "08 Dec 2026",
@@ -750,7 +750,7 @@ function HearingUpdatesDashboard() {
     {
       id: "H-06",
       caseNum: "FA 244/2026",
-      parties: "Hindustan Unilever Ltd.",
+      parties: "Kaveri Consumer Goods Ltd.",
       court: "Bombay High Court",
       hall: "Court Hall 6 · Appellate Division",
       time: "12 Dec 2026",
@@ -767,7 +767,7 @@ function HearingUpdatesDashboard() {
     {
       id: "H-07",
       caseNum: "OMP(I) 642/2026",
-      parties: "Larsen & Toubro EPC",
+      parties: "Navaratna Engineering & EPC",
       court: "Delhi High Court",
       hall: "Court Hall 8 · Arbitration Bench",
       time: "16 Dec 2026",
@@ -1155,7 +1155,7 @@ function HearingUpdatesDashboard() {
               {/* Matter Taxonomy & Privilege Strip */}
               <div className="p-2 mt-2 rounded-lg bg-slate-50/90 border border-slate-200/80 flex items-center justify-between text-[10px] text-slate-600">
                 <div className="flex items-center gap-1.5 truncate">
-                  <span className="font-semibold text-slate-800">Matter Taxonomy:</span>
+                  <span className="font-semibold text-slate-800">Case Taxonomy:</span>
                   <span className="text-slate-500 font-mono truncate">Judicial Hearings &gt; Daily Cause List Sync &gt; Bench Docket</span>
                 </div>
                 <span className="shrink-0 font-medium text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/70 text-[9px] font-mono">
@@ -1697,7 +1697,7 @@ export function LegalIntelligenceDashboard() {
       lastDate: "14 Oct 2026",
       nextDate: "30 Oct 2026",
       causeListItem: "Item #12 on Supplementary Board",
-      causeListStatus: "Live: Matter Called in Court Hall 4",
+      causeListStatus: "Live: Case Called in Court Hall 4",
       isLiveHearing: true,
       latestOrder:
         "Ad-interim stay on bank guarantee invocation granted till next listing date. Respondent directed to file statement of objections within 2 weeks.",
@@ -1713,7 +1713,7 @@ export function LegalIntelligenceDashboard() {
       caseNum: "CS(COMM) 512/2026",
       caseType: "Commercial Suit",
       bench: "Court Hall 9 · Hon'ble Justice V. K. Rao",
-      petitioner: "Reliance Retail Enterprises",
+      petitioner: "Deccan Retail Enterprises",
       respondent: "Union of India & Anr.",
       stage: "Final Arguments",
       lastDate: "18 Nov 2026",
@@ -1735,7 +1735,7 @@ export function LegalIntelligenceDashboard() {
       caseNum: "Arb. Pet. 88/2026",
       caseType: "Arbitration Petition",
       bench: "Court Hall 12 · Hon'ble Justice M. G. Phadke",
-      petitioner: "Tata Power Corporation",
+      petitioner: "Vindhya Energy Corporation",
       respondent: "EPC Infrastructure Ltd.",
       stage: "Evidence & Deposition",
       lastDate: "04 Nov 2026",
@@ -2222,7 +2222,7 @@ export function LegalIntelligenceDashboard() {
 
                 {/* Parties */}
                 <div className="bg-white p-2 rounded border border-slate-200 text-[9.5px]">
-                  <span className="text-slate-400 uppercase text-[8px] font-bold block">Matter</span>
+                  <span className="text-slate-400 uppercase text-[8px] font-bold block">Case</span>
                   <p className="font-semibold text-slate-800">
                     {currentCase.petitioner} <span className="text-slate-400 font-normal">v.</span> {currentCase.respondent}
                   </p>
@@ -2397,14 +2397,14 @@ function RoleAccessDashboard() {
     "Senior Advocate": {
       badge: "Lead Counsel & Partner",
       counselName: "Adv. Rajeshwar Sharma (Managing Partner)",
-      description: "Full chamber governance to create master matters, access bilingual deeds, and communicate with clients.",
+      description: "Full chamber governance to create master cases, access bilingual deeds, and communicate with clients.",
       privilegeSummary: "Granular Master Chamber Permissions",
     },
     "Junior Advocate": {
       badge: "Associate Drafting Counsel",
       counselName: "Adv. Priya Sharma (Associate Counsel)",
-      description: "Assigned matter drafting, research dossier extraction, and team case channel discussions.",
-      privilegeSummary: "Drafting & Active Matter Permissions",
+      description: "Assigned case drafting, research dossier extraction, and team case channel discussions.",
+      privilegeSummary: "Drafting & Active Case Permissions",
     },
     Intern: {
       badge: "Chamber Legal Intern",
@@ -2418,7 +2418,7 @@ function RoleAccessDashboard() {
     {
       id: "caseCreation",
       name: "Creating the Case",
-      scopeNote: "Create new client files, register case matters & assign advocates",
+      scopeNote: "Create new client files, register case cases & assign advocates",
       icon: Briefcase,
     },
     {
@@ -2784,7 +2784,7 @@ interface ChatChannelItem {
   lastMsg: string;
   time: string;
   type: string;
-  matter: string;
+  case: string;
 }
 
 export function CommunicationDashboard() {
@@ -2808,7 +2808,7 @@ export function CommunicationDashboard() {
       lastMsg: "Draft stay compliance petition ready",
       time: "10:25 AM",
       type: "Group · 4 members",
-      matter: "KAR-HC-2026-0042",
+      case: "KAR-HC-2026-0042",
     },
     {
       id: "CH-2",
@@ -2817,7 +2817,7 @@ export function CommunicationDashboard() {
       lastMsg: "Caveat petition filed before Commercial Bench",
       time: "09:40 AM",
       type: "Direct Counsel",
-      matter: "Arb. Pet. 88/2026",
+      case: "Arb. Pet. 88/2026",
     },
     {
       id: "CH-3",
@@ -2826,7 +2826,7 @@ export function CommunicationDashboard() {
       lastMsg: "Hearing status updated on client dashboard",
       time: "Yesterday",
       type: "Client Portal Chat",
-      matter: "Corporate Litigant",
+      case: "Corporate Litigant",
     },
   ];
 
@@ -3167,7 +3167,7 @@ export function CommunicationDashboard() {
                       return msgs && msgs.length > 0 ? msgs[msgs.length - 1].text : ch.lastMsg;
                     })()}
                   </p>
-                  <span className="text-[8px] font-mono text-emerald-800 block mt-0.5">{ch.matter}</span>
+                  <span className="text-[8px] font-mono text-emerald-800 block mt-0.5">{ch.case}</span>
                 </div>
               );
             })}
@@ -3186,7 +3186,7 @@ export function CommunicationDashboard() {
               <span className="font-bold text-slate-900 text-xs block leading-tight">
                 {currentChannel.name}
               </span>
-              <span className="text-[9px] text-slate-500 font-mono">Matter: {currentChannel.matter}</span>
+              <span className="text-[9px] text-slate-500 font-mono">Case: {currentChannel.case}</span>
             </div>
           </div>
 
@@ -3448,7 +3448,7 @@ const FEATURES: FeatureItem[] = [
 
 export function LegalXFeaturesShowcase() {
   const featureAnchors: Record<string, string[]> = {
-    "feature-01": ["matters", "clients", "case-management"],
+    "feature-01": ["cases", "clients", "case-management"],
     "feature-02": ["hearings", "dates", "calendar"],
     "feature-03": ["documents", "ocr", "document-ocr"],
     "feature-04": ["ecourts", "intelligence", "live-sync"],

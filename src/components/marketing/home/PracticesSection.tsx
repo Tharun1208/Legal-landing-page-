@@ -7,7 +7,7 @@ export function PracticesSection() {
   return (
     <FeaturesGrid
       title="The tools your firm uses every day, connected in one workspace."
-      subtitle="Stop switching between case lists, calendars, folders, messages, and spreadsheets. Zobay Legal keeps the work connected to the matter."
+      subtitle="Stop switching between case lists, calendars, folders, messages, and spreadsheets. Zobay Legal keeps the work connected to the case."
     />
   );
 }

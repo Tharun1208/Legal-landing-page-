@@ -26,7 +26,7 @@ export function PartnersSection() {
             The partner you hire is the one you get.
           </h2>
           <p className="font-general text-[15px] sm:text-[16px] text-[#1c130c]/70 leading-relaxed">
-            No handoffs to unbilled associates. A partner leads every matter and remains your first point of contact.
+            No handoffs to unbilled associates. A partner leads every case and remains your first point of contact.
           </p>
         </motion.div>
 

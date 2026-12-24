@@ -23,7 +23,7 @@ export function HomePortalsSection() {
           </h2>
 
           <p className="text-base sm:text-lg text-[#657078] leading-relaxed max-w-2xl mx-auto">
-            Your team gets the full operating workspace. Clients see only the matters, hearings, documents, and updates meant for them.
+            Your team gets the full operating workspace. Clients see only the cases, hearings, documents, and updates meant for them.
           </p>
         </div>
 
@@ -42,7 +42,7 @@ export function HomePortalsSection() {
               <div className="relative aspect-[16/9] w-full rounded-md overflow-hidden bg-stone-100 border border-[#D8DDD9]">
                 <img
                   src="/images/landing/for-law-firms-dashboard.jpg"
-                  alt="Zobay Legal Firm Portal Dashboard - Full matter oversight"
+                  alt="Zobay Legal Firm Portal Dashboard - Full case oversight"
                   className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
               </div>
@@ -55,14 +55,14 @@ export function HomePortalsSection() {
                   Firm Portal
                 </h3>
                 <p className="text-xs sm:text-sm text-[#657078] leading-relaxed mt-2">
-                  Manage matters, team assignments, deadlines, hearings, documents, communication, and access from one firm workspace.
+                  Manage cases, team assignments, deadlines, hearings, documents, communication, and access from one firm workspace.
                 </p>
               </div>
             </div>
 
             <div className="pt-6 mt-4 border-t border-[#D8DDD9]">
               <Link
-                href="/features#matters"
+                href="/features#cases"
                 className="inline-flex items-center gap-2 text-sm font-semibold text-[#17324D] hover:text-[#10263B] group cursor-pointer"
               >
                 <span>Explore the Firm Portal</span>
@@ -97,7 +97,7 @@ export function HomePortalsSection() {
                   Client Portal
                 </h3>
                 <p className="text-xs sm:text-sm text-[#657078] leading-relaxed mt-2">
-                  Give clients a secure, focused place to view their matters, upcoming hearings, shared files, and firm updates.
+                  Give clients a secure, focused place to view their cases, upcoming hearings, shared files, and firm updates.
                 </p>
               </div>
             </div>

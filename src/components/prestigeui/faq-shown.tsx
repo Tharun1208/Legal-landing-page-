@@ -390,7 +390,7 @@ function EcourtsPreview({ active = true }: { active?: boolean }) {
   const [isSuccess, setIsSuccess] = useState(false);
 
   return (
-    <PreviewFrame crumb={["Zobay", "Matters", "Aarav v. State"]} initials="PS">
+    <PreviewFrame crumb={["Zobay", "Cases", "Aarav v. State"]} initials="PS">
       <div className="mb-3 flex items-start justify-between gap-3">
         <div>
           <div className="text-[13px] font-semibold text-[#111820]">Aarav v. State</div>
@@ -422,7 +422,7 @@ function EcourtsPreview({ active = true }: { active?: boolean }) {
       <div className="mt-3 flex items-center justify-between border-t border-stone-100 pt-3">
         <div className="flex items-center gap-1.5 text-[10px] text-stone-400">
           <Link2 className="size-3" aria-hidden="true" />
-          Updates flow straight into matter timeline.
+          Updates flow straight into case timeline.
         </div>
         <HighlightButton
           active={active}
@@ -518,7 +518,7 @@ function PortalPreview({ active = true }: { active?: boolean }) {
 }
 
 const MINI_PLANS = [
-  { name: "Starter", price: "₹2,499", note: "Matters, clients, hearings", active: false },
+  { name: "Starter", price: "₹2,499", note: "Cases, clients, hearings", active: false },
   { name: "Professional", price: "₹4,999", note: "eCourts sync + OCR", active: true },
   { name: "Enterprise", price: "Custom", note: "Multi-office governance", active: false },
 ];
@@ -587,7 +587,7 @@ function ExportPreview({ active = true }: { active?: boolean }) {
   const [isSuccess, setIsSuccess] = useState(false);
 
   const rows = [
-    { label: "Matters & case history", format: "CSV" },
+    { label: "Cases & hearing history", format: "CSV" },
     { label: "Clients & contacts", format: "CSV" },
     { label: "Documents & orders", format: "ZIP" },
   ];
@@ -675,7 +675,7 @@ const DEFAULT_ITEMS: FaqShownItem[] = [
     id: "trial",
     question: "Can I try it before I pay?",
     answer:
-      "Yes. Every plan starts with a 14-day free trial — no credit card, no sales call. Create your workspace, add a matter, and invite the team. Keep going only if it fits how your firm works.",
+      "Yes. Every plan starts with a 14-day free trial — no credit card, no sales call. Create your workspace, add a case, and invite the team. Keep going only if it fits how your firm works.",
     link: { label: "Compare plans", href: "/pricing" },
   },
   {
@@ -689,28 +689,28 @@ const DEFAULT_ITEMS: FaqShownItem[] = [
     id: "ecourts",
     question: "How does eCourts sync work?",
     answer:
-      "Link a matter to its CNR number once. Zobay Legal then pulls cause lists, listing changes, hearing dates, and uploaded orders into the matter timeline automatically, so nobody checks five portals every morning.",
+      "Link a case to its CNR number once. Zobay Legal then pulls cause lists, listing changes, hearing dates, and uploaded orders into the case timeline automatically, so nobody checks five portals every morning.",
     link: { label: "eCourts sync", href: "/features" },
   },
   {
     id: "portal",
     question: "Can clients see our internal notes?",
     answer:
-      "No. The Client Portal is a separate, authenticated view showing only the matters, hearings, and documents you explicitly share. Drafts, internal notes, and matter discussions stay inside the firm workspace.",
+      "No. The Client Portal is a separate, authenticated view showing only the cases, hearings, and documents you explicitly share. Drafts, internal notes, and case discussions stay inside the firm workspace.",
     link: { label: "Client portal", href: "/features" },
   },
   {
     id: "pricing",
     question: "How does pricing work?",
     answer:
-      "Plans are billed per user, per month, with an annual option that saves 20%. Starter covers matters, clients, hearings, and documents; Professional adds eCourts sync, OCR intelligence, and team permissions.",
+      "Plans are billed per user, per month, with an annual option that saves 20%. Starter covers cases, clients, hearings, and documents; Professional adds eCourts sync, OCR intelligence, and team permissions.",
     link: { label: "See pricing", href: "/pricing" },
   },
   {
     id: "export",
     question: "Can I export my data?",
     answer:
-      "Anytime. Export matters, clients, and documents from Settings → Data. Data is hosted in India, encrypted at rest, and every access is written to an immutable audit log.",
+      "Anytime. Export cases, clients, and documents from Settings → Data. Data is hosted in India, encrypted at rest, and every access is written to an immutable audit log.",
     link: { label: "Data & security", href: "/about#security" },
   },
 ];

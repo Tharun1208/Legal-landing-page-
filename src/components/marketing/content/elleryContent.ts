@@ -104,10 +104,10 @@ export const ELLERY_CONTENT = {
   hero: {
     watermark: "ZOBAY LEGAL",
     headlineLine1: "The legal workspace",
-    headlineLine2: "built around your firm’s matters.",
+    headlineLine2: "built around your firm’s cases.",
     partnersLabel: "Firm portal ·\nBuilt for Indian law firms",
     verdictStats: "Manage cases, clients, hearings, documents, eCourts updates, and collaboration in one connected workspace.",
-    lede: "Set up your firm in minutes. Invite your team when you’re ready. Everything around a matter stays connected, from the first client record to the next hearing.",
+    lede: "Set up your firm in minutes. Invite your team when you’re ready. Everything around a case stays connected, from the first client record to the next hearing.",
     primaryCta: "Start free",
     secondaryCta: "See the platform",
     statueImage: "/images/landing/hero/statue.webp",
@@ -118,7 +118,7 @@ export const ELLERY_CONTENT = {
       "/images/landing/partners/avatar4.webp",
     ],
     chips: [
-      { name: "Cases & matters", href: "/features" },
+      { name: "Cases & briefs", href: "/features" },
       { name: "Clients & relationships", href: "/features#clients" },
       { name: "Hearings & deadlines", href: "/features" },
     ],
@@ -128,9 +128,9 @@ export const ELLERY_CONTENT = {
     kicker: "01 / One workspace",
     title: "Less switching. More legal work.",
     paragraphs: [
-      "Everything around a matter stays connected, from the first client record to the next hearing.",
-      "Zobay Legal brings the people, records, deadlines, and decisions around every matter into one clear view.",
-      "Give your team a complete workspace while clients get a simple, secure view of the matters and updates that belong to them.",
+      "Everything around a case stays connected, from the first client record to the next hearing.",
+      "Zobay Legal brings the people, records, deadlines, and decisions around every case into one clear view.",
+      "Give your team a complete workspace while clients get a simple, secure view of the cases and updates that belong to them.",
     ],
     photos: [
       {
@@ -143,7 +143,7 @@ export const ELLERY_CONTENT = {
       },
     ],
     stats: [
-      { num: "24", label: "Active matters" },
+      { num: "24", label: "Active cases" },
       { num: "06", label: "Hearings this week" },
       { num: "03", label: "Critical deadlines" },
       { num: "100%", label: "Firm-scoped data" },
@@ -155,27 +155,27 @@ export const ELLERY_CONTENT = {
       id: "matters",
       slug: "matters",
       number: "01",
-      name: "Matters & Cases",
+      name: "Cases & Briefs",
       feeBadge: "Starter",
-      headline: "Organize legal matters and cases in one connected truth.",
+      headline: "Organize legal cases and briefs in one connected truth.",
       summary: "Maintain complete case information, track case status and progress, and keep team assignments, milestones, and history together.",
-      leads: "Matter Workspace · Case Timeline",
+      leads: "Case Workspace · Case Timeline",
       feeModel: "Included in Starter",
       image: "/images/landing/practices/practice_trials.webp",
       whatWeHandle: [
-        "Organize legal matters and cases",
+        "Organize legal cases and briefs",
         "Maintain case information and parties",
         "Track case status and progress",
-        "Confidential and restricted matter access",
+        "Confidential and restricted case access",
       ],
       whenClientsCallUs: [
         "Case records are scattered across physical diaries and folders",
-        "Teams need a single timeline for every matter",
-        "Partners want visibility into matter progress without status meetings",
+        "Teams need a single timeline for every case",
+        "Partners want visibility into case progress without status meetings",
       ],
       representativeResults: [
-        "Complete matter history from intake to resolution",
-        "Role-based access control for restricted matters",
+        "Complete case history from intake to resolution",
+        "Role-based access control for restricted cases",
       ],
     },
     {
@@ -184,7 +184,7 @@ export const ELLERY_CONTENT = {
       number: "02",
       name: "Clients & Relationships",
       feeBadge: "Starter",
-      headline: "Manage client information and connect clients with their matters.",
+      headline: "Manage client information and connect clients with their cases.",
       summary: "Maintain client profiles and relationships, link every engagement to its client record, and provide secure Client Portal access.",
       leads: "Client Directory · Client Portal",
       feeModel: "Included in Starter",
@@ -192,16 +192,16 @@ export const ELLERY_CONTENT = {
       whatWeHandle: [
         "Manage client information",
         "Maintain client profiles and relationships",
-        "Connect clients with their matters",
+        "Connect clients with their cases",
         "Simple, secure Client Portal view",
       ],
       whenClientsCallUs: [
         "Client details live in spreadsheets and separate email threads",
         "Clients ask for updates on hearings and shared documents",
-        "Firms need to link multiple matters under one client",
+        "Firms need to link multiple cases under one client",
       ],
       representativeResults: [
-        "Unified client directory linked to active matters",
+        "Unified client directory linked to active cases",
         "Dedicated Client Portal for transparent updates",
       ],
     },
@@ -228,7 +228,7 @@ export const ELLERY_CONTENT = {
         "Firms want to track statutory deadlines reliably",
       ],
       representativeResults: [
-        "Centralized hearing calendar across all matters",
+        "Centralized hearing calendar across all cases",
         "Clear visibility into critical deadlines",
       ],
     },
@@ -239,12 +239,12 @@ export const ELLERY_CONTENT = {
       name: "Documents & Intelligence",
       feeBadge: "Professional",
       headline: "Organize legal documents with built-in intelligence.",
-      summary: "Upload, search, OCR, translate, review, and report on case documents without leaving the matter workspace.",
+      summary: "Upload, search, OCR, translate, review, and report on case documents without leaving the case workspace.",
       leads: "OCR · Legal Intelligence",
       feeModel: "Included in Professional",
       image: "/images/landing/practices/practice_ip.webp",
       whatWeHandle: [
-        "Organize legal documents by matter",
+        "Organize legal documents by case",
         "Manage document-related workflows",
         "OCR text extraction and search",
         "Document translation, review, and reporting",
@@ -252,11 +252,11 @@ export const ELLERY_CONTENT = {
       whenClientsCallUs: [
         "Scanned court orders and pleadings are unsearchable",
         "Teams spend hours reviewing and translating lengthy filings",
-        "Firms need matter-linked document repositories",
+        "Firms need case-linked document repositories",
       ],
       representativeResults: [
         "Instant search across OCR-processed court orders",
-        "Integrated document intelligence inside every matter",
+        "Integrated document intelligence inside every case",
       ],
     },
     {
@@ -266,7 +266,7 @@ export const ELLERY_CONTENT = {
       name: "eCourts & Research",
       feeBadge: "Professional",
       headline: "Access relevant court-related information directly.",
-      summary: "Connect matters to eCourts updates, track CNR case status, and surface relevant court-related information in one place.",
+      summary: "Connect cases to eCourts updates, track CNR case status, and surface relevant court-related information in one place.",
       leads: "eCourts Sync · CNR Tracking",
       feeModel: "Included in Professional",
       image: "/images/landing/practices/practice_investigations.webp",
@@ -279,10 +279,10 @@ export const ELLERY_CONTENT = {
       whenClientsCallUs: [
         "Advocates manually check multiple court portals daily",
         "Order updates are delayed or missed",
-        "Firms want eCourts updates synced to their matters",
+        "Firms want eCourts updates synced to their cases",
       ],
       representativeResults: [
-        "Live eCourts sync inside the matter timeline",
+        "Live eCourts sync inside the case timeline",
         "Reduced manual portal checking for advocates",
       ],
     },
@@ -293,31 +293,31 @@ export const ELLERY_CONTENT = {
       name: "Firm Operations",
       feeBadge: "Firm-wide",
       headline: "Support organized, accountable law firm operations.",
-      summary: "Run your practice with firm-scoped data, role-based permissions, restricted matters, audit history, and team collaboration.",
+      summary: "Run your practice with firm-scoped data, role-based permissions, restricted cases, audit history, and team collaboration.",
       leads: "Role Permissions · Audit Trail",
       feeModel: "Firm-wide Governance",
       image: "/images/landing/practices/practice_deals.webp",
       whatWeHandle: [
         "Role-based permissions and access control",
-        "Firm-scoped data and restricted matters",
+        "Firm-scoped data and restricted cases",
         "Audit history and activity tracking",
         "Internal team collaboration and communication",
       ],
       whenClientsCallUs: [
         "Growing firms need structured access for partners, associates, and interns",
-        "Sensitive matters require restricted member access",
+        "Sensitive cases require restricted member access",
         "Administrators need clear audit trails",
       ],
       representativeResults: [
         "Granular role-based access across the firm",
-        "Complete audit history for matter security",
+        "Complete audit history for case security",
       ],
     },
   ] as PracticeArea[],
 
   pricing: {
     kicker: "Firm portal · Wednesday, 20 Nov 2026",
-    title: "The legal workspace built around your firm’s matters.",
+    title: "The legal workspace built around your firm’s cases.",
     desc: "Manage cases, clients, hearings, documents, eCourts updates, and collaboration in one connected workspace for Indian law firms. Set up your firm in minutes. Invite your team when you’re ready.",
     schedulerTitle: "Firm portal · Wednesday, 20 Nov 2026",
     schedulerSubtitle: "Good morning, Priya — Overview · Cases · Clients · Calendar · Documents · Communication",
@@ -329,7 +329,7 @@ export const ELLERY_CONTENT = {
     scheduleATitle: "Good morning, Priya",
     scheduleASubtitle: "Firm portal · Overview",
     fixedFees: [
-      { service: "Active matters", amount: "24" },
+      { service: "Active cases", amount: "24" },
       { service: "Hearings this week", amount: "06" },
       { service: "Critical deadlines", amount: "03" },
       { service: "Aarav v. State", amount: "Hearing · 30 Oct" },
@@ -408,7 +408,7 @@ export const ELLERY_CONTENT = {
   partners: {
     kicker: "Senior Counsel",
     title: "The partner you hire is the one you get.",
-    desc: "No handoffs to unbilled associates. A partner leads every matter and remains your first point of contact.",
+    desc: "No handoffs to unbilled associates. A partner leads every case and remains your first point of contact.",
     roster: [
       {
         id: "p1",
@@ -512,7 +512,7 @@ export const ELLERY_CONTENT = {
       {
         id: "faq-1",
         question: "What does a first conversation cost?",
-        answer: "Nothing. After the conflict check, the partner who would lead your matter spends up to 30 minutes with you on the phone or in person. If we can help, you get a written engagement letter with scope and a fee estimate before any billable work starts.",
+        answer: "Nothing. After the conflict check, the partner who would lead your case spends up to 30 minutes with you on the phone or in person. If we can help, you get a written engagement letter with scope and a fee estimate before any billable work starts.",
       },
       {
         id: "faq-2",
@@ -527,7 +527,7 @@ export const ELLERY_CONTENT = {
       {
         id: "faq-4",
         question: "Will I deal with a partner or be passed to juniors?",
-        answer: "A partner leads every matter and is your first call. Associates do the work that should cost less, under that partner’s supervision, and you will know who they are from the first week.",
+        answer: "A partner leads every case and is your first call. Associates do the work that should cost less, under that partner’s supervision, and you will know who they are from the first week.",
       },
       {
         id: "faq-5",
@@ -540,8 +540,8 @@ export const ELLERY_CONTENT = {
   conflictCheck: {
     kicker: "03 / Built for trust",
     title: "Control is part of the product.",
-    desc: "Firm-scoped data, role-based permissions, restricted matters, audit history, and secure document access.",
-    timelineTitle: "Case access · Restricted matter · NY-2026-0042",
+    desc: "Firm-scoped data, role-based permissions, restricted cases, audit history, and secure document access.",
+    timelineTitle: "Case access · Restricted case · NY-2026-0042",
     steps: [
       {
         time: "Lead counsel",
@@ -551,7 +551,7 @@ export const ELLERY_CONTENT = {
       {
         time: "Junior advocate",
         title: "Arjun Mehta",
-        desc: "Permitted member with matter-scoped workspace and hearing access.",
+        desc: "Permitted member with case-scoped workspace and hearing access.",
       },
       {
         time: "Intern",

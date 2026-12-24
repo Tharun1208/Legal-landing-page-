@@ -21,7 +21,7 @@ export function HomeSecuritySection() {
           </h2>
 
           <p className="text-base sm:text-lg text-[#657078] leading-relaxed max-w-2xl mx-auto">
-            Control who can see a matter, document, task, or client update. Keep an activity history for important changes.
+            Control who can see a case, document, task, or client update. Keep an activity history for important changes.
           </p>
         </div>
 
@@ -38,7 +38,7 @@ export function HomeSecuritySection() {
                 </span>
               </div>
               <p className="text-xs sm:text-sm text-[#657078] leading-relaxed">
-                Information security management controls for protecting firm and matter data.
+                Information security management controls for protecting firm and case data.
               </p>
             </div>
 
@@ -77,7 +77,7 @@ export function HomeSecuritySection() {
               <div>
                 <div className="flex items-center justify-between pb-3 border-b border-[#D8DDD9] text-xs font-semibold text-[#111820]">
                   <span>Role Access Matrix</span>
-                  <span className="text-[10px] font-normal text-[#657078]">Matter-scoped permissions</span>
+                  <span className="text-[10px] font-normal text-[#657078]">Case-scoped permissions</span>
                 </div>
 
                 <div className="mt-4 divide-y divide-[#D8DDD9]/70 text-xs">
