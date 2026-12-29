@@ -8,23 +8,216 @@ import { Container } from "@/components/marketing/common/Container";
 
 const framerEase = [0.22, 1, 0.36, 1] as const;
 
-const BAR_HEIGHTS = ["40%", "62%", "48%", "78%", "100%"];
-const WAVE_HEIGHTS = [
-  "35%",
-  "70%",
-  "50%",
-  "90%",
-  "60%",
-  "80%",
-  "40%",
-  "95%",
-  "65%",
-  "45%",
-  "85%",
-  "55%",
-  "35%",
-  "75%",
+const LEDGER_STATES = [
+  {
+    invoice: "Invoice 0148",
+    status: "GST ready",
+    bars: ["40%", "62%", "48%", "78%", "100%"],
+    note: "Books ready for your CA",
+  },
+  {
+    invoice: "Invoice 0149",
+    status: "Paid · UPI",
+    bars: ["55%", "74%", "64%", "92%", "84%"],
+    note: "Payment matched to invoice",
+  },
+  {
+    invoice: "GSTR-1",
+    status: "Reconciled",
+    bars: ["48%", "82%", "70%", "88%", "96%"],
+    note: "Monthly ledger exported",
+  },
 ];
+
+const VOICE_STATES = [
+  {
+    label: "Customer call",
+    duration: "02:14",
+    scale: [0.35, 0.7, 0.5, 0.9, 0.6, 0.8, 0.4, 0.95, 0.65, 0.45, 0.85, 0.55, 0.35, 0.75],
+    note: "Notes saved after the call",
+  },
+  {
+    label: "Kannada · EN",
+    duration: "01:48",
+    scale: [0.6, 0.45, 0.85, 0.55, 0.95, 0.5, 0.75, 0.4, 0.85, 0.65, 0.5, 0.9, 0.6, 0.45],
+    note: "Translated to English summary",
+  },
+  {
+    label: "Hindi · EN",
+    duration: "03:06",
+    scale: [0.45, 0.85, 0.6, 0.45, 0.75, 0.95, 0.55, 0.7, 0.45, 0.85, 0.6, 0.5, 0.8, 0.65],
+    note: "Action items sent to team",
+  },
+];
+
+function LedgersMiniPreview() {
+  const [activeIdx, setActiveIdx] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % LEDGER_STATES.length);
+    }, 2400);
+    return () => clearInterval(id);
+  }, []);
+
+  const current = LEDGER_STATES[activeIdx];
+
+  return (
+    <div className="relative h-[210px] overflow-hidden border-b border-[#D8DDD9]">
+      <div
+        className="absolute -inset-2.5"
+        style={{ background: "linear-gradient(135deg, #F1E6D6 0%, #E3CDAA 100%)" }}
+      />
+      <svg
+        className="absolute inset-0 h-full w-full"
+        viewBox="0 0 300 210"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <g fill="none" stroke="#B48652" opacity=".25">
+          <path d="M0 150 Q80 110 150 135 T300 90" />
+          <path d="M0 175 Q80 135 150 160 T300 115" />
+        </g>
+      </svg>
+      <span className="absolute right-3.5 top-3.5 z-[3] inline-flex items-center rounded-full border border-[#D8DDD9] bg-[#F6F5F0] px-2.5 py-[3px] text-[11px] font-medium text-[#B48652]">
+        Coming soon
+      </span>
+      <div className="absolute left-[22px] top-11 z-[2] w-[178px] rounded-lg bg-white px-3 py-2.5 text-[11px] text-[#111820] shadow-[0_10px_24px_-8px_rgba(17,24,32,0.35)]">
+        <div className="flex justify-between gap-2.5 py-[3px]">
+          <AnimatePresence mode="wait">
+            <motion.span
+              key={current.invoice}
+              initial={{ opacity: 0, y: 3 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -3 }}
+              transition={{ duration: 0.2, ease: framerEase }}
+              className="text-[#657078]"
+            >
+              {current.invoice}
+            </motion.span>
+          </AnimatePresence>
+          <AnimatePresence mode="wait">
+            <motion.span
+              key={current.status}
+              initial={{ opacity: 0, y: 3 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -3 }}
+              transition={{ duration: 0.2, ease: framerEase }}
+              className="font-semibold text-[#B48652]"
+            >
+              {current.status}
+            </motion.span>
+          </AnimatePresence>
+        </div>
+        <div className="mt-1.5 flex h-[58px] items-end gap-[5px]">
+          {current.bars.map((h, i) => (
+            <motion.i
+              key={i}
+              animate={{ height: h }}
+              transition={{ duration: 0.45, delay: i * 0.04, ease: framerEase }}
+              className={`flex-1 rounded-t-[3px] ${
+                i === (activeIdx + 4) % 5 ? "bg-[#B48652]" : "bg-[#17324D]"
+              }`}
+            />
+          ))}
+        </div>
+      </div>
+      <div className="absolute bottom-[22px] right-5 z-[2] flex items-center gap-2 overflow-hidden rounded-lg bg-white px-[11px] py-2 text-[11px] text-[#111820] shadow-[0_10px_24px_-8px_rgba(17,24,32,0.35)]">
+        <Check className="size-3.5 shrink-0 text-[#B48652]" strokeWidth={2.2} aria-hidden="true" />
+        <AnimatePresence mode="wait">
+          <motion.span
+            key={activeIdx}
+            initial={{ opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.25, ease: framerEase }}
+            className="whitespace-nowrap"
+          >
+            {current.note}
+          </motion.span>
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
+
+function VoiceMiniPreview() {
+  const [activeIdx, setActiveIdx] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % VOICE_STATES.length);
+    }, 2400);
+    return () => clearInterval(id);
+  }, []);
+
+  const current = VOICE_STATES[activeIdx];
+
+  return (
+    <div className="relative h-[210px] overflow-hidden border-b border-[#D8DDD9]">
+      <div
+        className="absolute -inset-2.5"
+        style={{ background: "linear-gradient(135deg, #E8EFF3 0%, #C9D8E2 100%)" }}
+      />
+      <svg
+        className="absolute inset-0 h-full w-full"
+        viewBox="0 0 300 210"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <g fill="none" stroke="#17324D" opacity=".14">
+          <circle cx="60" cy="170" r="80" />
+          <circle cx="60" cy="170" r="55" />
+          <circle cx="60" cy="170" r="30" />
+        </g>
+      </svg>
+      <span className="absolute right-3.5 top-3.5 z-[3] inline-flex items-center rounded-full border border-[#D8DDD9] bg-[#F6F5F0] px-2.5 py-[3px] text-[11px] font-medium text-[#B48652]">
+        Coming soon
+      </span>
+      <div className="absolute left-[22px] top-11 z-[2] w-[184px] rounded-lg bg-white px-3 py-2.5 text-[11px] text-[#111820] shadow-[0_10px_24px_-8px_rgba(17,24,32,0.35)]">
+        <div className="flex justify-between gap-2.5 py-[3px]">
+          <AnimatePresence mode="wait">
+            <motion.span
+              key={current.label}
+              initial={{ opacity: 0, y: 3 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -3 }}
+              transition={{ duration: 0.2, ease: framerEase }}
+            >
+              {current.label}
+            </motion.span>
+          </AnimatePresence>
+          <span className="font-mono text-[#657078]">{current.duration}</span>
+        </div>
+        <div className="mt-1.5 flex h-[34px] items-center gap-[3px]">
+          {current.scale.map((factor, i) => (
+            <motion.i
+              key={i}
+              animate={{ height: `${Math.round(factor * 100)}%` }}
+              transition={{ duration: 0.4, delay: i * 0.025, ease: framerEase }}
+              className={`w-[3px] rounded-xs ${i % 4 === 1 ? "bg-[#B48652]" : "bg-[#17324D]"}`}
+            />
+          ))}
+        </div>
+      </div>
+      <div className="absolute bottom-[22px] right-5 z-[2] flex items-center gap-2 overflow-hidden rounded-lg bg-white px-[11px] py-2 text-[11px] text-[#111820] shadow-[0_10px_24px_-8px_rgba(17,24,32,0.35)]">
+        <Check className="size-3.5 shrink-0 text-[#B48652]" strokeWidth={2.2} aria-hidden="true" />
+        <AnimatePresence mode="wait">
+          <motion.span
+            key={activeIdx}
+            initial={{ opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.25, ease: framerEase }}
+            className="whitespace-nowrap"
+          >
+            {current.note}
+          </motion.span>
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
 
 function NotifyFoot({ product }: { product: string }) {
   const [step, setStep] = useState<"idle" | "form" | "done">("idle");
@@ -262,45 +455,7 @@ export function ZobayFamilySection() {
 
           {/* ZOBAY LEDGERS */}
           <FamilyCard>
-            <div className="relative h-[210px] overflow-hidden border-b border-[#D8DDD9]">
-              <div
-                className="absolute -inset-2.5"
-                style={{ background: "linear-gradient(135deg, #F1E6D6 0%, #E3CDAA 100%)" }}
-              />
-              <svg
-                className="absolute inset-0 h-full w-full"
-                viewBox="0 0 300 210"
-                preserveAspectRatio="xMidYMid slice"
-                aria-hidden="true"
-              >
-                <g fill="none" stroke="#B48652" opacity=".25">
-                  <path d="M0 150 Q80 110 150 135 T300 90" />
-                  <path d="M0 175 Q80 135 150 160 T300 115" />
-                </g>
-              </svg>
-              <span className="absolute right-3.5 top-3.5 z-[3] inline-flex items-center rounded-full border border-[#D8DDD9] bg-[#F6F5F0] px-2.5 py-[3px] text-[11px] font-medium text-[#B48652]">
-                Coming soon
-              </span>
-              <div className="absolute left-[22px] top-11 z-[2] w-[170px] rounded-lg bg-white px-3 py-2.5 text-[11px] text-[#111820] shadow-[0_10px_24px_-8px_rgba(17,24,32,0.35)]">
-                <div className="flex justify-between gap-2.5 py-[3px]">
-                  <span className="text-[#657078]">Invoice 0148</span>
-                  <span className="font-semibold text-[#B48652]">GST ready</span>
-                </div>
-                <div className="mt-1.5 flex h-[58px] items-end gap-[5px]">
-                  {BAR_HEIGHTS.map((h, i) => (
-                    <i
-                      key={i}
-                      style={{ height: h }}
-                      className="flex-1 rounded-t-[3px] bg-[#17324D] last:bg-[#B48652]"
-                    />
-                  ))}
-                </div>
-              </div>
-              <div className="absolute bottom-[22px] right-5 z-[2] flex items-center gap-2 rounded-lg bg-white px-[11px] py-2 text-[11px] text-[#111820] shadow-[0_10px_24px_-8px_rgba(17,24,32,0.35)]">
-                <Check className="size-3.5 text-[#B48652]" strokeWidth={2.2} aria-hidden="true" />
-                <span>Books ready for your CA</span>
-              </div>
-            </div>
+            <LedgersMiniPreview />
 
             <div className="flex flex-1 flex-col px-6 pb-[22px]">
               <div className="relative z-[4] -mt-[26px] mb-3.5 grid size-[52px] place-items-center overflow-hidden rounded-xl border border-[#D8DDD9] bg-white shadow-[0_6px_16px_-6px_rgba(17,24,32,0.25)]">
@@ -339,46 +494,7 @@ export function ZobayFamilySection() {
 
           {/* ZOBAY VOICE */}
           <FamilyCard>
-            <div className="relative h-[210px] overflow-hidden border-b border-[#D8DDD9]">
-              <div
-                className="absolute -inset-2.5"
-                style={{ background: "linear-gradient(135deg, #E8EFF3 0%, #C9D8E2 100%)" }}
-              />
-              <svg
-                className="absolute inset-0 h-full w-full"
-                viewBox="0 0 300 210"
-                preserveAspectRatio="xMidYMid slice"
-                aria-hidden="true"
-              >
-                <g fill="none" stroke="#17324D" opacity=".14">
-                  <circle cx="60" cy="170" r="80" />
-                  <circle cx="60" cy="170" r="55" />
-                  <circle cx="60" cy="170" r="30" />
-                </g>
-              </svg>
-              <span className="absolute right-3.5 top-3.5 z-[3] inline-flex items-center rounded-full border border-[#D8DDD9] bg-[#F6F5F0] px-2.5 py-[3px] text-[11px] font-medium text-[#B48652]">
-                Coming soon
-              </span>
-              <div className="absolute left-[22px] top-11 z-[2] w-[180px] rounded-lg bg-white px-3 py-2.5 text-[11px] text-[#111820] shadow-[0_10px_24px_-8px_rgba(17,24,32,0.35)]">
-                <div className="flex justify-between gap-2.5 py-[3px]">
-                  <span>Customer call</span>
-                  <span className="text-[#657078]">02:14</span>
-                </div>
-                <div className="mt-1.5 flex h-[34px] items-center gap-[3px]">
-                  {WAVE_HEIGHTS.map((height, i) => (
-                    <i
-                      key={i}
-                      style={{ height }}
-                      className="w-[3px] rounded-xs bg-[#17324D]"
-                    />
-                  ))}
-                </div>
-              </div>
-              <div className="absolute bottom-[22px] right-5 z-[2] flex items-center gap-2 rounded-lg bg-white px-[11px] py-2 text-[11px] text-[#111820] shadow-[0_10px_24px_-8px_rgba(17,24,32,0.35)]">
-                <Check className="size-3.5 text-[#B48652]" strokeWidth={2.2} aria-hidden="true" />
-                <span>Notes saved after the call</span>
-              </div>
-            </div>
+            <VoiceMiniPreview />
 
             <div className="flex flex-1 flex-col px-6 pb-[22px]">
               <div className="relative z-[4] -mt-[26px] mb-3.5 grid size-[52px] place-items-center rounded-xl border border-[#D8DDD9] bg-white shadow-[0_6px_16px_-6px_rgba(17,24,32,0.25)]">

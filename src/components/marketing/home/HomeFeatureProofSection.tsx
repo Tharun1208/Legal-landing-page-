@@ -135,12 +135,12 @@ function StackedFeatureCard({
           {/* Content Column */}
           <div
             className={cn(
-              "lg:col-span-5 space-y-5 text-left order-1",
+              "lg:col-span-5 text-left order-1",
               isEven ? "lg:order-1" : "lg:order-2"
             )}
           >
-            <div className="space-y-3">
-              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652] block">
+            <div>
+              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652] block mb-3">
                 {feature.categoryLabel}
               </span>
 
@@ -148,13 +148,13 @@ function StackedFeatureCard({
                 {feature.headline}
               </h2>
 
-              <p className="text-sm sm:text-[15.5px] text-[#657078] leading-relaxed font-normal">
+              <p className="mt-6 text-sm sm:text-[15.5px] text-[#657078] leading-relaxed font-normal">
                 {feature.description}
               </p>
             </div>
 
             {/* Three Feature Highlights */}
-            <div className="space-y-2.5 pt-1">
+            <div className="mt-3 space-y-2.5">
               {feature.highlights.map((highlight, idx) => (
                 <div
                   key={idx}
@@ -166,20 +166,14 @@ function StackedFeatureCard({
               ))}
             </div>
 
-            {/* Action Buttons */}
-            <div className="pt-2 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
+            {/* Action Button */}
+            <div className="mt-4 flex items-center">
               <Link
                 href="/auth/signup"
-                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 w-full sm:w-auto sm:min-w-[156px] h-10 bg-[#17324D] hover:bg-[#102438] text-white text-xs sm:text-sm font-semibold px-3 sm:px-5 rounded-lg shadow-2xs transition-all cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 h-11 bg-[#17324D] hover:bg-[#10263B] text-white text-sm font-medium px-6 rounded-md shadow-sm transition-all cursor-pointer whitespace-nowrap group"
               >
                 <span>Start free</span>
-                <ArrowRight className="size-3.5 text-white shrink-0" />
-              </Link>
-              <Link
-                href="/features"
-                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 w-full sm:w-auto sm:min-w-[156px] h-10 border border-[#D8DDD9] hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-semibold px-3 sm:px-5 rounded-lg transition-all cursor-pointer whitespace-nowrap"
-              >
-                <span>See all features</span>
+                <ArrowRight className="size-4 text-white shrink-0 transition-transform group-hover:translate-x-0.5" />
               </Link>
             </div>
           </div>
@@ -226,15 +220,15 @@ export function HomeFeatureProofSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.75, ease: framerEase }}
-          className="text-center max-w-3xl mx-auto px-6 pb-12 sm:pb-14 space-y-3"
+          className="text-center max-w-3xl mx-auto px-6 pb-12 sm:pb-14"
         >
-          <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652]">
+          <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652] mb-3">
             What you get
           </div>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-[44px] font-normal leading-tight text-[#111820]">
             Your whole day, in one app.
           </h2>
-          <p className="text-base sm:text-lg text-[#657078] leading-relaxed">
+          <p className="mt-6 text-base sm:text-lg text-[#657078] leading-relaxed">
             Cases, hearings, papers and clients together. Start free, and add AI and your clients when you are ready.
           </p>
         </motion.div>

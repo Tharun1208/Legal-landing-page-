@@ -85,23 +85,22 @@ export function TestimonialsSection() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                className="space-y-6"
               >
-                <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652]">
+                <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652] mb-3">
                   Trusted by Chambers &amp; Firms
                 </div>
                 <blockquote className="font-serif text-2xl sm:text-3xl lg:text-[32px] leading-[1.3] text-[#111820] font-normal">
                   {current.quote}
                 </blockquote>
 
-                <div className="space-y-1">
+                <div className="mt-8 space-y-1">
                   <div className="text-sm font-semibold text-[#111820]">
                     {current.name}
                   </div>
                   <div className="text-xs text-[#657078]">{current.role}</div>
                 </div>
 
-                <div className="font-serif text-base text-[#111820]/80 tracking-tight">
+                <div className="mt-4 font-serif text-base text-[#111820]/80 tracking-tight">
                   {current.firm}
                 </div>
               </motion.div>

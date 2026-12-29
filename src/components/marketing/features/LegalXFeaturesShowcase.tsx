@@ -32,6 +32,12 @@ import {
   Maximize2,
   HelpCircle,
   RefreshCw,
+  Video,
+  Phone,
+  PhoneOff,
+  Mic,
+  MicOff,
+  VideoOff,
 } from "lucide-react";
 import { cn } from "@/utils/cn";
 
@@ -2777,195 +2783,119 @@ interface ChatMessageItem {
   hasAttachment?: boolean;
 }
 
-interface ChatChannelItem {
-  id: string;
-  name: string;
-  unread: number;
-  lastMsg: string;
-  time: string;
-  type: string;
-  case: string;
-}
+const SAMPLE_ATTACHMENTS = [
+  { name: "Next_Hearing_Notice_May14.pdf", size: "420 KB" },
+  { name: "Certified_Stay_Order_1042.pdf", size: "1.8 MB" },
+  { name: "Written_Submission_Draft.docx", size: "680 KB" },
+];
 
 export function CommunicationDashboard() {
-  const [activeChannelId, setActiveChannelId] = useState<string>("CH-1");
   const [inputMsg, setInputMsg] = useState<string>("");
-  const [cursorCoords, setCursorCoords] = useState<{ x: number; y: number }>({ x: 120, y: 110 });
+  const [showAttachMenu, setShowAttachMenu] = useState<boolean>(false);
+  const [activeCall, setActiveCall] = useState<{
+    type: "audio" | "video";
+    status: "calling" | "ringing";
+  } | null>(null);
+  const [isMuted, setIsMuted] = useState<boolean>(false);
+  const [isCameraOff, setIsCameraOff] = useState<boolean>(false);
+  const [cursorCoords, setCursorCoords] = useState<{ x: number; y: number }>({ x: 180, y: 260 });
   const [isClicking, setIsClicking] = useState<boolean>(false);
   const [cursorVisible, setCursorVisible] = useState<boolean>(true);
   const [isPaused, setIsPaused] = useState<boolean>(false);
 
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const channelRefs = useRef<(HTMLDivElement | null)[]>([]);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const sendBtnRef = useRef<HTMLButtonElement | null>(null);
+  const attachBtnRef = useRef<HTMLButtonElement | null>(null);
+  const firstAttachmentRef = useRef<HTMLButtonElement | null>(null);
+  const audioCallBtnRef = useRef<HTMLButtonElement | null>(null);
+  const videoCallBtnRef = useRef<HTMLButtonElement | null>(null);
+  const endCallBtnRef = useRef<HTMLButtonElement | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  const channels: ChatChannelItem[] = [
+  const clientContact = {
+    name: "Vikramaditya Roy",
+    initials: "VR",
+    role: "Client · Aarav Infra Corporate Desk",
+    case: "KAR-HC-2026-0042",
+  };
+
+  const [messages, setMessages] = useState<ChatMessageItem[]>([
     {
-      id: "CH-1",
-      name: "Aarav v. State Litigation Team",
-      unread: 0,
-      lastMsg: "Draft stay compliance petition ready",
-      time: "10:25 AM",
-      type: "Group · 4 members",
-      case: "KAR-HC-2026-0042",
+      id: 1,
+      sender: "Vikramaditya Roy (Client)",
+      text: "Has the High Court stay order been uploaded to our portal?",
+      time: "10:15 AM",
+      isSelf: false,
     },
     {
-      id: "CH-2",
-      name: "Adv. Rajeshwar Sharma (Partner)",
-      unread: 1,
-      lastMsg: "Caveat petition filed before Commercial Bench",
-      time: "09:40 AM",
-      type: "Direct Counsel",
-      case: "Arb. Pet. 88/2026",
+      id: 2,
+      sender: "You (Advocate)",
+      text: "Karnataka_HC_Stay_Order_1042.pdf (1.8 MB)",
+      time: "10:16 AM",
+      isSelf: true,
+      hasAttachment: true,
     },
     {
-      id: "CH-3",
-      name: "Aarav Infra Corporate GC Desk",
-      unread: 0,
-      lastMsg: "Hearing status updated on client dashboard",
-      time: "Yesterday",
-      type: "Client Portal Chat",
-      case: "Corporate Litigant",
+      id: 3,
+      sender: "Vikramaditya Roy (Client)",
+      text: "Got it, thank you! When is the next hearing date?",
+      time: "10:20 AM",
+      isSelf: false,
     },
-  ];
+  ]);
 
-  const [channelMessages, setChannelMessages] = useState<Record<string, ChatMessageItem[]>>({
-    "CH-1": [
-      {
-        id: 1,
-        sender: "Adv. Priya Sharma (Senior Counsel)",
-        text: "Good morning team, the advance cause list for Karnataka HC is released. We are listed as Item #12 before Court Hall 4.",
-        time: "10:15 AM",
-        isSelf: false,
-      },
-      {
-        id: 2,
-        sender: "Adv. Priya Sharma",
-        text: "Karnataka_High_Court_Stay_Order_1042.pdf (1.8 MB)",
-        time: "10:16 AM",
-        isSelf: false,
-        hasAttachment: true,
-      },
-      {
-        id: 3,
-        sender: "You (Associate Lead)",
-        text: "Received Adv. Priya. Convenience compilation bound for pre-trial appearance.",
-        time: "10:22 AM",
-        isSelf: true,
-      },
-    ],
-    "CH-2": [
-      {
-        id: 101,
-        sender: "Adv. Rajeshwar Sharma (Managing Partner)",
-        text: "Please verify Section 34 arbitration challenge appeal limitation window before today's listing.",
-        time: "09:40 AM",
-        isSelf: false,
-      },
-      {
-        id: 102,
-        sender: "You (Associate Lead)",
-        text: "Statutory 90-day limitation window verified; statement of admission/denial finalized.",
-        time: "09:45 AM",
-        isSelf: true,
-      },
-    ],
-    "CH-3": [
-      {
-        id: 201,
-        sender: "Vikramaditya Roy (Corporate GC)",
-        text: "Has the commercial bench registry dispatched the certified ad-interim stay order copy?",
-        time: "Yesterday",
-        isSelf: false,
-      },
-      {
-        id: 202,
-        sender: "You (Associate Lead)",
-        text: "Yes, certified copy dispatched to corporate portal with Section 65B digital signature.",
-        time: "Yesterday",
-        isSelf: true,
-      },
-    ],
-  });
-
-  const currentChannel = channels.find((c) => c.id === activeChannelId) || channels[0];
-  const activeMessages = channelMessages[activeChannelId] || [];
-
-  const activeChannelRef = useRef(activeChannelId);
-  useEffect(() => {
-    activeChannelRef.current = activeChannelId;
-  }, [activeChannelId]);
-
-  const handleSendMessage = (textToSend?: string, channelIdOverride?: string) => {
+  const handleSendMessage = (textToSend?: string, hasAttachment = false) => {
     const text = (textToSend ?? inputMsg).trim();
     if (!text) return;
 
-    const targetChId = channelIdOverride || activeChannelRef.current;
-
     const newMsg: ChatMessageItem = {
-      id: Date.now(),
-      sender: "You (Associate Lead)",
+      id: Date.now() + Math.floor(Math.random() * 1000),
+      sender: "You (Advocate)",
       text,
       time: "Just now",
       isSelf: true,
+      hasAttachment,
     };
 
-    setChannelMessages((prev) => {
-      const existing = prev[targetChId] || [];
-      // Retain latest 4 messages so chat stays cleanly framed without scrollbars
-      return {
-        ...prev,
-        [targetChId]: [...existing, newMsg].slice(-4),
-      };
-    });
-    setInputMsg("");
+    setMessages((prev) => [...prev, newMsg].slice(-4));
+    if (!hasAttachment) {
+      setInputMsg("");
+    }
   };
 
-  const handleIncomingReply = (replySender: string, replyText: string, targetChId: string) => {
+  const handleIncomingReply = (replyText: string) => {
     const replyMsg: ChatMessageItem = {
       id: Date.now() + 100,
-      sender: replySender,
+      sender: "Vikramaditya Roy (Client)",
       text: replyText,
       time: "Just now",
       isSelf: false,
     };
 
-    setChannelMessages((prev) => {
-      const existing = prev[targetChId] || [];
-      return {
-        ...prev,
-        [targetChId]: [...existing, replyMsg].slice(-4),
-      };
-    });
+    setMessages((prev) => [...prev, replyMsg].slice(-4));
   };
 
   const handleUserSendMessage = (manualText?: string) => {
     const text = (manualText ?? inputMsg).trim();
     if (!text) return;
-    const chId = activeChannelRef.current;
-    handleSendMessage(text, chId);
-
-    // Realistic automated incoming reply after 1.2s when user types or clicks
-    const replyData =
-      chId === "CH-1"
-        ? {
-            sender: "Adv. Priya Sharma (Senior Counsel)",
-            text: "Approved. Please file before the Principal Bench registry by 2 PM.",
-          }
-        : chId === "CH-2"
-        ? {
-            sender: "Adv. Rajeshwar Sharma (Managing Partner)",
-            text: "Noted. Ensure Section 148A caveat notice is served on opposing counsel today.",
-          }
-        : {
-            sender: "Vikramaditya Roy (Corporate GC)",
-            text: "Received, thanks. Briefing management board on the interim relief status.",
-          };
+    handleSendMessage(text);
 
     setTimeout(() => {
-      handleIncomingReply(replyData.sender, replyData.text, chId);
+      handleIncomingReply("Thanks! Could you share the hearing notice PDF here?");
     }, 1200);
+  };
+
+  const handleSendAttachment = (fileName: string, fileSize: string) => {
+    handleSendMessage(`${fileName} (${fileSize})`, true);
+    setShowAttachMenu(false);
+  };
+
+  const startCall = (type: "audio" | "video") => {
+    setShowAttachMenu(false);
+    setIsMuted(false);
+    setIsCameraOff(false);
+    setActiveCall({ type, status: "calling" });
   };
 
   // Helper to compute element relative coordinates inside container
@@ -2979,7 +2909,7 @@ export function CommunicationDashboard() {
     };
   };
 
-  // Automated Virtual Mouse Cursor Story Sequence: Continuous infinite rotation
+  // Automated Virtual Mouse Cursor Story Sequence: Single chat -> Message -> Attachment -> Video/Audio Call
   useEffect(() => {
     if (isPaused) return;
 
@@ -2993,104 +2923,107 @@ export function CommunicationDashboard() {
       timeouts.push(id);
     };
 
-    const runChatCycle = (channelIdx: number) => {
+    const runPortalCycle = (cycleIdx: number) => {
       if (!isMounted || isPaused) return;
 
-      const targetChannel = channels[channelIdx];
-      const targetChannelEl = channelRefs.current[channelIdx];
+      const callType: "video" | "audio" = cycleIdx % 2 === 0 ? "video" : "audio";
 
-      // 1. Cursor glides smoothly to target channel in left sidebar
+      // 1. Glide cursor to the chat input bar
       schedule(() => {
         setCursorVisible(true);
-        const pos = getCoords(targetChannelEl);
-        if (pos) setCursorCoords(pos);
-      }, 350);
-
-      // 2. Click the channel to switch active conversation
-      schedule(() => {
-        setIsClicking(true);
-        setActiveChannelId(targetChannel.id);
-      }, 950);
-
-      schedule(() => {
-        setIsClicking(false);
-      }, 1150);
-
-      // 3. Glide cursor down to the chat message input bar
-      schedule(() => {
         const pos = getCoords(inputRef.current);
         if (pos) setCursorCoords(pos);
-      }, 1750);
+      }, 450);
 
-      // 4. Click into the input bar
-      schedule(() => {
-        setIsClicking(true);
-      }, 2350);
+      // 2. Click input bar
+      schedule(() => setIsClicking(true), 1000);
+      schedule(() => setIsClicking(false), 1200);
 
-      schedule(() => {
-        setIsClicking(false);
-      }, 2550);
+      // 3. Typewriter message
+      const textToType = "Next hearing is on 14 May before Court Hall 4.";
+      schedule(() => setInputMsg(textToType.slice(0, 15)), 1400);
+      schedule(() => setInputMsg(textToType.slice(0, 32)), 1700);
+      schedule(() => setInputMsg(textToType), 2000);
 
-      // 5. Typewriter typing of confidential legal message
-      const textToType =
-        channelIdx === 0
-          ? "Draft stay compliance petition ready for partner sign-off."
-          : channelIdx === 1
-          ? "Filed caveat petition before Commercial Bench."
-          : "Hearing status updated on corporate client dashboard.";
-
-      schedule(() => setInputMsg(textToType.slice(0, 14)), 2750);
-      schedule(() => setInputMsg(textToType.slice(0, 28)), 3050);
-      schedule(() => setInputMsg(textToType), 3350);
-
-      // 6. Glide cursor to the Send button
+      // 4. Glide to Send button and click
       schedule(() => {
         const pos = getCoords(sendBtnRef.current);
         if (pos) setCursorCoords(pos);
-      }, 3800);
+      }, 2450);
 
-      // 7. Click the Send button
       schedule(() => {
         setIsClicking(true);
-        handleSendMessage(textToType, targetChannel.id);
-      }, 4350);
+        handleSendMessage(textToType);
+      }, 2950);
+      schedule(() => setIsClicking(false), 3150);
+
+      // 5. Client replies asking for the hearing notice PDF
+      schedule(() => {
+        handleIncomingReply("Thanks! Could you share the hearing notice PDF here?");
+      }, 4100);
+
+      // 6. Glide cursor to Attachment (Paperclip) button and open menu
+      schedule(() => {
+        const pos = getCoords(attachBtnRef.current);
+        if (pos) setCursorCoords(pos);
+      }, 5000);
 
       schedule(() => {
-        setIsClicking(false);
-      }, 4550);
+        setIsClicking(true);
+        setShowAttachMenu(true);
+      }, 5550);
+      schedule(() => setIsClicking(false), 5750);
 
-      // 8. Incoming reply arrives from opposing counsel / senior partner / corporate client
-      const replyData =
-        channelIdx === 0
-          ? {
-              sender: "Adv. Priya Sharma (Senior Counsel)",
-              text: "Approved. Please file before the Principal Bench registry by 2 PM.",
-            }
-          : channelIdx === 1
-          ? {
-              sender: "Adv. Rajeshwar Sharma (Managing Partner)",
-              text: "Noted. Ensure Section 148A caveat notice is served on opposing counsel today.",
-            }
-          : {
-              sender: "Vikramaditya Roy (Corporate GC)",
-              text: "Received, thanks. Briefing management board on the interim relief status.",
-            };
+      // 7. Glide to first PDF in attachment popover and click to share
+      schedule(() => {
+        const pos = getCoords(firstAttachmentRef.current);
+        if (pos) setCursorCoords(pos);
+      }, 6250);
 
       schedule(() => {
-        handleIncomingReply(replyData.sender, replyData.text, targetChannel.id);
-      }, 5700);
+        setIsClicking(true);
+        handleSendAttachment(SAMPLE_ATTACHMENTS[0].name, SAMPLE_ATTACHMENTS[0].size);
+      }, 6800);
+      schedule(() => setIsClicking(false), 7000);
 
-      // 9. Viewer reads both sent message and incoming reply (~2.8s)
-      // Then advance to next channel in continuous infinite loop (0 -> 1 -> 2 -> 0...)
+      // 8. Glide cursor to Video or Audio Call button next to attachment
       schedule(() => {
-        const nextIdx = (channelIdx + 1) % channels.length;
-        runChatCycle(nextIdx);
-      }, 8500);
+        const btn = callType === "video" ? videoCallBtnRef.current : audioCallBtnRef.current;
+        const pos = getCoords(btn);
+        if (pos) setCursorCoords(pos);
+      }, 7700);
+
+      schedule(() => {
+        setIsClicking(true);
+        startCall(callType);
+      }, 8250);
+      schedule(() => setIsClicking(false), 8450);
+
+      // 9. Update call status to ringing
+      schedule(() => {
+        setActiveCall((prev) => (prev ? { ...prev, status: "ringing" } : null));
+      }, 9400);
+
+      // 10. Glide to End Call button and end call before next cycle
+      schedule(() => {
+        const pos = getCoords(endCallBtnRef.current);
+        if (pos) setCursorCoords(pos);
+      }, 10700);
+
+      schedule(() => {
+        setIsClicking(true);
+        setActiveCall(null);
+      }, 11250);
+      schedule(() => setIsClicking(false), 11450);
+
+      // 11. Next cycle
+      schedule(() => {
+        runPortalCycle(cycleIdx + 1);
+      }, 12500);
     };
 
-    // Initial trigger starting at Channel 0
     const initTimer = setTimeout(() => {
-      runChatCycle(0);
+      runPortalCycle(0);
     }, 400);
     timeouts.push(initTimer);
 
@@ -3118,157 +3051,335 @@ export function CommunicationDashboard() {
       className="relative w-full h-full rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left flex flex-col justify-between"
     >
       {/* Top Header */}
-      <div className="border-b border-slate-100 px-3.5 py-2.5 bg-white shrink-0 flex items-center justify-between">
-        <div className="flex items-center gap-1.5 text-slate-500 font-medium text-xs">
-          <MessageSquare className="size-3.5 text-emerald-600" />
+      <div className="border-b border-[#D8DDD9]/70 px-3.5 py-2.5 bg-white shrink-0 flex items-center justify-between">
+        <div className="flex items-center gap-1.5 text-[#657078] font-medium text-xs">
+          <MessageSquare className="size-3.5 text-[#B48652]" />
           <span className="text-[#17324D] font-bold text-[11.5px] sm:text-xs">
-            Case-Linked Legal Messaging &amp; Document Sharing
+            Client Portal · Case Chat &amp; Document Sharing
           </span>
         </div>
+        <span className="inline-flex items-center gap-1 text-[9.5px] font-medium text-[#17324D] bg-[#FAF8F5] border border-[#D8DDD9] px-2 py-0.5 rounded-full">
+          <Lock className="size-2.5 text-[#B48652]" />
+          One Case, One Place
+        </span>
       </div>
 
-      {/* Two-Pane WhatsApp Style: Channel List on Left, Active Chat on Right */}
-      <div className="flex-1 grid grid-cols-1 sm:grid-cols-12 overflow-hidden">
-        {/* Channel Sidebar (4.5 cols) */}
-        <div className="hidden sm:flex sm:col-span-4 border-r border-slate-100 overflow-hidden divide-y divide-slate-100 bg-slate-50/40 flex-col justify-between">
-          <div className="p-2 text-[9px] font-bold uppercase text-slate-400 tracking-wider bg-slate-50 border-b border-slate-100">
-            Case Channels ({channels.length})
+      {/* Single Unified Case Chat */}
+      <div className="flex-1 flex flex-col justify-between bg-white text-left overflow-hidden relative">
+        {/* Active Contact / Case Header */}
+        <div className="px-3.5 py-2 border-b border-[#D8DDD9]/70 bg-[#FAF8F5] flex items-center justify-between shrink-0">
+          <div className="flex items-center gap-2.5">
+            <div className="relative size-8 rounded-full bg-[#17324D] text-white flex items-center justify-center text-[11px] font-bold shrink-0">
+              {clientContact.initials}
+              <span className="absolute bottom-0 right-0 size-2 rounded-full bg-[#B48652] ring-2 ring-[#FAF8F5]" />
+            </div>
+            <div>
+              <span className="font-bold text-[#111820] text-xs block leading-tight">
+                {clientContact.name}
+              </span>
+              <span className="text-[9.5px] text-[#657078] font-mono">
+                {clientContact.role} · {clientContact.case}
+              </span>
+            </div>
           </div>
-          <div className="flex-1 overflow-hidden space-y-0.5 p-1">
-            {channels.map((ch, i) => {
-              const isSelected = ch.id === activeChannelId;
-              return (
+          <span className="text-[9px] font-mono text-[#17324D] bg-white px-2 py-0.5 rounded border border-[#D8DDD9]">
+            Online
+          </span>
+        </div>
+
+        {/* Messages Flow - overflow-hidden to eliminate any scrollbars */}
+        <div className="p-3 flex-1 overflow-hidden space-y-2.5 bg-[#FAF9F6]/60 flex flex-col justify-end relative">
+          {messages.map((msg) => (
+            <div
+              key={msg.id}
+              className={cn(
+                "flex flex-col max-w-[85%] text-xs",
+                msg.isSelf ? "ml-auto items-end" : "mr-auto items-start"
+              )}
+            >
+              {!msg.isSelf && (
+                <span className="text-[9px] font-semibold text-slate-500 mb-0.5 pl-1">
+                  {msg.sender}
+                </span>
+              )}
+              <div
+                className={cn(
+                  "p-2.5 rounded-xl shadow-2xs leading-relaxed text-[10.5px] sm:text-[11px]",
+                  msg.isSelf
+                    ? "bg-[#17324D] text-white rounded-br-xs"
+                    : "bg-white text-slate-800 border border-slate-200/80 rounded-bl-xs"
+                )}
+              >
+                {msg.hasAttachment ? (
+                  <div
+                    className={cn(
+                      "flex items-center gap-1.5 p-1.5 rounded",
+                      msg.isSelf ? "bg-white/10" : "bg-slate-100"
+                    )}
+                  >
+                    <FileText
+                      className={cn(
+                        "size-3.5 shrink-0",
+                        msg.isSelf ? "text-[#D4A874]" : "text-[#17324D]"
+                      )}
+                    />
+                    <span className="font-mono text-[9.5px] underline truncate">{msg.text}</span>
+                  </div>
+                ) : (
+                  <span>{msg.text}</span>
+                )}
                 <div
-                  key={ch.id}
-                  ref={(el) => {
-                    channelRefs.current[i] = el;
-                  }}
+                  className={cn(
+                    "flex items-center justify-end gap-1 text-[8px] mt-1 font-mono",
+                    msg.isSelf ? "text-white/70" : "text-slate-400"
+                  )}
+                >
+                  <span>{msg.time}</span>
+                  {msg.isSelf && <CheckCheck className="size-2.5 text-[#D4A874]" />}
+                </div>
+              </div>
+            </div>
+          ))}
+
+          {/* Calling Person Overlay */}
+          <AnimatePresence>
+            {activeCall && (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.2, ease: framerEase }}
+                className="absolute inset-2.5 z-20 rounded-xl bg-[#17324D]/95 backdrop-blur-xs text-white flex flex-col items-center justify-between p-4 shadow-xl border border-[#B48652]/30"
+              >
+                <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#E5C396] bg-white/10 border border-[#B48652]/30 px-2.5 py-1 rounded-full">
+                  {activeCall.type === "video" ? (
+                    <Video className="size-3" />
+                  ) : (
+                    <Phone className="size-3" />
+                  )}
+                  <span>{activeCall.type === "video" ? "Video Call" : "Audio Call"}</span>
+                </div>
+
+                <div className="flex flex-col items-center text-center space-y-2">
+                  <div className="relative flex items-center justify-center">
+                    <span className="absolute size-16 rounded-full bg-[#B48652]/25 animate-ping" />
+                    <div className="relative size-14 rounded-full bg-[#102438] border-2 border-[#B48652] flex items-center justify-center text-base font-bold text-white shadow-md">
+                      {clientContact.initials}
+                    </div>
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-white">
+                      Calling {clientContact.name}...
+                    </p>
+                    <p className="text-[10.5px] text-[#E5C396]/90 font-mono mt-0.5">
+                      {activeCall.status === "ringing" ? "Ringing · Case Portal" : "Connecting..."}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleUserInteraction();
+                      setIsMuted((prev) => !prev);
+                    }}
+                    className={cn(
+                      "size-9 rounded-full flex items-center justify-center transition-colors cursor-pointer",
+                      isMuted ? "bg-[#B48652] text-white" : "bg-white/15 hover:bg-white/25 text-white"
+                    )}
+                    title={isMuted ? "Unmute" : "Mute"}
+                  >
+                    {isMuted ? <MicOff className="size-4" /> : <Mic className="size-4" />}
+                  </button>
+                  {activeCall.type === "video" && (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleUserInteraction();
+                        setIsCameraOff((prev) => !prev);
+                      }}
+                      className={cn(
+                        "size-9 rounded-full flex items-center justify-center transition-colors cursor-pointer",
+                        isCameraOff
+                          ? "bg-[#B48652] text-white"
+                          : "bg-white/15 hover:bg-white/25 text-white"
+                      )}
+                      title={isCameraOff ? "Turn Camera On" : "Turn Camera Off"}
+                    >
+                      {isCameraOff ? <VideoOff className="size-4" /> : <Video className="size-4" />}
+                    </button>
+                  )}
+                  <button
+                    ref={endCallBtnRef}
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleUserInteraction();
+                      setActiveCall(null);
+                    }}
+                    className="size-9 rounded-full bg-rose-600 hover:bg-rose-700 text-white flex items-center justify-center transition-colors cursor-pointer shadow-md"
+                    title="End Call"
+                  >
+                    <PhoneOff className="size-4" />
+                  </button>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Attachment Picker Popover */}
+          <AnimatePresence>
+            {showAttachMenu && (
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 8 }}
+                transition={{ duration: 0.16, ease: framerEase }}
+                className="absolute bottom-2 left-2.5 z-10 w-64 rounded-xl bg-white border border-slate-200 shadow-lg p-2 space-y-1"
+              >
+                <div className="flex items-center justify-between px-1.5 py-0.5 border-b border-slate-100">
+                  <span className="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">
+                    Share Case Document
+                  </span>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setShowAttachMenu(false);
+                    }}
+                    className="text-slate-400 hover:text-slate-600 cursor-pointer"
+                  >
+                    <X className="size-3" />
+                  </button>
+                </div>
+                {SAMPLE_ATTACHMENTS.map((file, idx) => (
+                  <button
+                    key={file.name}
+                    ref={idx === 0 ? firstAttachmentRef : undefined}
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleUserInteraction();
+                      handleSendAttachment(file.name, file.size);
+                    }}
+                    className="w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg hover:bg-slate-100 text-left transition-colors cursor-pointer"
+                  >
+                    <span className="flex items-center gap-1.5 min-w-0">
+                      <FileText className="size-3.5 text-[#17324D] shrink-0" />
+                      <span className="text-[10px] font-mono text-slate-800 truncate">
+                        {file.name}
+                      </span>
+                    </span>
+                    <span className="text-[9px] font-mono text-slate-400 shrink-0">
+                      {file.size}
+                    </span>
+                  </button>
+                ))}
+                <button
+                  type="button"
                   onClick={(e) => {
                     e.stopPropagation();
                     handleUserInteraction();
-                    setActiveChannelId(ch.id);
+                    fileInputRef.current?.click();
                   }}
-                  className={cn(
-                    "p-2 rounded-lg transition-all cursor-pointer text-left select-none",
-                    isSelected
-                      ? "bg-white border border-slate-200 shadow-2xs border-l-2 border-l-[#17324D]"
-                      : "hover:bg-slate-100/70"
-                  )}
+                  className="w-full flex items-center gap-1.5 px-2 py-1.5 rounded-lg hover:bg-slate-100 text-left text-[10px] font-semibold text-[#17324D] border-t border-slate-100 pt-1.5 cursor-pointer"
                 >
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-slate-900 truncate pr-1 block leading-tight text-[10.5px]">
-                      {ch.name}
-                    </span>
-                    <span className="text-[8.5px] font-mono text-slate-400 shrink-0">{ch.time}</span>
-                  </div>
-                  <p className="text-[9.5px] text-slate-500 truncate mt-0.5">
-                    {(() => {
-                      const msgs = channelMessages[ch.id];
-                      return msgs && msgs.length > 0 ? msgs[msgs.length - 1].text : ch.lastMsg;
-                    })()}
-                  </p>
-                  <span className="text-[8px] font-mono text-emerald-800 block mt-0.5">{ch.case}</span>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="p-1.5 border-t border-slate-100 bg-slate-50 text-[8.5px] text-slate-400 font-mono text-center">
-            Ethical Wall Protected Channels
-          </div>
+                  <Upload className="size-3 shrink-0" />
+                  <span>Upload from device...</span>
+                </button>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  className="hidden"
+                  onChange={(e) => {
+                    const f = e.target.files?.[0];
+                    if (f) {
+                      const kb = Math.max(1, Math.round(f.size / 1024));
+                      handleSendAttachment(f.name, `${kb} KB`);
+                    }
+                    e.target.value = "";
+                  }}
+                />
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
 
-        {/* Chat Message Window (8 cols) */}
-        <div className="sm:col-span-8 flex flex-col justify-between bg-white text-left overflow-hidden">
-          {/* Active Chat Header */}
-          <div className="px-3.5 py-2 border-b border-slate-100 bg-[#FAF8F5] flex items-center justify-between shrink-0">
-            <div>
-              <span className="font-bold text-slate-900 text-xs block leading-tight">
-                {currentChannel.name}
-              </span>
-              <span className="text-[9px] text-slate-500 font-mono">Case: {currentChannel.case}</span>
-            </div>
-          </div>
-
-          {/* Messages Flow - overflow-hidden to eliminate any scrollbars */}
-          <div className="p-2.5 flex-1 overflow-hidden space-y-2 bg-slate-50/30 flex flex-col justify-end">
-            {activeMessages.map((msg) => (
-              <div
-                key={msg.id}
-                className={cn(
-                  "flex flex-col max-w-[88%] text-xs",
-                  msg.isSelf ? "ml-auto items-end" : "mr-auto items-start"
-                )}
-              >
-                {!msg.isSelf && (
-                  <span className="text-[9px] font-semibold text-slate-500 mb-0.5 pl-1">{msg.sender}</span>
-                )}
-                <div
-                  className={cn(
-                    "p-2 rounded-xl shadow-2xs leading-relaxed text-[10px] sm:text-[10.5px]",
-                    msg.isSelf
-                      ? "bg-[#17324D] text-white rounded-br-xs"
-                      : "bg-white text-slate-800 border border-slate-200/80 rounded-bl-xs"
-                  )}
-                >
-                  {msg.hasAttachment ? (
-                    <div className="flex items-center gap-1.5 p-1 bg-black/10 rounded">
-                      <FileText className="size-3.5 shrink-0 text-amber-300" />
-                      <span className="font-mono text-[9.5px] underline truncate">{msg.text}</span>
-                    </div>
-                  ) : (
-                    <span>{msg.text}</span>
-                  )}
-                  <div
-                    className={cn(
-                      "flex items-center justify-end gap-1 text-[8px] mt-0.5 font-mono",
-                      msg.isSelf ? "text-white/70" : "text-slate-400"
-                    )}
-                  >
-                    <span>{msg.time}</span>
-                    {msg.isSelf && <CheckCheck className="size-2.5 text-cyan-300" />}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Message Input Bar */}
-          <div className="p-2.5 border-t border-slate-100 bg-white shrink-0">
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                className="size-7 rounded-md flex items-center justify-center text-slate-400 hover:bg-slate-100 transition-colors cursor-pointer"
-                title="Attach Document"
-              >
-                <Paperclip className="size-3.5" />
-              </button>
-              <input
-                ref={inputRef}
-                type="text"
-                value={inputMsg}
-                onChange={(e) => setInputMsg(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") handleUserSendMessage();
-                }}
-                aria-label="Type confidential case message or dispatch note"
-                placeholder="Type confidential case message or dispatch note..."
-                className="flex-1 px-2.5 py-1.5 rounded-lg bg-[#FAF8F5] border border-slate-200 text-[11px] text-slate-800 focus:outline-none focus:border-[#17324D]"
-              />
-              <button
-                ref={sendBtnRef}
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleUserInteraction();
-                  handleUserSendMessage();
-                }}
-                className="size-7 rounded-md bg-[#17324D] hover:bg-[#102438] text-white flex items-center justify-center transition-all cursor-pointer shadow-2xs"
-                title="Send Message"
-              >
-                <Send className="size-3 text-[#B48652]" />
-              </button>
-            </div>
+        {/* Message Input Bar with Attachment, Audio Call, Video Call & Send */}
+        <div className="p-2.5 border-t border-slate-100 bg-white shrink-0">
+          <div className="flex items-center gap-1">
+            <button
+              ref={attachBtnRef}
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                handleUserInteraction();
+                setShowAttachMenu((prev) => !prev);
+              }}
+              className={cn(
+                "size-9 sm:size-8 rounded-md flex items-center justify-center transition-colors cursor-pointer shrink-0",
+                showAttachMenu
+                  ? "bg-[#17324D] text-white"
+                  : "text-slate-500 hover:bg-slate-100 hover:text-[#17324D]"
+              )}
+              title="Attach Document"
+            >
+              <Paperclip className="size-4 sm:size-3.5" />
+            </button>
+            <button
+              ref={audioCallBtnRef}
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                handleUserInteraction();
+                startCall("audio");
+              }}
+              className="size-9 sm:size-8 rounded-md flex items-center justify-center text-slate-500 hover:bg-[#FAF8F5] hover:text-[#17324D] transition-colors cursor-pointer shrink-0"
+              title="Audio Call"
+            >
+              <Phone className="size-4 sm:size-3.5" />
+            </button>
+            <button
+              ref={videoCallBtnRef}
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                handleUserInteraction();
+                startCall("video");
+              }}
+              className="size-9 sm:size-8 rounded-md flex items-center justify-center text-slate-500 hover:bg-[#FAF8F5] hover:text-[#17324D] transition-colors cursor-pointer shrink-0"
+              title="Video Call"
+            >
+              <Video className="size-4 sm:size-3.5" />
+            </button>
+            <input
+              ref={inputRef}
+              type="text"
+              value={inputMsg}
+              onChange={(e) => setInputMsg(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") handleUserSendMessage();
+              }}
+              aria-label="Type confidential case message or dispatch note"
+              placeholder="Message Vikramaditya Roy..."
+              className="flex-1 min-w-0 h-9 sm:h-8 px-2.5 py-1.5 rounded-lg bg-[#FAF8F5] border border-slate-200 text-[11px] text-slate-800 focus:outline-none focus:border-[#17324D]"
+            />
+            <button
+              ref={sendBtnRef}
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                handleUserInteraction();
+                handleUserSendMessage();
+              }}
+              className="size-9 sm:size-8 rounded-md bg-[#17324D] hover:bg-[#102438] text-white flex items-center justify-center transition-all cursor-pointer shadow-2xs shrink-0"
+              title="Send Message"
+            >
+              <Send className="size-3.5 sm:size-3 text-[#B48652]" />
+            </button>
           </div>
         </div>
       </div>
@@ -3336,7 +3447,6 @@ export interface FeatureItem {
   navLabel: string;
   headline: string;
   description: string;
-  badge?: string;
   highlights: string[];
   useCaseNote: string;
   dashboardComponent: React.ComponentType;
@@ -3350,7 +3460,6 @@ const FEATURES: FeatureItem[] = [
     headline: "Every case, every client, one list.",
     description:
       "Stop hunting through diaries, Excel sheets and WhatsApp groups. Every case, its client, its advocate and its status sit together on one screen.",
-    badge: "Free",
     highlights: [
       "Add a client once and link all their cases to them.",
       "Assign an advocate to every case.",
@@ -3383,7 +3492,6 @@ const FEATURES: FeatureItem[] = [
     headline: "Upload a scan. Read it in English.",
     description:
       "Scanned petitions, old orders and handwritten Kannada records become searchable text. AI reads the paper, translates it and files it in the right case.",
-    badge: "AI credits",
     highlights: [
       "Upload PDFs and photos straight from your phone or computer.",
       "AI reads the text, even from poor-quality photocopies.",
@@ -3400,7 +3508,6 @@ const FEATURES: FeatureItem[] = [
     headline: "Know the moment your case moves.",
     description:
       "Type a CNR number and AI brings in the live status, orders and judgments from eCourts. No more refreshing court websites.",
-    badge: "AI credits",
     highlights: [
       "Search any case with its 16-digit CNR number.",
       "See live status, next date and proceedings.",
@@ -3417,7 +3524,6 @@ const FEATURES: FeatureItem[] = [
     headline: "Keep clients in the loop, without the phone calls.",
     description:
       "Invite your client once. They log in to the same app, see only what you choose to share, and chat with your team, with every message tied to the case.",
-    badge: "Paid plans",
     highlights: [
       "Invite clients from inside the case.",
       "Clients see next dates, orders and shared files.",
@@ -3434,7 +3540,6 @@ const FEATURES: FeatureItem[] = [
     headline: "Everyone sees what they should. Nothing more.",
     description:
       "Partners, advocates, juniors and interns each get their own access. Keep a sensitive case private to a few people, and see who opened what.",
-    badge: "Free",
     highlights: [
       "Different access for senior advocates, juniors and interns.",
       "Keep a sensitive case private inside your own firm.",
@@ -3486,17 +3591,17 @@ export function LegalXFeaturesShowcase() {
                   viewport={{ once: true, margin: "-60px" }}
                   transition={{ duration: 0.75, ease: framerEase }}
                   className={cn(
-                    "lg:col-span-5 space-y-6 text-left order-1",
+                    "lg:col-span-5 text-left order-1",
                     isEven ? "lg:order-1" : "lg:order-2"
                   )}
                 >
-                  <div className="space-y-3">
+                  <div>
                     <motion.span
                       initial={{ opacity: 0, y: 12 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.5, delay: 0.1, ease: framerEase }}
-                      className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652] block"
+                      className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652] block mb-3"
                     >
                       {feature.categoryLabel}
                     </motion.span>
@@ -3516,17 +3621,10 @@ export function LegalXFeaturesShowcase() {
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.6, delay: 0.26, ease: framerEase }}
-                      className="text-base sm:text-[15.5px] text-[#657078] leading-relaxed font-normal"
+                      className="mt-6 text-base sm:text-[15.5px] text-[#657078] leading-relaxed font-normal"
                     >
                       {feature.description}
                     </motion.p>
-
-                    {feature.badge && (
-                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#D8DDD9] text-xs font-semibold uppercase tracking-wider text-[#B48652] bg-[#F6F5F0]">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#B48652]" />
-                        <span>{feature.badge}</span>
-                      </div>
-                    )}
                   </div>
 
                   {/* Four Feature Highlights with Warm Gold Bullet Accents */}
@@ -3535,7 +3633,7 @@ export function LegalXFeaturesShowcase() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.6, delay: 0.32, ease: framerEase }}
-                    className="space-y-3 pt-2"
+                    className="mt-3 space-y-2.5"
                   >
                     {feature.highlights.map((highlight, idx) => (
                       <div key={idx} className="flex items-start gap-3 text-xs sm:text-[13.5px] text-slate-800">
@@ -3545,7 +3643,7 @@ export function LegalXFeaturesShowcase() {
                     ))}
                   </motion.div>
 
-                  <p className="text-xs italic text-[#657078] pt-1">
+                  <p className="mt-3 text-xs italic text-[#657078]">
                     {feature.useCaseNote}
                   </p>
 
@@ -3555,18 +3653,18 @@ export function LegalXFeaturesShowcase() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.5, delay: 0.38, ease: framerEase }}
-                    className="pt-3 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3"
+                    className="mt-4 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3"
                   >
                     <a
                       href="/auth/signup"
-                      className="inline-flex items-center justify-center gap-1.5 sm:gap-2 w-full sm:w-auto sm:min-w-[156px] h-10 bg-[#17324D] hover:bg-[#102438] text-white text-xs sm:text-sm font-semibold px-3 sm:px-5 rounded-lg shadow-2xs transition-all cursor-pointer whitespace-nowrap"
+                      className="inline-flex items-center justify-center gap-2 w-full sm:w-auto sm:min-w-[156px] h-11 bg-[#17324D] hover:bg-[#10263B] text-white text-sm font-medium px-5 rounded-md shadow-sm transition-all cursor-pointer whitespace-nowrap"
                     >
                       <span>Start free</span>
-                      <ArrowRight className="size-3.5 text-white shrink-0" />
+                      <ArrowRight className="size-4 text-white shrink-0" />
                     </a>
                     <a
                       href="/about#contact"
-                      className="inline-flex items-center justify-center gap-1.5 sm:gap-2 w-full sm:w-auto sm:min-w-[156px] h-10 border border-[#D8DDD9] hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-semibold px-3 sm:px-5 rounded-lg transition-all cursor-pointer whitespace-nowrap"
+                      className="inline-flex items-center justify-center gap-2 w-full sm:w-auto sm:min-w-[156px] h-11 border border-[#D8DDD9] bg-white hover:bg-[#E8EFF3] hover:border-[#111820] text-[#111820] text-sm font-medium px-5 rounded-md transition-all cursor-pointer whitespace-nowrap"
                     >
                       <span>Book a demo</span>
                     </a>

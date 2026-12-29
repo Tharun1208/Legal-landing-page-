@@ -127,18 +127,18 @@ export function PricingCardsSection({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.8, ease: framerEase }}
-          className="max-w-3xl mx-auto text-center space-y-4 mb-12 sm:mb-16"
+          className="max-w-3xl mx-auto text-center mb-12 sm:mb-16"
         >
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-[48px] font-normal leading-[1.1] text-[#111820] tracking-tight">
             {title}
           </h2>
 
-          <p className="text-sm sm:text-base text-[#657078] max-w-xl mx-auto leading-relaxed">
+          <p className="mt-8 text-sm sm:text-base text-[#657078] max-w-xl mx-auto leading-relaxed">
             {subtitle}
           </p>
 
           {/* Billing Interval Switcher */}
-          <div className="pt-2">
+          <div className="mt-4">
             <div className="inline-flex items-center gap-2 bg-[#F6F5F0] border border-[#D8DDD9] p-1.5 rounded-full shadow-2xs">
               <button
                 type="button"

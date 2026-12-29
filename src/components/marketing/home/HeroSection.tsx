@@ -190,12 +190,12 @@ export function HeroSection() {
           </h1>
 
           {/* Supporting Copy */}
-          <p className="mt-6 font-sans text-[15px] sm:text-[16.5px] leading-relaxed text-[#4E5961] max-w-[520px]">
-          Zobay Legal brings cases, clients, hearings, deadlines, documents, eCourts updates, team tasks, and client communication into one connected workspace.
+          <p className="mt-8 font-sans text-[15px] sm:text-[16.5px] leading-relaxed text-[#4E5961] max-w-[540px]">
+            Zobay Legal brings your cases, court updates, documents, and client portal into one connected workspace.
           </p>
 
           {/* Action Buttons */}
-          <div className="mt-6 max-w-[480px] text-left">
+          <div className="mt-4 max-w-[540px] text-left">
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="/auth/signup"
@@ -206,7 +206,7 @@ export function HeroSection() {
               </Link>
 
               <Link
-                href="/contact"
+                href="/about#contact"
                 className="inline-flex h-11 items-center px-5 rounded-md text-sm font-medium text-[#111820] bg-white/90 border border-[#D8DDD9] hover:bg-[#E8EFF3] hover:border-[#111820] transition-all cursor-pointer"
               >
                 Book a demo

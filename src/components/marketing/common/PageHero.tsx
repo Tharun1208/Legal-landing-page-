@@ -25,13 +25,13 @@ export function PageHero({
   return (
     <section className={cn("border-b border-[#DFE2DE] bg-[#F7F7F4] py-16 sm:py-20 lg:py-24", className)}>
       <Container>
-        <div className="max-w-3xl space-y-4">
+        <div className="max-w-3xl">
           {eyebrow && (
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: framerEase }}
-              className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#6C7379]"
+              className="mb-3 text-[11px] font-bold tracking-[0.14em] uppercase text-[#6C7379]"
             >
               {eyebrow}
             </motion.div>
@@ -49,7 +49,7 @@ export function PageHero({
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, delay: 0.16, ease: framerEase }}
-              className="text-[17px] sm:text-[19px] leading-[1.55] text-[#454D54]"
+              className="mt-8 text-[17px] sm:text-[19px] leading-[1.55] text-[#454D54]"
             >
               {lead}
             </motion.p>
@@ -59,7 +59,7 @@ export function PageHero({
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.24, ease: framerEase }}
-              className="pt-2"
+              className="mt-4"
             >
               {children}
             </motion.div>
