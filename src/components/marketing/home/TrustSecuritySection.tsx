@@ -58,9 +58,9 @@ export function TrustSecuritySection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.7, ease: framerEase }}
-            className="lg:col-span-6 space-y-6"
+            className="lg:col-span-6"
           >
-            <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652]">
+            <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652] mb-3">
               AI, with your data protected
             </div>
 
@@ -69,11 +69,11 @@ export function TrustSecuritySection() {
               <span className="text-[#657078]">Even when AI reads it.</span>
             </h2>
 
-            <p className="text-sm sm:text-base text-[#657078] leading-relaxed max-w-xl">
+            <p className="mt-8 text-sm sm:text-base text-[#657078] leading-relaxed max-w-xl">
               Client files are the most private thing a law firm holds. Every firm gets its own private space, and AI works only on your files, only for you.
             </p>
 
-            <ul className="space-y-3 pt-1">
+            <ul className="mt-4 space-y-3">
               {GUARANTEES.map((item) => (
                 <li
                   key={item}

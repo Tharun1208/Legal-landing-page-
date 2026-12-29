@@ -43,18 +43,18 @@ export default function CompanyPage() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: framerEase }}
-              className="max-w-3xl mx-auto space-y-5 text-center"
+              className="max-w-3xl mx-auto text-center"
             >
-              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652]">
+              <div className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652]">
                 About Us / Zobay Legal
               </div>
               <h1 className="font-serif text-4xl sm:text-5xl lg:text-[56px] font-normal leading-[1.08] tracking-tight text-white drop-shadow-sm">
                 Built so advocates can get back to the law.
               </h1>
-              <p className="text-base sm:text-lg text-white/90 leading-relaxed max-w-2xl mx-auto font-normal drop-shadow-sm">
+              <p className="mt-8 text-base sm:text-lg text-white/90 leading-relaxed max-w-2xl mx-auto font-normal drop-shadow-sm">
                 Zobay Legal helps law firms spend less time chasing dates, papers and updates, and more time on their cases and their clients.
               </p>
-              <div className="pt-2 text-xs text-white/70 font-medium flex items-center justify-center gap-2">
+              <div className="mt-4 text-xs text-white/70 font-medium flex items-center justify-center gap-2">
                 <span className="w-1 h-1 rounded-full bg-[#B48652]" />
                 <span>A product of Zobay · Built for Indian courts and chambers</span>
               </div>
@@ -202,20 +202,20 @@ export default function CompanyPage() {
               className="max-w-5xl mx-auto border border-[#D8DDD9] rounded-md bg-white p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
             >
               {/* Left Side: Contact Details */}
-              <div className="lg:col-span-5 space-y-6 text-left">
-                <div className="space-y-3">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#B48652]">
+              <div className="lg:col-span-5 text-left">
+                <div>
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#B48652] block mb-3">
                     Get In Touch
                   </span>
                   <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#111820]">
                     Talk to the team.
                   </h2>
-                  <p className="text-xs sm:text-sm text-[#111820]/70 leading-relaxed">
+                  <p className="mt-6 text-xs sm:text-sm text-[#111820]/70 leading-relaxed">
                     For product questions, chamber onboarding, guided platform demos, or enterprise requirements, reach out to our team:
                   </p>
                 </div>
 
-                <div className="pt-2 flex flex-col gap-4">
+                <div className="mt-3 flex flex-col gap-4">
                   <a
                     href="mailto:support.legal@zobay.in"
                     className="inline-flex items-center gap-2.5 text-sm sm:text-base font-serif font-semibold text-[#111820] hover:text-[#B48652] transition-colors"

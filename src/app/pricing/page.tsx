@@ -70,20 +70,20 @@ export default function PricingPage() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: framerEase }}
-              className="max-w-3xl mx-auto text-center space-y-5"
+              className="max-w-3xl mx-auto text-center"
             >
-              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652]">
+              <div className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652]">
                 Pricing / Simple and fair
               </div>
               <h1 className="font-serif text-4xl sm:text-5xl lg:text-[56px] font-normal leading-[1.06] tracking-tight text-white">
                 Pricing built for legal work.
               </h1>
-              <p className="text-base sm:text-lg text-white/80 max-w-xl mx-auto leading-relaxed">
+              <p className="mt-8 text-base sm:text-lg text-white/80 max-w-xl mx-auto leading-relaxed">
                 Free for your cases, hearings and team. Pay only when you want AI and the client portal.
               </p>
 
               {/* Billing Toggle */}
-              <div className="pt-2">
+              <div className="mt-4">
                 <div className="inline-flex items-center gap-2 bg-white border border-[#D8DDD9] p-1.5 rounded-full shadow-xs">
                   <button
                     type="button"

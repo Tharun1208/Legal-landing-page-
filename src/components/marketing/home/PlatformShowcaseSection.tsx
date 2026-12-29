@@ -49,21 +49,21 @@ export function PlatformShowcaseSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.7, ease: framerEase }}
-            className="lg:col-span-5 space-y-6"
+            className="lg:col-span-5"
           >
-            <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652]">
+            <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652] mb-3">
               AI that does the chasing
             </div>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-[46px] font-normal tracking-tight leading-[1.12] text-[#111820]">
               AI does the reading.{" "}
               <span className="text-[#657078]">You do the arguing.</span>
             </h2>
-            <p className="text-sm sm:text-base text-[#657078] leading-relaxed max-w-xl">
+            <p className="mt-8 text-sm sm:text-base text-[#657078] leading-relaxed max-w-xl">
               The slow parts of a lawyer&apos;s day, such as reading scans, checking court websites and translating papers, are handled by AI inside your cases. Your time goes to your clients and to the court.
             </p>
             <Link
               href="/pricing"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#17324D] hover:text-[#B48652] transition-colors group"
+              className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#17324D] hover:text-[#B48652] transition-colors group"
             >
               <span>AI features use credits on paid plans</span>
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
