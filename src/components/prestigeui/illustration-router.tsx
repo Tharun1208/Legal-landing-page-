@@ -56,9 +56,152 @@ export function IllustrationRouter({
         className
       )}
     >
-      {/* Responsive scaled container so the full diagram fits without horizontal scrolling */}
-      <div className="w-full overflow-hidden py-0 sm:py-4 flex justify-center items-center h-[165px] sm:h-auto">
-        <div className="w-[660px] shrink-0 flex items-center justify-between relative px-3 py-4 origin-center scale-[0.5] sm:scale-[0.78] md:scale-100">
+      {/* Mobile Vertical Flow (< md): Full-width readable cards + clear downward motion */}
+      <div className="flex flex-col items-stretch md:hidden">
+        {/* 1. Input Query Card */}
+        <motion.div
+          initial={{ opacity: 0, y: -6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+          className="rounded-xl border border-slate-200 bg-white p-3.5 shadow-[0_2px_12px_rgba(0,0,0,0.05)] space-y-2 relative"
+        >
+          <div className="flex items-center gap-2">
+            <div className="size-5 rounded bg-slate-100 border border-slate-200/80 flex items-center justify-center text-[10px] font-bold text-slate-700 shrink-0">
+              {askerInitial}
+            </div>
+            <span className="text-[11px] font-medium text-slate-500">
+              {askerName}
+            </span>
+          </div>
+          <p className="text-[12.5px] leading-snug text-slate-900">
+            <strong className="font-semibold text-slate-900 block">
+              {queryBold}
+            </strong>
+            <span className="text-slate-500 font-normal">
+              {queryLight}
+            </span>
+          </p>
+          <div className="absolute left-1/2 -bottom-[4px] -translate-x-1/2 size-2 rounded-[2px] bg-white border border-slate-400 shadow-2xs z-20" />
+        </motion.div>
+
+        {/* Vertical Connector: Query -> Sources */}
+        <div className="h-8 w-full flex justify-center pointer-events-none">
+          <svg className="w-24 h-full overflow-visible" viewBox="0 0 96 32" fill="none">
+            <path d="M 48 0 L 48 32" stroke="#D1D5DB" strokeWidth="1.5" />
+            <motion.circle
+              key={`m-top-${pulseKey}`}
+              r="3.5"
+              fill="#B48652"
+              animate={{ cx: [48, 48], cy: [0, 32], opacity: [0, 1, 0] }}
+              transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+            />
+          </svg>
+        </div>
+
+        {/* 2. Middle Stack: Source Nodes */}
+        <div className="space-y-2 relative z-10">
+          {[
+            {
+              title: node1Title,
+              status: node1Status,
+              icon: <Scale className="size-4 text-blue-600" />,
+              iconBg: "bg-blue-50/80 border-blue-100",
+              dotColor: "bg-[#B48652]",
+              delay: "0s",
+            },
+            {
+              title: node2Title,
+              status: node2Status,
+              icon: <FileText className="size-4 text-slate-800" />,
+              iconBg: "bg-stone-100 border-stone-200",
+              dotColor: "bg-[#17324D]",
+              delay: "0.4s",
+            },
+            {
+              title: node3Title,
+              status: node3Status,
+              icon: <Building2 className="size-4 text-purple-600" />,
+              iconBg: "bg-purple-50/80 border-purple-100",
+              dotColor: "bg-[#2F7D59]",
+              delay: "0.8s",
+            },
+          ].map((node) => (
+            <div
+              key={node.title}
+              className="rounded-xl border border-slate-200 bg-white p-2.5 shadow-[0_2px_10px_rgba(0,0,0,0.04)] flex items-center justify-between gap-2.5"
+            >
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className={`size-8 rounded-lg border flex items-center justify-center shrink-0 ${node.iconBg}`}>
+                  {node.icon}
+                </div>
+                <div className="min-w-0">
+                  <h4 className="font-semibold text-xs text-slate-900 leading-tight truncate">
+                    {node.title}
+                  </h4>
+                  <span className="text-[10px] text-slate-400 block mt-0.5">
+                    {node.status}
+                  </span>
+                </div>
+              </div>
+              <span className="relative flex size-2 shrink-0 mr-1">
+                <span
+                  style={{ animationDelay: node.delay }}
+                  className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${node.dotColor}`}
+                />
+                <span className={`relative inline-flex rounded-full size-2 ${node.dotColor}`} />
+              </span>
+            </div>
+          ))}
+        </div>
+
+        {/* Vertical Connector: Sources -> Answer */}
+        <div className="h-8 w-full flex justify-center pointer-events-none">
+          <svg className="w-24 h-full overflow-visible" viewBox="0 0 96 32" fill="none">
+            <path d="M 48 0 L 48 32" stroke="#D1D5DB" strokeWidth="1.5" />
+            <motion.circle
+              key={`m-bot-${pulseKey}`}
+              r="3.5"
+              fill="#2F7D59"
+              animate={{ cx: [48, 48], cy: [0, 32], opacity: [0, 1, 0] }}
+              transition={{ duration: 1.6, repeat: Infinity, delay: 0.8, ease: "easeInOut" }}
+            />
+          </svg>
+        </div>
+
+        {/* 3. Answer Card */}
+        <motion.div
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+          className="rounded-xl border border-slate-200 bg-white overflow-hidden shadow-[0_4px_18px_rgba(0,0,0,0.06)] relative flex flex-col"
+        >
+          <div className="absolute left-1/2 -top-[4px] -translate-x-1/2 size-2 rounded-[2px] bg-white border border-slate-400 shadow-2xs z-20" />
+          <div className="flex items-center gap-2 px-3.5 py-2.5 border-b border-slate-100 bg-white">
+            <div className="size-5 rounded bg-black flex items-center justify-center shrink-0">
+              <Sparkles className="size-3 text-white" />
+            </div>
+            <span className="font-semibold text-xs text-slate-900">
+              {answerTitle}
+            </span>
+          </div>
+          <div className="p-3.5 space-y-3 bg-white">
+            <p className="text-[12px] leading-relaxed text-slate-700 font-normal">
+              {answerSummary}
+            </p>
+            <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-400 font-mono">
+              <span>{answerFooterLeft}</span>
+              <span className="text-emerald-600 font-medium flex items-center gap-0.5">
+                <Check className="size-3" />
+                <span>{answerFooterRight}</span>
+              </span>
+            </div>
+          </div>
+        </motion.div>
+      </div>
+
+      {/* Desktop Horizontal Flow (>= md) */}
+      <div className="hidden md:flex w-full overflow-hidden py-4 justify-center items-center">
+        <div className="w-[660px] shrink-0 flex items-center justify-between relative px-3 py-4 origin-center md:scale-[0.88] lg:scale-[0.95] xl:scale-100">
           {/* ==================================================================== */}
           {/* 1. LEFT CARD: Input Query Node                                       */}
           {/* ==================================================================== */}

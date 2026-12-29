@@ -356,15 +356,15 @@ export function CaseManagementDashboard() {
       className="relative w-full h-full rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left flex flex-col justify-between"
     >
       {/* Top Header */}
-      <div className="border-b border-slate-100 px-3 sm:px-3.5 py-2.5 bg-white shrink-0 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 text-slate-500 font-medium text-[11px] sm:text-xs min-w-0">
-          <Briefcase className="size-3.5 text-[#B48652] shrink-0" />
-          <span className="text-[#17324D] font-bold truncate sm:hidden">Case Workspace</span>
+      <div className="border-b border-slate-100 px-2.5 sm:px-3.5 py-2 sm:py-2.5 bg-white shrink-0 flex items-center justify-between gap-1.5 sm:gap-2">
+        <div className="flex items-center gap-1 sm:gap-1.5 text-slate-500 font-medium text-[10.5px] sm:text-xs min-w-0">
+          <Briefcase className="size-3 sm:size-3.5 text-[#B48652] shrink-0" />
+          <span className="text-[#17324D] font-bold whitespace-nowrap sm:hidden">Case Workspace</span>
           <span className="text-[#17324D] font-bold truncate hidden sm:inline">Client &amp; Case Management Workspace</span>
           <ChevronRight className="size-3 text-slate-400 hidden sm:block shrink-0" />
           <span className="text-slate-400 text-[11px] hidden sm:inline shrink-0">Case Records</span>
         </div>
-        <span className="text-[9.5px] sm:text-[10px] text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded font-mono font-medium shrink-0 whitespace-nowrap">
+        <span className="text-[9px] sm:text-[10px] text-emerald-800 bg-emerald-50 border border-emerald-200 px-1.5 sm:px-2 py-0.5 rounded font-mono font-medium shrink-0 whitespace-nowrap">
           Live Directory
         </span>
       </div>
@@ -511,14 +511,14 @@ export function CaseManagementDashboard() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 16 }}
             transition={{ type: "spring", stiffness: 400, damping: 28 }}
-            className="absolute inset-x-2.5 sm:inset-x-3 bottom-3 top-10 sm:top-14 bg-white rounded-xl border border-slate-200/95 shadow-2xl p-2.5 sm:p-3.5 text-left z-40 flex flex-col justify-between gap-1.5 sm:gap-2 overflow-y-auto"
+            className="absolute inset-x-2.5 sm:inset-x-3 bottom-3 top-12 sm:top-14 bg-white rounded-xl border border-slate-200/95 shadow-2xl p-2.5 sm:p-3.5 text-left z-40 flex flex-col justify-between gap-1.5 sm:gap-2 overflow-y-auto"
           >
             {/* Dossier Header */}
             <div>
-              <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
-                <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-1">
+              <div className="flex items-start sm:items-center justify-between gap-2 pb-2 border-b border-slate-100">
+                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0 flex-1">
                   <span className="size-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
-                  <span className="text-[10.5px] sm:text-xs font-bold text-[#17324D] uppercase tracking-wider font-mono truncate">
+                  <span className="text-[10.5px] sm:text-xs font-bold text-[#17324D] uppercase tracking-wider font-mono sm:truncate">
                     Case Dossier · {activeCase.caseNum}
                   </span>
                   <span className="text-[9.5px] sm:text-[10px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200/80 font-mono shrink-0">
@@ -531,7 +531,7 @@ export function CaseManagementDashboard() {
                     setSelectedCaseId(null);
                     setHighlightedRowIndex(null);
                   }}
-                  className="size-6 shrink-0 rounded-md flex items-center justify-center hover:bg-slate-100 text-slate-500 hover:text-slate-900 transition-colors cursor-pointer border border-slate-200/70"
+                  className="size-7 shrink-0 rounded-md flex items-center justify-center hover:bg-slate-100 text-slate-500 hover:text-slate-900 transition-colors cursor-pointer border border-slate-200/70"
                   title="Close dossier"
                 >
                   <X className="size-3.5" />
@@ -549,22 +549,22 @@ export function CaseManagementDashboard() {
               </div>
 
               {/* 4 Information Parameter Cards */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2 text-xs pt-1.5 sm:pt-2.5">
-                <div className="p-1.5 sm:p-2 rounded-lg bg-slate-50 border border-slate-200/80">
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-1.5 sm:gap-2 text-xs pt-1.5 sm:pt-2.5">
+                <div className="p-2 rounded-lg bg-slate-50 border border-slate-200/80">
                   <span className="text-[8.5px] uppercase font-bold text-slate-400 block">Lead Advocate</span>
-                  <span className="font-semibold text-slate-800 text-[10px] sm:text-[10.5px] block truncate">{activeCase.advocate}</span>
+                  <span className="font-semibold text-slate-800 text-[10.5px] block sm:truncate">{activeCase.advocate}</span>
                 </div>
-                <div className="p-1.5 sm:p-2 rounded-lg bg-slate-50 border border-slate-200/80">
+                <div className="p-2 rounded-lg bg-slate-50 border border-slate-200/80">
                   <span className="text-[8.5px] uppercase font-bold text-slate-400 block">Current Stage</span>
-                  <span className="font-semibold text-blue-700 text-[10px] sm:text-[10.5px] block truncate">{activeCase.stage}</span>
+                  <span className="font-semibold text-blue-700 text-[10.5px] block sm:truncate">{activeCase.stage}</span>
                 </div>
-                <div className="p-1.5 sm:p-2 rounded-lg bg-slate-50 border border-slate-200/80">
+                <div className="p-2 rounded-lg bg-slate-50 border border-slate-200/80">
                   <span className="text-[8.5px] uppercase font-bold text-slate-400 block">Next Court Date</span>
-                  <span className="font-semibold text-slate-800 text-[10px] sm:text-[10.5px] block truncate">{activeCase.nextDate}</span>
+                  <span className="font-semibold text-slate-800 text-[10.5px] block sm:truncate">{activeCase.nextDate}</span>
                 </div>
-                <div className="p-1.5 sm:p-2 rounded-lg bg-slate-50 border border-slate-200/80">
+                <div className="p-2 rounded-lg bg-slate-50 border border-slate-200/80">
                   <span className="text-[8.5px] uppercase font-bold text-slate-400 block">Filings Bound</span>
-                  <span className="font-semibold text-emerald-700 text-[10px] sm:text-[10.5px] block truncate">{activeCase.filings}</span>
+                  <span className="font-semibold text-emerald-700 text-[10.5px] block sm:truncate">{activeCase.filings}</span>
                 </div>
               </div>
 
@@ -600,10 +600,10 @@ export function CaseManagementDashboard() {
               </div>
 
               {/* Matter Taxonomy & Privilege Strip (Completely eliminates any white space) */}
-              <div className="p-2 mt-2 rounded-lg bg-slate-50/90 border border-slate-200/80 flex items-center justify-between text-[10px] text-slate-600">
-                <div className="flex items-center gap-1.5 truncate">
-                  <span className="font-semibold text-slate-800">Case Taxonomy:</span>
-                  <span className="text-slate-500 font-mono truncate">Commercial &gt; Infrastructure &gt; Section 9 Injunction</span>
+              <div className="p-2 mt-2 rounded-lg bg-slate-50/90 border border-slate-200/80 flex flex-col items-start gap-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-2 text-[10px] text-slate-600">
+                <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 min-w-0">
+                  <span className="font-semibold text-slate-800 shrink-0">Case Taxonomy:</span>
+                  <span className="text-slate-500 font-mono sm:truncate">Commercial &gt; Infrastructure &gt; Section 9 Injunction</span>
                 </div>
                 <span className="shrink-0 font-medium text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/70 text-[9px] font-mono">
                   Ethical Wall Active
@@ -1070,14 +1070,14 @@ function HearingUpdatesDashboard() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 16 }}
             transition={{ type: "spring", stiffness: 420, damping: 30 }}
-            className="absolute inset-x-2.5 sm:inset-x-3 bottom-3 top-10 sm:top-14 bg-white rounded-xl border border-slate-200/95 shadow-2xl p-2.5 sm:p-3.5 text-left z-40 flex flex-col justify-between gap-1.5 sm:gap-2 overflow-y-auto"
+            className="absolute inset-x-2.5 sm:inset-x-3 bottom-3 top-12 sm:top-14 bg-white rounded-xl border border-slate-200/95 shadow-2xl p-2.5 sm:p-3.5 text-left z-40 flex flex-col justify-between gap-1.5 sm:gap-2 overflow-y-auto"
           >
             <div>
               {/* Header */}
-              <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
-                <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-1">
+              <div className="flex items-start sm:items-center justify-between gap-2 pb-2 border-b border-slate-100">
+                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0 flex-1">
                   <span className="size-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
-                  <span className="text-[10.5px] sm:text-xs font-bold text-[#17324D] uppercase tracking-wider font-mono truncate">
+                  <span className="text-[10.5px] sm:text-xs font-bold text-[#17324D] uppercase tracking-wider font-mono sm:truncate">
                     Case Dossier · {activeHearing.caseNum}
                   </span>
                   <span className="text-[9.5px] sm:text-[10px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200/80 font-mono shrink-0">
@@ -1090,7 +1090,7 @@ function HearingUpdatesDashboard() {
                     setSelectedHearingId(null);
                     setHighlightedRowIndex(null);
                   }}
-                  className="size-6 shrink-0 rounded-md flex items-center justify-center hover:bg-slate-100 text-slate-500 hover:text-slate-900 transition-colors cursor-pointer border border-slate-200/70"
+                  className="size-7 shrink-0 rounded-md flex items-center justify-center hover:bg-slate-100 text-slate-500 hover:text-slate-900 transition-colors cursor-pointer border border-slate-200/70"
                   title="Close dossier"
                 >
                   <X className="size-3.5" />
@@ -1108,22 +1108,22 @@ function HearingUpdatesDashboard() {
               </div>
 
               {/* 4 Information Parameter Cards */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2 text-xs pt-1.5 sm:pt-2.5">
-                <div className="p-1.5 sm:p-2 rounded-lg bg-slate-50 border border-slate-200/80">
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-1.5 sm:gap-2 text-xs pt-1.5 sm:pt-2.5">
+                <div className="p-2 rounded-lg bg-slate-50 border border-slate-200/80">
                   <span className="text-[8.5px] uppercase font-bold text-slate-400 block">Lead Advocate</span>
-                  <span className="font-semibold text-slate-800 text-[10px] sm:text-[10.5px] block truncate">{activeHearing.advocate}</span>
+                  <span className="font-semibold text-slate-800 text-[10.5px] block sm:truncate">{activeHearing.advocate}</span>
                 </div>
-                <div className="p-1.5 sm:p-2 rounded-lg bg-slate-50 border border-slate-200/80">
+                <div className="p-2 rounded-lg bg-slate-50 border border-slate-200/80">
                   <span className="text-[8.5px] uppercase font-bold text-slate-400 block">Current Stage</span>
-                  <span className="font-semibold text-blue-700 text-[10px] sm:text-[10.5px] block truncate">{activeHearing.stage}</span>
+                  <span className="font-semibold text-blue-700 text-[10.5px] block sm:truncate">{activeHearing.stage}</span>
                 </div>
-                <div className="p-1.5 sm:p-2 rounded-lg bg-slate-50 border border-slate-200/80">
+                <div className="p-2 rounded-lg bg-slate-50 border border-slate-200/80">
                   <span className="text-[8.5px] uppercase font-bold text-slate-400 block">Next Court Date</span>
-                  <span className="font-semibold text-slate-800 text-[10px] sm:text-[10.5px] block truncate">{activeHearing.time} · {activeHearing.hall}</span>
+                  <span className="font-semibold text-slate-800 text-[10.5px] block sm:truncate">{activeHearing.time} · {activeHearing.hall}</span>
                 </div>
-                <div className="p-1.5 sm:p-2 rounded-lg bg-slate-50 border border-slate-200/80">
+                <div className="p-2 rounded-lg bg-slate-50 border border-slate-200/80">
                   <span className="text-[8.5px] uppercase font-bold text-slate-400 block">Filings Bound</span>
-                  <span className="font-semibold text-emerald-700 text-[10px] sm:text-[10.5px] block truncate">{activeHearing.filings}</span>
+                  <span className="font-semibold text-emerald-700 text-[10.5px] block sm:truncate">{activeHearing.filings}</span>
                 </div>
               </div>
 
@@ -1159,10 +1159,10 @@ function HearingUpdatesDashboard() {
               </div>
 
               {/* Matter Taxonomy & Privilege Strip */}
-              <div className="p-2 mt-2 rounded-lg bg-slate-50/90 border border-slate-200/80 flex items-center justify-between text-[10px] text-slate-600">
-                <div className="flex items-center gap-1.5 truncate">
-                  <span className="font-semibold text-slate-800">Case Taxonomy:</span>
-                  <span className="text-slate-500 font-mono truncate">Judicial Hearings &gt; Daily Cause List Sync &gt; Bench Docket</span>
+              <div className="p-2 mt-2 rounded-lg bg-slate-50/90 border border-slate-200/80 flex flex-col items-start gap-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-2 text-[10px] text-slate-600">
+                <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 min-w-0">
+                  <span className="font-semibold text-slate-800 shrink-0">Case Taxonomy:</span>
+                  <span className="text-slate-500 font-mono sm:truncate">Judicial Hearings &gt; Daily Cause List Sync &gt; Bench Docket</span>
                 </div>
                 <span className="shrink-0 font-medium text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/70 text-[9px] font-mono">
                   Daily Board Synced
@@ -1350,30 +1350,31 @@ export function DocumentOcrDashboard() {
       className="relative w-full h-full rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left flex flex-col justify-between"
     >
       {/* Top Header */}
-      <div className="border-b border-slate-100 px-3.5 py-2.5 bg-white shrink-0 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 text-slate-500 font-medium text-xs min-w-0">
+      <div className="border-b border-slate-100 px-2.5 sm:px-3.5 py-2 sm:py-2.5 bg-white shrink-0 flex items-center justify-between gap-1.5 sm:gap-2">
+        <div className="flex items-center gap-1.5 text-slate-500 font-medium text-[11px] sm:text-xs min-w-0">
           <FileText className="size-3.5 text-[#B48652] shrink-0" />
-          <span className="text-[#17324D] font-bold truncate">Document OCR &amp; Vernacular Translation Workspace</span>
+          <span className="text-[#17324D] font-bold truncate sm:hidden">Document OCR &amp; Translation</span>
+          <span className="text-[#17324D] font-bold truncate hidden sm:inline">Document OCR &amp; Vernacular Translation Workspace</span>
           <ChevronRight className="size-3 text-slate-400 hidden sm:block shrink-0" />
           <span className="text-slate-400 text-[11px] hidden sm:inline shrink-0">Bilingual Kannada (ಕನ್ನಡ) → English (EN)</span>
         </div>
-        <span className="text-[10px] text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded font-mono font-medium shrink-0">
-          OCR Engine 99.8% Synced
+        <span className="text-[9px] sm:text-[10px] text-emerald-800 bg-emerald-50 border border-emerald-200 px-1.5 sm:px-2 py-0.5 rounded font-mono font-medium shrink-0 whitespace-nowrap">
+          99.8% Synced
         </span>
       </div>
 
       {/* 4 Metric Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-2.5 bg-slate-50/70 border-b border-slate-100 text-left shrink-0">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2 p-2 sm:p-2.5 bg-slate-50/70 border-b border-slate-100 text-left shrink-0">
         {[
           { label: "Total Processed", val: "1,280", sub: "Indexed" },
           { label: "Vernacular Accuracy", val: "99.8%", sub: "Verified" },
           { label: "Kannada Dialects", val: "14 Mapped", sub: "State-wide" },
           { label: "Court Certified", val: "100%", sub: "BNSS Compliant" },
         ].map((m, i) => (
-          <div key={i} className="p-2 rounded-lg bg-white border border-slate-200 shadow-2xs">
-            <span className="text-[9px] uppercase font-bold text-slate-400 block truncate">{m.label}</span>
+          <div key={i} className="p-1.5 sm:p-2 rounded-lg bg-white border border-slate-200 shadow-2xs">
+            <span className="text-[8.5px] sm:text-[9px] uppercase font-bold text-slate-400 block truncate">{m.label}</span>
             <div className="flex items-baseline gap-1 mt-0.5">
-              <span className="text-base sm:text-lg font-serif font-bold text-[#17324D]">{m.val}</span>
+              <span className="text-sm sm:text-lg font-serif font-bold text-[#17324D]">{m.val}</span>
               <span className="text-[9px] text-slate-500 hidden sm:inline">{m.sub}</span>
             </div>
           </div>
@@ -1381,7 +1382,7 @@ export function DocumentOcrDashboard() {
       </div>
 
       {/* Main Interactive Stage: Upload View vs Processing vs Side-by-Side Dual View */}
-      <div className="flex-1 min-h-0 overflow-visible sm:overflow-hidden relative p-2.5 sm:p-3 flex flex-col justify-between">
+      <div className="flex-1 min-h-0 overflow-y-auto sm:overflow-hidden relative p-2.5 sm:p-3 flex flex-col justify-between">
         {viewMode === "upload" && (
           <motion.div
             initial={{ opacity: 0, scale: 0.98 }}
@@ -1430,7 +1431,7 @@ export function DocumentOcrDashboard() {
                 className="w-full sm:w-auto px-3 sm:px-5 py-2 sm:py-2.5 rounded-lg bg-[#17324D] hover:bg-[#102438] text-white text-[10.5px] sm:text-xs font-semibold cursor-pointer shadow-md transition-all flex items-center justify-center gap-1.5 sm:gap-2 group max-w-full"
               >
                 <Sparkles className="size-3.5 text-[#B48652] shrink-0" />
-                <span className="leading-snug truncate">Translate &amp; Extract with Legal OCR (ಕನ್ನಡ → English)</span>
+                <span className="leading-snug text-center sm:truncate">Translate &amp; Extract with Legal OCR (ಕನ್ನಡ → English)</span>
                 <ArrowRight className="size-3.5 text-white shrink-0 group-hover:translate-x-0.5 transition-transform" />
               </button>
               <span className="hidden sm:block text-[9.5px] text-slate-400 font-mono mt-1.5">
@@ -1445,7 +1446,7 @@ export function DocumentOcrDashboard() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="h-full rounded-xl bg-white border border-slate-200 p-6 flex flex-col items-center justify-center space-y-3 text-center"
+            className="min-h-[220px] sm:h-full rounded-xl bg-white border border-slate-200 p-4 sm:p-6 flex flex-col items-center justify-center space-y-3 text-center"
           >
             <div className="relative size-12 rounded-full bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-700">
               <RefreshCw className="size-6 animate-spin text-[#B48652]" />
@@ -1458,7 +1459,7 @@ export function DocumentOcrDashboard() {
                 Segmenting handwritten Kannada characters · Extracting boundary coordinates · Generating certified English transcript
               </p>
             </div>
-            <div className="w-56 h-1.5 bg-slate-100 rounded-full overflow-hidden mt-2">
+            <div className="w-full max-w-[224px] h-1.5 bg-slate-100 rounded-full overflow-hidden mt-2">
               <motion.div
                 initial={{ width: "10%" }}
                 animate={{ width: "95%" }}
@@ -1474,17 +1475,17 @@ export function DocumentOcrDashboard() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
-            className="h-full flex flex-col justify-between overflow-hidden space-y-2"
+            className="min-h-full sm:h-full flex flex-col justify-between sm:overflow-hidden space-y-2"
           >
             {/* Top Sub-Bar with Actions */}
-            <div className="flex items-center justify-between pb-1.5 border-b border-slate-100 text-xs shrink-0">
-              <div className="flex items-center gap-2">
-                <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="font-bold text-[#17324D] font-mono text-[11px]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 pb-1.5 border-b border-slate-100 text-xs shrink-0">
+              <div className="flex items-center gap-1.5 min-w-0">
+                <span className="size-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+                <span className="font-bold text-[#17324D] font-mono text-[10.5px] sm:text-[11px] truncate">
                   Bilingual Pair: Karnataka_Land_Revenue_Mahajar_1984
                 </span>
               </div>
-              <div className="flex items-center gap-1.5">
+              <div className="flex flex-wrap items-center gap-1.5 shrink-0">
                 <button
                   type="button"
                   className="px-2 py-0.5 rounded bg-[#17324D] text-white text-[9px] font-semibold flex items-center gap-1 shadow-2xs"
@@ -1508,20 +1509,20 @@ export function DocumentOcrDashboard() {
             </div>
 
             {/* Side-by-Side Dual View: Left = Original Kannada Scanned Paper, Right = Certified Translation */}
-            <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-200 flex-1 overflow-hidden gap-2.5">
+            <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-200 sm:flex-1 sm:overflow-hidden gap-3 sm:gap-2.5">
               {/* Left Column: Original Scanned Paper in Kannada (ಕನ್ನಡ ಮೂಲ ದಾಖಲೆ) */}
-              <div className="space-y-1 flex flex-col justify-between overflow-hidden pr-0 md:pr-1">
-                <div className="flex items-center justify-between text-[9px] font-semibold text-slate-500 pb-0.5">
+              <div className="space-y-1 flex flex-col justify-between sm:overflow-hidden pr-0 md:pr-1">
+                <div className="flex flex-wrap items-center justify-between gap-1 text-[9px] font-semibold text-slate-500 pb-0.5">
                   <span className="flex items-center gap-1 text-slate-700 font-bold">
-                    <span className="size-1.5 rounded-full bg-amber-500" />
+                    <span className="size-1.5 rounded-full bg-amber-500 shrink-0" />
                     Original Scanned Paper (ಕನ್ನಡ ಮೂಲ ದಾಖಲೆ)
                   </span>
-                  <span className="font-mono text-[8.5px] px-1.5 py-0.2 rounded bg-amber-50 text-amber-900 border border-amber-200">
+                  <span className="font-mono text-[8.5px] px-1.5 py-0.2 rounded bg-amber-50 text-amber-900 border border-amber-200 shrink-0">
                     1984 Revenue Deed
                   </span>
                 </div>
 
-                <div className="p-2 sm:p-2.5 rounded-lg bg-[#FAF6EF] border border-[#E8DEC8] font-serif text-[9px] text-stone-800 space-y-1 shadow-inner flex-1 flex flex-col justify-between overflow-hidden">
+                <div className="p-2 sm:p-2.5 rounded-lg bg-[#FAF6EF] border border-[#E8DEC8] font-serif text-[9px] text-stone-800 space-y-1 shadow-inner flex-1 flex flex-col justify-between sm:overflow-hidden">
                   <div>
                     <div className="text-center font-bold border-b border-[#E8DEC8] pb-0.5 text-[9px] text-stone-900 tracking-wide font-sans">
                       ಕರ್ನಾಟಕ ಸರ್ಕಾರ · ಕಂದಾಯ ಇಲಾಖೆ (ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ)
@@ -1547,18 +1548,18 @@ export function DocumentOcrDashboard() {
               </div>
 
               {/* Right Column: Certified English Translation */}
-              <div className="space-y-1 flex flex-col justify-between overflow-hidden pl-0 md:pl-1">
-                <div className="flex items-center justify-between text-[9px] font-semibold text-slate-500 pb-0.5">
+              <div className="space-y-1 flex flex-col justify-between sm:overflow-hidden pt-2 md:pt-0 pl-0 md:pl-1">
+                <div className="flex flex-wrap items-center justify-between gap-1 text-[9px] font-semibold text-slate-500 pb-0.5">
                   <span className="flex items-center gap-1 text-slate-700 font-bold">
-                    <span className="size-1.5 rounded-full bg-emerald-500" />
+                    <span className="size-1.5 rounded-full bg-emerald-500 shrink-0" />
                     Certified English Legal Translation
                   </span>
-                  <span className="font-mono text-[8.5px] font-bold text-emerald-800 bg-emerald-50 px-1.5 py-0.2 rounded border border-emerald-200">
+                  <span className="font-mono text-[8.5px] font-bold text-emerald-800 bg-emerald-50 px-1.5 py-0.2 rounded border border-emerald-200 shrink-0">
                     99.8% Certified Match
                   </span>
                 </div>
 
-                <div className="p-2 sm:p-2.5 rounded-lg bg-white border border-slate-200 text-[9px] text-slate-700 space-y-1 font-sans flex-1 flex flex-col justify-between shadow-2xs overflow-hidden">
+                <div className="p-2 sm:p-2.5 rounded-lg bg-white border border-slate-200 text-[9px] text-slate-700 space-y-1 font-sans flex-1 flex flex-col justify-between shadow-2xs sm:overflow-hidden">
                   <div>
                     {/* Boundaries Table in English */}
                     <div className="border border-slate-200 rounded overflow-hidden text-[8px]">
@@ -1931,15 +1932,21 @@ export function LegalIntelligenceDashboard() {
       className="relative w-full h-full rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left flex flex-col justify-between"
     >
       {/* Top Header - Badges removed as requested */}
-      <div className="border-b border-slate-100 px-3.5 py-2.5 bg-white shrink-0 flex items-center justify-between">
-        <div className="flex items-center gap-1.5 text-slate-500 font-medium text-xs">
-          <Radio className="size-3.5 text-emerald-600 animate-pulse" />
-          <span className="text-[#17324D] font-bold text-[11.5px] sm:text-xs">
+      <div className="border-b border-slate-100 px-2.5 sm:px-3.5 py-2 sm:py-2.5 bg-white shrink-0 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-1.5 text-slate-500 font-medium text-[11px] sm:text-xs min-w-0">
+          <Radio className="size-3.5 text-emerald-600 animate-pulse shrink-0" />
+          <span className="text-[#17324D] font-bold truncate sm:hidden">
+            eCourts &amp; NJDG Intelligence
+          </span>
+          <span className="text-[#17324D] font-bold text-xs hidden sm:inline truncate">
             National eCourts &amp; Judicial Data Grid Intelligence
           </span>
-          <ChevronRight className="size-3 text-slate-400" />
-          <span className="text-slate-400 text-[10.5px]">CNR Case Lookup</span>
+          <ChevronRight className="size-3 text-slate-400 hidden sm:block shrink-0" />
+          <span className="text-slate-400 text-[10.5px] hidden sm:inline shrink-0">CNR Case Lookup</span>
         </div>
+        <span className="text-[9px] text-slate-500 bg-slate-50 border border-slate-200 px-1.5 py-0.5 rounded font-mono shrink-0 whitespace-nowrap sm:hidden">
+          CNR Lookup
+        </span>
       </div>
 
       {/* CNR Search Bar prominently positioned at the top */}
@@ -2185,19 +2192,19 @@ export function LegalIntelligenceDashboard() {
               exit={{ scale: 0.95, opacity: 0, y: 8 }}
               transition={{ duration: 0.22, ease: framerEase }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-md bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col text-left"
+              className="w-full max-w-md max-h-full bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col text-left"
             >
               {/* Modal Header */}
-              <div className="px-3.5 py-2.5 bg-[#17324D] text-white flex items-center justify-between shrink-0">
-                <div className="flex items-center gap-2">
-                  <div className="size-6 rounded-md bg-amber-400/20 border border-amber-300/30 flex items-center justify-center">
+              <div className="px-3 sm:px-3.5 py-2.5 bg-[#17324D] text-white flex items-center justify-between gap-2 shrink-0">
+                <div className="flex items-center gap-2 min-w-0">
+                  <div className="size-6 rounded-md bg-amber-400/20 border border-amber-300/30 flex items-center justify-center shrink-0">
                     <FileText className="size-3.5 text-amber-300" />
                   </div>
-                  <div>
-                    <h3 className="font-serif text-[12px] font-bold text-white tracking-wide">
+                  <div className="min-w-0">
+                    <h3 className="font-serif text-[11.5px] sm:text-[12px] font-bold text-white tracking-wide leading-tight">
                       Certified Court Order Extract
                     </h3>
-                    <p className="text-[8.5px] text-slate-300 font-mono">
+                    <p className="text-[8.5px] text-slate-300 font-mono truncate">
                       CIS 3.2 · {currentCase.cnr}
                     </p>
                   </div>
@@ -2209,14 +2216,14 @@ export function LegalIntelligenceDashboard() {
                     handleUserInteraction();
                     setIsOrderModalOpen(false);
                   }}
-                  className="p-1 rounded-md text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                  className="p-1 rounded-md text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer shrink-0"
                 >
                   <X className="size-4" />
                 </button>
               </div>
 
               {/* Modal Body */}
-              <div className="p-3.5 space-y-2.5 text-[10px] text-slate-700 bg-[#FAF8F5]/50">
+              <div className="p-3 sm:p-3.5 space-y-2.5 text-[10px] text-slate-700 bg-[#FAF8F5]/50 flex-1 overflow-y-auto">
                 {/* Court & Coram Header */}
                 <div className="text-center pb-2 border-b border-slate-200">
                   <p className="font-bold text-[#17324D] text-[11px] uppercase tracking-wide">
@@ -2245,17 +2252,17 @@ export function LegalIntelligenceDashboard() {
                 </div>
 
                 {/* Digital Signature & Certification */}
-                <div className="p-2 rounded bg-emerald-50/70 border border-emerald-200 text-[8.5px] text-emerald-950 font-mono flex items-center justify-between">
-                  <div className="flex items-center gap-1.5">
-                    <CheckCheck className="size-3 text-emerald-700 shrink-0" />
-                    <span className="truncate">{currentCase.orderSignOff}</span>
+                <div className="p-2 rounded bg-emerald-50/70 border border-emerald-200 text-[8.5px] text-emerald-950 font-mono flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
+                  <div className="flex items-start sm:items-center gap-1.5 min-w-0">
+                    <CheckCheck className="size-3 text-emerald-700 shrink-0 mt-0.5 sm:mt-0" />
+                    <span className="sm:truncate">{currentCase.orderSignOff}</span>
                   </div>
                   <span className="text-emerald-800 font-bold shrink-0">Sec. 65B Certified</span>
                 </div>
               </div>
 
               {/* Modal Footer */}
-              <div className="px-3 py-2 bg-slate-50 border-t border-slate-200 flex items-center justify-between shrink-0">
+              <div className="px-3 py-2 bg-slate-50 border-t border-slate-200 flex flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:justify-between shrink-0">
                 <span className="text-[9px] text-slate-500 font-mono">Date of Order: {currentCase.orderDate}</span>
                 <div className="flex items-center gap-2">
                   <button
@@ -2264,7 +2271,7 @@ export function LegalIntelligenceDashboard() {
                       handleUserInteraction();
                       setIsOrderModalOpen(false);
                     }}
-                    className="text-[9.5px] text-slate-600 hover:text-slate-900 px-2.5 py-1 rounded border border-slate-200 bg-white font-medium cursor-pointer"
+                    className="flex-1 sm:flex-none text-[9.5px] text-slate-600 hover:text-slate-900 px-2.5 py-1.5 sm:py-1 rounded border border-slate-200 bg-white font-medium cursor-pointer whitespace-nowrap"
                   >
                     Close
                   </button>
@@ -2274,9 +2281,9 @@ export function LegalIntelligenceDashboard() {
                       handleUserInteraction();
                       setIsOrderModalOpen(false);
                     }}
-                    className="inline-flex items-center gap-1 text-[9.5px] text-white bg-[#17324D] hover:bg-[#102438] px-2.5 py-1 rounded font-semibold cursor-pointer shadow-2xs"
+                    className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1 text-[9.5px] text-white bg-[#17324D] hover:bg-[#102438] px-2.5 py-1.5 sm:py-1 rounded font-semibold cursor-pointer shadow-2xs whitespace-nowrap"
                   >
-                    <Download className="size-2.5 text-amber-300" />
+                    <Download className="size-2.5 text-amber-300 shrink-0" />
                     <span>Download PDF</span>
                   </button>
                 </div>
@@ -3051,15 +3058,18 @@ export function CommunicationDashboard() {
       className="relative w-full h-full rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left flex flex-col justify-between"
     >
       {/* Top Header */}
-      <div className="border-b border-[#D8DDD9]/70 px-3.5 py-2.5 bg-white shrink-0 flex items-center justify-between">
-        <div className="flex items-center gap-1.5 text-[#657078] font-medium text-xs">
-          <MessageSquare className="size-3.5 text-[#B48652]" />
-          <span className="text-[#17324D] font-bold text-[11.5px] sm:text-xs">
+      <div className="border-b border-[#D8DDD9]/70 px-2.5 sm:px-3.5 py-2 sm:py-2.5 bg-white shrink-0 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-1.5 text-[#657078] font-medium text-[11px] sm:text-xs min-w-0">
+          <MessageSquare className="size-3.5 text-[#B48652] shrink-0" />
+          <span className="text-[#17324D] font-bold truncate sm:hidden">
+            Client Portal Chat
+          </span>
+          <span className="text-[#17324D] font-bold text-xs hidden sm:inline truncate">
             Client Portal · Case Chat &amp; Document Sharing
           </span>
         </div>
-        <span className="inline-flex items-center gap-1 text-[9.5px] font-medium text-[#17324D] bg-[#FAF8F5] border border-[#D8DDD9] px-2 py-0.5 rounded-full">
-          <Lock className="size-2.5 text-[#B48652]" />
+        <span className="inline-flex items-center gap-1 text-[9px] sm:text-[9.5px] font-medium text-[#17324D] bg-[#FAF8F5] border border-[#D8DDD9] px-1.5 sm:px-2 py-0.5 rounded-full shrink-0 whitespace-nowrap">
+          <Lock className="size-2.5 text-[#B48652] shrink-0" />
           One Case, One Place
         </span>
       </div>
@@ -3067,33 +3077,33 @@ export function CommunicationDashboard() {
       {/* Single Unified Case Chat */}
       <div className="flex-1 flex flex-col justify-between bg-white text-left overflow-hidden relative">
         {/* Active Contact / Case Header */}
-        <div className="px-3.5 py-2 border-b border-[#D8DDD9]/70 bg-[#FAF8F5] flex items-center justify-between shrink-0">
-          <div className="flex items-center gap-2.5">
+        <div className="px-2.5 sm:px-3.5 py-2 border-b border-[#D8DDD9]/70 bg-[#FAF8F5] flex items-center justify-between gap-2 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
             <div className="relative size-8 rounded-full bg-[#17324D] text-white flex items-center justify-center text-[11px] font-bold shrink-0">
               {clientContact.initials}
               <span className="absolute bottom-0 right-0 size-2 rounded-full bg-[#B48652] ring-2 ring-[#FAF8F5]" />
             </div>
-            <div>
-              <span className="font-bold text-[#111820] text-xs block leading-tight">
+            <div className="min-w-0 flex-1">
+              <span className="font-bold text-[#111820] text-xs block leading-tight truncate">
                 {clientContact.name}
               </span>
-              <span className="text-[9.5px] text-[#657078] font-mono">
+              <span className="text-[9px] sm:text-[9.5px] text-[#657078] font-mono block truncate">
                 {clientContact.role} · {clientContact.case}
               </span>
             </div>
           </div>
-          <span className="text-[9px] font-mono text-[#17324D] bg-white px-2 py-0.5 rounded border border-[#D8DDD9]">
+          <span className="text-[9px] font-mono text-[#17324D] bg-white px-2 py-0.5 rounded border border-[#D8DDD9] shrink-0 whitespace-nowrap">
             Online
           </span>
         </div>
 
         {/* Messages Flow - overflow-hidden to eliminate any scrollbars */}
-        <div className="p-3 flex-1 overflow-hidden space-y-2.5 bg-[#FAF9F6]/60 flex flex-col justify-end relative">
+        <div className="p-2.5 sm:p-3 flex-1 overflow-hidden space-y-2 sm:space-y-2.5 bg-[#FAF9F6]/60 flex flex-col justify-end relative">
           {messages.map((msg) => (
             <div
               key={msg.id}
               className={cn(
-                "flex flex-col max-w-[85%] text-xs",
+                "flex flex-col max-w-[88%] sm:max-w-[85%] min-w-0 text-xs",
                 msg.isSelf ? "ml-auto items-end" : "mr-auto items-start"
               )}
             >
@@ -3104,7 +3114,7 @@ export function CommunicationDashboard() {
               )}
               <div
                 className={cn(
-                  "p-2.5 rounded-xl shadow-2xs leading-relaxed text-[10.5px] sm:text-[11px]",
+                  "max-w-full min-w-0 p-2 sm:p-2.5 rounded-xl shadow-2xs leading-relaxed text-[10.5px] sm:text-[11px]",
                   msg.isSelf
                     ? "bg-[#17324D] text-white rounded-br-xs"
                     : "bg-white text-slate-800 border border-slate-200/80 rounded-bl-xs"
@@ -3113,7 +3123,7 @@ export function CommunicationDashboard() {
                 {msg.hasAttachment ? (
                   <div
                     className={cn(
-                      "flex items-center gap-1.5 p-1.5 rounded",
+                      "flex items-center gap-1.5 p-1.5 rounded min-w-0 overflow-hidden",
                       msg.isSelf ? "bg-white/10" : "bg-slate-100"
                     )}
                   >
@@ -3123,10 +3133,10 @@ export function CommunicationDashboard() {
                         msg.isSelf ? "text-[#D4A874]" : "text-[#17324D]"
                       )}
                     />
-                    <span className="font-mono text-[9.5px] underline truncate">{msg.text}</span>
+                    <span className="font-mono text-[9px] sm:text-[9.5px] underline truncate min-w-0">{msg.text}</span>
                   </div>
                 ) : (
-                  <span>{msg.text}</span>
+                  <span className="break-words">{msg.text}</span>
                 )}
                 <div
                   className={cn(
@@ -3309,7 +3319,7 @@ export function CommunicationDashboard() {
         </div>
 
         {/* Message Input Bar with Attachment, Audio Call, Video Call & Send */}
-        <div className="p-2.5 border-t border-slate-100 bg-white shrink-0">
+        <div className="p-2 sm:p-2.5 border-t border-slate-100 bg-white shrink-0">
           <div className="flex items-center gap-1">
             <button
               ref={attachBtnRef}
@@ -3320,14 +3330,14 @@ export function CommunicationDashboard() {
                 setShowAttachMenu((prev) => !prev);
               }}
               className={cn(
-                "size-9 sm:size-8 rounded-md flex items-center justify-center transition-colors cursor-pointer shrink-0",
+                "size-7 sm:size-8 rounded-md flex items-center justify-center transition-colors cursor-pointer shrink-0",
                 showAttachMenu
                   ? "bg-[#17324D] text-white"
                   : "text-slate-500 hover:bg-slate-100 hover:text-[#17324D]"
               )}
               title="Attach Document"
             >
-              <Paperclip className="size-4 sm:size-3.5" />
+              <Paperclip className="size-3.5" />
             </button>
             <button
               ref={audioCallBtnRef}
@@ -3337,10 +3347,10 @@ export function CommunicationDashboard() {
                 handleUserInteraction();
                 startCall("audio");
               }}
-              className="size-9 sm:size-8 rounded-md flex items-center justify-center text-slate-500 hover:bg-[#FAF8F5] hover:text-[#17324D] transition-colors cursor-pointer shrink-0"
+              className="size-7 sm:size-8 rounded-md flex items-center justify-center text-slate-500 hover:bg-[#FAF8F5] hover:text-[#17324D] transition-colors cursor-pointer shrink-0"
               title="Audio Call"
             >
-              <Phone className="size-4 sm:size-3.5" />
+              <Phone className="size-3.5" />
             </button>
             <button
               ref={videoCallBtnRef}
@@ -3350,10 +3360,10 @@ export function CommunicationDashboard() {
                 handleUserInteraction();
                 startCall("video");
               }}
-              className="size-9 sm:size-8 rounded-md flex items-center justify-center text-slate-500 hover:bg-[#FAF8F5] hover:text-[#17324D] transition-colors cursor-pointer shrink-0"
+              className="size-7 sm:size-8 rounded-md flex items-center justify-center text-slate-500 hover:bg-[#FAF8F5] hover:text-[#17324D] transition-colors cursor-pointer shrink-0"
               title="Video Call"
             >
-              <Video className="size-4 sm:size-3.5" />
+              <Video className="size-3.5" />
             </button>
             <input
               ref={inputRef}
@@ -3364,8 +3374,8 @@ export function CommunicationDashboard() {
                 if (e.key === "Enter") handleUserSendMessage();
               }}
               aria-label="Type confidential case message or dispatch note"
-              placeholder="Message Vikramaditya Roy..."
-              className="flex-1 min-w-0 h-9 sm:h-8 px-2.5 py-1.5 rounded-lg bg-[#FAF8F5] border border-slate-200 text-[11px] text-slate-800 focus:outline-none focus:border-[#17324D]"
+              placeholder="Message Vikramaditya..."
+              className="flex-1 min-w-0 h-8 px-2 sm:px-2.5 py-1 rounded-lg bg-[#FAF8F5] border border-slate-200 text-[11px] text-slate-800 focus:outline-none focus:border-[#17324D]"
             />
             <button
               ref={sendBtnRef}
@@ -3375,7 +3385,7 @@ export function CommunicationDashboard() {
                 handleUserInteraction();
                 handleUserSendMessage();
               }}
-              className="size-9 sm:size-8 rounded-md bg-[#17324D] hover:bg-[#102438] text-white flex items-center justify-center transition-all cursor-pointer shadow-2xs shrink-0"
+              className="size-8 rounded-md bg-[#17324D] hover:bg-[#102438] text-white flex items-center justify-center transition-all cursor-pointer shadow-2xs shrink-0"
               title="Send Message"
             >
               <Send className="size-3.5 sm:size-3 text-[#B48652]" />
