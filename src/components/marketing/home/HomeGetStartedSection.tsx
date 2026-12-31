@@ -85,10 +85,10 @@ export function HomeGetStartedSection() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#B48652] opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#B48652]" />
               </span>
-              <span>We move your data for you, free</span>
+              <span>Ready to manage your legal practice with LegalX?</span>
             </div>
             <p className="text-xs sm:text-sm text-[#657078] max-w-xl leading-relaxed">
-              Using Excel diaries, WhatsApp groups or another legal app today? Our team moves your cases, contacts and hearing dates over for you, at no cost.
+              Get started today and bring your cases, documents and team into one workspace.
             </p>
           </div>
 

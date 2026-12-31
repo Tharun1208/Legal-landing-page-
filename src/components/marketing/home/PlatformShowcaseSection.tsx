@@ -1,9 +1,8 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Languages, RadioTower, SearchCheck } from "lucide-react";
+import { Languages, RadioTower, SearchCheck } from "lucide-react";
 import { cn } from "@/utils/cn";
 
 const framerEase = [0.22, 1, 0.36, 1] as const;
@@ -42,7 +41,7 @@ export function PlatformShowcaseSection() {
   return (
     <section className="relative overflow-hidden bg-white text-[#111820] py-20 sm:py-24 lg:py-28 border-b border-[#D8DDD9] font-sans">
       <div className="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Column */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -52,22 +51,14 @@ export function PlatformShowcaseSection() {
             className="lg:col-span-5"
           >
             <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652] mb-3">
-              AI that does the chasing
+              LEGAL AI ASSISTANT
             </div>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-[46px] font-normal tracking-tight leading-[1.12] text-[#111820]">
-              AI does the reading.{" "}
-              <span className="text-[#657078]">You do the arguing.</span>
+              Let AI handle the document work.
             </h2>
             <p className="mt-4 text-sm sm:text-base text-[#657078] leading-relaxed max-w-xl">
-              The slow parts of a lawyer&apos;s day, such as reading scans, checking court websites and translating papers, are handled by AI inside your cases. Your time goes to your clients and to the court.
+              Legal AI helps you review legal documents, find relevant information, summarize lengthy records and assist with everyday case-related tasks.
             </p>
-            <Link
-              href="/pricing"
-              className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[#17324D] hover:text-[#B48652] transition-colors group"
-            >
-              <span>AI features use credits on paid plans</span>
-              <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-            </Link>
           </motion.div>
 
           {/* Right Column */}
