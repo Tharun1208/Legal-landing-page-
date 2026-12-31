@@ -762,9 +762,9 @@ function AuditLogPreview() {
       whileHover={{ scale: 1.02 }}
       className="flex h-8 items-center gap-2 rounded-[6px] border border-[#D8DDD9] bg-white px-2 text-[11px] text-[#111820]/80 shadow-xs max-w-full truncate cursor-default"
     >
-      <UserAvatar name="Maya Sen" className="size-5 rounded text-[8px]" />
+      <UserAvatar name="Maya" className="size-5 rounded text-[8px]" />
       <span className="truncate">
-        <strong className="font-semibold text-[#111820]">Maya</strong> logged Vakalatnama
+        <strong className="font-semibold text-[#111820]">Maya</strong> opened court order
       </span>
       <span className="text-[10px] text-stone-400 tabular-nums ml-auto shrink-0 flex items-center gap-1">
         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />

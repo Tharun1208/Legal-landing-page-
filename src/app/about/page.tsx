@@ -1,12 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
 import { motion } from "framer-motion";
-import { Mail, Phone, ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Container } from "@/components/marketing/common/Container";
 import { PrestigeBannerBackdrop } from "@/components/marketing/common/PrestigeBannerBackdrop";
-import { IllustrationRouter } from "@/components/prestigeui/illustration-router";
 import { ZobayFamilySection } from "@/components/marketing/about/ZobayFamilySection";
 
 const framerEase = [0.22, 1, 0.36, 1] as const;
@@ -20,7 +18,7 @@ const BELIEFS = [
 ];
 
 export default function CompanyPage() {
-  const [submitted, setSubmitted] = useState(false);
+  const [storySubmitted, setStorySubmitted] = useState(false);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F6F5F0] text-[#111820] font-sans">
@@ -51,10 +49,10 @@ export default function CompanyPage() {
               <h1 className="font-serif text-4xl sm:text-5xl lg:text-[56px] font-normal leading-[1.08] tracking-tight text-white drop-shadow-sm">
                 Built so advocates can get back to the law.
               </h1>
-              <p className="mt-8 text-base sm:text-lg text-white/90 leading-relaxed max-w-2xl mx-auto font-normal drop-shadow-sm">
+              <p className="mt-4 text-base sm:text-lg text-white/90 leading-relaxed max-w-2xl mx-auto font-normal drop-shadow-sm">
                 Zobay Legal helps law firms spend less time chasing dates, papers and updates, and more time on their cases and their clients.
               </p>
-              <div className="mt-4 text-xs text-white/70 font-medium flex items-center justify-center gap-2">
+              <div className="mt-8 text-xs text-white/70 font-medium flex items-center justify-center gap-2">
                 <span className="w-1 h-1 rounded-full bg-[#B48652]" />
                 <span>A product of Zobay · Built for Indian courts and chambers</span>
               </div>
@@ -63,9 +61,9 @@ export default function CompanyPage() {
         </section>
 
         {/* 2. Why Zobay Legal Exists */}
-        <section className="py-20 border-b border-[#D8DDD9] bg-[#F6F5F0]">
+        <section id="contact" className="py-20 border-b border-[#D8DDD9] bg-[#F6F5F0]">
           <Container>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
               <motion.div
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -87,15 +85,107 @@ export default function CompanyPage() {
                 </p>
               </motion.div>
 
-              {/* Visual Proof: Prestige UI IllustrationRouter (The Connected Matter Structure) */}
+              {/* Right Column: Get In Touch Card */}
               <motion.div
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ margin: "-60px" }}
                 transition={{ duration: 0.8, delay: 0.15, ease: framerEase }}
-                className="lg:col-span-7 flex justify-center"
+                className="lg:col-span-7"
               >
-                <IllustrationRouter />
+                <div className="w-full rounded-lg border border-[#D8DDD9] bg-white p-7 sm:p-9 shadow-sm text-left">
+                  <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652] block mb-2">
+                    Get in touch
+                  </span>
+                  <h3 className="font-serif text-2xl sm:text-3xl font-normal text-[#111820]">
+                    Talk to the team.
+                  </h3>
+                  <p className="mt-4 text-xs sm:text-sm text-[#657078] leading-relaxed max-w-lg">
+                    For product questions, chamber onboarding, guided platform demos, or enterprise requirements, reach out to our team directly.
+                  </p>
+
+                  <div className="mt-6">
+                    {storySubmitted ? (
+                      <div className="rounded-md border border-[#D8DDD9] bg-[#F6F5F0] p-6 text-center space-y-2.5">
+                        <CheckCircle2 className="size-7 text-[#2F7D59] mx-auto" />
+                        <h4 className="font-serif text-lg text-[#111820]">
+                          Message received
+                        </h4>
+                        <p className="text-xs sm:text-sm text-[#657078] max-w-sm mx-auto">
+                          Thank you for reaching out. Our chamber onboarding team will respond shortly.
+                        </p>
+                      </div>
+                    ) : (
+                      <form
+                        onSubmit={(e) => {
+                          e.preventDefault();
+                          setStorySubmitted(true);
+                        }}
+                        className="space-y-4 rounded-md border border-[#D8DDD9] bg-[#F6F5F0] p-5 sm:p-6"
+                      >
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          <div className="space-y-1.5">
+                            <label htmlFor="story-name" className="block text-xs font-medium text-[#111820]">
+                              Full name
+                            </label>
+                            <input
+                              id="story-name"
+                              type="text"
+                              required
+                              placeholder="Adv. Aarav Mehta"
+                              className="w-full rounded-md border border-[#D8DDD9] bg-white px-3 py-2 text-xs sm:text-sm text-[#111820] placeholder:text-[#657078]/60 focus:border-[#17324D] focus:outline-none"
+                            />
+                          </div>
+                          <div className="space-y-1.5">
+                            <label htmlFor="story-email" className="block text-xs font-medium text-[#111820]">
+                              Work email
+                            </label>
+                            <input
+                              id="story-email"
+                              type="email"
+                              required
+                              placeholder="aarav@chambers.in"
+                              className="w-full rounded-md border border-[#D8DDD9] bg-white px-3 py-2 text-xs sm:text-sm text-[#111820] placeholder:text-[#657078]/60 focus:border-[#17324D] focus:outline-none"
+                            />
+                          </div>
+                        </div>
+
+                        <div className="space-y-1.5">
+                          <label htmlFor="story-firm" className="block text-xs font-medium text-[#111820]">
+                            Chamber or firm name
+                          </label>
+                          <input
+                            id="story-firm"
+                            type="text"
+                            placeholder="Mehta & Associates"
+                            className="w-full rounded-md border border-[#D8DDD9] bg-white px-3 py-2 text-xs sm:text-sm text-[#111820] placeholder:text-[#657078]/60 focus:border-[#17324D] focus:outline-none"
+                          />
+                        </div>
+
+                        <div className="space-y-1.5">
+                          <label htmlFor="story-message" className="block text-xs font-medium text-[#111820]">
+                            How can we help?
+                          </label>
+                          <textarea
+                            id="story-message"
+                            rows={4}
+                            required
+                            placeholder="Tell us about your practice, team size, or demo request..."
+                            className="w-full rounded-md border border-[#D8DDD9] bg-white px-3 py-2 text-xs sm:text-sm text-[#111820] placeholder:text-[#657078]/60 focus:border-[#17324D] focus:outline-none resize-none"
+                          />
+                        </div>
+
+                        <button
+                          type="submit"
+                          className="w-full inline-flex items-center justify-center gap-2 bg-[#17324D] text-white px-6 py-2.5 rounded-md text-xs sm:text-sm font-medium hover:bg-[#10263B] transition-colors cursor-pointer"
+                        >
+                          <span>Send message</span>
+                          <ArrowRight className="size-3.5 text-white" />
+                        </button>
+                      </form>
+                    )}
+                  </div>
+                </div>
               </motion.div>
             </div>
           </Container>
@@ -187,151 +277,6 @@ export default function CompanyPage() {
                 </div>
               </div>
             </div>
-          </Container>
-        </section>
-
-        {/* 4. Contact and Demo */}
-
-        <section id="contact" className="py-20 border-t border-b border-[#D8DDD9] bg-[#F6F5F0]">
-          <Container>
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ margin: "-60px" }}
-              transition={{ duration: 0.8, ease: framerEase }}
-              className="max-w-5xl mx-auto border border-[#D8DDD9] rounded-md bg-white p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
-            >
-              {/* Left Side: Contact Details */}
-              <div className="lg:col-span-5 text-left">
-                <div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#B48652] block mb-3">
-                    Get In Touch
-                  </span>
-                  <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#111820]">
-                    Talk to the team.
-                  </h2>
-                  <p className="mt-6 text-xs sm:text-sm text-[#111820]/70 leading-relaxed">
-                    For product questions, chamber onboarding, guided platform demos, or enterprise requirements, reach out to our team:
-                  </p>
-                </div>
-
-                <div className="mt-3 flex flex-col gap-4">
-                  <a
-                    href="mailto:support.legal@zobay.in"
-                    className="inline-flex items-center gap-2.5 text-sm sm:text-base font-serif font-semibold text-[#111820] hover:text-[#B48652] transition-colors"
-                  >
-                    <Mail className="w-4 h-4 text-[#B48652] shrink-0" />
-                    <span>support.legal@zobay.in</span>
-                  </a>
-                  <a
-                    href="tel:+919845066216"
-                    className="inline-flex items-center gap-2.5 text-sm sm:text-base font-serif font-semibold text-[#111820] hover:text-[#B48652] transition-colors"
-                  >
-                    <Phone className="w-4 h-4 text-[#B48652] shrink-0" />
-                    <span>+91 98450 66216</span>
-                  </a>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-3 pt-2">
-                  <Link
-                    href="/login?mode=signup"
-                    className="inline-flex items-center gap-2 bg-[#17324D] text-white px-5 py-2.5 rounded-md text-xs font-medium hover:bg-[#10263B] transition-colors"
-                  >
-                    <span>Start free workspace</span>
-                    <ArrowRight className="size-3.5 text-white" />
-                  </Link>
-                  <a
-                    href="mailto:support.legal@zobay.in"
-                    className="inline-flex items-center gap-2 border border-[#D8DDD9] text-[#111820] px-5 py-2.5 rounded-md text-xs font-medium hover:border-[#111820]/40 transition-colors"
-                  >
-                    Request a demo
-                  </a>
-                </div>
-              </div>
-
-              {/* Right Side: Contact Form */}
-              <div className="lg:col-span-7">
-                {submitted ? (
-                  <div className="rounded-md border border-[#D8DDD9] bg-[#F6F5F0] p-8 text-center space-y-3">
-                    <CheckCircle2 className="size-8 text-[#2F7D59] mx-auto" />
-                    <h3 className="font-serif text-xl text-[#111820]">
-                      Message received
-                    </h3>
-                    <p className="text-xs sm:text-sm text-[#657078] max-w-sm mx-auto">
-                      Thank you for reaching out. Our chamber onboarding team will respond shortly.
-                    </p>
-                  </div>
-                ) : (
-                  <form
-                    onSubmit={(e) => {
-                      e.preventDefault();
-                      setSubmitted(true);
-                    }}
-                    className="space-y-4 rounded-md border border-[#D8DDD9] bg-[#F6F5F0] p-6"
-                  >
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div className="space-y-1.5">
-                        <label htmlFor="company-name" className="block text-xs font-medium text-[#111820]">
-                          Full name
-                        </label>
-                        <input
-                          id="company-name"
-                          type="text"
-                          required
-                          placeholder="Adv. Aarav Mehta"
-                          className="w-full rounded-md border border-[#D8DDD9] bg-white px-3 py-2 text-xs sm:text-sm text-[#111820] placeholder:text-[#657078]/60 focus:border-[#17324D] focus:outline-none"
-                        />
-                      </div>
-                      <div className="space-y-1.5">
-                        <label htmlFor="company-email" className="block text-xs font-medium text-[#111820]">
-                          Work email
-                        </label>
-                        <input
-                          id="company-email"
-                          type="email"
-                          required
-                          placeholder="aarav@chambers.in"
-                          className="w-full rounded-md border border-[#D8DDD9] bg-white px-3 py-2 text-xs sm:text-sm text-[#111820] placeholder:text-[#657078]/60 focus:border-[#17324D] focus:outline-none"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <label htmlFor="company-firm" className="block text-xs font-medium text-[#111820]">
-                        Chamber or firm name
-                      </label>
-                      <input
-                        id="company-firm"
-                        type="text"
-                        placeholder="Mehta & Associates"
-                        className="w-full rounded-md border border-[#D8DDD9] bg-white px-3 py-2 text-xs sm:text-sm text-[#111820] placeholder:text-[#657078]/60 focus:border-[#17324D] focus:outline-none"
-                      />
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <label htmlFor="company-message" className="block text-xs font-medium text-[#111820]">
-                        How can we help?
-                      </label>
-                      <textarea
-                        id="company-message"
-                        rows={4}
-                        required
-                        placeholder="Tell us about your practice, team size, or demo request..."
-                        className="w-full rounded-md border border-[#D8DDD9] bg-white px-3 py-2 text-xs sm:text-sm text-[#111820] placeholder:text-[#657078]/60 focus:border-[#17324D] focus:outline-none resize-none"
-                      />
-                    </div>
-
-                    <button
-                      type="submit"
-                      className="w-full inline-flex items-center justify-center gap-2 bg-[#17324D] text-white px-6 py-2.5 rounded-md text-xs sm:text-sm font-medium hover:bg-[#10263B] transition-colors cursor-pointer"
-                    >
-                      <span>Send message</span>
-                      <ArrowRight className="size-3.5 text-white" />
-                    </button>
-                  </form>
-                )}
-              </div>
-            </motion.div>
           </Container>
         </section>
 

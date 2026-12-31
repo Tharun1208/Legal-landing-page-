@@ -100,12 +100,14 @@ export function HomeGetStartedSection() {
               <span>Start free workspace</span>
               <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
             </Link>
-            <Link
-              href="/contact"
+            <a
+              href="https://play.google.com/store/apps"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center px-4 py-2.5 border border-[#111820] text-[#111820] rounded-md text-xs font-medium hover:bg-[#E8EFF3] transition-colors"
             >
-              Book a demo
-            </Link>
+              Download app
+            </a>
           </div>
         </motion.div>
       </div>

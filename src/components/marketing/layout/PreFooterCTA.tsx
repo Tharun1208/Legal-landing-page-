@@ -31,12 +31,12 @@ export function PreFooterCTA({ badge }: PreFooterCTAProps = {}) {
         </h2>
 
         {/* Supporting Copy */}
-        <p className="mt-8 text-base sm:text-lg text-white/90 max-w-xl mx-auto font-normal leading-relaxed drop-shadow-sm">
+        <p className="mt-4 text-base sm:text-lg text-white/90 max-w-xl mx-auto font-normal leading-relaxed drop-shadow-sm">
           Create your workspace, add one case and invite your team when you are ready. Free to start.
         </p>
 
         {/* Action Buttons */}
-        <div className="mt-4 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
+        <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
           <Link
             href="/auth/signup"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-md bg-white hover:bg-[#F6F5F0] text-[#111820] font-semibold text-sm shadow-xl transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] group cursor-pointer"

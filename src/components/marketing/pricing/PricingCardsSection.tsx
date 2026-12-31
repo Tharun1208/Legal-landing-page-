@@ -133,12 +133,12 @@ export function PricingCardsSection({
             {title}
           </h2>
 
-          <p className="mt-8 text-sm sm:text-base text-[#657078] max-w-xl mx-auto leading-relaxed">
+          <p className="mt-4 text-sm sm:text-base text-[#657078] max-w-xl mx-auto leading-relaxed">
             {subtitle}
           </p>
 
           {/* Billing Interval Switcher */}
-          <div className="mt-4">
+          <div className="mt-8">
             <div className="inline-flex items-center gap-2 bg-[#F6F5F0] border border-[#D8DDD9] p-1.5 rounded-full shadow-2xs">
               <button
                 type="button"

@@ -958,11 +958,11 @@ export default function PracticesPage() {
               <span className="text-[#B48652]">into one clear workspace.</span>
             </h2>
 
-            <p className="mt-8 text-[16px] sm:text-[18px] text-[#111820]/75 max-w-xl mx-auto font-sans leading-relaxed">
+            <p className="mt-4 text-[16px] sm:text-[18px] text-[#111820]/75 max-w-xl mx-auto font-sans leading-relaxed">
               Every case, hearing, document and client interaction stays connected. Start your firm workspace in under two minutes.
             </p>
 
-            <div className="mt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
                 href="/login"
                 className="inline-flex h-11 items-center gap-2 bg-[#17324D] text-white px-6 rounded-md text-sm font-medium hover:bg-[#10263B] transition-colors"

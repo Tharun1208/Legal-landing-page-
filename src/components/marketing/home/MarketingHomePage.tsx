@@ -3,7 +3,6 @@
 import React from "react";
 import dynamic from "next/dynamic";
 import { HeroSection } from "./HeroSection";
-import { ContentRevealSection } from "./ContentRevealSection";
 
 const HomeFeatureProofSection = dynamic(() => import("./HomeFeatureProofSection").then((m) => m.HomeFeatureProofSection));
 const PlatformShowcaseSection = dynamic(() => import("./PlatformShowcaseSection").then((m) => m.PlatformShowcaseSection));
@@ -20,9 +19,6 @@ export function MarketingHomePage() {
       <main className="flex-1">
         {/* 1. Hero Stage: Iconic Statue of Justice, Rotating Brass Seal & Designer Proof Card */}
         <HeroSection />
-
-        {/* 1.5 Scroll Reveal Manifesto (Direct Designer Core Copy) */}
-        <ContentRevealSection />
 
         {/* 2. What You Get: Core Features Showcase */}
         <HomeFeatureProofSection />

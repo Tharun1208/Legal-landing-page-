@@ -167,7 +167,7 @@ export function HeroSection() {
         {/* Top Left Headline & Product Positioning (Designer Copy) */}
         <div className="max-w-[600px] lg:max-w-[500px] xl:max-w-[700px] 2xl:max-w-[740px] pt-10 sm:pt-14 md:pt-20 lg:pt-24 text-left">
           {/* Main Headline */}
-          <h1 className="font-serif text-[30px] sm:text-[32px] md:text-[34px] lg:text-[36px] xl:text-[38px] 2xl:text-[42px] font-normal leading-[1.08] tracking-[-0.03em] text-[#111820]">
+          <h1 className="font-serif text-[30px] sm:text-[32px] md:text-[34px] lg:text-[36px] xl:text-[38px] 2xl:text-[50px] font-normal leading-[1.08] tracking-[-0.03em] text-[#111820]">
             <motion.span
               custom={1}
               initial="hidden"
@@ -190,12 +190,12 @@ export function HeroSection() {
           </h1>
 
           {/* Supporting Copy */}
-          <p className="mt-8 font-sans text-[15px] sm:text-[16.5px] leading-relaxed text-[#4E5961] max-w-[540px]">
+          <p className="mt-4 font-sans text-[15px] sm:text-[18px] leading-relaxed text-[#4E5961] max-w-[540px]">
             Zobay Legal brings your cases, court updates, documents, and client portal into one connected workspace.
           </p>
 
           {/* Action Buttons */}
-          <div className="mt-4 max-w-[540px] text-left">
+          <div className="mt-8 max-w-[540px] text-left">
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="/auth/signup"

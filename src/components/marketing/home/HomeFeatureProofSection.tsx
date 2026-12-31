@@ -73,9 +73,9 @@ const CORE_FEATURES: CoreFeatureItem[] = [
   {
     id: "home-portal",
     categoryLabel: "CLIENT PORTAL",
-    headline: "Client portal access built in.",
+    headline: "Dedicated Client Portal",
     description:
-      "Your client logs in to the same app and sees only what you share: next dates, orders and files. You chat inside the case, in one place.",
+      "Give every client a dedicated space to access case updates, view and download shared documents, track hearing dates, and communicate directly with their advocate.",
     highlights: [
       "Invite clients from inside the case.",
       "Chat and share documents securely.",
@@ -347,12 +347,12 @@ export function HomeFeatureProofSection() {
                 <div className="flex h-8 items-center">
                   <div className="flex h-8 items-center gap-2 rounded-[6px] border border-[#D8DDD9] bg-white px-2 text-[11px] text-[#111820]/80 shadow-xs max-w-full truncate cursor-default">
                     <div className="relative inline-flex">
-                      <div className="inline-grid shrink-0 place-items-center font-medium tracking-tight select-none shadow-xs bg-[#111820]/10 text-[#111820] size-5 rounded text-[8px]">
-                        MS
+                      <div className="inline-grid shrink-0 place-items-center font-semibold tracking-tight select-none shadow-xs bg-[#17324D] text-white size-5 rounded text-[8px]">
+                        M
                       </div>
                     </div>
                     <span className="truncate">
-                      <strong className="font-semibold text-[#111820]">Maya</strong> logged Vakalatnama
+                      <strong className="font-semibold text-[#111820]">Maya</strong> opened court order
                     </span>
                     <span className="text-[10px] text-stone-400 tabular-nums ml-auto shrink-0 flex items-center gap-1">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />

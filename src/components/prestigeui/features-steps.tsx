@@ -321,7 +321,7 @@ function MatterPreview({ state }: { state: StepState }) {
       <div className="my-auto space-y-1.5 py-0.5">
         <MockField
           label="Case Title"
-          value="Aarav Infra v. State of Karnataka"
+          value="ABC Infra v. State of Karnataka"
           state={state}
         />
         <MockField

@@ -44,7 +44,7 @@ export function MattersCaseDemoCard() {
       badge: "01",
       category: "CASE RECORDS & HIERARCHICAL DISPUTE TAGS",
       featureTitle: "Case records & hierarchical dispute tags",
-      caseRecord: "Aarav Infrastructure v. State · CNR: KAR-HC-2026-0042",
+      caseRecord: "ABC Infra v. State · CNR: KAR-HC-2026-0042",
       liveData: "Tags: Commercial Infra > EPC Contract > Sec. 9 Stay",
       proceduralDetail: "14 case filings & orders bound to living record timeline",
       assignedAdvocate: "Adv. Priya Sharma (Senior Counsel)",
@@ -193,7 +193,7 @@ export function MattersCaseDemoCard() {
           <div className="flex items-center justify-between text-xs">
             <div className="flex items-center gap-1.5 text-slate-500 font-medium">
               <span className="text-[#17324D] font-bold text-[11px] sm:text-xs">
-                Aarav Infrastructure v. State
+                ABC Infra v. State
               </span>
               <ChevronRight className="size-3 text-slate-400" />
               <span className="text-slate-400 text-[10px] sm:text-[11px]">Living Case Workspace</span>
