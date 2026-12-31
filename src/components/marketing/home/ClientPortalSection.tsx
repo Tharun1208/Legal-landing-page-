@@ -57,7 +57,7 @@ export function ClientPortalSection() {
                     <span className="text-emerald-700 font-medium">● Secure Portal</span>
                   </div>
                   <div className="space-y-3 my-auto">
-                    <div className="text-sm font-semibold text-[#10151B]">Aarav Metals v. State of Karnataka</div>
+                    <div className="text-sm font-semibold text-[#10151B]">ABC Infra v. State of Karnataka</div>
                     <div className="grid grid-cols-2 gap-3">
                       <div className="bg-[#EEF0ED] p-3 rounded text-left">
                         <div className="text-[11px] text-[#6C7379]">Next Hearing</div>

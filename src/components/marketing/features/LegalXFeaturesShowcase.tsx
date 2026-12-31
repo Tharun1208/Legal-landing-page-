@@ -88,7 +88,7 @@ export function CaseManagementDashboard() {
   const cases: CaseRecord[] = [
     {
       id: "C-101",
-      client: "Aarav Infrastructure Ltd.",
+      client: "ABC Infra Ltd.",
       caseNum: "WP(C) 1042/2026",
       court: "Karnataka High Court",
       advocate: "Adv. Priya Sharma",
@@ -107,7 +107,7 @@ export function CaseManagementDashboard() {
     },
     {
       id: "C-102",
-      client: "Vindhya Energy Corporation",
+      client: "XYZ Energy Corp.",
       caseNum: "Arb. Pet. 88/2026",
       court: "Arbitral Tribunal",
       advocate: "Adv. Rajeshwar Sharma",
@@ -126,7 +126,7 @@ export function CaseManagementDashboard() {
     },
     {
       id: "C-103",
-      client: "Deccan Retail Enterprises",
+      client: "PQR Retail Pvt. Ltd.",
       caseNum: "CS(COMM) 512/2026",
       court: "Delhi High Court",
       advocate: "Adv. Vikramaditya Roy",
@@ -145,7 +145,7 @@ export function CaseManagementDashboard() {
     },
     {
       id: "C-104",
-      client: "Monarch Aviation Services",
+      client: "LMN Aviation Ltd.",
       caseNum: "Comp. App. 94/2026",
       court: "NCLT Principal Bench",
       advocate: "Adv. Kabir Sen",
@@ -164,7 +164,7 @@ export function CaseManagementDashboard() {
     },
     {
       id: "C-105",
-      client: "Sahyadri Commercial Assets",
+      client: "DEF Commercial Assets",
       caseNum: "SLP(C) 18492/2026",
       court: "Supreme Court of India",
       advocate: "Sr. Adv. Rajeshwar Sharma",
@@ -183,7 +183,7 @@ export function CaseManagementDashboard() {
     },
     {
       id: "C-106",
-      client: "Kaveri Consumer Goods Ltd.",
+      client: "RST Consumer Goods Ltd.",
       caseNum: "FA 244/2026",
       court: "Bombay High Court",
       advocate: "Adv. Meenakshi Sundaram",
@@ -202,7 +202,7 @@ export function CaseManagementDashboard() {
     },
     {
       id: "C-107",
-      client: "Navaratna Engineering & EPC",
+      client: "UVW Engineering & EPC",
       caseNum: "OMP (COMM) 189/2026",
       court: "Delhi High Court",
       advocate: "Adv. Ananya Roy",
@@ -370,7 +370,7 @@ export function CaseManagementDashboard() {
       </div>
 
       {/* 4 Metrics Strip */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-3 bg-slate-50/70 border-b border-slate-100 text-left shrink-0">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-3 bg-white border-b border-slate-100 text-left shrink-0">
         {[
           { label: "Total Clients", val: "142", sub: "+8 this month" },
           { label: "Active Cases", val: "86", sub: "Court linked" },
@@ -671,7 +671,7 @@ function HearingUpdatesDashboard() {
     {
       id: "H-01",
       caseNum: "MP(C) 1042/2026",
-      parties: "Aarav Infrastructure Ltd.",
+      parties: "ABC Infra Ltd.",
       court: "Karnataka High Court",
       hall: "Hall 4 · Commercial Bench",
       time: "30 Oct 2026",
@@ -688,7 +688,7 @@ function HearingUpdatesDashboard() {
     {
       id: "H-02",
       caseNum: "Arb. Pet. 88/2026",
-      parties: "Vindhya Energy Corporation",
+      parties: "XYZ Energy Corp.",
       court: "Arbitral Tribunal",
       hall: "Tribunal A · Justice Rao",
       time: "28 Nov 2026",
@@ -705,7 +705,7 @@ function HearingUpdatesDashboard() {
     {
       id: "H-03",
       caseNum: "CS(COMM) 512/2026",
-      parties: "Deccan Retail Enterprises",
+      parties: "PQR Retail Pvt. Ltd.",
       court: "Delhi High Court",
       hall: "Court Hall 3 · Commercial Division",
       time: "02 Dec 2026",
@@ -722,7 +722,7 @@ function HearingUpdatesDashboard() {
     {
       id: "H-04",
       caseNum: "CP(IB) 119/2026",
-      parties: "Monarch Aviation Services",
+      parties: "LMN Aviation Ltd.",
       court: "NCLT Principal Bench",
       hall: "Court Hall 2 · Hon'ble Member (J)",
       time: "05 Dec 2026",
@@ -739,7 +739,7 @@ function HearingUpdatesDashboard() {
     {
       id: "H-05",
       caseNum: "SLP(C) 18421/2026",
-      parties: "Sahyadri Commercial Assets",
+      parties: "DEF Commercial Assets",
       court: "Supreme Court of India",
       hall: "Court Hall 1 · Hon'ble Chief Justice",
       time: "08 Dec 2026",
@@ -756,7 +756,7 @@ function HearingUpdatesDashboard() {
     {
       id: "H-06",
       caseNum: "FA 244/2026",
-      parties: "Kaveri Consumer Goods Ltd.",
+      parties: "RST Consumer Goods Ltd.",
       court: "Bombay High Court",
       hall: "Court Hall 6 · Appellate Division",
       time: "12 Dec 2026",
@@ -773,7 +773,7 @@ function HearingUpdatesDashboard() {
     {
       id: "H-07",
       caseNum: "OMP(I) 642/2026",
-      parties: "Navaratna Engineering & EPC",
+      parties: "UVW Engineering & EPC",
       court: "Delhi High Court",
       hall: "Court Hall 8 · Arbitration Bench",
       time: "16 Dec 2026",
@@ -937,7 +937,7 @@ function HearingUpdatesDashboard() {
       </div>
 
       {/* 4 Metric Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-3 bg-slate-50/70 border-b border-slate-100 text-left shrink-0">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-3 bg-white border-b border-slate-100 text-left shrink-0">
         {[
           { label: "Upcoming Hearings", val: "18", sub: "Next 14 days" },
           { label: "Hearings Today", val: "04", sub: "In 3 courts" },
@@ -1364,7 +1364,7 @@ export function DocumentOcrDashboard() {
       </div>
 
       {/* 4 Metric Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2 p-2 sm:p-2.5 bg-slate-50/70 border-b border-slate-100 text-left shrink-0">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2 p-2 sm:p-2.5 bg-white border-b border-slate-100 text-left shrink-0">
         {[
           { label: "Total Processed", val: "1,280", sub: "Indexed" },
           { label: "Vernacular Accuracy", val: "99.8%", sub: "Verified" },
@@ -1698,7 +1698,7 @@ export function LegalIntelligenceDashboard() {
       caseNum: "WP(C) 1042/2026",
       caseType: "Writ Petition (Civil)",
       bench: "Court Hall 4 · Hon'ble Justice S. Deshmukh",
-      petitioner: "Aarav Infrastructure Ltd.",
+      petitioner: "ABC Infra Ltd.",
       respondent: "State of Karnataka & Anr.",
       stage: "Admission & Interim Injunction",
       lastDate: "14 Oct 2026",
@@ -1720,7 +1720,7 @@ export function LegalIntelligenceDashboard() {
       caseNum: "CS(COMM) 512/2026",
       caseType: "Commercial Suit",
       bench: "Court Hall 9 · Hon'ble Justice V. K. Rao",
-      petitioner: "Deccan Retail Enterprises",
+      petitioner: "PQR Retail Pvt. Ltd.",
       respondent: "Union of India & Anr.",
       stage: "Final Arguments",
       lastDate: "18 Nov 2026",
@@ -1742,8 +1742,8 @@ export function LegalIntelligenceDashboard() {
       caseNum: "Arb. Pet. 88/2026",
       caseType: "Arbitration Petition",
       bench: "Court Hall 12 · Hon'ble Justice M. G. Phadke",
-      petitioner: "Vindhya Energy Corporation",
-      respondent: "EPC Infrastructure Ltd.",
+      petitioner: "XYZ Energy Corp.",
+      respondent: "MNO Infraworks Ltd.",
       stage: "Evidence & Deposition",
       lastDate: "04 Nov 2026",
       nextDate: "28 Nov 2026",
@@ -1950,7 +1950,7 @@ export function LegalIntelligenceDashboard() {
       </div>
 
       {/* CNR Search Bar prominently positioned at the top */}
-      <div className="p-2.5 sm:p-3 bg-slate-50 border-b border-slate-100 shrink-0">
+      <div className="p-2.5 sm:p-3 bg-white border-b border-slate-100 shrink-0">
         <div className="flex items-center gap-2">
           <div className="flex-1 relative flex items-center">
             <Search className="size-3.5 text-slate-400 absolute left-2.5" />
@@ -2628,7 +2628,7 @@ function RoleAccessDashboard() {
       </div>
 
       {/* Main Permissions Inspection Area - Fully overflow-hidden to eliminate scrollbars */}
-      <div className="p-3 sm:p-3.5 flex-1 flex flex-col justify-between overflow-hidden text-left space-y-2">
+      <div className="p-3 sm:p-3.5 flex-1 min-h-0 flex flex-col justify-start overflow-hidden text-left space-y-3">
         {/* Selected Role Profile Banner */}
         <div className="p-2 sm:p-2.5 rounded-lg bg-[#FAF8F5] border border-amber-900/10 shrink-0">
           <div className="flex items-center justify-between text-xs">
@@ -2823,7 +2823,7 @@ export function CommunicationDashboard() {
   const clientContact = {
     name: "Vikramaditya Roy",
     initials: "VR",
-    role: "Client · Aarav Infra Corporate Desk",
+    role: "Client · ABC Infra Corporate Desk",
     case: "KAR-HC-2026-0042",
   };
 
@@ -3058,8 +3058,8 @@ export function CommunicationDashboard() {
       className="relative w-full h-full rounded-xl bg-white border border-slate-200/90 shadow-lg overflow-hidden text-left flex flex-col justify-between"
     >
       {/* Top Header */}
-      <div className="border-b border-[#D8DDD9]/70 px-2.5 sm:px-3.5 py-2 sm:py-2.5 bg-white shrink-0 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 text-[#657078] font-medium text-[11px] sm:text-xs min-w-0">
+      <div className="border-b border-slate-100 px-2.5 sm:px-3.5 py-2 sm:py-2.5 bg-white shrink-0 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-1.5 text-slate-500 font-medium text-[11px] sm:text-xs min-w-0">
           <MessageSquare className="size-3.5 text-[#B48652] shrink-0" />
           <span className="text-[#17324D] font-bold truncate sm:hidden">
             Client Portal Chat
@@ -3068,37 +3068,37 @@ export function CommunicationDashboard() {
             Client Portal · Case Chat &amp; Document Sharing
           </span>
         </div>
-        <span className="inline-flex items-center gap-1 text-[9px] sm:text-[9.5px] font-medium text-[#17324D] bg-[#FAF8F5] border border-[#D8DDD9] px-1.5 sm:px-2 py-0.5 rounded-full shrink-0 whitespace-nowrap">
+        <span className="inline-flex items-center gap-1 text-[9px] sm:text-[9.5px] font-medium text-[#17324D] bg-slate-50 border border-slate-200 px-1.5 sm:px-2 py-0.5 rounded-full shrink-0 whitespace-nowrap">
           <Lock className="size-2.5 text-[#B48652] shrink-0" />
           One Case, One Place
         </span>
       </div>
 
       {/* Single Unified Case Chat */}
-      <div className="flex-1 flex flex-col justify-between bg-white text-left overflow-hidden relative">
+      <div className="flex-1 min-h-0 flex flex-col justify-between bg-white text-left overflow-hidden relative">
         {/* Active Contact / Case Header */}
-        <div className="px-2.5 sm:px-3.5 py-2 border-b border-[#D8DDD9]/70 bg-[#FAF8F5] flex items-center justify-between gap-2 shrink-0">
+        <div className="px-2.5 sm:px-3.5 py-2 border-b border-slate-100 bg-white flex items-center justify-between gap-2 shrink-0">
           <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
             <div className="relative size-8 rounded-full bg-[#17324D] text-white flex items-center justify-center text-[11px] font-bold shrink-0">
               {clientContact.initials}
-              <span className="absolute bottom-0 right-0 size-2 rounded-full bg-[#B48652] ring-2 ring-[#FAF8F5]" />
+              <span className="absolute bottom-0 right-0 size-2 rounded-full bg-[#B48652] ring-2 ring-white" />
             </div>
             <div className="min-w-0 flex-1">
               <span className="font-bold text-[#111820] text-xs block leading-tight truncate">
                 {clientContact.name}
               </span>
-              <span className="text-[9px] sm:text-[9.5px] text-[#657078] font-mono block truncate">
+              <span className="text-[9px] sm:text-[9.5px] text-slate-500 font-mono block truncate">
                 {clientContact.role} · {clientContact.case}
               </span>
             </div>
           </div>
-          <span className="text-[9px] font-mono text-[#17324D] bg-white px-2 py-0.5 rounded border border-[#D8DDD9] shrink-0 whitespace-nowrap">
+          <span className="text-[9px] font-mono text-[#17324D] bg-white px-2 py-0.5 rounded border border-slate-200 shrink-0 whitespace-nowrap">
             Online
           </span>
         </div>
 
-        {/* Messages Flow - overflow-hidden to eliminate any scrollbars */}
-        <div className="p-2.5 sm:p-3 flex-1 overflow-hidden space-y-2 sm:space-y-2.5 bg-[#FAF9F6]/60 flex flex-col justify-end relative">
+        {/* Messages Flow - min-h-0 + overflow-hidden prevents height growth on attachments */}
+        <div className="p-2.5 sm:p-3 flex-1 min-h-0 overflow-hidden space-y-2 sm:space-y-2.5 bg-white flex flex-col justify-end relative">
           {messages.map((msg) => (
             <div
               key={msg.id}
@@ -3347,7 +3347,7 @@ export function CommunicationDashboard() {
                 handleUserInteraction();
                 startCall("audio");
               }}
-              className="size-7 sm:size-8 rounded-md flex items-center justify-center text-slate-500 hover:bg-[#FAF8F5] hover:text-[#17324D] transition-colors cursor-pointer shrink-0"
+              className="size-7 sm:size-8 rounded-md flex items-center justify-center text-slate-500 hover:bg-slate-100 hover:text-[#17324D] transition-colors cursor-pointer shrink-0"
               title="Audio Call"
             >
               <Phone className="size-3.5" />
@@ -3360,7 +3360,7 @@ export function CommunicationDashboard() {
                 handleUserInteraction();
                 startCall("video");
               }}
-              className="size-7 sm:size-8 rounded-md flex items-center justify-center text-slate-500 hover:bg-[#FAF8F5] hover:text-[#17324D] transition-colors cursor-pointer shrink-0"
+              className="size-7 sm:size-8 rounded-md flex items-center justify-center text-slate-500 hover:bg-slate-100 hover:text-[#17324D] transition-colors cursor-pointer shrink-0"
               title="Video Call"
             >
               <Video className="size-3.5" />

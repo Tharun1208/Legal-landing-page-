@@ -20,15 +20,6 @@ interface AudienceCard {
 
 const AUDIENCES: AudienceCard[] = [
   {
-    id: "solo",
-    badge: "Solo advocates",
-    headline: "Your whole practice, in your pocket.",
-    today: "Dates in a diary, papers in a bag, clients phoning at night.",
-    withZobay: "One screen for today's hearings and every case. Free to start.",
-    image: "/images/role-counsel-in.jpg",
-    imageAlt: "Advocate checking the day's hearings in chambers",
-  },
-  {
     id: "chambers",
     badge: "Small chambers",
     headline: "Seniors, juniors and clerks on the same page.",
@@ -82,8 +73,8 @@ export function HomeSolutionsSection() {
           </p>
         </motion.div>
 
-        {/* 4-Card Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {/* 3-Card Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {AUDIENCES.map((item, idx) => (
             <motion.div
               key={item.id}

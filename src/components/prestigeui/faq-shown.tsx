@@ -457,11 +457,11 @@ function PortalPreview({ active = true }: { active?: boolean }) {
   ];
 
   return (
-    <PreviewFrame crumb={["Zobay", "Client Portal", "Aarav Infrastructure"]} initials="AI">
+    <PreviewFrame crumb={["Zobay", "Client Portal", "ABC Infra"]} initials="AI">
       <div className="mb-3">
         <div className="text-[13px] font-semibold text-[#111820]">What your client sees</div>
         <div className="mt-0.5 text-[10.5px] text-stone-400">
-          Aarav Infrastructure Ltd. · Portal access
+          ABC Infra Ltd. · Portal access
         </div>
       </div>
 
@@ -509,7 +509,7 @@ function PortalPreview({ active = true }: { active?: boolean }) {
         {isSuccess && (
           <SuccessToast
             title="Client portal link verified"
-            message="Authenticated view active for Aarav Infrastructure Ltd."
+            message="Authenticated view active for ABC Infra Ltd."
           />
         )}
       </AnimatePresence>

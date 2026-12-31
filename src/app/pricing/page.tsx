@@ -78,12 +78,12 @@ export default function PricingPage() {
               <h1 className="font-serif text-4xl sm:text-5xl lg:text-[56px] font-normal leading-[1.06] tracking-tight text-white">
                 Pricing built for legal work.
               </h1>
-              <p className="mt-8 text-base sm:text-lg text-white/80 max-w-xl mx-auto leading-relaxed">
+              <p className="mt-4 text-base sm:text-lg text-white/80 max-w-xl mx-auto leading-relaxed">
                 Free for your cases, hearings and team. Pay only when you want AI and the client portal.
               </p>
 
               {/* Billing Toggle */}
-              <div className="mt-4">
+              <div className="mt-8">
                 <div className="inline-flex items-center gap-2 bg-white border border-[#D8DDD9] p-1.5 rounded-full shadow-xs">
                   <button
                     type="button"

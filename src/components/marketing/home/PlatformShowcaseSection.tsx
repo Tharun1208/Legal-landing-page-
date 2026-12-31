@@ -58,12 +58,12 @@ export function PlatformShowcaseSection() {
               AI does the reading.{" "}
               <span className="text-[#657078]">You do the arguing.</span>
             </h2>
-            <p className="mt-8 text-sm sm:text-base text-[#657078] leading-relaxed max-w-xl">
+            <p className="mt-4 text-sm sm:text-base text-[#657078] leading-relaxed max-w-xl">
               The slow parts of a lawyer&apos;s day, such as reading scans, checking court websites and translating papers, are handled by AI inside your cases. Your time goes to your clients and to the court.
             </p>
             <Link
               href="/pricing"
-              className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#17324D] hover:text-[#B48652] transition-colors group"
+              className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[#17324D] hover:text-[#B48652] transition-colors group"
             >
               <span>AI features use credits on paid plans</span>
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />

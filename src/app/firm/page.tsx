@@ -40,13 +40,13 @@ export default function FirmPage() {
                   {about.title}
                 </h2>
 
-                <div className="mt-8 space-y-5 text-[15px] sm:text-[16px] leading-[1.7] text-[#111820]/75 font-sans">
+                <div className="mt-4 space-y-5 text-[15px] sm:text-[16px] leading-[1.7] text-[#111820]/75 font-sans">
                   {about.paragraphs.map((p, idx) => (
                     <p key={idx}>{p}</p>
                   ))}
                 </div>
 
-                <div className="mt-4">
+                <div className="mt-8">
                   <Link
                     href="/#conflict-check"
                     className="inline-flex items-center gap-3 bg-[#17324D] text-white pl-5 pr-2.5 py-3 rounded-md text-[13.5px] font-medium hover:bg-[#10263B] transition-all group"

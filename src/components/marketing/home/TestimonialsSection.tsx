@@ -5,40 +5,13 @@ import { motion, AnimatePresence } from "framer-motion";
 
 const FEEDBACKS = [
   {
-    id: "fb-1",
+    id: "rvv-murthy",
     quote:
       "“My clerk used to check the courts every morning. Now the day’s hearings are on my phone before I leave home.”",
-    name: "Senior Advocate",
-    role: "High Court, Bengaluru",
-    firm: "Chamber of 6 advocates",
-    image: "/images/landing/partners/avatar2-in.webp",
-  },
-  {
-    id: "fb-2",
-    quote:
-      "“Clients stopped calling to ask the next date. They just open the portal and see it.”",
-    name: "Managing Partner",
-    role: "Litigation and advisory",
-    firm: "Mid-size firm, Delhi",
-    image: "/images/landing/partners/avatar1-in.webp",
-  },
-  {
-    id: "fb-3",
-    quote:
-      "“We upload the scan and read the Kannada paper in English the same evening. That used to take days.”",
-    name: "Partner",
-    role: "Commercial disputes",
-    firm: "Law firm, Karnataka",
-    image: "/images/landing/partners/avatar3-in.webp",
-  },
-  {
-    id: "fb-4",
-    quote:
-      "“I decide who sees which case. When someone leaves, I switch off their access the same day.”",
-    name: "Head of Operations",
-    role: "Chamber administration",
-    firm: "Multi-office firm",
-    image: "/images/landing/partners/avatar4-in.webp",
+    name: "R.V.V. Murthy",
+    role: "Founding Sr. Associate · B.A.L., LL.B. (Karnataka Bar, 2001)",
+    firm: "Anekal Law Associates (Regd.)",
+    image: "/images/landing/partners/rvv-murthy.jpg",
   },
 ];
 
@@ -46,6 +19,7 @@ export function TestimonialsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
+    if (FEEDBACKS.length <= 1) return;
     const timer = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % FEEDBACKS.length);
     }, 6000);
@@ -70,7 +44,7 @@ export function TestimonialsSection() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0.4 }}
                   transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-top"
                 />
               </AnimatePresence>
             </div>
@@ -109,25 +83,27 @@ export function TestimonialsSection() {
         </div>
 
         {/* Bottom Segmented Progress Bar */}
-        <div className="mt-14 grid grid-cols-4 gap-3 max-w-3xl">
-          {FEEDBACKS.map((item, idx) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setActiveIndex(idx)}
-              aria-label={`View feedback from ${item.name}`}
-              className="group py-2 text-left focus:outline-none cursor-pointer"
-            >
-              <div className="h-[2px] w-full bg-[#D8DDD9] overflow-hidden rounded-full">
-                <div
-                  className={`h-full transition-all duration-500 ${
-                    idx <= activeIndex ? "bg-[#17324D] w-full" : "bg-transparent w-0"
-                  }`}
-                />
-              </div>
-            </button>
-          ))}
-        </div>
+        {FEEDBACKS.length > 1 && (
+          <div className="mt-14 grid grid-cols-4 gap-3 max-w-3xl">
+            {FEEDBACKS.map((item, idx) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setActiveIndex(idx)}
+                aria-label={`View feedback from ${item.name}`}
+                className="group py-2 text-left focus:outline-none cursor-pointer"
+              >
+                <div className="h-[2px] w-full bg-[#D8DDD9] overflow-hidden rounded-full">
+                  <div
+                    className={`h-full transition-all duration-500 ${
+                      idx <= activeIndex ? "bg-[#17324D] w-full" : "bg-transparent w-0"
+                    }`}
+                  />
+                </div>
+              </button>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

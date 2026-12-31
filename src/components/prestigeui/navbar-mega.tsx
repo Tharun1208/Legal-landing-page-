@@ -43,11 +43,12 @@ type NavbarMegaProps = {
 };
 
 const defaultBrand = (
-  <span className="flex items-center">
+  <span className="flex items-center select-none">
     <img
       src="/images/legal-horizontal-dark.svg"
       alt="Zobay Legal"
-      className="h-9 sm:h-10 w-auto object-contain"
+      draggable={false}
+      className="h-9 sm:h-10 w-auto object-contain select-none"
     />
   </span>
 );
@@ -223,7 +224,8 @@ function NavbarMega({
         <div className="relative mx-auto flex h-20 max-w-[1360px] items-center justify-between gap-6 px-6 sm:px-10">
           <Link
             href="/"
-            className="flex items-center gap-2 text-[15px] font-semibold tracking-tight focus-visible:outline-none"
+            draggable={false}
+            className="flex items-center gap-2 text-[15px] font-semibold tracking-tight select-none focus-visible:outline-none"
           >
             {brand}
           </Link>

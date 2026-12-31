@@ -49,7 +49,7 @@ export function PageHero({
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, delay: 0.16, ease: framerEase }}
-              className="mt-8 text-[17px] sm:text-[19px] leading-[1.55] text-[#454D54]"
+              className="mt-4 text-[17px] sm:text-[19px] leading-[1.55] text-[#454D54]"
             >
               {lead}
             </motion.p>
@@ -59,7 +59,7 @@ export function PageHero({
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.24, ease: framerEase }}
-              className="mt-4"
+              className="mt-8"
             >
               {children}
             </motion.div>

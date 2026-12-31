@@ -69,11 +69,11 @@ export function TrustSecuritySection() {
               <span className="text-[#657078]">Even when AI reads it.</span>
             </h2>
 
-            <p className="mt-8 text-sm sm:text-base text-[#657078] leading-relaxed max-w-xl">
+            <p className="mt-4 text-sm sm:text-base text-[#657078] leading-relaxed max-w-xl">
               Client files are the most private thing a law firm holds. Every firm gets its own private space, and AI works only on your files, only for you.
             </p>
 
-            <ul className="mt-4 space-y-3">
+            <ul className="mt-8 space-y-3">
               {GUARANTEES.map((item) => (
                 <li
                   key={item}
