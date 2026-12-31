@@ -61,16 +61,15 @@ export function TrustSecuritySection() {
             className="lg:col-span-6"
           >
             <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B48652] mb-3">
-              AI, with your data protected
+              DATA SECURITY &amp; PRIVACY
             </div>
 
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-[46px] font-normal tracking-tight leading-[1.12] text-[#111820]">
-              Your data stays yours.{" "}
-              <span className="text-[#657078]">Even when AI reads it.</span>
+              Protecting your firm&rsquo;s data and privacy.
             </h2>
 
             <p className="mt-4 text-sm sm:text-base text-[#657078] leading-relaxed max-w-xl">
-              Client files are the most private thing a law firm holds. Every firm gets its own private space, and AI works only on your files, only for you.
+              LegalX protects sensitive case information and documents through controlled access, firm-level data isolation and secure document handling.
             </p>
 
             <ul className="mt-8 space-y-3">
